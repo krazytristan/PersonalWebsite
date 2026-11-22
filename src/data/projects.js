@@ -29,8 +29,8 @@ export const projects = [
     featured: true,
     order: 1,
 
-    accent: "from-orange-500 via-amber-500 to-yellow-400",
-    glowColor: "rgba(255, 109, 31, 0.4)",
+    accent: "from-[#8B5CF6] via-[#A78BFA] to-[#C4B5FD]",
+    glowColor: "rgba(139, 92, 246, 0.45)",
 
     tags: ["Real-Time", "Reservation Engine", "Admin Telemetry", "Concurrency"],
     stack: ["PHP", "MySQL", "JavaScript", "AJAX", "Tailwind CSS"],
@@ -241,8 +241,8 @@ export const projects = [
     featured: true,
     order: 4,
 
-    accent: "from-amber-500 via-orange-400 to-rose-400",
-    glowColor: "rgba(245, 158, 11, 0.4)",
+    accent: "from-[#A78BFA] via-[#8B5CF6] to-[#C4B5FD]",
+    glowColor: "rgba(167, 139, 250, 0.45)",
 
     tags: ["Scheduling Engine", "Conflict Matrix", "Telemetry", "Academic"],
     stack: ["JavaScript", "PHP", "MySQL", "CSS3"],

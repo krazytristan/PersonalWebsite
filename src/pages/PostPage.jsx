@@ -248,7 +248,7 @@ export default function PostPage() {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 to="/#contact"
-                className="px-5 py-2.5 rounded-full bg-gradient-to-r from-brand-primary to-orange-500 text-white font-semibold text-xs shadow-md shadow-brand-primary/25 hover:shadow-brand-primary/40 hover:scale-[1.02] active:scale-[0.98] transition inline-flex items-center gap-1.5"
+                className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-xs shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 hover:scale-[1.02] active:scale-[0.98] transition inline-flex items-center gap-1.5"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Get In Touch</span>

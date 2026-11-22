@@ -16,7 +16,7 @@ export default function StickyCTA({ onResume }) {
         whileHover={!reduceMotion ? { y: -3, scale: 1.03 } : {}}
         whileTap={{ scale: 0.96 }}
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
-        className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-brand-primary to-orange-500 text-white font-semibold text-xs tracking-wide shadow-xl shadow-brand-primary/25 hover:shadow-brand-primary/40 border border-white/20 transition-all overflow-hidden"
+        className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-xs tracking-wide shadow-xl shadow-brand-primary/30 hover:shadow-brand-primary/50 border border-white/20 transition-all overflow-hidden"
       >
         <span className="relative flex h-2 w-2">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>

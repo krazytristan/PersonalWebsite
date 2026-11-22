@@ -334,11 +334,11 @@ export default function Hero({ onOpenPalette }) {
       id="home"
       className="relative min-h-[100vh] flex items-center pt-28 pb-16 overflow-hidden bg-brand-bg text-brand-text bg-grid-pattern"
     >
-      {/* Dynamic Ambient Radiant Mesh Glows */}
+      {/* Dynamic Ambient Violet & Lavender Radiant Mesh Glows */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-        <div className="absolute -top-40 left-1/4 w-[700px] h-[700px] rounded-full bg-brand-primary/12 blur-[150px]" />
-        <div className="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-sky-500/10 blur-[160px]" />
-        <div className="absolute -bottom-32 left-1/3 w-[520px] h-[520px] rounded-full bg-amber-500/8 blur-[140px]" />
+        <div className="absolute -top-40 left-1/4 w-[700px] h-[700px] rounded-full bg-[#8B5CF6]/15 blur-[150px]" />
+        <div className="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-[#A78BFA]/12 blur-[160px]" />
+        <div className="absolute -bottom-32 left-1/3 w-[520px] h-[520px] rounded-full bg-[#C4B5FD]/10 blur-[140px]" />
       </div>
 
       <div className="noise-overlay" />
@@ -386,11 +386,28 @@ export default function Hero({ onOpenPalette }) {
               </button>
             </div>
 
-            {/* Authoritative Name & Headline */}
-            <div className="space-y-1.5 mb-3">
-              <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono tracking-widest uppercase font-bold text-brand-primary">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Tristan Jorge Cuartero</span>
+            {/* Authoritative Name & Headline with Modern Framed Profile Identity */}
+            <div className="space-y-3 mb-3">
+              <div className="flex items-center gap-3.5">
+                <div className="relative group shrink-0">
+                  <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-[#8B5CF6] via-[#A78BFA] to-[#C4B5FD] opacity-65 blur-sm group-hover:opacity-100 transition duration-300" />
+                  <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 border-[#A78BFA]/40 bg-brand-card p-0.5 shadow-lg">
+                    <img
+                      src="/images/portratit.png"
+                      alt="Tristan Jorge Cuartero"
+                      className="w-full h-full object-cover object-center rounded-[12px]"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono tracking-widest uppercase font-bold text-brand-primary">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Tristan Jorge Cuartero</span>
+                  </div>
+                  <div className="text-xs sm:text-sm font-semibold text-brand-muted mt-0.5">
+                    IT Educator • Full-Stack Software Developer • Systems Architect
+                  </div>
+                </div>
               </div>
 
               <h1 className="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.12] text-brand-text">
@@ -436,7 +453,7 @@ export default function Hero({ onOpenPalette }) {
               <a
                 href="#projects"
                 onClick={() => sounds.playClick()}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-primary to-orange-500 text-white font-semibold text-sm shadow-lg shadow-brand-primary/25 hover:shadow-brand-primary/40 hover:scale-[1.02] active:scale-[0.98] transition group"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 hover:scale-[1.02] active:scale-[0.98] transition group"
               >
                 <span>Explore Selected Systems</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -445,7 +462,7 @@ export default function Hero({ onOpenPalette }) {
               <a
                 href="#simulator"
                 onClick={() => sounds.playClick()}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl glass-card text-brand-text font-semibold text-sm hover:border-brand-primary/40 hover:bg-white/10 dark:hover:bg-white/5 transition"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl glass-card text-brand-text font-semibold text-sm hover:border-brand-primary/50 hover:bg-brand-primary/10 transition"
               >
                 <Cpu className="w-4 h-4 text-brand-primary" />
                 <span>Test Interactive Lab</span>
@@ -453,7 +470,7 @@ export default function Hero({ onOpenPalette }) {
 
               <button
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl glass-panel border border-brand-border text-xs font-mono text-brand-muted hover:text-brand-text hover:border-brand-primary/40 transition"
+                className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl glass-panel border border-brand-border text-xs font-mono text-brand-muted hover:text-brand-text hover:border-brand-primary/50 transition"
                 title="Copy Tristan's direct email"
               >
                 {copiedEmail ? (
@@ -543,8 +560,8 @@ export default function Hero({ onOpenPalette }) {
               }}
               className="relative mx-auto max-w-[440px] sm:max-w-[490px]"
             >
-              {/* Radiant Cyber Aura Background Glow */}
-              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-brand-primary/25 via-sky-500/20 to-amber-400/20 blur-2xl opacity-75 animate-pulse-glow" />
+              {/* Radiant Violet & Lavender Aura Background Glow */}
+              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#8B5CF6]/30 via-[#A78BFA]/20 to-[#C4B5FD]/15 blur-2xl opacity-75 animate-pulse-glow" />
 
               {/* Main Interactive Glass HUD Window */}
               <div className="relative rounded-3xl overflow-hidden glass-card border border-brand-border shadow-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[520px]">
@@ -552,16 +569,17 @@ export default function Hero({ onOpenPalette }) {
                 {/* HUD Header Toolbar & View Switcher */}
                 <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-brand-border">
                   <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-rose-500/90 inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-amber-500/90 inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-emerald-500/90 inline-block" />
+                    <span className="w-3 h-3 rounded-full bg-[#8B5CF6] inline-block" />
+                    <span className="w-3 h-3 rounded-full bg-[#A78BFA] inline-block" />
+                    <span className="w-3 h-3 rounded-full bg-[#C4B5FD] inline-block" />
                     <span className="text-[11px] font-mono text-brand-muted ml-1.5 hidden sm:inline">
-                      tristan-cluster // v3.4
+                      tristan-cluster // v3.5
                     </span>
                   </div>
 
                   <div className="flex items-center gap-1">
                     {[
+                      { id: "profile", label: "Profile", icon: Award },
                       { id: "terminal", label: "CLI", icon: Terminal },
                       { id: "topology", label: "Graph", icon: Layers },
                       { id: "telemetry", label: "Stats", icon: Activity },
@@ -575,10 +593,10 @@ export default function Hero({ onOpenPalette }) {
                             setHudView(tab.id);
                             sounds.playClick();
                           }}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold transition flex items-center gap-1.5 ${
+                          className={`px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono font-semibold transition flex items-center gap-1 ${
                             hudView === tab.id
                               ? "bg-brand-primary text-white shadow-sm"
-                              : "text-brand-muted hover:text-brand-text hover:bg-white/5"
+                              : "text-brand-muted hover:text-brand-text hover:bg-brand-primary/10"
                           }`}
                         >
                           <Icon className="w-3 h-3" />
@@ -588,6 +606,56 @@ export default function Hero({ onOpenPalette }) {
                     })}
                   </div>
                 </div>
+
+                {/* ================= VIEW 0: ARCHITECT PROFILE CARD WITH MODERN PURPLE FRAME ================= */}
+                {hudView === "profile" && (
+                  <div className="flex-1 flex flex-col justify-between space-y-4">
+                    <div className="relative mx-auto w-full max-w-[270px] aspect-[4/4.2] rounded-2xl p-1 bg-gradient-to-tr from-[#8B5CF6] via-[#A78BFA] to-[#C4B5FD] shadow-glow-primary group">
+                      <div className="w-full h-full rounded-[14px] overflow-hidden bg-brand-card relative">
+                        <img
+                          src="/images/portratit.png"
+                          alt="Tristan Jorge Cuartero"
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0F0A1A]/90 via-transparent to-transparent" />
+                        <div className="absolute bottom-3 left-3 right-3 text-left">
+                          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#8B5CF6]/90 text-white text-[10px] font-mono font-bold mb-1">
+                            <CheckCircle2 className="w-3 h-3" />
+                            <span>VERIFIED ARCHITECT</span>
+                          </div>
+                          <div className="text-sm font-extrabold text-white leading-tight">
+                            Tristan Jorge Cuartero
+                          </div>
+                          <div className="text-[11px] font-mono text-[#C4B5FD]">
+                            Batangas State University • IT Faculty
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 text-xs font-mono">
+                      <div className="p-2.5 rounded-xl glass-panel border border-brand-border">
+                        <div className="text-[10px] text-brand-muted uppercase">Specialty</div>
+                        <div className="font-bold text-brand-primary mt-0.5">Full-Stack & IoT</div>
+                      </div>
+                      <div className="p-2.5 rounded-xl glass-panel border border-brand-border">
+                        <div className="text-[10px] text-brand-muted uppercase">Status</div>
+                        <div className="font-bold text-emerald-400 mt-0.5">● Open for Consulting</div>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        sounds.playClick();
+                        setHudView("terminal");
+                      }}
+                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-xs shadow-md shadow-brand-primary/30 hover:opacity-95 transition flex items-center justify-center gap-2"
+                    >
+                      <Terminal className="w-3.5 h-3.5" />
+                      <span>Open Interactive Systems CLI</span>
+                    </button>
+                  </div>
+                )}
 
                 {/* ================= VIEW 1: INTERACTIVE SHELL CLI ================= */}
                 {hudView === "terminal" && (
@@ -822,7 +890,7 @@ export default function Hero({ onOpenPalette }) {
                     <button
                       onClick={runBenchmark}
                       disabled={benchRunning}
-                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-brand-primary to-orange-500 text-white font-semibold text-xs tracking-wide shadow-md shadow-brand-primary/25 hover:shadow-brand-primary/40 active:scale-[0.98] transition flex items-center justify-center gap-2 disabled:opacity-50"
+                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-xs tracking-wide shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 active:scale-[0.98] transition flex items-center justify-center gap-2 disabled:opacity-50"
                     >
                       <Play className="w-3.5 h-3.5" />
                       <span>{benchRunning ? "Running 500-Thread Load Test..." : "Execute Concurrency Stress Test"}</span>

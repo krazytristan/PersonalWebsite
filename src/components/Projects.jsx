@@ -47,8 +47,8 @@ export default function Projects({ onOpen }) {
       className="relative py-24 sm:py-32 bg-brand-bg text-brand-text overflow-hidden bg-grid-pattern"
     >
       {/* Background ambient lighting */}
-      <div className="absolute top-1/4 -right-40 w-[500px] h-[500px] rounded-full bg-brand-primary/8 blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -left-40 w-[500px] h-[500px] rounded-full bg-sky-500/8 blur-[130px] pointer-events-none" />
+      <div className="absolute top-1/4 -right-40 w-[500px] h-[500px] rounded-full bg-[#8B5CF6]/12 blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-1/4 -left-40 w-[500px] h-[500px] rounded-full bg-[#A78BFA]/10 blur-[130px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -121,27 +121,28 @@ export default function Projects({ onOpen }) {
                   transition={{ duration: 0.45, delay: index * 0.08 }}
                   onMouseEnter={() => setHoveredId(project.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  className="group relative rounded-3xl glass-card border border-brand-border overflow-hidden flex flex-col justify-between hover:border-brand-primary/40 hover:shadow-2xl transition-all duration-300"
+                  onClick={() => onOpen?.(project)}
+                  className="group relative rounded-3xl glass-card border border-brand-border overflow-hidden flex flex-col justify-between hover:border-[#A78BFA]/55 hover:shadow-glow-primary transition-all duration-300 cursor-pointer"
                 >
                   {/* Card Visual Preview */}
-                  <div className="relative aspect-[16/10] overflow-hidden bg-brand-surface border-b border-brand-border">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-brand-card border-b border-brand-border">
                     <img
                       src={project.image}
-                      alt={project.imageAlt}
-                      className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
+                      alt={project.imageAlt || project.title}
+                      className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-500"
                       loading="lazy"
                     />
 
-                    {/* Gradient Rim */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
+                    {/* Purple-Tinted Gradient Rim */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F0A1A]/85 via-[#0F0A1A]/20 to-transparent pointer-events-none" />
 
                     {/* Badges Floating on Top of Image */}
                     <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
-                      <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-slate-900/80 backdrop-blur-md text-white border border-white/10 shadow">
+                      <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#1A1029]/90 backdrop-blur-md text-[#F5F3FF] border border-[#A78BFA]/25 shadow">
                         {project.badge}
                       </span>
 
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-brand-primary/90 text-white shadow">
+                      <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white shadow">
                         {project.year}
                       </span>
                     </div>
@@ -149,14 +150,14 @@ export default function Projects({ onOpen }) {
                     {/* Primary Metric Badge Bottom of Image */}
                     {project.metrics && (
                       <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-                        <div className="px-3 py-1.5 rounded-xl bg-slate-900/85 backdrop-blur-md border border-white/15 text-white flex items-center gap-2">
-                          <BarChart3 className="w-3.5 h-3.5 text-brand-primary" />
+                        <div className="px-3 py-1.5 rounded-xl bg-[#1A1029]/90 backdrop-blur-md border border-[#A78BFA]/25 text-[#F5F3FF] flex items-center gap-2">
+                          <BarChart3 className="w-3.5 h-3.5 text-[#A78BFA]" />
                           <span className="text-xs font-mono font-bold">
                             {Object.values(project.metrics)[0]}
                           </span>
                         </div>
 
-                        <span className="text-[11px] font-mono text-slate-300 drop-shadow">
+                        <span className="text-[11px] font-mono text-[#C4B5FD] drop-shadow">
                           {project.role}
                         </span>
                       </div>

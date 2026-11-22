@@ -193,7 +193,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
     <>
       {/* Top Scroll Progress Line */}
       <div
-        className="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-brand-primary via-orange-400 to-amber-300 z-[999]"
+        className="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-[#8B5CF6] via-[#A78BFA] to-[#C4B5FD] z-[999] shadow-glow-primary"
         style={{ width: `${progress}%` }}
         aria-hidden
       />
@@ -206,7 +206,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
       >
         <div className="max-w-7xl mx-auto">
           <div
-            className="relative flex items-center justify-between rounded-full glass-panel px-4 sm:px-6 py-2.5 sm:py-3 shadow-lg"
+            className="relative flex items-center justify-between rounded-full glass-panel px-4 sm:px-6 py-2.5 sm:py-3 shadow-lg border border-brand-border"
           >
             {/* Monogram Brand */}
             <a
@@ -217,7 +217,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
               }}
               className="flex items-center gap-2.5 group cursor-pointer focus:outline-none"
             >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-primary to-orange-400 flex items-center justify-center text-white font-mono font-bold text-xs shadow-md shadow-brand-primary/20 group-hover:scale-105 transition">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#8B5CF6] to-[#A78BFA] flex items-center justify-center text-white font-mono font-bold text-xs shadow-md shadow-brand-primary/30 group-hover:scale-105 transition">
                 TC
               </div>
               <div className="flex flex-col">
@@ -240,10 +240,10 @@ export default function Navbar({ onResume, onOpenPalette }) {
                   key={id}
                   ref={(el) => (linkRefs.current[id] = el)}
                   onClick={() => go(id)}
-                  className={`px-3 py-1.5 rounded-full transition-all duration-200 text-xs sm:text-sm ${
+                  className={`px-3.5 py-1.5 rounded-full transition-all duration-200 text-xs sm:text-sm ${
                     active === id
-                      ? "text-brand-primary font-semibold"
-                      : "text-brand-muted hover:text-brand-text hover:bg-white/5"
+                      ? "text-brand-primary bg-brand-primary/15 font-semibold"
+                      : "text-brand-muted hover:text-brand-text hover:bg-brand-primary/10"
                   }`}
                 >
                   {label}
@@ -254,7 +254,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
               {!reduceMotion && !isMobile && (
                 <motion.span
                   ref={underlineRef}
-                  className="absolute bottom-0 h-[2px] bg-brand-primary rounded-full transition-all duration-300 pointer-events-none opacity-0"
+                  className="absolute bottom-0 h-[2px] bg-gradient-to-r from-[#8B5CF6] to-[#C4B5FD] rounded-full transition-all duration-300 pointer-events-none opacity-0"
                 />
               )}
             </nav>
@@ -307,7 +307,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
               {/* Resume Trigger */}
               <button
                 onClick={handleResume}
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-brand-primary to-orange-500 text-white font-semibold text-xs tracking-wide shadow-md shadow-brand-primary/25 hover:shadow-brand-primary/40 hover:scale-[1.02] active:scale-[0.98] transition"
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-xs tracking-wide shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 hover:scale-[1.02] active:scale-[0.98] transition"
               >
                 <FileText className="w-3.5 h-3.5" />
                 Resume

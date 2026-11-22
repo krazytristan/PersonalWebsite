@@ -3,36 +3,36 @@ import { GraduationCap, Code2, Cpu, Award } from "lucide-react";
 
 const milestones = [
   {
-    year: "2018 – Present",
-    role: "Computer Science & IT Educator",
-    institution: "Higher Education / Batangas",
-    desc: "Lecturing on algorithms, full-stack web engineering, and system analysis. Mentored hundreds of students through real-world capstone platforms.",
-    icon: GraduationCap,
-    tag: "Education",
-  },
-  {
-    year: "2021 – 2023",
-    role: "Full-Stack Software Engineer",
-    institution: "Academic & Enterprise Solutions",
-    desc: "Architected custom academic attendance engines, schedule conflict matrices, and relational database systems for university operations.",
-    icon: Code2,
-    tag: "Engineering",
+    year: "2024 – Present",
+    role: "Lead Systems Architect & Consultant",
+    institution: "Civic GovTech & Enterprise Platforms",
+    desc: "Architecting end-to-end cloud platforms including the Barangay Cloud ERP system, SHA-256 QR verification engines, and high-concurrency laboratory reservation suites.",
+    icon: Award,
+    tag: "Architecture",
   },
   {
     year: "2023 – 2024",
     role: "IoT & Hardware Integration Lead",
-    institution: "Applied Research Lab",
+    institution: "Applied Systems & Telemetry Lab",
     desc: "Spearheaded research connecting ESP32 microcontroller sensor nodes with real-time cloud data pipelines and environmental monitoring dashboards.",
     icon: Cpu,
     tag: "IoT & Embedded",
   },
   {
-    year: "2024 – Present",
-    role: "Lead Systems Architect",
-    institution: "Civic & Enterprise Platforms",
-    desc: "Designing end-to-end cloud platforms including the Barangay Cloud ERP system and high-concurrency laboratory reservation platforms.",
-    icon: Award,
-    tag: "Architecture",
+    year: "2021 – 2023",
+    role: "Full-Stack Software Engineer",
+    institution: "Academic & Enterprise Solutions",
+    desc: "Engineered custom academic attendance platforms, schedule conflict matrices, and normalized relational MySQL database systems for university operations.",
+    icon: Code2,
+    tag: "Engineering",
+  },
+  {
+    year: "2018 – Present",
+    role: "Computer Science & IT Educator",
+    institution: "Higher Education / Batangas State University",
+    desc: "Lecturing on algorithms, full-stack web engineering, and system analysis. Mentored 500+ students through real-world software capstone platforms.",
+    icon: GraduationCap,
+    tag: "Higher Education",
   },
 ];
 
@@ -40,34 +40,37 @@ export default function Timeline() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="relative pl-6 sm:pl-8 border-l border-brand-border space-y-8">
+    <div className="relative pl-7 sm:pl-9 space-y-6">
+      {/* Glowing Purple Vertical Accent Line */}
+      <div className="absolute left-[11px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#8B5CF6] via-[#A78BFA]/60 to-[#C4B5FD]/20 rounded-full" />
+
       {milestones.map((m, i) => {
         const Icon = m.icon;
         return (
           <motion.div
             key={m.year + m.role}
-            initial={!reduceMotion ? { opacity: 0, x: -20 } : false}
+            initial={!reduceMotion ? { opacity: 0, x: -16 } : false}
             whileInView={!reduceMotion ? { opacity: 1, x: 0 } : false}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.45, delay: i * 0.08 }}
             className="relative group"
           >
-            {/* Timeline Node Point */}
-            <div className="absolute -left-[31px] sm:-left-[39px] top-1 w-6 h-6 rounded-full bg-brand-surface border-2 border-brand-primary flex items-center justify-center text-brand-primary shadow-md group-hover:scale-110 transition-transform">
-              <span className="w-2 h-2 rounded-full bg-brand-primary" />
+            {/* Glowing Purple Timeline Marker with Icon */}
+            <div className="absolute -left-[28px] sm:-left-[36px] top-1.5 w-6 h-6 rounded-full bg-brand-card border-2 border-[#8B5CF6] flex items-center justify-center text-[#A78BFA] shadow-md shadow-[#8B5CF6]/30 group-hover:scale-110 group-hover:bg-[#8B5CF6] group-hover:text-white transition-all">
+              <Icon className="w-3 h-3" />
             </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl glass-card border border-brand-border group-hover:border-brand-primary/30 transition-all">
+            <div className="p-4 sm:p-5 rounded-2xl glass-card border border-brand-border group-hover:border-[#A78BFA]/50 transition-all">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-brand-primary/10 text-brand-primary border border-brand-primary/20">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#8B5CF6]/15 text-[#C4B5FD] border border-[#8B5CF6]/30">
                   {m.year}
                 </span>
-                <span className="text-xs font-mono text-brand-muted">
+                <span className="text-[11px] font-mono text-[#A78BFA] font-semibold">
                   {m.tag}
                 </span>
               </div>
 
-              <h4 className="text-base sm:text-lg font-bold text-brand-text">
+              <h4 className="text-base sm:text-lg font-bold text-brand-text group-hover:text-[#A78BFA] transition-colors">
                 {m.role}
               </h4>
               <p className="text-xs font-medium text-brand-primary mt-0.5">

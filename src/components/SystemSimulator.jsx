@@ -206,7 +206,7 @@ export default function SystemSimulator() {
                 <button
                   onClick={triggerPing}
                   disabled={isPinging}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-primary to-orange-500 text-white font-semibold text-xs tracking-wide shadow-md shadow-brand-primary/25 hover:scale-105 active:scale-95 transition flex items-center gap-2 disabled:opacity-50 shrink-0"
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-xs tracking-wide shadow-md shadow-brand-primary/30 hover:scale-105 active:scale-95 transition flex items-center gap-2 disabled:opacity-50 shrink-0"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isPinging ? "animate-spin" : ""}`} />
                   <span>Broadcast Hardware Ping</span>

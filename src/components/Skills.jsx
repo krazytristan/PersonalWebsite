@@ -192,19 +192,19 @@ export default function Skills() {
                   animate={{
                     opacity: 1,
                     scale: 1,
-                    borderColor: isMatchedByPreset ? "#FF6D1F" : undefined,
+                    borderColor: isMatchedByPreset ? "#8B5CF6" : undefined,
                   }}
                   exit={!reduceMotion ? { opacity: 0, scale: 0.9 } : false}
                   transition={{ duration: 0.25 }}
                   className={`p-5 rounded-2xl glass-card border transition-all group flex flex-col justify-between ${
                     isMatchedByPreset
-                      ? "border-brand-primary bg-brand-primary/10 shadow-lg shadow-brand-primary/15 ring-2 ring-brand-primary/40"
-                      : "border-brand-border hover:border-brand-primary/40 hover:shadow-lg"
+                      ? "border-brand-primary bg-brand-primary/15 shadow-lg shadow-brand-primary/20 ring-2 ring-brand-primary/40"
+                      : "border-brand-border hover:border-[#A78BFA]/50 hover:shadow-lg"
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-xl glass-panel p-2 flex items-center justify-center border border-brand-border group-hover:scale-105 transition-transform">
+                      <div className="w-10 h-10 rounded-xl glass-panel p-2 flex items-center justify-center border border-brand-border group-hover:scale-105 group-hover:border-[#A78BFA]/50 transition-all">
                         <img
                           src={skill.icon}
                           alt={skill.name}
@@ -223,9 +223,9 @@ export default function Skills() {
                         <span
                           className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold ${
                             skill.level === "Expert"
-                              ? "bg-brand-primary/10 text-brand-primary border border-brand-primary/20"
+                              ? "bg-[#8B5CF6]/15 text-[#C4B5FD] border border-[#8B5CF6]/30"
                               : skill.level === "Advanced"
-                              ? "bg-sky-500/10 text-sky-400 border border-sky-500/20"
+                              ? "bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/30"
                               : "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
                           }`}
                         >

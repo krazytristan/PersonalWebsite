@@ -3,9 +3,9 @@ import { useReducedMotion } from "framer-motion";
 
 export default function CursorSpotlight({
   size = 420,
-  baseStrength = 0.18,
-  hoverStrength = 0.35,
-  color = "255,109,31",
+  baseStrength = 0.16,
+  hoverStrength = 0.32,
+  color = "139,92,246",
 }) {
   const ref = useRef(null);
   const reduceMotion = useReducedMotion();
