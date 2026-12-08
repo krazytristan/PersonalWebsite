@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
@@ -12,6 +12,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { sounds } from "../utils/audio";
+import { MagneticButton } from "./MotionPrimitives";
 
 const sections = [
   { id: "home", label: "Home" },
@@ -39,8 +40,6 @@ export default function Navbar({ onResume, onOpenPalette }) {
   const [theme, setTheme] = useState("dark");
   const [soundEnabled, setSoundEnabled] = useState(false);
 
-  const linkRefs = useRef({});
-  const underlineRef = useRef(null);
   const lastScroll = useRef(0);
 
   /* ================= THEME STATE ================= */
@@ -117,22 +116,6 @@ export default function Navbar({ onResume, onOpenPalette }) {
 
     return () => observer.disconnect();
   }, [isMobile, location.pathname]);
-
-  /* ================= UNDERLINE POSITION (DESKTOP) ================= */
-  useLayoutEffect(() => {
-    if (reduceMotion || isMobile) return;
-
-    const el = linkRefs.current[active];
-    const bar = underlineRef.current;
-    if (!el || !bar) return;
-
-    const rect = el.getBoundingClientRect();
-    const parent = el.offsetParent.getBoundingClientRect();
-
-    bar.style.width = `${rect.width}px`;
-    bar.style.transform = `translateX(${rect.left - parent.left}px)`;
-    bar.style.opacity = "1";
-  }, [active, reduceMotion, isMobile]);
 
   /* ================= NAVIGATION ================= */
   const go = (id) => {
@@ -230,33 +213,34 @@ export default function Navbar({ onResume, onOpenPalette }) {
               </div>
             </a>
 
-            {/* ================= DESKTOP NAV ================= */}
+            {/* ================= DESKTOP NAV (layoutId scroll-spy) ================= */}
             <nav
               className="relative hidden xl:flex items-center gap-1 text-sm font-medium"
               aria-label="Primary"
             >
-              {sections.map(({ id, label }) => (
-                <button
-                  key={id}
-                  ref={(el) => (linkRefs.current[id] = el)}
-                  onClick={() => go(id)}
-                  className={`px-3.5 py-1.5 rounded-full transition-all duration-200 text-xs sm:text-sm ${
-                    active === id
-                      ? "text-brand-primary bg-brand-primary/15 font-semibold"
-                      : "text-brand-muted hover:text-brand-text hover:bg-brand-primary/10"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-
-              {/* Floating Underline Pill */}
-              {!reduceMotion && !isMobile && (
-                <motion.span
-                  ref={underlineRef}
-                  className="absolute bottom-0 h-[2px] bg-gradient-to-r from-[#8B5CF6] to-[#C4B5FD] rounded-full transition-all duration-300 pointer-events-none opacity-0"
-                />
-              )}
+              {sections.map(({ id, label }) => {
+                const isActive = active === id;
+                return (
+                  <button
+                    key={id}
+                    onClick={() => go(id)}
+                    className={`relative px-3.5 py-1.5 rounded-full transition-colors duration-200 text-xs sm:text-sm ${
+                      isActive
+                        ? "text-[#F5F3FF] font-semibold"
+                        : "text-brand-muted hover:text-brand-text"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="navActivePill"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#8B5CF6]/90 to-[#A78BFA]/90 shadow-md shadow-[#8B5CF6]/25 -z-10"
+                      />
+                    )}
+                    <span className="relative z-10">{label}</span>
+                  </button>
+                );
+              })}
             </nav>
 
             {/* Right Action Cluster */}
@@ -304,14 +288,14 @@ export default function Navbar({ onResume, onOpenPalette }) {
                 )}
               </button>
 
-              {/* Resume Trigger */}
-              <button
+              {/* Magnetic Resume Trigger */}
+              <MagneticButton
                 onClick={handleResume}
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-xs tracking-wide shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 hover:scale-[1.02] active:scale-[0.98] transition"
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-xs tracking-wide shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 transition"
               >
                 <FileText className="w-3.5 h-3.5" />
                 Resume
-              </button>
+              </MagneticButton>
 
               {/* Mobile Menu Toggle */}
               <button
@@ -329,7 +313,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
           </div>
 
           {/* ================= MOBILE MENU DRAWER ================= */}
-          <AnimatePresence>
+          <AnimatePresence mode="wait">
             {open && (
               <motion.div
                 initial={{ opacity: 0, y: -12, scale: 0.98 }}

@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { GraduationCap, Code2, Cpu, Award } from "lucide-react";
 
 const milestones = [
@@ -38,11 +39,27 @@ const milestones = [
 
 export default function Timeline() {
   const reduceMotion = useReducedMotion();
+  const containerRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 80%", "end 60%"],
+  });
+
+  const beamScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <div className="relative pl-7 sm:pl-9 space-y-6">
-      {/* Glowing Purple Vertical Accent Line */}
-      <div className="absolute left-[11px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#8B5CF6] via-[#A78BFA]/60 to-[#C4B5FD]/20 rounded-full" />
+    <div ref={containerRef} className="relative pl-7 sm:pl-9 space-y-6">
+      {/* Static Track Line */}
+      <div className="absolute left-[11px] top-2 bottom-2 w-[2px] bg-[#A78BFA]/15 rounded-full" />
+
+      {/* Scroll-Linked Glowing Purple Progress Beam */}
+      {!reduceMotion && (
+        <motion.div
+          style={{ scaleY: beamScaleY, originY: 0 }}
+          className="absolute left-[11px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#8B5CF6] via-[#A78BFA] to-[#C4B5FD] rounded-full shadow-[0_0_12px_rgba(139,92,246,0.7)]"
+        />
+      )}
 
       {milestones.map((m, i) => {
         const Icon = m.icon;
@@ -52,11 +69,11 @@ export default function Timeline() {
             initial={!reduceMotion ? { opacity: 0, x: -16 } : false}
             whileInView={!reduceMotion ? { opacity: 1, x: 0 } : false}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.45, delay: i * 0.08 }}
+            transition={{ duration: 0.45, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="relative group"
           >
             {/* Glowing Purple Timeline Marker with Icon */}
-            <div className="absolute -left-[28px] sm:-left-[36px] top-1.5 w-6 h-6 rounded-full bg-brand-card border-2 border-[#8B5CF6] flex items-center justify-center text-[#A78BFA] shadow-md shadow-[#8B5CF6]/30 group-hover:scale-110 group-hover:bg-[#8B5CF6] group-hover:text-white transition-all">
+            <div className="absolute -left-[28px] sm:-left-[36px] top-1.5 w-6 h-6 rounded-full bg-brand-card border-2 border-[#8B5CF6] flex items-center justify-center text-[#A78BFA] shadow-md shadow-[#8B5CF6]/30 group-hover:scale-110 group-hover:bg-[#8B5CF6] group-hover:text-white transition-all z-10">
               <Icon className="w-3 h-3" />
             </div>
 

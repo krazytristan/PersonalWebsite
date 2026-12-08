@@ -25,6 +25,7 @@ import {
   FaTiktok,
 } from "react-icons/fa";
 import { sounds } from "../utils/audio";
+import { ScrollReveal, SpotlightCard, MagneticButton } from "./MotionPrimitives";
 
 /* ================= EMAILJS CONFIG ================= */
 const EMAILJS_SERVICE_ID = "service_u6uxs3o";
@@ -145,6 +146,22 @@ export default function Contact() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
+        {/* ================= FLOATING COPY TOAST ================= */}
+        <AnimatePresence>
+          {copied && (
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.95 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed bottom-6 right-6 z-[999] px-4 py-3 rounded-2xl glass-panel border border-emerald-500/40 bg-[#1A1029]/95 text-emerald-400 shadow-2xl flex items-center gap-2.5 text-xs font-mono font-semibold"
+            >
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>Copied {emailAddress} to clipboard</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         {/* ================= HEADER ================= */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.span
@@ -354,10 +371,10 @@ export default function Contact() {
                   </div>
                 )}
 
-                <button
+                <MagneticButton
                   type="submit"
                   disabled={status === "sending"}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 hover:scale-[1.01] active:scale-[0.99] transition flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 transition flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {status === "sending" ? (
                     <span>Dispatching Transmission...</span>
@@ -367,7 +384,7 @@ export default function Contact() {
                       <span>Transmit Message</span>
                     </>
                   )}
-                </button>
+                </MagneticButton>
               </form>
             </div>
           </div>

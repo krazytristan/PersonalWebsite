@@ -16,6 +16,8 @@ import {
   Code,
 } from "lucide-react";
 import { projects, getStoredProjects } from "../data/projects";
+import { ScrollReveal, SpotlightCard } from "./MotionPrimitives";
+import { sounds } from "../utils/audio";
 
 const categories = [
   "All Systems",
@@ -85,21 +87,34 @@ export default function Projects({ onOpen }) {
             A curated portfolio of production software platforms, civic government portals, and IoT hardware integrations engineered for high availability and intuitive human usability.
           </motion.p>
 
-          {/* ================= CATEGORY FILTER TABS ================= */}
-          <div className="mt-8 flex flex-wrap justify-center gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
-                  selectedCategory === cat
-                    ? "bg-brand-primary text-white shadow-md shadow-brand-primary/25 scale-[1.02]"
-                    : "glass-card text-brand-muted hover:text-brand-text hover:border-brand-primary/30"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+          {/* ================= CATEGORY FILTER TABS (layoutId) ================= */}
+          <div className="mt-8 inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-full glass-panel border border-brand-border">
+            {categories.map((cat) => {
+              const isSelected = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => {
+                    sounds.playClick();
+                    setSelectedCategory(cat);
+                  }}
+                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 ${
+                    isSelected
+                      ? "text-white"
+                      : "text-brand-muted hover:text-brand-text"
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="projectCatPill"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] shadow-md shadow-brand-primary/25 -z-10"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -112,98 +127,119 @@ export default function Projects({ onOpen }) {
             {filteredProjects.map((project, index) => {
               const isEven = index % 2 === 0;
               return (
-                <motion.article
+                <SpotlightCard
+                  as="article"
                   layout
                   key={project.id}
-                  initial={!reduceMotion ? { opacity: 0, y: 25 } : false}
+                  initial={!reduceMotion ? { opacity: 0, y: 24 } : false}
                   animate={{ opacity: 1, y: 0 }}
                   exit={!reduceMotion ? { opacity: 0, scale: 0.95 } : false}
-                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  whileHover={!reduceMotion ? { y: -6 } : undefined}
+                  transition={{ duration: 0.4, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
                   onMouseEnter={() => setHoveredId(project.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  onClick={() => onOpen?.(project)}
-                  className="group relative rounded-3xl glass-card border border-brand-border overflow-hidden flex flex-col justify-between hover:border-[#A78BFA]/55 hover:shadow-glow-primary transition-all duration-300 cursor-pointer"
+                  onClick={() => {
+                    sounds.playPop();
+                    onOpen?.(project);
+                  }}
+                  className="group cursor-pointer flex flex-col justify-between"
                 >
-                  {/* Card Visual Preview */}
-                  <div className="relative aspect-[16/10] overflow-hidden bg-brand-card border-b border-brand-border">
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt || project.title}
-                      className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-500"
-                      loading="lazy"
-                    />
-
-                    {/* Purple-Tinted Gradient Rim */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F0A1A]/85 via-[#0F0A1A]/20 to-transparent pointer-events-none" />
-
-                    {/* Badges Floating on Top of Image */}
-                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
-                      <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#1A1029]/90 backdrop-blur-md text-[#F5F3FF] border border-[#A78BFA]/25 shadow">
-                        {project.badge}
-                      </span>
-
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white shadow">
+                  {/* Browser-Frame Visual Preview */}
+                  <div className="flex flex-col h-full">
+                    <div className="px-4 py-2.5 bg-brand-surface/90 border-b border-brand-border flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+                      </div>
+                      <div className="px-3 py-0.5 rounded-full bg-brand-bg/70 border border-brand-border text-[10px] font-mono text-brand-muted truncate max-w-[200px]">
+                        app://{project.slug || project.id}
+                      </div>
+                      <span className="text-[10px] font-mono font-bold text-brand-primary">
                         {project.year}
                       </span>
                     </div>
 
-                    {/* Primary Metric Badge Bottom of Image */}
-                    {project.metrics && (
-                      <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-                        <div className="px-3 py-1.5 rounded-xl bg-[#1A1029]/90 backdrop-blur-md border border-[#A78BFA]/25 text-[#F5F3FF] flex items-center gap-2">
-                          <BarChart3 className="w-3.5 h-3.5 text-[#A78BFA]" />
-                          <span className="text-xs font-mono font-bold">
-                            {Object.values(project.metrics)[0]}
-                          </span>
-                        </div>
+                    <div className="relative aspect-[16/10] overflow-hidden bg-brand-card border-b border-brand-border">
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt || project.title}
+                        className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-500"
+                        loading="lazy"
+                      />
 
-                        <span className="text-[11px] font-mono text-[#C4B5FD] drop-shadow">
-                          {project.role}
+                      {/* Purple-Tinted Gradient Rim */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0F0A1A]/85 via-[#0F0A1A]/20 to-transparent pointer-events-none" />
+
+                      {/* Badges Floating on Top of Image */}
+                      <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
+                        <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#1A1029]/90 backdrop-blur-md text-[#F5F3FF] border border-[#A78BFA]/25 shadow">
+                          {project.badge}
                         </span>
                       </div>
-                    )}
-                  </div>
 
-                  {/* Card Body Content */}
-                  <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="text-xl sm:text-2xl font-bold text-brand-text group-hover:text-brand-primary transition-colors">
-                        {project.title}
-                      </h3>
+                      {/* Primary Metric Badge Bottom of Image */}
+                      {project.metrics && (
+                        <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between pointer-events-none">
+                          <div className="px-3 py-1.5 rounded-xl bg-[#1A1029]/90 backdrop-blur-md border border-[#A78BFA]/25 text-[#F5F3FF] flex items-center gap-2">
+                            <BarChart3 className="w-3.5 h-3.5 text-[#A78BFA]" />
+                            <span className="text-xs font-mono font-bold">
+                              {Object.values(project.metrics)[0]}
+                            </span>
+                          </div>
 
-                      <p className="mt-3 text-sm text-brand-muted leading-relaxed line-clamp-3">
-                        {project.desc}
-                      </p>
-
-                      {/* Tech Stack Pills */}
-                      <div className="mt-5 flex flex-wrap gap-1.5">
-                        {project.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2.5 py-1 rounded-lg text-xs font-mono font-medium glass-panel border border-brand-border text-brand-text"
-                          >
-                            {tech}
+                          <span className="text-[11px] font-mono text-[#C4B5FD] drop-shadow hidden sm:inline">
+                            {project.role}
                           </span>
-                        ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Card Body Content */}
+                    <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                      <div>
+                        <h3 className="text-xl sm:text-2xl font-bold text-brand-text group-hover:text-brand-primary transition-colors">
+                          {project.title}
+                        </h3>
+
+                        <p className="mt-3 text-sm text-brand-muted leading-relaxed line-clamp-3">
+                          {project.desc}
+                        </p>
+
+                        {/* Tech Stack Pills */}
+                        <div className="mt-5 flex flex-wrap gap-1.5">
+                          {project.stack.map((tech) => (
+                            <span
+                              key={tech}
+                              className="px-2.5 py-1 rounded-lg text-xs font-mono font-medium glass-panel border border-brand-border text-brand-text"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Action Bar */}
+                      <div className="mt-8 pt-5 border-t border-brand-border flex items-center justify-between">
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            sounds.playPop();
+                            onOpen?.(project);
+                          }}
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-brand-primary hover:text-brand-primaryHover group/btn transition"
+                        >
+                          <span>View Case Study</span>
+                          <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                        </button>
+
+                        <span className="text-xs font-mono text-brand-muted">
+                          {project.category}
+                        </span>
                       </div>
                     </div>
-
-                    {/* Action Bar */}
-                    <div className="mt-8 pt-5 border-t border-brand-border flex items-center justify-between">
-                      <button
-                        onClick={() => onOpen?.(project)}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-brand-primary hover:text-brand-primaryHover group/btn transition"
-                      >
-                        <span>View Architecture Specs</span>
-                        <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                      </button>
-
-                      <span className="text-xs font-mono text-brand-muted">
-                        {project.category}
-                      </span>
-                    </div>
                   </div>
-                </motion.article>
+                </SpotlightCard>
               );
             })}
           </AnimatePresence>

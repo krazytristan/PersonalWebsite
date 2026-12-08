@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import { Suspense, lazy } from "react";
+import { MotionConfig } from "framer-motion";
 import ScrollReset from "./components/ScrollReset";
 
 // Lazy load pages
@@ -11,7 +12,7 @@ const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
 export default function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {/* Ensures correct scroll position on route change */}
       <ScrollReset />
 
@@ -37,6 +38,6 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
-    </>
+    </MotionConfig>
   );
 }

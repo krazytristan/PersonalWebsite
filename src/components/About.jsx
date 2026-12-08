@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   Layers,
   Cpu,
@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import Timeline from "./ui/Timeline";
 import { sounds } from "../utils/audio";
+import { ScrollReveal, SpotlightCard } from "./MotionPrimitives";
 
 const principles = [
   {
@@ -135,180 +136,188 @@ export default function About() {
             Operating across higher education and production software engineering — turning complex requirements into dependable platforms built for longevity.
           </motion.p>
 
-          {/* Perspective Switcher */}
-          <div className="mt-8 flex justify-center gap-2">
-            <button
-              onClick={() => {
-                setActiveTab("architecture");
-                sounds.playClick();
-              }}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition ${
-                activeTab === "architecture"
-                  ? "bg-brand-primary text-white shadow-md shadow-brand-primary/25"
-                  : "glass-card text-brand-muted hover:text-brand-text"
-              }`}
-            >
-              Systems Architecture View
-            </button>
-            <button
-              onClick={() => {
-                setActiveTab("pedagogy");
-                sounds.playClick();
-              }}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition ${
-                activeTab === "pedagogy"
-                  ? "bg-brand-primary text-white shadow-md shadow-brand-primary/25"
-                  : "glass-card text-brand-muted hover:text-brand-text"
-              }`}
-            >
-              Academic & Teaching Impact
-            </button>
+          {/* Perspective Switcher with layoutId */}
+          <div className="mt-8 inline-flex p-1.5 rounded-full glass-panel border border-brand-border gap-1">
+            {[
+              { id: "architecture", label: "Systems Architecture View" },
+              { id: "pedagogy", label: "Academic & Teaching Impact" },
+            ].map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                    sounds.playClick();
+                  }}
+                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+                    isActive ? "text-white" : "text-brand-muted hover:text-brand-text"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="aboutTabPill"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] shadow-md shadow-brand-primary/25 -z-10"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* ================= BENTO GRID ================= */}
+        {/* ================= ASYMMETRIC BENTO GRID ================= */}
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           
           {/* LEFT: Bio & Principles (7 Cols) */}
           <div className="lg:col-span-7 space-y-8">
-            
-            {activeTab === "architecture" ? (
-              <>
-                {/* Story Card */}
-                <div className="p-6 sm:p-8 rounded-3xl glass-card border border-brand-border">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-xl sm:text-2xl font-bold text-brand-text">
-                      The Architect’s Mindset
-                    </h3>
-                    <span className="text-xs font-mono text-brand-primary font-bold">
-                      PHILOSOPHY
-                    </span>
-                  </div>
-                  
-                  <div className="space-y-4 text-sm sm:text-base text-brand-muted leading-relaxed font-normal">
-                    <p>
-                      Over five years in computer science education in Batangas, Philippines, I have had the privilege of instructing hundreds of aspiring developers while actively architecting civic and enterprise platforms.
-                    </p>
-                    <p>
-                      As an educator, I constantly distill complex algorithms and patterns into fundamental truths. When building civic platforms like the <span className="text-brand-text font-semibold">Barangay Cloud ERP</span> or high-concurrency systems like the <span className="text-brand-text font-semibold">iLab Reservation Platform</span>, I apply that same philosophy: software should be clear, unpretentious, and bulletproof.
-                    </p>
-                  </div>
-
-                  {/* Tag Pill Highlights */}
-                  <div className="mt-6 pt-6 border-t border-brand-border flex flex-wrap gap-2.5">
-                    {[
-                      "Civic GovTech Platforms",
-                      "Academic Attendance & ERPs",
-                      "IoT Telemetry & Embedded",
-                      "Relational Database Optimization",
-                      "Curriculum Engineering",
-                    ].map((item, i) => (
-                      <span
-                        key={i}
-                        className="px-3 py-1 rounded-full text-xs font-mono font-medium glass-panel border border-brand-border text-brand-text"
-                      >
-                        {item}
+            <AnimatePresence mode="wait">
+              {activeTab === "architecture" ? (
+                <motion.div
+                  key="architecture-tab"
+                  initial={!reduceMotion ? { opacity: 0, y: 12 } : false}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={!reduceMotion ? { opacity: 0, y: -12 } : false}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="space-y-8"
+                >
+                  {/* Story Card */}
+                  <SpotlightCard className="p-6 sm:p-8">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="text-xl sm:text-2xl font-bold text-brand-text">
+                        The Architect’s Mindset
+                      </h3>
+                      <span className="text-xs font-mono text-brand-primary font-bold">
+                        PHILOSOPHY
                       </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Architectural Principles (3 Cards) */}
-                <div className="grid sm:grid-cols-3 gap-4">
-                  {principles.map((p, i) => {
-                    const Icon = p.icon;
-                    return (
-                      <motion.div
-                        key={i}
-                        initial={!reduceMotion ? { opacity: 0, y: 15 } : false}
-                        whileInView={!reduceMotion ? { opacity: 1, y: 0 } : false}
-                        viewport={{ once: true }}
-                        transition={{ delay: i * 0.1 }}
-                        className="p-5 rounded-2xl glass-card border border-brand-border flex flex-col justify-between hover:border-brand-primary/30 transition-colors"
-                      >
-                        <div>
-                          <div className="w-9 h-9 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center mb-3">
-                            <Icon className="w-4 h-4" />
-                          </div>
-                          <span className="text-[10px] font-mono text-brand-muted uppercase">
-                            {p.tag}
-                          </span>
-                          <h4 className="font-bold text-sm text-brand-text mb-2 mt-1">
-                            {p.title}
-                          </h4>
-                          <p className="text-xs text-brand-muted leading-relaxed">
-                            {p.desc}
-                          </p>
-                        </div>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-
-                {/* System Pipeline Dataflow Visual */}
-                <div className="p-6 sm:p-8 rounded-3xl glass-card border border-brand-border">
-                  <div className="flex items-center justify-between mb-6">
-                    <div>
-                      <h4 className="text-base sm:text-lg font-bold text-brand-text">
-                        End-to-End System Pipeline
-                      </h4>
-                      <p className="text-xs text-brand-muted">
-                        How signals transition from physical edge devices to reactive interfaces
+                    </div>
+                    
+                    <div className="space-y-4 text-sm sm:text-base text-brand-muted leading-relaxed font-normal max-w-prose">
+                      <p>
+                        Over five years in computer science education in Batangas, Philippines, I have had the privilege of instructing hundreds of aspiring developers while actively architecting civic and enterprise platforms.
+                      </p>
+                      <p>
+                        As an educator, I constantly distill complex algorithms and patterns into fundamental truths. When building civic platforms like the <span className="text-brand-text font-semibold">Barangay Cloud ERP</span> or high-concurrency systems like the <span className="text-brand-text font-semibold">iLab Reservation Platform</span>, I apply that same philosophy: software should be clear, unpretentious, and bulletproof.
                       </p>
                     </div>
-                    <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                      STANDARD PIPELINE
-                    </span>
-                  </div>
 
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    {pipelineStages.map((stage, idx) => {
-                      const Icon = stage.icon;
-                      return (
-                        <div
-                          key={idx}
-                          className="p-4 rounded-xl glass-panel border border-brand-border"
+                    {/* Tag Pill Highlights */}
+                    <div className="mt-6 pt-6 border-t border-brand-border flex flex-wrap gap-2.5">
+                      {[
+                        "Civic GovTech Platforms",
+                        "Academic Attendance & ERPs",
+                        "IoT Telemetry & Embedded",
+                        "Relational Database Optimization",
+                        "Curriculum Engineering",
+                      ].map((item, i) => (
+                        <span
+                          key={i}
+                          className="px-3 py-1 rounded-full text-xs font-mono font-medium glass-panel border border-brand-border text-brand-text"
                         >
-                          <div className="flex items-center gap-2.5 mb-2">
-                            <span className="font-mono text-xs font-bold text-brand-primary">
-                              {stage.step}
-                            </span>
-                            <Icon className="w-4 h-4 text-brand-text" />
-                            <h5 className="font-bold text-xs text-brand-text">
-                              {stage.title}
-                            </h5>
-                          </div>
-                          <div className="text-[11px] font-mono text-brand-primary mb-1">
-                            {stage.tech}
-                          </div>
-                          <p className="text-xs text-brand-muted">
-                            {stage.desc}
-                          </p>
-                        </div>
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </SpotlightCard>
+
+                  {/* Architectural Principles (3 Asymmetric Cards) */}
+                  <div className="grid sm:grid-cols-3 gap-4">
+                    {principles.map((p, i) => {
+                      const Icon = p.icon;
+                      return (
+                        <ScrollReveal key={i} delay={i * 0.08}>
+                          <SpotlightCard className="p-5 rounded-2xl h-full flex flex-col justify-between">
+                            <div>
+                              <div className="w-9 h-9 rounded-xl bg-brand-primary/15 text-brand-primary flex items-center justify-center mb-3 border border-brand-primary/20">
+                                <Icon className="w-4 h-4" />
+                              </div>
+                              <span className="text-[10px] font-mono text-brand-muted uppercase">
+                                {p.tag}
+                              </span>
+                              <h4 className="font-bold text-sm text-brand-text mb-2 mt-1">
+                                {p.title}
+                              </h4>
+                              <p className="text-xs text-brand-muted leading-relaxed">
+                                {p.desc}
+                              </p>
+                            </div>
+                          </SpotlightCard>
+                        </ScrollReveal>
                       );
                     })}
                   </div>
-                </div>
-              </>
-            ) : (
-              /* Pedagogy Tab */
-              <div className="space-y-6">
-                <div className="p-6 sm:p-8 rounded-3xl glass-card border border-brand-border">
-                  <h3 className="text-xl sm:text-2xl font-bold text-brand-text mb-4">
-                    Pedagogy: Empowering Future Engineers
-                  </h3>
 
-                  <p className="text-sm sm:text-base text-brand-muted leading-relaxed mb-6 font-normal">
-                    Teaching computer science at university level requires moving beyond passive coding tutorials. I emphasize system architecture, defensive edge-case handling, and delivering software for real community stakeholders.
-                  </p>
+                  {/* System Pipeline Dataflow Visual */}
+                  <SpotlightCard className="p-6 sm:p-8">
+                    <div className="flex items-center justify-between mb-6">
+                      <div>
+                        <h4 className="text-base sm:text-lg font-bold text-brand-text">
+                          End-to-End System Pipeline
+                        </h4>
+                        <p className="text-xs text-brand-muted">
+                          How signals transition from physical edge devices to reactive interfaces
+                        </p>
+                      </div>
+                      <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        STANDARD PIPELINE
+                      </span>
+                    </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                    {pedagogyStats.map((stat, i) => {
-                      const Icon = stat.icon;
-                      return (
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      {pipelineStages.map((stage, idx) => {
+                        const Icon = stage.icon;
+                        return (
+                          <div
+                            key={idx}
+                            className="p-4 rounded-xl glass-panel border border-brand-border hover:border-brand-primary/40 transition"
+                          >
+                            <div className="flex items-center gap-2.5 mb-2">
+                              <span className="font-mono text-xs font-bold text-brand-primary">
+                                {stage.step}
+                              </span>
+                              <Icon className="w-4 h-4 text-brand-text" />
+                              <h5 className="font-bold text-xs text-brand-text">
+                                {stage.title}
+                              </h5>
+                            </div>
+                            <div className="text-[11px] font-mono text-brand-primary mb-1">
+                              {stage.tech}
+                            </div>
+                            <p className="text-xs text-brand-muted">
+                              {stage.desc}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </SpotlightCard>
+                </motion.div>
+              ) : (
+                /* Pedagogy Tab */
+                <motion.div
+                  key="pedagogy-tab"
+                  initial={!reduceMotion ? { opacity: 0, y: 12 } : false}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={!reduceMotion ? { opacity: 0, y: -12 } : false}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="space-y-6"
+                >
+                  <SpotlightCard className="p-6 sm:p-8">
+                    <h3 className="text-xl sm:text-2xl font-bold text-brand-text mb-4">
+                      Pedagogy: Empowering Future Engineers
+                    </h3>
+
+                    <p className="text-sm sm:text-base text-brand-muted leading-relaxed mb-6 font-normal max-w-prose">
+                      Teaching computer science at university level requires moving beyond passive coding tutorials. I emphasize system architecture, defensive edge-case handling, and delivering software for real community stakeholders.
+                    </p>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                      {pedagogyStats.map((stat, i) => (
                         <div
                           key={i}
-                          className="p-4 rounded-2xl glass-panel border border-brand-border text-center"
+                          className="p-4 rounded-2xl glass-panel border border-brand-border text-center hover:border-brand-primary/40 transition"
                         >
                           <div className="text-2xl sm:text-3xl font-extrabold font-mono text-brand-primary mb-1">
                             {stat.value}
@@ -317,40 +326,39 @@ export default function About() {
                             {stat.label}
                           </div>
                         </div>
-                      );
-                    })}
-                  </div>
-                </div>
+                      ))}
+                    </div>
+                  </SpotlightCard>
 
-                <div className="p-6 sm:p-8 rounded-3xl glass-card border border-brand-border">
-                  <h4 className="text-base font-bold text-brand-text mb-3">
-                    Coursework & Workshops Delivered
-                  </h4>
-                  <div className="space-y-3">
-                    {[
-                      { course: "Web Systems & Development", focus: "React, PHP, RESTful APIs, Session Security" },
-                      { course: "Database Management & Modeling", focus: "MySQL, Relational Normalization, Index Tuning" },
-                      { course: "Embedded Systems & IoT Networks", focus: "ESP32 C++, Ultrasonic Depth, Firebase Telemetry" },
-                      { course: "Campus Journalism Research", focus: "Digital Publishing Rubrics & Action Research" },
-                    ].map((item, i) => (
-                      <div
-                        key={i}
-                        className="p-3.5 rounded-xl glass-panel border border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs"
-                      >
-                        <span className="font-bold text-brand-text">{item.course}</span>
-                        <span className="font-mono text-brand-muted">{item.focus}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
+                  <SpotlightCard className="p-6 sm:p-8">
+                    <h4 className="text-base font-bold text-brand-text mb-3">
+                      Coursework & Workshops Delivered
+                    </h4>
+                    <div className="space-y-3">
+                      {[
+                        { course: "Web Systems & Development", focus: "React, PHP, RESTful APIs, Session Security" },
+                        { course: "Database Management & Modeling", focus: "MySQL, Relational Normalization, Index Tuning" },
+                        { course: "Embedded Systems & IoT Networks", focus: "ESP32 C++, Ultrasonic Depth, Firebase Telemetry" },
+                        { course: "Campus Journalism Research", focus: "Digital Publishing Rubrics & Action Research" },
+                      ].map((item, i) => (
+                        <div
+                          key={i}
+                          className="p-3.5 rounded-xl glass-panel border border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs"
+                        >
+                          <span className="font-bold text-brand-text">{item.course}</span>
+                          <span className="font-mono text-brand-muted">{item.focus}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </SpotlightCard>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* RIGHT: Experience & Journey (5 Cols) */}
           <div className="lg:col-span-5">
-            <div className="p-6 sm:p-8 rounded-3xl glass-card border border-brand-border sticky top-28">
+            <SpotlightCard className="p-6 sm:p-8 sticky top-28">
               <div className="mb-6">
                 <span className="text-xs font-mono tracking-widest text-brand-primary uppercase">
                   Career Progression
@@ -361,7 +369,7 @@ export default function About() {
               </div>
 
               <Timeline />
-            </div>
+            </SpotlightCard>
           </div>
 
         </div>

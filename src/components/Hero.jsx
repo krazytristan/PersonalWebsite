@@ -46,6 +46,7 @@ import {
   Award,
 } from "lucide-react";
 import { sounds } from "../utils/audio";
+import { MagneticButton } from "./MotionPrimitives";
 
 /* -------------------- DYNAMIC TYPEWRITER ROLE CYCLER -------------------- */
 function RoleCycler({ roles, activeIndex }) {
@@ -332,8 +333,11 @@ export default function Hero({ onOpenPalette }) {
   return (
     <section
       id="home"
-      className="relative min-h-[100vh] flex items-center pt-28 pb-16 overflow-hidden bg-brand-bg text-brand-text bg-grid-pattern"
+      className="relative min-h-[100vh] flex items-center pt-28 pb-16 overflow-hidden bg-brand-bg text-brand-text"
     >
+      {/* Fine Architectural Grid with Radial Edge Fade */}
+      <div className="absolute inset-0 bg-grid-pattern mask-radial pointer-events-none opacity-80" />
+
       {/* Dynamic Ambient Violet & Lavender Radiant Mesh Glows */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
         <div className="absolute -top-40 left-1/4 w-[700px] h-[700px] rounded-full bg-[#8B5CF6]/15 blur-[150px]" />
@@ -410,7 +414,7 @@ export default function Hero({ onOpenPalette }) {
                 </div>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.12] text-brand-text">
+              <h1 className="text-[clamp(2.25rem,4.6vw,4.35rem)] font-extrabold tracking-tight leading-[1.1] text-brand-text">
                 Engineering systems that are{" "}
                 <span className="inline-block">
                   <RoleCycler roles={roles} activeIndex={roleIndex} />
@@ -448,25 +452,25 @@ export default function Hero({ onOpenPalette }) {
               ))}
             </div>
 
-            {/* High-Impact CTA Suite */}
+            {/* High-Impact Magnetic CTA Suite */}
             <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
-              <a
+              <MagneticButton
                 href="#projects"
                 onClick={() => sounds.playClick()}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 hover:scale-[1.02] active:scale-[0.98] transition group"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 transition group"
               >
                 <span>Explore Selected Systems</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
+              </MagneticButton>
 
-              <a
+              <MagneticButton
                 href="#simulator"
                 onClick={() => sounds.playClick()}
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl glass-card text-brand-text font-semibold text-sm hover:border-brand-primary/50 hover:bg-brand-primary/10 transition"
               >
                 <Cpu className="w-4 h-4 text-brand-primary" />
                 <span>Test Interactive Lab</span>
-              </a>
+              </MagneticButton>
 
               <button
                 onClick={handleCopyEmail}
@@ -586,6 +590,7 @@ export default function Hero({ onOpenPalette }) {
                       { id: "benchmarks", label: "Stress", icon: BarChart2 },
                     ].map((tab) => {
                       const Icon = tab.icon;
+                      const isActive = hudView === tab.id;
                       return (
                         <button
                           key={tab.id}
@@ -593,14 +598,21 @@ export default function Hero({ onOpenPalette }) {
                             setHudView(tab.id);
                             sounds.playClick();
                           }}
-                          className={`px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono font-semibold transition flex items-center gap-1 ${
-                            hudView === tab.id
-                              ? "bg-brand-primary text-white shadow-sm"
-                              : "text-brand-muted hover:text-brand-text hover:bg-brand-primary/10"
+                          className={`relative px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono font-semibold transition flex items-center gap-1 ${
+                            isActive
+                              ? "text-white"
+                              : "text-brand-muted hover:text-brand-text"
                           }`}
                         >
-                          <Icon className="w-3 h-3" />
-                          <span>{tab.label}</span>
+                          {isActive && (
+                            <motion.span
+                              layoutId="heroHudTab"
+                              transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                              className="absolute inset-0 rounded-lg bg-brand-primary shadow-sm -z-10"
+                            />
+                          )}
+                          <Icon className="w-3 h-3 relative z-10" />
+                          <span className="relative z-10">{tab.label}</span>
                         </button>
                       );
                     })}

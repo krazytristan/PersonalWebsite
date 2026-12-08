@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { skills, skillCategories } from "../data/skills";
 import { sounds } from "../utils/audio";
+import { ScrollReveal, SpotlightCard } from "./MotionPrimitives";
 
 const stackPresets = [
   {
@@ -137,27 +138,61 @@ export default function Skills() {
             </div>
           </div>
 
-          {/* ================= CONTROLS: CATEGORIES & SEARCH ================= */}
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4">
-            
-            {/* Category Pills */}
-            <div className="flex flex-wrap justify-center sm:justify-start gap-1.5 w-full sm:w-auto">
-              {skillCategories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => {
-                    setSelectedCat(cat);
-                    sounds.playClick();
-                  }}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
-                    selectedCat === cat
-                      ? "bg-brand-primary text-white shadow-sm shadow-brand-primary/25 font-semibold"
-                      : "glass-card text-brand-muted hover:text-brand-text hover:border-brand-primary/30"
-                  }`}
+          {/* ================= INFINITE TECH STACK MARQUEE ================= */}
+          <div className="mt-10 relative overflow-hidden py-3 mask-radial">
+            <motion.div
+              className="flex gap-4 w-max"
+              animate={!reduceMotion ? { x: ["0%", "-50%"] } : undefined}
+              transition={{ duration: 32, repeat: Infinity, ease: "linear" }}
+            >
+              {[...skills, ...skills].map((item, idx) => (
+                <div
+                  key={`${item.name}-${idx}`}
+                  className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-brand-border text-xs font-mono text-brand-text shrink-0"
                 >
-                  {cat}
-                </button>
+                  <img
+                    src={item.icon}
+                    alt={item.name}
+                    className="w-4 h-4 object-contain"
+                    loading="lazy"
+                  />
+                  <span>{item.name}</span>
+                </div>
               ))}
+            </motion.div>
+          </div>
+
+          {/* ================= CONTROLS: CATEGORIES & SEARCH ================= */}
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            
+            {/* Category Pills with layoutId */}
+            <div className="flex flex-wrap justify-center sm:justify-start gap-1.5 w-full sm:w-auto">
+              {skillCategories.map((cat) => {
+                const isSelected = selectedCat === cat;
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => {
+                      setSelectedCat(cat);
+                      sounds.playClick();
+                    }}
+                    className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                      isSelected
+                        ? "text-white font-semibold"
+                        : "glass-card text-brand-muted hover:text-brand-text hover:border-brand-primary/30"
+                    }`}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="skillsCatPill"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] shadow-sm shadow-brand-primary/25 -z-10"
+                      />
+                    )}
+                    <span className="relative z-10">{cat}</span>
+                  </button>
+                );
+              })}
             </div>
 
             {/* Instant Search Bar */}
@@ -185,7 +220,7 @@ export default function Skills() {
                 activePreset && activePreset.highlightSkills.includes(skill.name);
 
               return (
-                <motion.div
+                <SpotlightCard
                   layout
                   key={skill.name}
                   initial={!reduceMotion ? { opacity: 0, scale: 0.95 } : false}
@@ -196,57 +231,59 @@ export default function Skills() {
                   }}
                   exit={!reduceMotion ? { opacity: 0, scale: 0.9 } : false}
                   transition={{ duration: 0.25 }}
-                  className={`p-5 rounded-2xl glass-card border transition-all group flex flex-col justify-between ${
+                  className={`p-5 rounded-2xl transition-all group flex flex-col justify-between ${
                     isMatchedByPreset
                       ? "border-brand-primary bg-brand-primary/15 shadow-lg shadow-brand-primary/20 ring-2 ring-brand-primary/40"
-                      : "border-brand-border hover:border-[#A78BFA]/50 hover:shadow-lg"
+                      : ""
                   }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-xl glass-panel p-2 flex items-center justify-center border border-brand-border group-hover:scale-105 group-hover:border-[#A78BFA]/50 transition-all">
-                        <img
-                          src={skill.icon}
-                          alt={skill.name}
-                          className="w-full h-full object-contain"
-                          loading="lazy"
-                        />
-                      </div>
+                  <div className="flex flex-col justify-between h-full">
+                    <div>
+                      <div className="flex items-center justify-between gap-3 mb-3">
+                        <div className="w-10 h-10 rounded-xl glass-panel p-2 flex items-center justify-center border border-brand-border group-hover:scale-105 group-hover:border-[#A78BFA]/50 transition-all">
+                          <img
+                            src={skill.icon}
+                            alt={skill.name}
+                            className="w-full h-full object-contain"
+                            loading="lazy"
+                          />
+                        </div>
 
-                      <div className="flex items-center gap-1.5">
-                        {isMatchedByPreset && (
-                          <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-brand-primary text-white animate-pulse">
-                            RECOMMENDED
+                        <div className="flex items-center gap-1.5">
+                          {isMatchedByPreset && (
+                            <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-brand-primary text-white animate-pulse">
+                              RECOMMENDED
+                            </span>
+                          )}
+
+                          <span
+                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold ${
+                              skill.level === "Expert"
+                                ? "bg-[#8B5CF6]/15 text-[#C4B5FD] border border-[#8B5CF6]/30"
+                                : skill.level === "Advanced"
+                                ? "bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/30"
+                                : "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                            }`}
+                          >
+                            {skill.level}
                           </span>
-                        )}
-
-                        <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold ${
-                            skill.level === "Expert"
-                              ? "bg-[#8B5CF6]/15 text-[#C4B5FD] border border-[#8B5CF6]/30"
-                              : skill.level === "Advanced"
-                              ? "bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/30"
-                              : "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                          }`}
-                        >
-                          {skill.level}
-                        </span>
+                        </div>
                       </div>
+
+                      <h3 className="font-bold text-base text-brand-text group-hover:text-brand-primary transition-colors">
+                        {skill.name}
+                      </h3>
+
+                      <p className="mt-2 text-xs text-brand-muted leading-relaxed">
+                        {skill.desc}
+                      </p>
                     </div>
 
-                    <h3 className="font-bold text-base text-brand-text group-hover:text-brand-primary transition-colors">
-                      {skill.name}
-                    </h3>
-
-                    <p className="mt-2 text-xs text-brand-muted leading-relaxed">
-                      {skill.desc}
-                    </p>
+                    <div className="mt-4 pt-3 border-t border-brand-border/60 flex items-center justify-between text-[11px] font-mono text-brand-muted">
+                      <span>{skill.category}</span>
+                    </div>
                   </div>
-
-                  <div className="mt-4 pt-3 border-t border-brand-border/60 flex items-center justify-between text-[11px] font-mono text-brand-muted">
-                    <span>{skill.category}</span>
-                  </div>
-                </motion.div>
+                </SpotlightCard>
               );
             })}
           </AnimatePresence>
