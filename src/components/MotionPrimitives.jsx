@@ -9,6 +9,31 @@ import {
 } from "framer-motion";
 
 /**
+ * <PageTransition>
+ * Standardized route wrapper for fluid multi-page entry/exit animations
+ * with smooth vertical slide + blur/fade transitions.
+ */
+export function PageTransition({ children, className = "" }) {
+  const reduceMotion = useReducedMotion();
+
+  if (reduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
+      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      exit={{ opacity: 0, y: -12, filter: "blur(4px)" }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
  * <ScrollReveal>
  * Masked upward entrance (opacity: 0, y: 28 -> 1, 0) with custom cubic-bezier [0.22, 1, 0.36, 1]
  * and viewport={{ once: true, margin: "-60px" }}.

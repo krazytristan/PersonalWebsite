@@ -445,16 +445,6 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* ================= FOOTER ================= */}
-        <div className="mt-20 pt-8 border-t border-brand-border text-center text-xs text-brand-muted font-mono flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            © {new Date().getFullYear()} Tristan Jorge Cuartero. All rights reserved.
-          </div>
-          <div className="flex items-center gap-2">
-            <span>Built with React 18 • Tailwind CSS • Framer Motion</span>
-          </div>
-        </div>
-
       </div>
     </section>
   );

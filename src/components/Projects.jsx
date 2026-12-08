@@ -14,6 +14,7 @@ import {
   BarChart3,
   Clock,
   Code,
+  Search,
 } from "lucide-react";
 import { projects, getStoredProjects } from "../data/projects";
 import { ScrollReveal, SpotlightCard } from "./MotionPrimitives";
@@ -30,6 +31,7 @@ export default function Projects({ onOpen }) {
   const reduceMotion = useReducedMotion();
   const [projectList, setProjectList] = useState(() => getStoredProjects());
   const [selectedCategory, setSelectedCategory] = useState("All Systems");
+  const [searchQuery, setSearchQuery] = useState("");
   const [hoveredId, setHoveredId] = useState(null);
 
   useEffect(() => {
@@ -39,9 +41,18 @@ export default function Projects({ onOpen }) {
   }, []);
 
   const filteredProjects = useMemo(() => {
-    if (selectedCategory === "All Systems") return projectList;
-    return projectList.filter((p) => p.category === selectedCategory);
-  }, [selectedCategory, projectList]);
+    return projectList.filter((p) => {
+      const matchCat = selectedCategory === "All Systems" || p.category === selectedCategory;
+      const q = searchQuery.trim().toLowerCase();
+      const matchSearch =
+        !q ||
+        p.title?.toLowerCase().includes(q) ||
+        p.desc?.toLowerCase().includes(q) ||
+        p.stack?.some((s) => s.toLowerCase().includes(q)) ||
+        p.tags?.some((t) => t.toLowerCase().includes(q));
+      return matchCat && matchSearch;
+    });
+  }, [selectedCategory, searchQuery, projectList]);
 
   return (
     <section
@@ -87,34 +98,47 @@ export default function Projects({ onOpen }) {
             A curated portfolio of production software platforms, civic government portals, and IoT hardware integrations engineered for high availability and intuitive human usability.
           </motion.p>
 
-          {/* ================= CATEGORY FILTER TABS (layoutId) ================= */}
-          <div className="mt-8 inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-full glass-panel border border-brand-border">
-            {categories.map((cat) => {
-              const isSelected = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => {
-                    sounds.playClick();
-                    setSelectedCategory(cat);
-                  }}
-                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 ${
-                    isSelected
-                      ? "text-white"
-                      : "text-brand-muted hover:text-brand-text"
-                  }`}
-                >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="projectCatPill"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] shadow-md shadow-brand-primary/25 -z-10"
-                    />
-                  )}
-                  <span className="relative z-10">{cat}</span>
-                </button>
-              );
-            })}
+          {/* ================= CATEGORY FILTER TABS (layoutId) + LIVE SEARCH ================= */}
+          <div className="mt-8 flex flex-col items-center gap-4">
+            <div className="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-full glass-panel border border-brand-border">
+              {categories.map((cat) => {
+                const isSelected = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => {
+                      sounds.playClick();
+                      setSelectedCategory(cat);
+                    }}
+                    className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 ${
+                      isSelected
+                        ? "text-white"
+                        : "text-brand-muted hover:text-brand-text"
+                    }`}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="projectCatPill"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] shadow-md shadow-brand-primary/25 -z-10"
+                      />
+                    )}
+                    <span className="relative z-10">{cat}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative w-full max-w-xs">
+              <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search systems, stack, or tags..."
+                className="w-full pl-9 pr-4 py-2 rounded-full glass-card border border-brand-border text-xs text-brand-text placeholder-brand-muted focus:outline-none focus:border-brand-primary/60 transition"
+              />
+            </div>
           </div>
         </div>
 

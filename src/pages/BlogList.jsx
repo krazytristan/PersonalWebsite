@@ -2,11 +2,13 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, BookOpen, Sparkles, Terminal } from "lucide-react";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 import BlogSection from "../components/BlogSection";
 import SEO from "../components/SEO";
 import CommandPalette from "../components/CommandPalette";
 import Modal from "../components/ui/Modal";
 import ResumeViewer from "../components/ResumeViewer";
+import { PageTransition } from "../components/MotionPrimitives";
 import { getStoredPosts } from "../data/posts";
 
 export default function BlogList() {
@@ -21,11 +23,14 @@ export default function BlogList() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
+    <PageTransition className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
       <SEO
         title="Technical Writings & Field Notes — Tristan Jorge Cuartero"
         description="Reflections on software architecture, computer science education, and real-world systems."
       />
+
+      {/* Ambient Architectural Grid */}
+      <div className="fixed inset-0 bg-grid-pattern mask-radial pointer-events-none opacity-60 -z-10" />
 
       {/* Global Synchronized Navbar */}
       <Navbar
@@ -52,17 +57,7 @@ export default function BlogList() {
         <BlogSection />
       </main>
 
-      {/* Synchronized Footer */}
-      <footer className="border-t border-brand-border py-8 px-4 sm:px-8 text-center text-xs font-mono text-brand-muted">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            © {new Date().getFullYear()} Tristan Jorge Cuartero. All rights reserved.
-          </div>
-          <div>
-            Engineering Journal • Systems Architecture & Pedagogy
-          </div>
-        </div>
-      </footer>
+      <Footer />
 
       {/* Command Palette */}
       <CommandPalette
@@ -75,6 +70,6 @@ export default function BlogList() {
       <Modal open={resumeOpen} onClose={() => setResumeOpen(false)}>
         <ResumeViewer />
       </Modal>
-    </div>
+    </PageTransition>
   );
 }

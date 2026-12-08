@@ -10,6 +10,8 @@ import Skills from "../components/Skills";
 import Achievements from "../components/Achievements";
 import BlogSection from "../components/BlogSection";
 import Contact from "../components/Contact";
+import Footer from "../components/Footer";
+import { PageTransition as RouteTransition } from "../components/MotionPrimitives";
 
 import StickyCTA from "../components/StickyCTA";
 import ScrollToTop from "../components/ScrollToTop";
@@ -37,7 +39,7 @@ export default function Portfolio() {
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   return (
-    <div className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary">
+    <RouteTransition className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary">
       {/* ================= SEO ================= */}
       <SEO
         title="Tristan Jorge Cuartero — Systems Architect & Full-Stack Engineer"
@@ -95,6 +97,8 @@ export default function Portfolio() {
         </PageTransition>
       </main>
 
+      <Footer />
+
       {/* ================= FLOATING UTILITIES ================= */}
       {/* Sticky CTA (desktop only) */}
       {!isMobile && (
@@ -135,6 +139,6 @@ export default function Portfolio() {
           </Modal>
         )}
       </AnimatePresence>
-    </div>
+    </RouteTransition>
   );
 }

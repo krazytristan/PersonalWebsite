@@ -13,10 +13,12 @@ import {
   MessageSquare,
 } from "lucide-react";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 import SEO from "../components/SEO";
 import CommandPalette from "../components/CommandPalette";
 import Modal from "../components/ui/Modal";
 import ResumeViewer from "../components/ResumeViewer";
+import { PageTransition } from "../components/MotionPrimitives";
 import { getPost, getStoredPosts } from "../data/posts";
 import { sounds } from "../utils/audio";
 
@@ -55,11 +57,14 @@ export default function PostPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
+    <PageTransition className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
       <SEO
         title={`${title} — Tristan Jorge Cuartero`}
         description={post?.excerpt || "Technical field notes and software engineering insights."}
       />
+
+      {/* Ambient Architectural Grid */}
+      <div className="fixed inset-0 bg-grid-pattern mask-radial pointer-events-none opacity-60 -z-10" />
 
       {/* Global Synchronized Navbar */}
       <Navbar
@@ -264,6 +269,8 @@ export default function PostPage() {
         </article>
       </main>
 
+      <Footer />
+
       {/* Command Palette */}
       <CommandPalette
         open={paletteOpen}
@@ -275,6 +282,6 @@ export default function PostPage() {
       <Modal open={resumeOpen} onClose={() => setResumeOpen(false)}>
         <ResumeViewer />
       </Modal>
-    </div>
+    </PageTransition>
   );
 }

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   Server,
@@ -142,8 +143,17 @@ export default function ProjectModal({ project, onClose }) {
         </div>
       )}
 
-      {/* Bottom Close Action */}
-      <div className="pt-4 border-t border-brand-border flex justify-end">
+      {/* Bottom Actions */}
+      <div className="pt-4 border-t border-brand-border flex flex-wrap items-center justify-between gap-3">
+        <Link
+          to={`/projects/${project.slug || project.id}`}
+          onClick={onClose}
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-xs shadow-md shadow-brand-primary/25 hover:opacity-95 transition"
+        >
+          <span>Open Full Case Study Page</span>
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </Link>
+
         <button
           onClick={onClose}
           className="px-5 py-2.5 rounded-xl glass-card text-brand-text font-semibold text-xs hover:border-brand-primary transition"
