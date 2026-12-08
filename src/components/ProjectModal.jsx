@@ -14,12 +14,15 @@ import {
   Award,
   ExternalLink,
   Code2,
+  Maximize2,
 } from "lucide-react";
 import { getStoredProjects } from "../data/projects";
 import { sounds } from "../utils/audio";
+import ImageLightbox from "./ui/ImageLightbox";
 
 export default function ProjectModal({ project, onClose, onSelectProject }) {
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   useEffect(() => {
     setActiveImageIdx(0);
@@ -50,19 +53,29 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
     <div className="flex flex-col space-y-6">
       {/* Visual Header Image + Interactive Gallery Switcher */}
       <div className="space-y-3">
-        <div className="relative rounded-2xl overflow-hidden aspect-[16/8] bg-brand-surface border border-brand-border">
+        <div className="relative rounded-2xl overflow-hidden aspect-[16/8] bg-brand-surface border border-brand-border group">
           <AnimatePresence mode="wait">
             <motion.img
               key={activeImage}
               src={activeImage}
               alt={project.title}
+              onClick={() => setLightboxOpen(true)}
               initial={{ opacity: 0.4, scale: 1.02 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0.4 }}
               transition={{ duration: 0.28 }}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover cursor-zoom-in"
             />
           </AnimatePresence>
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            aria-label="Open fullscreen gallery"
+            className="absolute top-3 right-3 z-20 px-2.5 py-1.5 rounded-lg bg-black/65 backdrop-blur-md border border-white/15 text-[11px] font-mono text-white hover:border-violet-400 flex items-center gap-1.5 transition"
+          >
+            <Maximize2 className="w-3.5 h-3.5" />
+            <span>Expand</span>
+          </button>
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none" />
 
           <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-2 text-white">
@@ -377,6 +390,15 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
           </button>
         </div>
       </div>
+
+      <ImageLightbox
+        open={lightboxOpen}
+        images={galleryImages}
+        activeIndex={activeImageIdx}
+        onChangeIndex={setActiveImageIdx}
+        onClose={() => setLightboxOpen(false)}
+        title={project.title}
+      />
     </div>
   );
 }

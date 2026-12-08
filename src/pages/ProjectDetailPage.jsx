@@ -17,7 +17,9 @@ import {
   AlertTriangle,
   Clock,
   Award,
+  Maximize2,
 } from "lucide-react";
+import ImageLightbox from "../components/ui/ImageLightbox";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import SEO from "../components/SEO";
@@ -32,6 +34,7 @@ export default function ProjectDetailPage() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [allProjects, setAllProjects] = useState(() => getStoredProjects());
 
   useEffect(() => {
@@ -126,13 +129,23 @@ export default function ProjectDetailPage() {
                   key={activeImage}
                   src={activeImage}
                   alt={project.title}
+                  onClick={() => setLightboxOpen(true)}
                   initial={{ opacity: 0.4, scale: 1.02 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0.4 }}
                   transition={{ duration: 0.3 }}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover cursor-zoom-in"
                 />
               </AnimatePresence>
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label="Open fullscreen image gallery"
+                className="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-lg bg-black/65 backdrop-blur-md border border-white/15 text-[11px] font-mono text-white hover:border-violet-400 flex items-center gap-1.5 transition"
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                <span>Lightbox</span>
+              </button>
               <div className="absolute inset-0 bg-gradient-to-t from-brand-bg via-brand-bg/20 to-transparent pointer-events-none" />
             </ImageReveal>
 
@@ -471,6 +484,15 @@ export default function ProjectDetailPage() {
       <Modal open={resumeOpen} onClose={() => setResumeOpen(false)}>
         <ResumeViewer />
       </Modal>
+
+      <ImageLightbox
+        open={lightboxOpen}
+        images={galleryImages}
+        activeIndex={activeImageIdx}
+        onChangeIndex={setActiveImageIdx}
+        onClose={() => setLightboxOpen(false)}
+        title={project.title}
+      />
     </div>
   );
 }
