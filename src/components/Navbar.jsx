@@ -60,6 +60,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
     window.matchMedia("(pointer: coarse)").matches;
 
   const [active, setActive] = useState("home");
+  const [hoveredId, setHoveredId] = useState(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -197,17 +198,19 @@ export default function Navbar({ onResume, onOpenPalette }) {
     }
   };
 
-  /* ================= KEYBOARD PALETTE SHORTCUT ================= */
+  /* ================= KEYBOARD PALETTE & ESCAPE SHORTCUT ================= */
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         handleOpenPalette();
+      } else if (e.key === "Escape" && open) {
+        setOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onOpenPalette]);
+  }, [onOpenPalette, open]);
 
   return (
     <>
@@ -266,19 +269,29 @@ export default function Navbar({ onResume, onOpenPalette }) {
             <nav
               className="relative hidden md:flex items-center gap-0.5 lg:gap-1 text-xs font-medium"
               aria-label="Primary"
+              onMouseLeave={() => setHoveredId(null)}
             >
               {sections.map(({ id, label }) => {
                 const isActive = active === id;
+                const isHovered = hoveredId === id && !isActive;
                 return (
                   <button
                     key={id}
                     onClick={() => go(id)}
+                    onMouseEnter={() => setHoveredId(id)}
                     className={`relative px-3 lg:px-3.5 py-1.5 rounded-full transition-colors duration-200 whitespace-nowrap ${
                       isActive
                         ? "text-white font-semibold"
                         : "text-brand-muted hover:text-brand-text"
                     }`}
                   >
+                    {isHovered && (
+                      <motion.span
+                        layoutId="public-nav-hover"
+                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-white/[0.06] border border-white/[0.08] -z-20"
+                      />
+                    )}
                     {isActive && (
                       <motion.span
                         layoutId="public-nav-pill"

@@ -5,18 +5,30 @@ export default function ScrollReset() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior = prefersReduced ? "auto" : "smooth";
+
     if (hash) {
       const id = hash.replace("#", "");
-      // Small timeout to allow lazy-loaded components to mount
-      const timer = setTimeout(() => {
+      const tryScroll = () => {
         const el = document.getElementById(id);
         if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
+          el.scrollIntoView({ behavior });
+          return true;
+        }
+        return false;
+      };
+
+      const t1 = window.setTimeout(() => {
+        if (!tryScroll()) {
+          window.setTimeout(tryScroll, 220);
         }
       }, 120);
-      return () => clearTimeout(timer);
+      return () => window.clearTimeout(t1);
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "auto" });
     }
   }, [pathname, hash]);
 
