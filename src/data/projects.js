@@ -10,6 +10,15 @@ export const projects = [
     desc: "Real-time PC terminal reservation, hardware health telemetry, and collision-free scheduling for computer engineering laboratories.",
     description:
       "A high-availability laboratory management platform built to orchestrate 48+ workstation terminals. Features instant conflict-safe time slot reservations, real-time peripheral maintenance telemetry, and tiered role-based admin controls for university faculty and students.",
+    problemStatement:
+      "Computer engineering laboratories experienced frequent scheduling contention and double-bookings across 300+ students sharing 48 workstations, while manual hardware issue reporting slowed maintenance response.",
+    objectives: [
+      "Eliminate overlapping time-slot reservations through transactional database locking.",
+      "Provide live visual workstation availability and peripheral health status for students and faculty.",
+      "Streamline hardware maintenance reporting with integrated ticket generation and audit logs.",
+    ],
+    proposedSolution:
+      "Engineered a modular PHP MVC and MySQL platform with collision-safe slot allocation, asynchronous status polling, and role-based access control for students, instructors, and lab administrators.",
 
     image: "/images/projects/ilab.svg",
     heroImage: "/images/projects/ilab.svg",
@@ -81,6 +90,15 @@ export const projects = [
     desc: "Cloud-based local government system automating official citizen clearances, resident census registries, and automated PDF delivery.",
     description:
       "A comprehensive civic platform revolutionizing local barangay governance. Replaces paper records with a centralized citizen census, digital QR-authenticated document generator, and automated email dispatcher with tamper-proof clearance PDFs.",
+    problemStatement:
+      "Manual paper-based resident registries and physical certificate issuance created long queues and administrative bottlenecks for local barangay staff and citizens.",
+    objectives: [
+      "Centralize resident census records into a normalized relational database.",
+      "Automate clearance PDF generation with cryptographic QR verification.",
+      "Dispatch official clearances directly to residents via automated SMTP email.",
+    ],
+    proposedSolution:
+      "Built a RESTful PHP and MySQL Cloud ERP with FPDF dynamic document rendering, PHPMailer delivery queues, and encrypted audit logging aligned with Philippine Data Privacy Act standards.",
 
     image: "/images/projects/barangay.svg",
     heroImage: "/images/projects/barangay.svg",
@@ -152,6 +170,15 @@ export const projects = [
     desc: "High-speed optical barcode circulation platform, student library attendance tracker, and real-time inventory management.",
     description:
       "An automated campus library system utilizing optical barcode laser scanning for instant student attendance logging and seamless circulation of thousands of cataloged volumes. Built with live usage analytics to assist campus administrators in resource planning.",
+    problemStatement:
+      "Manual library logbooks and book lending sheets caused entrance bottlenecks during peak morning hours and made inventory tracking error-prone.",
+    objectives: [
+      "Enable sub-second student check-ins using optical barcode scanners.",
+      "Automate book borrowing, return tracking, and overdue penalty calculations.",
+      "Surface hourly visitor analytics to help library staff plan coverage.",
+    ],
+    proposedSolution:
+      "Developed an event-driven JavaScript client paired with an indexed MySQL catalog and PHP API that parses HID barcode streams in real time against active student enrollment records.",
 
     image: "/images/projects/librarysys.svg",
     heroImage: "/images/projects/librarysys.svg",
@@ -222,6 +249,15 @@ export const projects = [
     desc: "Institutional attendance and lecture hall conflict detection platform orchestrating instructor rosters and real-time room occupancy.",
     description:
       "A mission-critical scheduling engine that resolves classroom conflicts across 50+ simultaneous course sections and dozens of faculty members. Includes automated punch clock telemetry, grace period algorithms, and live institutional dashboards.",
+    problemStatement:
+      "Managing timetables and instructor attendance across 50+ course sections and 30+ faculty members manually led to room overlap risks and tedious payroll sheet computation.",
+    objectives: [
+      "Detect and prevent classroom and instructor schedule collisions before publishing.",
+      "Track faculty time-in/time-out with configurable grace-period rules.",
+      "Provide live room occupancy visibility and exportable attendance logs.",
+    ],
+    proposedSolution:
+      "Implemented a time-matrix conflict detection engine in PHP and MySQL modeling rooms, courses, instructors, and semesters, paired with a live dashboard and CSV export pipeline.",
 
     image: "/images/projects/amatrack.svg",
     heroImage: "/images/projects/amatrack.svg",
@@ -292,6 +328,15 @@ export const projects = [
     desc: "Cloud-connected smart waste and environmental sensor node platform powered by ESP32 microcontrollers and real-time REST synchronization.",
     description:
       "A forward-looking IoT research deployment marrying embedded microcontrollers with cloud dashboards. Monitors ultrasonic container capacity and environmental sensors across campus nodes, dispatching real-time alerts when threshold levels are breached.",
+    problemStatement:
+      "Campus waste and environmental monitoring lacked real-time visibility, requiring manual inspection rounds across distributed locations.",
+    objectives: [
+      "Measure container capacity accurately using low-power ultrasonic sensor nodes.",
+      "Handle intermittent campus Wi-Fi gracefully with firmware retry loops.",
+      "Stream live node telemetry and threshold alerts to a web operator dashboard.",
+    ],
+    proposedSolution:
+      "Designed ESP32 C++ firmware connected to HC-SR04 ultrasonic sensors that posts compact JSON telemetry over HTTP/REST to Firebase Realtime Database for live web monitoring.",
 
     image: "/images/projects/wificonnect.jpg",
     heroImage: "/images/projects/wificonnect.jpg",

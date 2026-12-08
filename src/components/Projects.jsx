@@ -240,16 +240,35 @@ export default function Projects({ onOpen }) {
                           {project.desc}
                         </p>
 
-                        {/* Tech Stack Pills */}
+                        {/* Interactive Tech Stack Pills */}
                         <div className="mt-5 flex flex-wrap gap-1.5">
-                          {project.stack.map((tech) => (
-                            <span
-                              key={tech}
-                              className="px-2.5 py-1 rounded-lg text-xs font-mono font-medium glass-panel border border-brand-border text-brand-text"
-                            >
-                              {tech}
-                            </span>
-                          ))}
+                          {project.stack.map((tech) => {
+                            const isSelectedTech =
+                              searchQuery.trim().toLowerCase() === tech.toLowerCase();
+                            return (
+                              <button
+                                key={tech}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  sounds.playClick();
+                                  setSearchQuery(isSelectedTech ? "" : tech);
+                                }}
+                                title={
+                                  isSelectedTech
+                                    ? `Clear ${tech} filter`
+                                    : `Filter systems using ${tech}`
+                                }
+                                className={`px-2.5 py-1 rounded-lg text-xs font-mono font-medium border transition ${
+                                  isSelectedTech
+                                    ? "bg-brand-primary text-white border-brand-primary shadow-sm"
+                                    : "glass-panel border-brand-border text-brand-text hover:border-brand-primary/50"
+                                }`}
+                              >
+                                {tech}
+                              </button>
+                            );
+                          })}
                         </div>
                       </div>
 

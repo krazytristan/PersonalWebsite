@@ -1,61 +1,141 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Server,
-  Database,
-  Layers,
-  ShieldCheck,
   CheckCircle2,
-  Calendar,
-  User,
-  Activity,
-  Code2,
-  Cpu,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  Target,
+  Lightbulb,
+  AlertTriangle,
+  Clock,
+  Award,
+  ExternalLink,
+  Code2,
 } from "lucide-react";
 import { getStoredProjects } from "../data/projects";
 import { sounds } from "../utils/audio";
 
 export default function ProjectModal({ project, onClose, onSelectProject }) {
+  const [activeImageIdx, setActiveImageIdx] = useState(0);
+
+  useEffect(() => {
+    setActiveImageIdx(0);
+  }, [project?.id]);
+
   if (!project) return null;
 
   const allProjects = getStoredProjects();
-  const currentIndex = allProjects.findIndex((p) => p.id === project.id || p.slug === project.slug);
+  const currentIndex = allProjects.findIndex(
+    (p) => p.id === project.id || p.slug === project.slug
+  );
   const prevProject = currentIndex > 0 ? allProjects[currentIndex - 1] : null;
   const nextProject =
     currentIndex >= 0 && currentIndex < allProjects.length - 1
       ? allProjects[currentIndex + 1]
       : null;
 
+  const galleryImages =
+    Array.isArray(project.gallery) && project.gallery.length > 0
+      ? project.gallery
+      : [project.image].filter(Boolean);
+
+  const activeImage = galleryImages[activeImageIdx] || project.image;
+  const liveLink = project.liveUrl || project.demo;
+  const githubLink = project.github || project.repoUrl;
+
   return (
     <div className="flex flex-col space-y-6">
-      {/* Visual Header Image */}
-      <div className="relative rounded-2xl overflow-hidden aspect-[16/8] bg-brand-surface border border-brand-border mb-6">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-        
-        <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
-          <div>
-            <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-brand-primary text-white shadow">
-              {project.badge}
-            </span>
-            <div className="text-xs font-mono text-slate-300 mt-1.5 flex items-center gap-2">
-              <span>{project.duration || project.year}</span>
-              <span>•</span>
-              <span>{project.role}</span>
+      {/* Visual Header Image + Interactive Gallery Switcher */}
+      <div className="space-y-3">
+        <div className="relative rounded-2xl overflow-hidden aspect-[16/8] bg-brand-surface border border-brand-border">
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={activeImage}
+              src={activeImage}
+              alt={project.title}
+              initial={{ opacity: 0.4, scale: 1.02 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0.4 }}
+              transition={{ duration: 0.28 }}
+              className="w-full h-full object-cover"
+            />
+          </AnimatePresence>
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none" />
+
+          <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-2 text-white">
+            <div>
+              <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-brand-primary text-white shadow">
+                {project.badge}
+              </span>
+              <div className="text-xs font-mono text-slate-300 mt-1.5 flex flex-wrap items-center gap-2">
+                <span>{project.duration || project.year}</span>
+                <span>•</span>
+                <span>{project.role}</span>
+              </div>
             </div>
+
+            {(liveLink || githubLink) && (
+              <div className="flex items-center gap-2">
+                {liveLink && (
+                  <a
+                    href={liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Live Demo</span>
+                  </a>
+                )}
+                {githubLink && (
+                  <a
+                    href={githubLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-white/15 text-zinc-100 hover:border-white/30 text-xs font-semibold transition"
+                  >
+                    <Code2 className="w-3.5 h-3.5" />
+                    <span>GitHub</span>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
+
+        {/* Gallery Thumbnails */}
+        {galleryImages.length > 1 && (
+          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+            {galleryImages.map((imgSrc, idx) => (
+              <button
+                key={`${imgSrc}-${idx}`}
+                type="button"
+                onClick={() => {
+                  sounds.playClick();
+                  setActiveImageIdx(idx);
+                }}
+                className={`relative w-20 h-12 rounded-lg overflow-hidden border transition shrink-0 ${
+                  activeImageIdx === idx
+                    ? "border-brand-primary ring-2 ring-brand-primary/30"
+                    : "border-brand-border opacity-60 hover:opacity-100"
+                }`}
+              >
+                <img
+                  src={imgSrc}
+                  alt={`${project.title} preview ${idx + 1}`}
+                  className="w-full h-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* Title & Category */}
-      <div className="mb-6">
+      {/* Overview */}
+      <div>
         <div className="text-xs font-mono font-semibold uppercase tracking-wider text-brand-primary mb-1">
           {project.category}
         </div>
@@ -69,7 +149,7 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
 
       {/* Metrics Row */}
       {project.metrics && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {Object.entries(project.metrics).map(([key, val]) => (
             <div
               key={key}
@@ -86,10 +166,59 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
         </div>
       )}
 
+      {/* Problem Statement, Proposed Solution & Objectives */}
+      {(project.problemStatement || project.proposedSolution || project.objectives) && (
+        <div className="grid sm:grid-cols-2 gap-4">
+          {project.problemStatement && (
+            <div className="p-4 rounded-xl glass-panel border border-brand-border space-y-2">
+              <div className="text-xs font-mono uppercase font-bold text-amber-400 flex items-center gap-1.5">
+                <AlertTriangle className="w-3.5 h-3.5" />
+                <span>Problem Statement</span>
+              </div>
+              <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                {project.problemStatement}
+              </p>
+            </div>
+          )}
+
+          {project.proposedSolution && (
+            <div className="p-4 rounded-xl glass-panel border border-brand-border space-y-2">
+              <div className="text-xs font-mono uppercase font-bold text-emerald-400 flex items-center gap-1.5">
+                <Lightbulb className="w-3.5 h-3.5" />
+                <span>Proposed Solution</span>
+              </div>
+              <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                {project.proposedSolution}
+              </p>
+            </div>
+          )}
+
+          {Array.isArray(project.objectives) && project.objectives.length > 0 && (
+            <div className="sm:col-span-2 p-4 rounded-xl glass-panel border border-brand-border space-y-2.5">
+              <div className="text-xs font-mono uppercase font-bold text-brand-primary flex items-center gap-1.5">
+                <Target className="w-3.5 h-3.5" />
+                <span>Project Objectives</span>
+              </div>
+              <ul className="grid sm:grid-cols-3 gap-2.5">
+                {project.objectives.map((obj, idx) => (
+                  <li
+                    key={idx}
+                    className="text-xs text-brand-muted leading-relaxed flex items-start gap-2"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-1.5 shrink-0" />
+                    <span>{obj}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Architectural Specifications */}
       {project.architecture && (
-        <div className="mb-8">
-          <h3 className="text-base font-bold text-brand-text mb-4 flex items-center gap-2">
+        <div>
+          <h3 className="text-base font-bold text-brand-text mb-3 flex items-center gap-2">
             <Server className="w-4 h-4 text-brand-primary" />
             System Architecture Specifications
           </h3>
@@ -112,12 +241,12 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
         </div>
       )}
 
-      {/* Key Highlights */}
+      {/* Key Features & Highlights */}
       {project.highlights && (
-        <div className="mb-8">
+        <div>
           <h3 className="text-base font-bold text-brand-text mb-3 flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-            Key Engineering Features & Solved Challenges
+            Key Engineering Features & My Contributions
           </h3>
 
           <div className="space-y-2">
@@ -127,18 +256,60 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
                 className="p-3 rounded-xl glass-panel border border-brand-border flex items-start gap-3"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-1.5 shrink-0" />
-                <span className="text-xs sm:text-sm text-brand-muted">
-                  {h}
-                </span>
+                <span className="text-xs sm:text-sm text-brand-muted">{h}</span>
               </div>
             ))}
           </div>
         </div>
       )}
 
+      {/* Development Process (Timeline) & Actual Outcomes */}
+      {(project.timeline || project.outcomes) && (
+        <div className="grid sm:grid-cols-2 gap-4">
+          {Array.isArray(project.timeline) && project.timeline.length > 0 && (
+            <div className="p-4 rounded-xl glass-panel border border-brand-border space-y-3">
+              <div className="text-xs font-mono uppercase font-bold text-brand-primary flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5" />
+                <span>Development Process</span>
+              </div>
+              <div className="space-y-2.5">
+                {project.timeline.map((step, i) => (
+                  <div key={i} className="text-xs space-y-0.5">
+                    <div className="font-semibold text-brand-text">
+                      0{i + 1}. {step.title}
+                    </div>
+                    <div className="text-brand-muted">{step.note}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {Array.isArray(project.outcomes) && project.outcomes.length > 0 && (
+            <div className="p-4 rounded-xl glass-panel border border-brand-border space-y-3">
+              <div className="text-xs font-mono uppercase font-bold text-emerald-400 flex items-center gap-1.5">
+                <Award className="w-3.5 h-3.5" />
+                <span>Results & Actual Outcomes</span>
+              </div>
+              <ul className="space-y-2">
+                {project.outcomes.map((out, i) => (
+                  <li
+                    key={i}
+                    className="text-xs text-brand-muted leading-relaxed flex items-start gap-2"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 mt-0.5 shrink-0" />
+                    <span>{out}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Tech Stack */}
       {project.stack && (
-        <div className="mb-6 pt-4 border-t border-brand-border">
+        <div className="pt-4 border-t border-brand-border">
           <div className="text-xs font-mono uppercase tracking-wider text-brand-muted mb-2.5">
             Technology Stack
           </div>
@@ -167,7 +338,9 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
               className="px-3 py-2 rounded-xl glass-panel border border-brand-border text-xs font-semibold text-brand-text hover:border-brand-primary transition flex items-center gap-1"
             >
               <ChevronLeft className="w-3.5 h-3.5 text-brand-primary" />
-              <span className="truncate max-w-[120px]">{prevProject.shortTitle || prevProject.title}</span>
+              <span className="truncate max-w-[120px]">
+                {prevProject.shortTitle || prevProject.title}
+              </span>
             </button>
           )}
           {nextProject && onSelectProject && (
@@ -178,7 +351,9 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
               }}
               className="px-3 py-2 rounded-xl glass-panel border border-brand-border text-xs font-semibold text-brand-text hover:border-brand-primary transition flex items-center gap-1"
             >
-              <span className="truncate max-w-[120px]">{nextProject.shortTitle || nextProject.title}</span>
+              <span className="truncate max-w-[120px]">
+                {nextProject.shortTitle || nextProject.title}
+              </span>
               <ChevronRight className="w-3.5 h-3.5 text-brand-primary" />
             </button>
           )}
