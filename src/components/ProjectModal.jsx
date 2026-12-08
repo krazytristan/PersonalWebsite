@@ -12,10 +12,22 @@ import {
   Code2,
   Cpu,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
+import { getStoredProjects } from "../data/projects";
+import { sounds } from "../utils/audio";
 
-export default function ProjectModal({ project, onClose }) {
+export default function ProjectModal({ project, onClose, onSelectProject }) {
   if (!project) return null;
+
+  const allProjects = getStoredProjects();
+  const currentIndex = allProjects.findIndex((p) => p.id === project.id || p.slug === project.slug);
+  const prevProject = currentIndex > 0 ? allProjects[currentIndex - 1] : null;
+  const nextProject =
+    currentIndex >= 0 && currentIndex < allProjects.length - 1
+      ? allProjects[currentIndex + 1]
+      : null;
 
   return (
     <div className="flex flex-col space-y-6">
@@ -143,23 +155,52 @@ export default function ProjectModal({ project, onClose }) {
         </div>
       )}
 
-      {/* Bottom Actions */}
-      <div className="pt-4 border-t border-brand-border flex flex-wrap items-center justify-between gap-3">
-        <Link
-          to={`/projects/${project.slug || project.id}`}
-          onClick={onClose}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-xs shadow-md shadow-brand-primary/25 hover:opacity-95 transition"
-        >
-          <span>Open Full Case Study Page</span>
-          <ArrowUpRight className="w-3.5 h-3.5" />
-        </Link>
+      {/* Bottom Actions + Next/Prev Navigation */}
+      <div className="pt-4 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          {prevProject && onSelectProject && (
+            <button
+              onClick={() => {
+                sounds.playPop();
+                onSelectProject(prevProject);
+              }}
+              className="px-3 py-2 rounded-xl glass-panel border border-brand-border text-xs font-semibold text-brand-text hover:border-brand-primary transition flex items-center gap-1"
+            >
+              <ChevronLeft className="w-3.5 h-3.5 text-brand-primary" />
+              <span className="truncate max-w-[120px]">{prevProject.shortTitle || prevProject.title}</span>
+            </button>
+          )}
+          {nextProject && onSelectProject && (
+            <button
+              onClick={() => {
+                sounds.playPop();
+                onSelectProject(nextProject);
+              }}
+              className="px-3 py-2 rounded-xl glass-panel border border-brand-border text-xs font-semibold text-brand-text hover:border-brand-primary transition flex items-center gap-1"
+            >
+              <span className="truncate max-w-[120px]">{nextProject.shortTitle || nextProject.title}</span>
+              <ChevronRight className="w-3.5 h-3.5 text-brand-primary" />
+            </button>
+          )}
+        </div>
 
-        <button
-          onClick={onClose}
-          className="px-5 py-2.5 rounded-xl glass-card text-brand-text font-semibold text-xs hover:border-brand-primary transition"
-        >
-          Close Dossier
-        </button>
+        <div className="flex items-center gap-2.5 justify-end">
+          <Link
+            to={`/projects/${project.slug || project.id}`}
+            onClick={onClose}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-xs shadow-md shadow-brand-primary/25 hover:opacity-95 transition"
+          >
+            <span>Open Full Case Study Page</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
+
+          <button
+            onClick={onClose}
+            className="px-5 py-2.5 rounded-xl glass-card text-brand-text font-semibold text-xs hover:border-brand-primary transition"
+          >
+            Close Dossier
+          </button>
+        </div>
       </div>
     </div>
   );

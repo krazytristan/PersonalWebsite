@@ -1,5 +1,5 @@
-import { useState, useMemo } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { useState, useMemo, useRef } from "react";
+import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
   Award,
   Sparkles,
@@ -17,10 +17,13 @@ import {
   ArrowRight,
   Download,
   Share2,
+  LayoutGrid,
+  GitCommitVertical,
 } from "lucide-react";
 import Modal from "./ui/Modal";
 import CertificateViewer from "./ui/CertificateViewer";
 import { sounds } from "../utils/audio";
+import { SpotlightCard } from "./MotionPrimitives";
 
 const achievements = [
   {
@@ -160,9 +163,17 @@ const categories = ["All", "Architecture", "Research", "IoT", "Certifications"];
 export default function Achievements() {
   const reduceMotion = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState("All");
+  const [viewMode, setViewMode] = useState("grid"); // "grid" | "timeline"
   const [selectedMilestone, setSelectedMilestone] = useState(null);
   const [modalTab, setModalTab] = useState("overview"); // overview | certificate
   const [copiedId, setCopiedId] = useState(false);
+
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 80%", "end 60%"],
+  });
+  const beamScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   const filtered = useMemo(() => {
     if (activeCategory === "All") return achievements;
@@ -222,104 +233,229 @@ export default function Achievements() {
             Key academic milestones, peer-reviewed action research, and validated professional credentials acknowledging technical rigor and leadership.
           </motion.p>
 
-          {/* Filter Pills */}
-          <div className="mt-6 sm:mt-8 flex justify-center gap-1.5 sm:gap-2 flex-wrap px-1">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => {
-                  sounds.playPop();
-                  setActiveCategory(cat);
-                }}
-                className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-                  activeCategory === cat
-                    ? "bg-brand-primary text-white shadow-md shadow-brand-primary/25"
-                    : "glass-card text-brand-muted hover:text-brand-text hover:border-brand-primary/30"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+          {/* Filter Pills (layoutId) + View Switcher */}
+          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 px-1">
+            <div className="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-full glass-panel border border-brand-border">
+              {categories.map((cat) => {
+                const isSelected = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => {
+                      sounds.playPop();
+                      setActiveCategory(cat);
+                    }}
+                    className={`relative px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+                      isSelected ? "text-white" : "text-brand-muted hover:text-brand-text"
+                    }`}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="milestonesCatPill"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] shadow-md shadow-brand-primary/25 -z-10"
+                      />
+                    )}
+                    <span className="relative z-10">{cat}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="inline-flex p-1 rounded-full glass-panel border border-brand-border">
+              {[
+                { id: "grid", label: "Grid", icon: LayoutGrid },
+                { id: "timeline", label: "Timeline", icon: GitCommitVertical },
+              ].map((mode) => {
+                const MIcon = mode.icon;
+                const active = viewMode === mode.id;
+                return (
+                  <button
+                    key={mode.id}
+                    onClick={() => {
+                      sounds.playPop();
+                      setViewMode(mode.id);
+                    }}
+                    className={`px-3 py-1.5 rounded-full text-xs font-mono font-semibold flex items-center gap-1.5 transition ${
+                      active
+                        ? "bg-brand-primary text-white shadow-sm"
+                        : "text-brand-muted hover:text-brand-text"
+                    }`}
+                  >
+                    <MIcon className="w-3.5 h-3.5" />
+                    <span>{mode.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        {/* ================= MILESTONES GRID (RESPONSIVE: 1 col on mobile, 2 on tablet, 3 on desktop) ================= */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-          <AnimatePresence>
+        {/* ================= MILESTONES GRID OR SCROLL-LINKED TIMELINE ================= */}
+        {viewMode === "grid" ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+            <AnimatePresence>
+              {filtered.map((item, idx) => {
+                const Icon = item.icon;
+                const isAcademic = item.category === "Research" || item.category === "IoT";
+                return (
+                  <SpotlightCard
+                    key={item.id}
+                    spotlightColor={
+                      isAcademic
+                        ? "rgba(245, 158, 11, 0.16)"
+                        : "rgba(var(--brand-primary-rgb), 0.16)"
+                    }
+                    borderSpotlightColor={
+                      isAcademic
+                        ? "rgba(245, 158, 11, 0.5)"
+                        : "rgba(var(--brand-primary-rgb), 0.5)"
+                    }
+                    initial={!reduceMotion ? { opacity: 0, y: 20 } : false}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={!reduceMotion ? { opacity: 0, scale: 0.95 } : false}
+                    transition={{ duration: 0.35, delay: idx * 0.06 }}
+                    onClick={() => handleOpenMilestone(item, "overview")}
+                    className="p-4 sm:p-6 lg:p-7 rounded-2xl sm:rounded-3xl flex flex-col justify-between group cursor-pointer"
+                  >
+                    <div className="flex flex-col justify-between h-full">
+                      <div>
+                        {/* Top Meta Bar */}
+                        <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4 flex-wrap">
+                          <span
+                            className={`px-2.5 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono font-bold border shrink-0 ${
+                              isAcademic
+                                ? "bg-amber-500/10 text-amber-400 border-amber-500/25"
+                                : "bg-brand-primary/10 text-brand-primary border-brand-primary/25"
+                            }`}
+                          >
+                            {item.year}
+                          </span>
+
+                          <span className="text-[11px] sm:text-xs font-mono text-brand-muted flex items-center gap-1 shrink-0">
+                            <CheckCircle className="w-3.5 h-3.5 text-emerald-500" />
+                            <span>{item.badge}</span>
+                          </span>
+                        </div>
+
+                        {/* Icon */}
+                        <div
+                          className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-brand-surface border border-brand-border flex items-center justify-center mb-3 sm:mb-4 group-hover:scale-110 transition-transform shadow-sm ${
+                            isAcademic ? "text-amber-400" : "text-brand-primary"
+                          }`}
+                        >
+                          <Icon className="w-5 h-5" />
+                        </div>
+
+                        <h3 className="font-bold text-base sm:text-lg lg:text-xl text-brand-text mb-2 group-hover:text-brand-primary transition-colors leading-snug break-words">
+                          {item.title}
+                        </h3>
+
+                        <div className="text-xs font-mono text-brand-muted mb-2.5 sm:mb-3 flex items-start sm:items-center gap-1.5">
+                          <Building2 className="w-3.5 h-3.5 text-brand-muted/70 shrink-0 mt-0.5 sm:mt-0" />
+                          <span className="break-words line-clamp-1 sm:line-clamp-none">{item.organization}</span>
+                        </div>
+
+                        <p className="text-xs sm:text-sm text-brand-muted leading-relaxed line-clamp-3">
+                          {item.desc}
+                        </p>
+
+                        {/* Skills pills */}
+                        <div className="flex flex-wrap gap-1 sm:gap-1.5 pt-3 sm:pt-4">
+                          {item.skills?.slice(0, 3).map((sk) => (
+                            <span
+                              key={sk}
+                              className="px-2 py-0.5 rounded text-[10px] font-mono glass-panel border border-brand-border text-brand-muted"
+                            >
+                              {sk}
+                            </span>
+                          ))}
+                          {item.skills?.length > 3 && (
+                            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono text-brand-primary font-bold">
+                              +{item.skills.length - 3}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Bottom Action Footer */}
+                      <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-brand-border/60 flex items-center justify-between text-xs font-semibold text-brand-primary group-hover:text-brand-primaryHover transition gap-2">
+                        <span className="flex items-center gap-1.5 truncate">
+                          <FileCheck className="w-4 h-4 shrink-0" />
+                          <span className="truncate">{item.certificate ? "View Dossier & Certificate" : "View Milestone Dossier"}</span>
+                        </span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                );
+              })}
+            </AnimatePresence>
+          </div>
+        ) : (
+          /* Scroll-Linked Milestones Timeline View */
+          <div ref={timelineRef} className="relative max-w-4xl mx-auto pl-8 sm:pl-12 space-y-8">
+            <div className="absolute left-[13px] sm:left-[17px] top-2 bottom-2 w-[2px] bg-brand-primary/15 rounded-full" />
+            {!reduceMotion && (
+              <motion.div
+                style={{ scaleY: beamScaleY, originY: 0 }}
+                className="absolute left-[13px] sm:left-[17px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-[var(--brand-primary)] via-[var(--brand-accent)] to-amber-400 rounded-full shadow-glow-primary"
+              />
+            )}
+
             {filtered.map((item, idx) => {
               const Icon = item.icon;
+              const isAcademic = item.category === "Research" || item.category === "IoT";
               return (
                 <motion.div
                   key={item.id}
-                  initial={!reduceMotion ? { opacity: 0, y: 20 } : false}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={!reduceMotion ? { opacity: 0, scale: 0.95 } : false}
-                  transition={{ duration: 0.35, delay: idx * 0.06 }}
-                  onClick={() => handleOpenMilestone(item, "overview")}
-                  className="p-4 sm:p-6 lg:p-7 rounded-2xl sm:rounded-3xl glass-card border border-brand-border flex flex-col justify-between hover:border-brand-primary/50 hover:shadow-xl transition-all group cursor-pointer relative"
+                  initial={!reduceMotion ? { opacity: 0, x: -18 } : false}
+                  whileInView={!reduceMotion ? { opacity: 1, x: 0 } : false}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative"
                 >
-                  <div>
-                    {/* Top Meta Bar */}
-                    <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4 flex-wrap">
-                      <span className="px-2.5 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono font-bold bg-brand-primary/10 text-brand-primary border border-brand-primary/20 shrink-0">
+                  <div
+                    className={`absolute -left-[32px] sm:-left-[44px] top-5 w-7 h-7 rounded-full bg-brand-card border-2 flex items-center justify-center shadow-md z-10 ${
+                      isAcademic
+                        ? "border-amber-400 text-amber-400"
+                        : "border-brand-primary text-brand-primary"
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                  </div>
+
+                  <SpotlightCard
+                    onClick={() => handleOpenMilestone(item, "overview")}
+                    className="p-5 sm:p-6 cursor-pointer group"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border ${
+                          isAcademic
+                            ? "bg-amber-500/10 text-amber-400 border-amber-500/25"
+                            : "bg-brand-primary/10 text-brand-primary border-brand-primary/25"
+                        }`}
+                      >
                         {item.year}
                       </span>
-
-                      <span className="text-[11px] sm:text-xs font-mono text-brand-muted flex items-center gap-1 shrink-0">
-                        <CheckCircle className="w-3.5 h-3.5 text-emerald-500" />
-                        <span>{item.badge}</span>
-                      </span>
+                      <span className="text-xs font-mono text-brand-muted">{item.badge}</span>
                     </div>
-
-                    {/* Icon */}
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-brand-surface border border-brand-border flex items-center justify-center text-brand-primary mb-3 sm:mb-4 group-hover:scale-110 group-hover:border-brand-primary/40 transition-transform shadow-sm">
-                      <Icon className="w-5 h-5" />
-                    </div>
-
-                    <h3 className="font-bold text-base sm:text-lg lg:text-xl text-brand-text mb-2 group-hover:text-brand-primary transition-colors leading-snug break-words">
+                    <h3 className="text-lg sm:text-xl font-bold text-brand-text group-hover:text-brand-primary transition-colors">
                       {item.title}
                     </h3>
-
-                    <div className="text-xs font-mono text-brand-muted mb-2.5 sm:mb-3 flex items-start sm:items-center gap-1.5">
-                      <Building2 className="w-3.5 h-3.5 text-brand-muted/70 shrink-0 mt-0.5 sm:mt-0" />
-                      <span className="break-words line-clamp-1 sm:line-clamp-none">{item.organization}</span>
+                    <div className="text-xs font-mono text-brand-muted mt-1 mb-2">
+                      {item.organization}
                     </div>
-
-                    <p className="text-xs sm:text-sm text-brand-muted leading-relaxed line-clamp-3">
+                    <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
                       {item.desc}
                     </p>
-
-                    {/* Skills pills */}
-                    <div className="flex flex-wrap gap-1 sm:gap-1.5 pt-3 sm:pt-4">
-                      {item.skills?.slice(0, 3).map((sk) => (
-                        <span
-                          key={sk}
-                          className="px-2 py-0.5 rounded text-[10px] font-mono glass-panel border border-brand-border text-brand-muted"
-                        >
-                          {sk}
-                        </span>
-                      ))}
-                      {item.skills?.length > 3 && (
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-mono text-brand-primary font-bold">
-                          +{item.skills.length - 3}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Bottom Action Footer */}
-                  <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-brand-border/60 flex items-center justify-between text-xs font-semibold text-brand-primary group-hover:text-brand-primaryHover transition gap-2">
-                    <span className="flex items-center gap-1.5 truncate">
-                      <FileCheck className="w-4 h-4 shrink-0" />
-                      <span className="truncate">{item.certificate ? "View Dossier & Certificate" : "View Milestone Dossier"}</span>
-                    </span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
-                  </div>
+                  </SpotlightCard>
                 </motion.div>
               );
             })}
-          </AnimatePresence>
-        </div>
+          </div>
+        )}
 
       </div>
 

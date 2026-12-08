@@ -123,6 +123,8 @@ export default function AdminDashboard() {
     return localStorage.getItem("admin_password") || DEFAULT_ADMIN_PASS;
   };
 
+  const [adminToast, setAdminToast] = useState(null);
+
   const addActivityLog = (action, detail) => {
     try {
       const existing = JSON.parse(sessionStorage.getItem("admin_activity_logs") || "[]");
@@ -135,6 +137,10 @@ export default function AdminDashboard() {
       const updated = [newEntry, ...existing].slice(0, 40);
       sessionStorage.setItem("admin_activity_logs", JSON.stringify(updated));
       setActivityLogs(updated);
+      if (action !== "INITIALIZE" && action !== "VAULT_SYNC") {
+        setAdminToast({ action, detail });
+        setTimeout(() => setAdminToast(null), 3200);
+      }
     } catch {}
   };
 
@@ -1116,7 +1122,7 @@ export default function AdminDashboard() {
         >
           {/* Header Icon with Neon Ring */}
           <div className="relative w-16 h-16 mx-auto mb-6">
-            <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-[#8B5CF6] to-[#A78BFA] blur-md opacity-40 animate-pulse" />
+            <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-[var(--brand-primary)] to-[var(--brand-accent)] blur-md opacity-40 animate-pulse" />
             <div className="relative w-full h-full rounded-2xl bg-brand-surface border border-brand-border flex items-center justify-center text-brand-primary shadow-inner">
               <Shield className="w-8 h-8" />
             </div>
@@ -1178,7 +1184,7 @@ export default function AdminDashboard() {
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#A78BFA] to-[#C4B5FD] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 hover:scale-[1.01] active:scale-[0.99] transition flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 hover:scale-[1.01] active:scale-[0.99] transition flex items-center justify-center gap-2"
             >
               <Unlock className="w-4 h-4" />
               <span>Authenticate & Enter Console</span>
@@ -1325,9 +1331,28 @@ export default function AdminDashboard() {
         description="Company management, quotations, active project tracking, financial ledger, and portfolio CMS."
       />
 
+      {/* Animated Mutation Toast Notification */}
+      <AnimatePresence>
+        {adminToast && (
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.95 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-6 right-6 z-[9999] max-w-sm px-4 py-3 rounded-2xl glass-panel border border-brand-primary/40 shadow-2xl flex items-center gap-3 text-xs font-mono"
+          >
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="min-w-0">
+              <div className="font-bold text-brand-primary">{adminToast.action}</div>
+              <div className="text-brand-text truncate">{adminToast.detail}</div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* ================= MODERN PERSISTENT SIDEBAR (DESKTOP) ================= */}
       <aside
-        className={`hidden md:flex flex-col border-r border-brand-border/70 bg-brand-surface/80 dark:bg-[#1A1029]/85 backdrop-blur-2xl transition-all duration-300 z-30 select-none relative ${
+        className={`hidden md:flex flex-col border-r border-brand-border/70 bg-brand-surface/80 dark:bg-[#0E131B]/90 backdrop-blur-2xl transition-all duration-300 z-30 select-none relative ${
           sidebarCollapsed ? "w-20" : "w-72"
         }`}
       >
@@ -1338,7 +1363,7 @@ export default function AdminDashboard() {
             title="Tristan Architecture & Systems"
             className="flex items-center gap-3 group overflow-hidden"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#8B5CF6] to-[#A78BFA] p-[1px] shrink-0 shadow-md shadow-brand-primary/30">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[var(--brand-primary)] to-[var(--brand-accent)] p-[1px] shrink-0 shadow-md shadow-brand-primary/30">
               <div className="w-full h-full rounded-[11px] bg-brand-surface flex items-center justify-center text-brand-primary font-mono font-black text-sm group-hover:scale-105 transition">
                 TC
               </div>
@@ -1435,7 +1460,7 @@ export default function AdminDashboard() {
                     {isActive && (
                       <motion.div
                         layoutId="activeAdminTabDesktop"
-                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] z-0"
+                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] z-0"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -1648,7 +1673,7 @@ export default function AdminDashboard() {
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto h-screen">
         
         {/* ================= MODERN TOP APPLICATION BAR ================= */}
-        <header className="sticky top-0 z-20 bg-brand-surface/80 dark:bg-[#0F0A1A]/85 backdrop-blur-xl border-b border-brand-border/70 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-20 bg-brand-surface/80 dark:bg-[#07090E]/85 backdrop-blur-xl border-b border-brand-border/70 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileMenuOpen(true)}
@@ -1738,7 +1763,7 @@ export default function AdminDashboard() {
             >
               {/* Executive Welcome Banner */}
               <div className="relative rounded-3xl p-6 sm:p-8 overflow-hidden glass-card border border-brand-border shadow-xl">
-                <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#8B5CF6]/20 via-[#A78BFA]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+                <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-brand-primary/20 via-brand-accent/10 to-transparent rounded-full blur-3xl pointer-events-none" />
 
                 <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                   <div className="space-y-2">
@@ -1757,7 +1782,7 @@ export default function AdminDashboard() {
                   <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                     <button
                       onClick={() => openNewQuoteModal()}
-                      className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-xs shadow-lg shadow-brand-primary/30 hover:scale-105 active:scale-95 transition flex items-center gap-2"
+                      className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-xs shadow-lg shadow-brand-primary/30 hover:scale-105 active:scale-95 transition flex items-center gap-2"
                     >
                       <Receipt className="w-4 h-4" />
                       <span>Create Quotation</span>

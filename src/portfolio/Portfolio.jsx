@@ -135,6 +135,7 @@ export default function Portfolio() {
             <ProjectModal
               project={activeProject}
               onClose={() => setActiveProject(null)}
+              onSelectProject={(proj) => setActiveProject(proj)}
             />
           </Modal>
         )}
