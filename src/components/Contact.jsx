@@ -1,21 +1,17 @@
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import {
   Mail,
   Copy,
   Check,
   Send,
-  Sparkles,
   MapPin,
   Clock,
   CheckCircle2,
   AlertCircle,
-  ChevronDown,
-  Calendar,
-  HelpCircle,
-  Shield,
+  ArrowUpRight,
+  RotateCcw,
 } from "lucide-react";
 import {
   FaGithub,
@@ -25,46 +21,71 @@ import {
   FaTiktok,
 } from "react-icons/fa";
 import { sounds } from "../utils/audio";
-import { ScrollReveal, SpotlightCard, MagneticButton } from "./MotionPrimitives";
+import { MagneticButton } from "./MotionPrimitives";
 
-/* ================= EMAILJS CONFIG ================= */
+/* ================= EMAILJS PUBLIC CLIENT CONFIG ================= */
 const EMAILJS_SERVICE_ID = "service_u6uxs3o";
 const EMAILJS_TEMPLATE_ID = "template_3pvxbd6";
 const EMAILJS_PUBLIC_KEY = "QqMzu1L0vi8mE7GeF";
 
-const faqs = [
+const INQUIRY_TYPES = [
+  "Collaboration",
+  "Project Inquiry",
+  "Career Opportunity",
+  "Academic/Professional Inquiry",
+  "Other",
+];
+
+const SOCIAL_PROFILES = [
   {
-    q: "What is your primary architectural specialty and tech stack?",
-    a: "I architect scalable cloud backends, relational databases, and reactive interfaces. My production stack centers on React, Node.js/Express, PHP (MVC/Laravel), MySQL, Tailwind CSS, and ESP32 embedded hardware systems.",
+    name: "GitHub",
+    handle: "@krazytristan",
+    href: "https://github.com/krazytristan",
+    icon: FaGithub,
   },
   {
-    q: "Are you available for consulting on civic GovTech or academic platforms?",
-    a: "Yes. I actively collaborate with local government units (LGUs), barangays, universities, and private enterprises to design paperless administrative platforms, attendance engines, and high-concurrency reservation systems.",
+    name: "LinkedIn",
+    handle: "tristan-jorge-cuartero",
+    href: "https://www.linkedin.com/in/tristan-jorge-cuartero/",
+    icon: FaLinkedinIn,
   },
   {
-    q: "How do you ensure security and Data Privacy compliance?",
-    a: "Every architecture implements defense-in-depth: parameterized database queries, strict role-based access control (RBAC), CSRF protection, cryptographic document hashing (SHA-256 with verifiable QR), and compliance with the Philippine Data Privacy Act of 2012 (RA 10173).",
+    name: "Facebook",
+    handle: "Tristan Jorge Cuartero",
+    href: "https://www.facebook.com/profile.php?id=61580976757488",
+    icon: FaFacebookF,
   },
   {
-    q: "Do you deliver university guest lectures or technical workshops?",
-    a: "Yes. As a computer science and IT educator, I frequently deliver hands-on workshops on full-stack development, IoT sensor networks, and software capstone design across universities and student chapters.",
+    name: "Instagram",
+    handle: "@_trstnjrgcrtr_officialoppa",
+    href: "https://www.instagram.com/_trstnjrgcrtr_officialoppa/",
+    icon: FaInstagram,
+  },
+  {
+    name: "TikTok",
+    handle: "@_trstnjrgcrtr",
+    href: "https://www.tiktok.com/@_trstnjrgcrtr",
+    icon: FaTiktok,
   },
 ];
+
+const INITIAL_FORM = {
+  name: "",
+  email: "",
+  subject: "",
+  inquiryType: INQUIRY_TYPES[0],
+  message: "",
+};
 
 export default function Contact() {
   const reduceMotion = useReducedMotion();
   const emailAddress = "trstnjorge@gmail.com";
 
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
-  const [status, setStatus] = useState("idle");
+  const [form, setForm] = useState(INITIAL_FORM);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState("idle"); // "idle" | "sending" | "success" | "error"
   const [copied, setCopied] = useState(false);
   const [localTime, setLocalTime] = useState("");
-  const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => {
     const updateTime = () => {
@@ -79,372 +100,487 @@ export default function Contact() {
       );
     };
     updateTime();
-    const interval = setInterval(updateTime, 30000);
-    return () => clearInterval(interval);
+    const interval = window.setInterval(updateTime, 30000);
+    return () => window.clearInterval(interval);
   }, []);
 
   const copyEmail = () => {
     navigator.clipboard.writeText(emailAddress);
     sounds.playSuccess();
     setCopied(true);
-    setTimeout(() => setCopied(false), 2400);
+    window.setTimeout(() => setCopied(false), 2400);
   };
 
-  const onChange = (e) =>
-    setForm({ ...form, [e.target.name]: e.target.value });
+  const validate = () => {
+    const nextErrors = {};
+    if (!form.name.trim()) {
+      nextErrors.name = "Please enter your full name.";
+    }
+    if (!form.email.trim()) {
+      nextErrors.email = "Please enter your email address.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      nextErrors.email = "Please enter a valid email address.";
+    }
+    if (!form.subject.trim()) {
+      nextErrors.subject = "Please enter a subject.";
+    }
+    if (!form.message.trim() || form.message.trim().length < 10) {
+      nextErrors.message = "Please enter a message of at least 10 characters.";
+    }
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
+
+  const handleFieldChange = (field, value) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+  };
 
   const onSubmit = async (e) => {
     e.preventDefault();
+    if (status === "sending") return;
+    if (!validate()) return;
+
     setStatus("sending");
     sounds.playClick();
 
-    // Always persist to local Admin Inbox
+    // Persist to local Admin Inbox
     try {
-      const existing = JSON.parse(localStorage.getItem("admin_portfolio_messages") || "[]");
+      const existing = JSON.parse(
+        localStorage.getItem("admin_portfolio_messages") || "[]"
+      );
       const record = {
         id: "msg_" + Date.now(),
-        name: form.name,
-        email: form.email,
-        message: form.message,
+        name: form.name.trim(),
+        email: form.email.trim(),
+        subject: form.subject.trim(),
+        inquiryType: form.inquiryType,
+        message: `[${form.inquiryType}] ${form.subject.trim()} — ${form.message.trim()}`,
         date: new Date().toISOString(),
         read: false,
       };
-      localStorage.setItem("admin_portfolio_messages", JSON.stringify([record, ...existing]));
+      localStorage.setItem(
+        "admin_portfolio_messages",
+        JSON.stringify([record, ...existing])
+      );
       window.dispatchEvent(new CustomEvent("admin-new-message"));
-    } catch (e) {}
+    } catch {
+      // ignore storage errors
+    }
 
     try {
       await emailjs.send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
         {
-          from_name: form.name,
-          from_email: form.email,
-          message: form.message,
+          from_name: form.name.trim(),
+          from_email: form.email.trim(),
+          subject: `[${form.inquiryType}] ${form.subject.trim()}`,
+          message: form.message.trim(),
         },
         EMAILJS_PUBLIC_KEY
       );
 
       setStatus("success");
       sounds.playSuccess();
-      setForm({ name: "", email: "", message: "" });
-      setTimeout(() => setStatus("idle"), 5000);
+      setForm(INITIAL_FORM);
+      setErrors({});
     } catch (err) {
-      console.error(err);
+      console.error("Email delivery failed:", err);
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 5000);
     }
   };
 
   return (
     <section
       id="contact"
-      className="relative py-24 sm:py-32 bg-brand-bg text-brand-text overflow-hidden"
+      className="relative py-24 sm:py-32 lg:py-36 bg-[#070709] text-[#F5F4F0] overflow-hidden border-t border-white/[0.06]"
     >
-      {/* Background Glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-primary/10 blur-[150px] pointer-events-none" />
+      {/* Subtle Atmospheric Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[720px] h-[380px] rounded-full blur-[160px]"
+        style={{ background: "rgba(139, 92, 246, 0.1)" }}
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* ================= FLOATING COPY TOAST ================= */}
-        <AnimatePresence>
-          {copied && (
-            <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.95 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed bottom-6 right-6 z-[999] px-4 py-3 rounded-2xl glass-panel border border-emerald-500/40 bg-[#1A1029]/95 text-emerald-400 shadow-2xl flex items-center gap-2.5 text-xs font-mono font-semibold"
-            >
-              <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>Copied {emailAddress} to clipboard</span>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* ================= HEADER ================= */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.span
-            initial={!reduceMotion ? { opacity: 0, y: 10 } : false}
-            whileInView={!reduceMotion ? { opacity: 1, y: 0 } : false}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold tracking-wider uppercase bg-brand-primary/10 text-brand-primary border border-brand-primary/20 mb-4"
+      {/* Copy Toast */}
+      <AnimatePresence>
+        {copied && (
+          <motion.div
+            initial={{ opacity: 0, y: 16, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.96 }}
+            transition={{ duration: 0.22 }}
+            className="fixed bottom-6 right-6 z-[999] px-4 py-3 rounded-xl bg-zinc-950/95 border border-emerald-500/40 text-emerald-400 shadow-2xl flex items-center gap-2 text-xs font-mono"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            Transmission Center
-          </motion.span>
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>Copied {emailAddress}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        {/* ================= SECTION HEADER ================= */}
+        <div className="max-w-3xl space-y-4 mb-14 sm:mb-20">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            className="text-xs font-mono tracking-[0.22em] uppercase text-violet-400"
+          >
+            LET&apos;S CONNECT / 07
+          </motion.div>
 
           <motion.h2
-            initial={!reduceMotion ? { opacity: 0, y: 14 } : false}
-            whileInView={!reduceMotion ? { opacity: 1, y: 0 } : false}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-5xl font-extrabold tracking-tight text-brand-text leading-tight"
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ delay: 0.06 }}
+            className="text-[clamp(2.25rem,5.2vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-[#F5F4F0]"
           >
-            Let’s Architect Something{" "}
-            <span className="gradient-brand">Exceptional Together</span>
+            Have an Idea? Let&apos;s Build Something{" "}
+            <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
+              Meaningful.
+            </span>
           </motion.h2>
 
           <motion.p
-            initial={!reduceMotion ? { opacity: 0, y: 14 } : false}
-            whileInView={!reduceMotion ? { opacity: 1, y: 0 } : false}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="mt-5 text-base sm:text-lg text-brand-muted leading-relaxed"
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ delay: 0.12 }}
+            className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl"
           >
-            Open to collaborating on systems architecture, full-stack software engineering, academic technology platforms, UI/UX digital solutions, and IT education initiatives.
+            Whether you&apos;re interested in collaborating on a project, discussing technology, exploring opportunities, or simply connecting, I&apos;d be glad to hear from you.
           </motion.p>
         </div>
 
-        {/* ================= MAIN DUAL LAYOUT ================= */}
-        <div className="grid lg:grid-cols-12 gap-10 items-start max-w-6xl mx-auto mb-16">
-          
-          {/* LEFT: Direct Details & Quick Copy (5 Cols) */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            {/* Quick Email Card */}
-            <div className="p-6 sm:p-7 rounded-3xl glass-card border border-brand-border">
-              <span className="text-xs font-mono uppercase tracking-wider text-brand-muted">
-                Direct Dispatch
-              </span>
-              
-              <div className="mt-3 flex items-center justify-between gap-3 p-3 rounded-2xl glass-panel border border-brand-border">
-                <div className="flex items-center gap-2.5 overflow-hidden">
-                  <div className="w-8 h-8 rounded-lg bg-brand-primary/10 text-brand-primary flex items-center justify-center shrink-0">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <span className="text-xs sm:text-sm font-mono font-medium text-brand-text truncate">
-                    {emailAddress}
-                  </span>
-                </div>
-
-                <button
-                  onClick={copyEmail}
-                  className="px-3 py-1.5 rounded-xl bg-brand-surface border border-brand-border text-xs font-semibold text-brand-primary hover:border-brand-primary flex items-center gap-1.5 transition shrink-0"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-500" />
-                      <span className="text-emerald-500">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
+        {/* ================= TWO-COLUMN CONTACT LAYOUT ================= */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* LEFT COLUMN — CONTACT INFORMATION */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-5 space-y-8"
+          >
+            {/* Availability & Location Card */}
+            <div className="p-6 rounded-2xl bg-[#0D0D12] border border-white/[0.08] space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-mono text-emerald-400">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span>Open for Systems &amp; Academic Collaboration</span>
               </div>
 
-              {/* Telemetry info */}
-              <div className="mt-6 pt-5 border-t border-brand-border space-y-3">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-brand-muted flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-brand-primary" />
-                    Base Region
-                  </span>
-                  <span className="font-medium text-brand-text">
-                    Batangas, Philippines
-                  </span>
+              <div className="space-y-3">
+                <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+                  Direct Email
                 </div>
-
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-brand-muted flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-sky-400" />
-                    Local Time (GMT+8)
-                  </span>
-                  <span className="font-mono font-medium text-brand-text">
-                    {localTime || "08:00 PM"}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-brand-muted flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                    Typical Response
-                  </span>
-                  <span className="font-medium text-emerald-500">
-                    Within 24 Hours
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Social Matrix */}
-            <div className="p-6 sm:p-7 rounded-3xl glass-card border border-brand-border">
-              <h3 className="text-sm font-mono uppercase tracking-wider text-brand-muted mb-4">
-                Professional Channels
-              </h3>
-
-              <div className="grid grid-cols-5 gap-3">
-                {[
-                  { icon: <FaGithub />, link: "https://github.com/krazytristan", label: "GitHub" },
-                  { icon: <FaLinkedinIn />, link: "https://www.linkedin.com/in/tristan-jorge-cuartero/", label: "LinkedIn" },
-                  { icon: <FaFacebookF />, link: "https://www.facebook.com/profile.php?id=61580976757488", label: "Facebook" },
-                  { icon: <FaInstagram />, link: "https://www.instagram.com/_trstnjrgcrtr_officialoppa/", label: "Instagram" },
-                  { icon: <FaTiktok />, link: "https://www.tiktok.com/@_trstnjrgcrtr", label: "TikTok" },
-                ].map((item, i) => (
+                <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#070709] border border-white/[0.08]">
                   <a
-                    key={i}
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={item.label}
-                    onClick={() => sounds.playClick()}
-                    className="h-11 rounded-xl glass-panel border border-brand-border flex items-center justify-center text-brand-muted hover:text-brand-primary hover:border-brand-primary hover:scale-105 transition shadow-sm"
+                    href={`mailto:${emailAddress}`}
+                    className="flex items-center gap-2.5 text-xs sm:text-sm font-mono text-zinc-200 hover:text-violet-400 transition truncate"
                   >
-                    {item.icon}
+                    <Mail className="w-4 h-4 text-violet-400 shrink-0" />
+                    <span className="truncate">{emailAddress}</span>
                   </a>
-                ))}
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    aria-label="Copy email address"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-[11px] font-mono text-zinc-200 transition shrink-0"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <span className="text-emerald-400">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-white/[0.08] grid grid-cols-2 gap-4 text-xs">
+                <div className="space-y-1">
+                  <div className="text-[10px] font-mono uppercase text-zinc-500 flex items-center gap-1.5">
+                    <MapPin className="w-3 h-3 text-violet-400" />
+                    <span>Location</span>
+                  </div>
+                  <div className="text-zinc-200 font-medium">
+                    Batangas, Philippines
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="text-[10px] font-mono uppercase text-zinc-500 flex items-center gap-1.5">
+                    <Clock className="w-3 h-3 text-blue-400" />
+                    <span>Local Time</span>
+                  </div>
+                  <div className="text-zinc-200 font-mono">
+                    {localTime || "GMT+8"} (PHT)
+                  </div>
+                </div>
               </div>
             </div>
 
-          </div>
-
-          {/* RIGHT: Direct Message Form (7 Cols) */}
-          <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-3xl glass-card border border-brand-border">
-              <h3 className="text-xl font-bold text-brand-text mb-2">
-                Send a Direct Transmission
-              </h3>
-              <p className="text-xs sm:text-sm text-brand-muted mb-6">
-                Fill out the form below to initiate direct communication with Tristan.
-              </p>
-
-              <form onSubmit={onSubmit} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-brand-muted mb-1.5">
-                    Your Name
-                  </label>
-                  <input
-                    name="name"
-                    type="text"
-                    required
-                    value={form.name}
-                    onChange={onChange}
-                    placeholder="e.g. Alex Mercer"
-                    className="w-full px-4 py-3 rounded-xl glass-panel border border-brand-border text-sm text-brand-text placeholder-brand-muted focus:outline-none focus:border-brand-primary/70 transition"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-brand-muted mb-1.5">
-                    Your Email Address
-                  </label>
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={onChange}
-                    placeholder="e.g. alex@organization.com"
-                    className="w-full px-4 py-3 rounded-xl glass-panel border border-brand-border text-sm text-brand-text placeholder-brand-muted focus:outline-none focus:border-brand-primary/70 transition"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-brand-muted mb-1.5">
-                    Project Scope / Message
-                  </label>
-                  <textarea
-                    name="message"
-                    rows={5}
-                    required
-                    value={form.message}
-                    onChange={onChange}
-                    placeholder="Outline your system requirements, inquiry, or collaboration idea..."
-                    className="w-full px-4 py-3 rounded-xl glass-panel border border-brand-border text-sm text-brand-text placeholder-brand-muted focus:outline-none focus:border-brand-primary/70 transition resize-none"
-                  />
-                </div>
-
-                {status === "success" && (
-                  <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4" />
-                    Transmission dispatched successfully! I will reply shortly.
-                  </div>
-                )}
-
-                {status === "error" && (
-                  <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-semibold flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4" />
-                    Transmission failed. Please reach me directly at trstnjorge@gmail.com.
-                  </div>
-                )}
-
-                <MagneticButton
-                  type="submit"
-                  disabled={status === "sending"}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 transition flex items-center justify-center gap-2 disabled:opacity-50"
-                >
-                  {status === "sending" ? (
-                    <span>Dispatching Transmission...</span>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      <span>Transmit Message</span>
-                    </>
-                  )}
-                </MagneticButton>
-              </form>
+            {/* Social & Professional Profiles */}
+            <div className="space-y-3">
+              <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+                Social &amp; Professional Profiles
+              </div>
+              <div className="divide-y divide-white/[0.06] border-y border-white/[0.08]">
+                {SOCIAL_PROFILES.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => sounds.playClick()}
+                      className="group py-3.5 flex items-center justify-between gap-4 hover:px-2 transition-all"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <Icon className="w-4 h-4 text-zinc-400 group-hover:text-violet-400 transition-colors shrink-0" />
+                        <span className="text-sm font-medium text-zinc-200 group-hover:text-white">
+                          {item.name}
+                        </span>
+                        <span className="text-xs font-mono text-zinc-500 truncate hidden sm:inline">
+                          {item.handle}
+                        </span>
+                      </div>
+                      <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-violet-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                    </a>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          </motion.div>
 
-        </div>
-
-        {/* ================= ARCHITECTURAL FAQ ACCORDION ================= */}
-        <div className="max-w-4xl mx-auto pt-8 border-t border-brand-border">
-          <div className="text-center mb-8">
-            <span className="text-xs font-mono uppercase tracking-wider text-brand-primary font-bold">
-              Frequently Asked Questions
-            </span>
-            <h3 className="text-xl sm:text-2xl font-bold text-brand-text mt-1">
-              Architecture & Collaboration Inquiries
-            </h3>
-          </div>
-
-          <div className="space-y-3">
-            {faqs.map((faq, index) => {
-              const isOpen = openFaq === index;
-              return (
-                <div
-                  key={index}
-                  className="rounded-2xl glass-card border border-brand-border overflow-hidden transition-all"
+          {/* RIGHT COLUMN — CONTACT FORM */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+            className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-[#0D0D12] border border-white/[0.09] shadow-2xl"
+          >
+            <AnimatePresence mode="wait">
+              {status === "success" ? (
+                <motion.div
+                  key="contact-success"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="py-12 text-center space-y-5"
                 >
+                  <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
+                    <CheckCircle2 className="w-7 h-7" />
+                  </div>
+                  <div className="space-y-2">
+                    <h3 className="text-2xl font-bold text-[#F5F4F0]">
+                      Message Sent Successfully
+                    </h3>
+                    <p className="text-sm text-zinc-400 max-w-md mx-auto leading-relaxed">
+                      Thank you for reaching out. Your inquiry has been dispatched and logged. I&apos;ll get back to you as soon as possible.
+                    </p>
+                  </div>
                   <button
+                    type="button"
                     onClick={() => {
                       sounds.playClick();
-                      setOpenFaq(isOpen ? null : index);
+                      setStatus("idle");
                     }}
-                    className="w-full p-4 sm:p-5 flex items-center justify-between text-left font-bold text-sm sm:text-base text-brand-text hover:text-brand-primary transition"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 hover:border-violet-400 text-xs font-mono font-semibold text-zinc-200 transition"
                   >
-                    <span>{faq.q}</span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-brand-muted shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-brand-primary" : ""
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Send Another Message</span>
+                  </button>
+                </motion.div>
+              ) : (
+                <motion.form
+                  key="contact-form"
+                  onSubmit={onSubmit}
+                  noValidate
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="space-y-5"
+                >
+                  {status === "error" && (
+                    <div
+                      role="alert"
+                      className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm flex items-start gap-2.5"
+                    >
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                      <span>
+                        Unable to send message via email delivery right now. Please try again or email{" "}
+                        <a href={`mailto:${emailAddress}`} className="underline font-semibold">
+                          {emailAddress}
+                        </a>{" "}
+                        directly.
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5"
+                      >
+                        Full Name *
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        value={form.name}
+                        onChange={(e) => handleFieldChange("name", e.target.value)}
+                        aria-invalid={Boolean(errors.name)}
+                        placeholder="Tristan Jorge Cuartero"
+                        className={`w-full px-4 py-3 rounded-xl bg-[#070709] border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition ${
+                          errors.name
+                            ? "border-rose-500/70 focus:border-rose-400"
+                            : "border-white/[0.1] focus:border-violet-400"
+                        }`}
+                      />
+                      {errors.name && (
+                        <p className="mt-1.5 text-xs text-rose-400">{errors.name}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5"
+                      >
+                        Email Address *
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        value={form.email}
+                        onChange={(e) => handleFieldChange("email", e.target.value)}
+                        aria-invalid={Boolean(errors.email)}
+                        placeholder="you@example.com"
+                        className={`w-full px-4 py-3 rounded-xl bg-[#070709] border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition ${
+                          errors.email
+                            ? "border-rose-500/70 focus:border-rose-400"
+                            : "border-white/[0.1] focus:border-violet-400"
+                        }`}
+                      />
+                      {errors.email && (
+                        <p className="mt-1.5 text-xs text-rose-400">{errors.email}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="contact-subject"
+                        className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5"
+                      >
+                        Subject *
+                      </label>
+                      <input
+                        id="contact-subject"
+                        type="text"
+                        value={form.subject}
+                        onChange={(e) => handleFieldChange("subject", e.target.value)}
+                        aria-invalid={Boolean(errors.subject)}
+                        placeholder="System Architecture Inquiry"
+                        className={`w-full px-4 py-3 rounded-xl bg-[#070709] border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition ${
+                          errors.subject
+                            ? "border-rose-500/70 focus:border-rose-400"
+                            : "border-white/[0.1] focus:border-violet-400"
+                        }`}
+                      />
+                      {errors.subject && (
+                        <p className="mt-1.5 text-xs text-rose-400">{errors.subject}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-inquiry-type"
+                        className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5"
+                      >
+                        Inquiry Type
+                      </label>
+                      <select
+                        id="contact-inquiry-type"
+                        value={form.inquiryType}
+                        onChange={(e) =>
+                          handleFieldChange("inquiryType", e.target.value)
+                        }
+                        className="w-full px-4 py-3 rounded-xl bg-[#070709] border border-white/[0.1] text-sm text-zinc-100 focus:outline-none focus:border-violet-400 transition"
+                      >
+                        {INQUIRY_TYPES.map((type) => (
+                          <option key={type} value={type}>
+                            {type}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5"
+                    >
+                      Message *
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={5}
+                      value={form.message}
+                      onChange={(e) => handleFieldChange("message", e.target.value)}
+                      aria-invalid={Boolean(errors.message)}
+                      placeholder="Share details about your project, collaboration idea, or inquiry..."
+                      className={`w-full px-4 py-3 rounded-xl bg-[#070709] border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition resize-y ${
+                        errors.message
+                          ? "border-rose-500/70 focus:border-rose-400"
+                          : "border-white/[0.1] focus:border-violet-400"
                       }`}
                     />
-                  </button>
-
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        <div className="px-5 pb-5 text-xs sm:text-sm text-brand-muted leading-relaxed border-t border-brand-border/50 pt-3">
-                          {faq.a}
-                        </div>
-                      </motion.div>
+                    {errors.message && (
+                      <p className="mt-1.5 text-xs text-rose-400">{errors.message}</p>
                     )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+                  </div>
 
+                  <div className="pt-2">
+                    <MagneticButton
+                      type="submit"
+                      disabled={status === "sending"}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#F5F4F0] text-[#070709] hover:bg-violet-400 hover:text-white disabled:opacity-60 font-mono font-bold text-xs uppercase tracking-[0.14em] transition-colors shadow-lg"
+                    >
+                      {status === "sending" ? (
+                        <>
+                          <span className="w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin" />
+                          <span>Sending Message...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send className="w-3.5 h-3.5" />
+                          <span>Submit Message</span>
+                        </>
+                      )}
+                    </MagneticButton>
+                  </div>
+                </motion.form>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
