@@ -1,469 +1,385 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import {
-  Layers,
-  Cpu,
-  ShieldCheck,
-  Zap,
-  GraduationCap,
-  Sparkles,
-  ArrowRight,
-  Database,
-  Globe,
-  Terminal,
-  Code2,
-  Users,
-  Award,
-  BookOpen,
-  MapPin,
-  Radio,
-} from "lucide-react";
-import Timeline from "./ui/Timeline";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { ImageReveal } from "./MotionPrimitives";
 import { sounds } from "../utils/audio";
-import { ScrollReveal, SpotlightCard } from "./MotionPrimitives";
 
-function AnimatedCounter({ target, suffix = "+" }) {
-  const reduceMotion = useReducedMotion();
-  const [val, setVal] = useState(0);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    if (reduceMotion) {
-      setVal(target);
-      return;
-    }
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        const start = performance.now();
-        const duration = 1400;
-        const tick = (now) => {
-          const p = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          setVal(Math.round(eased * target));
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-        obs.disconnect();
-      },
-      { threshold: 0.3 }
-    );
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, [target, reduceMotion]);
-
-  return (
-    <span ref={ref}>
-      {val}
-      {suffix}
-    </span>
-  );
-}
-
-const principles = [
+const expertiseAreas = [
   {
-    icon: Zap,
-    title: "Clarity Over Complexity",
-    tag: "Design Axiom",
-    desc: "A system shouldn't demand cognitive strain. When domain logic is decoupled cleanly, interfaces naturally feel obvious, fast, and frictionless.",
+    num: "01",
+    title: "SYSTEMS ARCHITECTURE",
+    desc: "Designing structured, scalable, and interconnected digital systems.",
   },
   {
-    icon: ShieldCheck,
-    title: "Fault-Tolerant by Default",
-    tag: "Resilience Axiom",
-    desc: "Hardware disconnects, concurrent race conditions, and network packet loss are assumed baseline realities. Systems must self-heal gracefully.",
+    num: "02",
+    title: "FULL-STACK DEVELOPMENT",
+    desc: "Building functional web applications and software solutions.",
   },
   {
-    icon: GraduationCap,
-    title: "Human-First Technology",
-    tag: "Purpose Axiom",
-    desc: "Engineering exists to elevate human capability — whether replacing tedious paper forms for civic barangay workers or giving students instant lab access.",
+    num: "03",
+    title: "SOFTWARE ENGINEERING",
+    desc: "Developing practical, maintainable, and efficient technology solutions.",
+  },
+  {
+    num: "04",
+    title: "IT EDUCATION",
+    desc: "Sharing technical knowledge and helping students develop their skills.",
   },
 ];
 
-const pipelineStages = [
+const journeyMilestones = [
   {
-    step: "01",
-    title: "Edge & Input Layer",
-    tech: "ESP32 • Barcode • UI Forms",
-    desc: "Capturing real-world sensor streams and citizen requests cleanly at the physical edge.",
-    icon: Cpu,
+    date: "September 2024 – Present",
+    title: "IT Instructor",
+    institution: "AMA Computer College – Lipa Campus",
+    desc: "Teaching computer science and IT subjects, guiding students through practical software engineering, and connecting classroom concepts with real-world systems.",
   },
   {
-    step: "02",
-    title: "API & Business Logic",
-    tech: "PHP / Node.js • REST • Middleware",
-    desc: "Sanitizing, validating, and applying strict transactional business invariants.",
-    icon: Terminal,
+    date: "2024 – Present",
+    title: "Systems Architect & Software Developer",
+    institution: "NEXGEN Technology IT Solutions / Civic & Academic Systems",
+    desc: "Designing and deploying production platforms including Barangay Cloud ERP, QR-verified document workflows, and laboratory reservation systems.",
   },
   {
-    step: "03",
-    title: "Data & Storage Core",
-    tech: "MySQL • Firebase • ACID Locks",
-    desc: "Ensuring persistence, normalized relational integrity, and zero collision records.",
-    icon: Database,
+    date: "2023 – 2024",
+    title: "IoT & Hardware Integration Lead",
+    institution: "Applied Systems & Telemetry Research",
+    desc: "Developed ESP32 microcontroller sensor nodes connected to real-time cloud dashboards for environmental and capacity monitoring.",
   },
   {
-    step: "04",
-    title: "Reactive Client Layer",
-    tech: "React 18 • Tailwind • WebSockets",
-    desc: "Delivering real-time feedback, accessibility compliant telemetry, and fluid UX.",
-    icon: Globe,
+    date: "2021 – 2023",
+    title: "Full-Stack Software Engineer",
+    institution: "Academic & Enterprise Solutions",
+    desc: "Built custom attendance engines, class schedule conflict detectors, and normalized MySQL database systems for institutional operations.",
+  },
+  {
+    date: "BS Computer Science",
+    title: "Bachelor of Science in Computer Science",
+    institution: "Batangas State University – Alangilan",
+    desc: "Completed undergraduate Computer Science studies with a focus on software engineering, database architecture, and applied systems.",
   },
 ];
 
-const pedagogyStats = [
-  { value: "500+", label: "University Students Instructed", icon: Users },
-  { value: "10+", label: "Capstone Platforms Mentored", icon: Award },
-  { value: "100%", label: "Curriculum Pass Rate", icon: CheckCircle2 },
-  { value: "3", label: "Research Publications", icon: BookOpen },
+const coreValues = [
+  "Continuous Learning",
+  "Innovation and Creativity",
+  "Problem Solving",
+  "Collaboration",
+  "Meaningful Technology",
 ];
-
-function CheckCircle2(props) {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" {...props}>
-      <circle cx="12" cy="12" r="10" />
-      <path d="m9 12 2 2 4-4" />
-    </svg>
-  );
-}
 
 export default function About() {
   const reduceMotion = useReducedMotion();
-  const [activeTab, setActiveTab] = useState("architecture"); // "architecture" | "pedagogy"
+  const timelineRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 80%", "end 65%"],
+  });
+  const timelineLineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
     <section
       id="about"
-      className="relative py-24 sm:py-32 bg-brand-bg text-brand-text overflow-hidden"
+      className="relative py-24 sm:py-32 lg:py-36 bg-[#070709] text-[#F5F4F0] overflow-hidden border-t border-white/[0.06]"
     >
-      {/* Background ambient accents */}
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-brand-primary/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-0 w-96 h-96 bg-sky-500/5 rounded-full blur-3xl pointer-events-none" />
+      {/* Subtle Atmospheric Gradient */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-24 right-[-10%] w-[520px] h-[520px] rounded-full blur-[160px]"
+        style={{ background: "rgba(139, 92, 246, 0.08)" }}
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* ================= SECTION HEADER ================= */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-          <motion.span
-            initial={!reduceMotion ? { opacity: 0, y: 10 } : false}
-            whileInView={!reduceMotion ? { opacity: 1, y: 0 } : false}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold tracking-wider uppercase bg-brand-primary/10 text-brand-primary border border-brand-primary/20 mb-4"
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 space-y-24 sm:space-y-32">
+        {/* ================= 1. SECTION INTRODUCTION ================= */}
+        <div className="max-w-4xl space-y-6">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="text-xs font-mono tracking-[0.22em] uppercase text-violet-400"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            Background & Engineering Philosophy
-          </motion.span>
+            01 / ABOUT ME
+          </motion.div>
 
-          <motion.h2
-            initial={!reduceMotion ? { opacity: 0, y: 14 } : false}
-            whileInView={!reduceMotion ? { opacity: 1, y: 0 } : false}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-5xl font-extrabold tracking-tight text-brand-text leading-tight"
-          >
-            Bridging Architectural Rigor with{" "}
-            <span className="gradient-brand">Real-World Usability</span>
-          </motion.h2>
+          <h2 className="text-[clamp(2.5rem,6vw,5.25rem)] font-black tracking-[-0.035em] leading-[0.95] text-[#F5F4F0] overflow-hidden">
+            <motion.span
+              initial={reduceMotion ? false : { y: "100%", opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-block"
+            >
+              Beyond the{" "}
+              <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
+                Code.
+              </span>
+            </motion.span>
+          </h2>
 
           <motion.p
-            initial={!reduceMotion ? { opacity: 0, y: 14 } : false}
-            whileInView={!reduceMotion ? { opacity: 1, y: 0 } : false}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="mt-5 text-base sm:text-lg text-brand-muted leading-relaxed"
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="text-lg sm:text-xl md:text-2xl text-zinc-300 font-light leading-relaxed max-w-3xl"
           >
-            Operating across higher education and production software engineering — turning complex requirements into dependable platforms built for longevity.
+            Technology is more than writing code. It&apos;s about understanding problems, creating meaningful solutions, and building systems that make a difference.
           </motion.p>
+        </div>
 
-          {/* Perspective Switcher with layoutId */}
-          <div className="mt-8 inline-flex p-1.5 rounded-full glass-panel border border-brand-border gap-1">
-            {[
-              { id: "architecture", label: "Systems Architecture View" },
-              { id: "pedagogy", label: "Academic & Teaching Impact" },
-            ].map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => {
-                    setActiveTab(tab.id);
-                    sounds.playClick();
-                  }}
-                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
-                    isActive ? "text-white" : "text-brand-muted hover:text-brand-text"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="aboutTabPill"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] shadow-md shadow-brand-primary/25 -z-10"
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
-                </button>
-              );
-            })}
+        {/* ================= 2. ASYMMETRICAL PERSONAL PROFILE ================= */}
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* LEFT: Editorial Portrait Framing (5 Cols) */}
+          <div className="lg:col-span-5 space-y-4">
+            <ImageReveal className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/[0.1] bg-[#111115] group">
+              <img
+                src="/images/BSU_6102.jpg"
+                alt="Tristan Jorge Cuartero — Systems Architect and IT Educator"
+                loading="lazy"
+                className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070709]/80 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono tracking-widest uppercase text-zinc-300">
+                <span>TJC // PROFILE</span>
+                <span className="text-violet-300">BATANGAS, PH</span>
+              </div>
+            </ImageReveal>
+
+            <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 px-1">
+              <span>BS COMPUTER SCIENCE — BSU ALANGILAN</span>
+              <span>IT EDUCATOR — AMACC LIPA</span>
+            </div>
+          </div>
+
+          {/* RIGHT: Identity, Biography & Personal Details (7 Cols) */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 space-y-8"
+          >
+            <div className="space-y-2 pb-6 border-b border-white/[0.08]">
+              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F4F0]">
+                Tristan Jorge Cuartero
+              </h3>
+              <p className="text-xs sm:text-sm font-mono tracking-widest uppercase text-violet-400">
+                Systems Architect • Full-Stack Engineer • Software Developer • IT Educator
+              </p>
+            </div>
+
+            {/* 3. PROFESSIONAL BIOGRAPHY */}
+            <div className="space-y-5 text-base sm:text-lg text-zinc-300 leading-relaxed max-w-prose font-normal">
+              <p>
+                I&apos;m Tristan Jorge Cuartero, a Computer Science graduate and technology professional passionate about designing, developing, and improving digital systems.
+              </p>
+              <p>
+                My interests span full-stack development, system architecture, software engineering, user experience, and educational technology.
+              </p>
+              <p>
+                Beyond software development, I work in the academic environment as an IT educator, where I share technical knowledge, guide students, and help connect classroom learning with practical technology.
+              </p>
+              <p className="text-zinc-200 font-medium">
+                I believe that great technology should not only function efficiently but also solve real problems and create meaningful experiences.
+              </p>
+            </div>
+
+            {/* 7. PERSONAL DETAILS */}
+            <div className="pt-6 border-t border-white/[0.08] grid sm:grid-cols-2 gap-6 text-sm">
+              <div className="space-y-1">
+                <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+                  Education
+                </div>
+                <div className="text-zinc-200 font-medium">
+                  BS Computer Science
+                </div>
+                <div className="text-xs text-zinc-400">
+                  Batangas State University – Alangilan
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+                  Current Academic Role
+                </div>
+                <div className="text-zinc-200 font-medium">
+                  IT Instructor
+                </div>
+                <div className="text-xs text-zinc-400">
+                  AMA Computer College – Lipa Campus
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+                  Specializations
+                </div>
+                <div className="text-xs text-zinc-300 leading-relaxed">
+                  Systems Architecture, Full-Stack Web Engineering, Academic &amp; Civic Platforms, Educational Technology
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+                  Profiles
+                </div>
+                <div className="flex items-center gap-3">
+                  <a
+                    href="https://github.com/krazytristan"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => sounds.playClick()}
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 hover:text-violet-400 transition"
+                  >
+                    <FaGithub className="w-3.5 h-3.5" />
+                    <span>GitHub</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/tristan-jorge-cuartero/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => sounds.playClick()}
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 hover:text-blue-400 transition"
+                  >
+                    <FaLinkedinIn className="w-3.5 h-3.5" />
+                    <span>LinkedIn</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* ================= 4. WHAT I DO (EDITORIAL EXPERTISE SHOWCASE) ================= */}
+        <div className="space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/[0.08]">
+            <div>
+              <div className="text-xs font-mono tracking-[0.2em] uppercase text-violet-400 mb-2">
+                02 / WHAT I DO
+              </div>
+              <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F5F4F0]">
+                Core Disciplines
+              </h3>
+            </div>
+            <p className="text-xs font-mono text-zinc-500 uppercase tracking-wider">
+              Architecture • Engineering • Education
+            </p>
+          </div>
+
+          <div className="divide-y divide-white/[0.08] border-b border-white/[0.08]">
+            {expertiseAreas.map((area, idx) => (
+              <motion.div
+                key={area.num}
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className="group py-6 sm:py-8 grid md:grid-cols-12 gap-4 md:gap-8 items-baseline hover:bg-white/[0.015] px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-xl transition-colors"
+              >
+                <div className="md:col-span-2 text-xs font-mono tracking-widest text-violet-400">
+                  {area.num}
+                </div>
+                <div className="md:col-span-4 text-lg sm:text-xl font-bold tracking-tight text-[#F5F4F0] group-hover:translate-x-1.5 transition-transform duration-300">
+                  {area.title}
+                </div>
+                <div className="md:col-span-6 text-sm sm:text-base text-zinc-400 leading-relaxed">
+                  {area.desc}
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
 
-        {/* ================= ASYMMETRIC BENTO GRID ================= */}
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
-          
-          {/* LEFT: Bio & Principles (7 Cols) */}
-          <div className="lg:col-span-7 space-y-8">
-            <AnimatePresence mode="wait">
-              {activeTab === "architecture" ? (
-                <motion.div
-                  key="architecture-tab"
-                  initial={!reduceMotion ? { opacity: 0, y: 12 } : false}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={!reduceMotion ? { opacity: 0, y: -12 } : false}
-                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="space-y-8"
-                >
-                  {/* Story Card + Radar Location Widget */}
-                  <div className="grid sm:grid-cols-12 gap-4">
-                    <SpotlightCard className="sm:col-span-8 p-6 sm:p-7">
-                      <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-xl sm:text-2xl font-bold text-brand-text">
-                          The Architect’s Mindset
-                        </h3>
-                        <span className="text-xs font-mono text-brand-primary font-bold">
-                          PHILOSOPHY
-                        </span>
-                      </div>
-
-                      <div className="space-y-4 text-sm sm:text-base text-brand-muted leading-relaxed font-normal max-w-prose">
-                        <p>
-                          As a Computer Science graduate, IT Educator at AMA Computer College Lipa, and Founder of NEXGEN Technology IT Solutions, my work sits at the intersection of Systems Architecture, Full-Stack Engineering, Academic Technology, and Digital Solutions.
-                        </p>
-                        <p>
-                          In the classroom, I distill complex algorithms and software engineering principles for aspiring developers. In production—whether building civic platforms like the <span className="text-brand-text font-semibold">Barangay Cloud ERP</span> or high-concurrency academic systems like <span className="text-brand-text font-semibold">iLab</span> and <span className="text-brand-text font-semibold">AMATrack</span>—I apply the same standard: software should be clear, resilient, and built for real people.
-                        </p>
-                      </div>
-
-                      <div className="mt-6 pt-5 border-t border-brand-border flex flex-wrap gap-2">
-                        {[
-                          "Civic GovTech",
-                          "Academic ERPs",
-                          "IoT Telemetry",
-                          "MySQL ACID",
-                          "Curriculum",
-                        ].map((item, i) => (
-                          <span
-                            key={i}
-                            className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium glass-panel border border-brand-border text-brand-text"
-                          >
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </SpotlightCard>
-
-                    {/* Interactive Location & Availability Radar Widget */}
-                    <SpotlightCard className="sm:col-span-4 p-5 flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between mb-3">
-                          <span className="text-[10px] font-mono uppercase tracking-widest text-brand-muted">
-                            NODE RADAR
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-emerald-400">
-                            <Radio className="w-3 h-3 animate-pulse" />
-                            ONLINE
-                          </span>
-                        </div>
-
-                        {/* Editorial Portrait Frame */}
-                        <div className="relative h-36 rounded-2xl overflow-hidden border border-brand-border mb-4 group">
-                          <img
-                            src="/images/BSU_6102.jpg"
-                            alt="Tristan Jorge Cuartero — Batangas State University"
-                            loading="lazy"
-                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-                          <span className="absolute bottom-2 left-2.5 text-[10px] font-mono text-white/90 uppercase tracking-wider">
-                            Lipa / Batangas, PH
-                          </span>
-                        </div>
-
-                        <div className="text-sm font-bold text-brand-text">
-                          Batangas, PH
-                        </div>
-                        <div className="text-[11px] font-mono text-brand-muted mt-0.5">
-                          GMT+8 • Asia/Manila
-                        </div>
-                      </div>
-
-                      <div className="mt-4 pt-3 border-t border-brand-border space-y-2">
-                        <div className="flex items-center justify-between text-xs font-mono">
-                          <span className="text-brand-muted">Students</span>
-                          <span className="font-bold text-brand-primary">
-                            <AnimatedCounter target={500} />
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between text-xs font-mono">
-                          <span className="text-brand-muted">Systems</span>
-                          <span className="font-bold text-brand-text">
-                            <AnimatedCounter target={15} />
-                          </span>
-                        </div>
-                      </div>
-                    </SpotlightCard>
-                  </div>
-
-                  {/* Architectural Principles (3 Asymmetric Cards) */}
-                  <div className="grid sm:grid-cols-3 gap-4">
-                    {principles.map((p, i) => {
-                      const Icon = p.icon;
-                      return (
-                        <ScrollReveal key={i} delay={i * 0.08}>
-                          <SpotlightCard className="p-5 rounded-2xl h-full flex flex-col justify-between">
-                            <div>
-                              <div className="w-9 h-9 rounded-xl bg-brand-primary/15 text-brand-primary flex items-center justify-center mb-3 border border-brand-primary/20">
-                                <Icon className="w-4 h-4" />
-                              </div>
-                              <span className="text-[10px] font-mono text-brand-muted uppercase">
-                                {p.tag}
-                              </span>
-                              <h4 className="font-bold text-sm text-brand-text mb-2 mt-1">
-                                {p.title}
-                              </h4>
-                              <p className="text-xs text-brand-muted leading-relaxed">
-                                {p.desc}
-                              </p>
-                            </div>
-                          </SpotlightCard>
-                        </ScrollReveal>
-                      );
-                    })}
-                  </div>
-
-                  {/* System Pipeline Dataflow Visual */}
-                  <SpotlightCard className="p-6 sm:p-8">
-                    <div className="flex items-center justify-between mb-6">
-                      <div>
-                        <h4 className="text-base sm:text-lg font-bold text-brand-text">
-                          End-to-End System Pipeline
-                        </h4>
-                        <p className="text-xs text-brand-muted">
-                          How signals transition from physical edge devices to reactive interfaces
-                        </p>
-                      </div>
-                      <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                        STANDARD PIPELINE
-                      </span>
-                    </div>
-
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      {pipelineStages.map((stage, idx) => {
-                        const Icon = stage.icon;
-                        return (
-                          <div
-                            key={idx}
-                            className="p-4 rounded-xl glass-panel border border-brand-border hover:border-brand-primary/40 transition"
-                          >
-                            <div className="flex items-center gap-2.5 mb-2">
-                              <span className="font-mono text-xs font-bold text-brand-primary">
-                                {stage.step}
-                              </span>
-                              <Icon className="w-4 h-4 text-brand-text" />
-                              <h5 className="font-bold text-xs text-brand-text">
-                                {stage.title}
-                              </h5>
-                            </div>
-                            <div className="text-[11px] font-mono text-brand-primary mb-1">
-                              {stage.tech}
-                            </div>
-                            <p className="text-xs text-brand-muted">
-                              {stage.desc}
-                            </p>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </SpotlightCard>
-                </motion.div>
-              ) : (
-                /* Pedagogy Tab */
-                <motion.div
-                  key="pedagogy-tab"
-                  initial={!reduceMotion ? { opacity: 0, y: 12 } : false}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={!reduceMotion ? { opacity: 0, y: -12 } : false}
-                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="space-y-6"
-                >
-                  <SpotlightCard className="p-6 sm:p-8">
-                    <h3 className="text-xl sm:text-2xl font-bold text-brand-text mb-4">
-                      Pedagogy: Empowering Future Engineers
-                    </h3>
-
-                    <p className="text-sm sm:text-base text-brand-muted leading-relaxed mb-6 font-normal max-w-prose">
-                      Teaching computer science at university level requires moving beyond passive coding tutorials. I emphasize system architecture, defensive edge-case handling, and delivering software for real community stakeholders.
-                    </p>
-
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                      {pedagogyStats.map((stat, i) => (
-                        <div
-                          key={i}
-                          className="p-4 rounded-2xl glass-panel border border-brand-border text-center hover:border-brand-primary/40 transition"
-                        >
-                          <div className="text-2xl sm:text-3xl font-extrabold font-mono text-brand-primary mb-1">
-                            {stat.value}
-                          </div>
-                          <div className="text-[11px] font-medium text-brand-muted">
-                            {stat.label}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </SpotlightCard>
-
-                  <SpotlightCard className="p-6 sm:p-8">
-                    <h4 className="text-base font-bold text-brand-text mb-3">
-                      Coursework & Workshops Delivered
-                    </h4>
-                    <div className="space-y-3">
-                      {[
-                        { course: "Web Systems & Development", focus: "React, PHP, RESTful APIs, Session Security" },
-                        { course: "Database Management & Modeling", focus: "MySQL, Relational Normalization, Index Tuning" },
-                        { course: "Embedded Systems & IoT Networks", focus: "ESP32 C++, Ultrasonic Depth, Firebase Telemetry" },
-                        { course: "Campus Journalism Research", focus: "Digital Publishing Rubrics & Action Research" },
-                      ].map((item, i) => (
-                        <div
-                          key={i}
-                          className="p-3.5 rounded-xl glass-panel border border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs"
-                        >
-                          <span className="font-bold text-brand-text">{item.course}</span>
-                          <span className="font-mono text-brand-muted">{item.focus}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </SpotlightCard>
-                </motion.div>
-              )}
-            </AnimatePresence>
+        {/* ================= 5. PROFESSIONAL JOURNEY (SCROLL-TRIGGERED TIMELINE) ================= */}
+        <div className="grid lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-3">
+            <div className="text-xs font-mono tracking-[0.2em] uppercase text-violet-400">
+              03 / JOURNEY
+            </div>
+            <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F5F4F0]">
+              Professional &amp; Academic Path
+            </h3>
+            <p className="text-sm text-zinc-400 leading-relaxed max-w-sm">
+              Key milestones across university studies, higher education instruction, and production systems engineering.
+            </p>
           </div>
 
-          {/* RIGHT: Experience & Journey (5 Cols) */}
-          <div className="lg:col-span-5">
-            <SpotlightCard className="p-6 sm:p-8 sticky top-28">
-              <div className="mb-6">
-                <span className="text-xs font-mono tracking-widest text-brand-primary uppercase">
-                  Career Progression
-                </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-brand-text mt-1">
-                  Milestones & Roles
-                </h3>
+          <div ref={timelineRef} className="lg:col-span-8 relative pl-7 sm:pl-10 space-y-8">
+            {/* Static Vertical Hairline */}
+            <div className="absolute left-[7px] sm:left-[11px] top-2 bottom-2 w-px bg-white/[0.1]" />
+
+            {/* Scroll-Linked Animated Indicator */}
+            {!reduceMotion && (
+              <motion.div
+                style={{ scaleY: timelineLineScaleY, originY: 0 }}
+                className="absolute left-[7px] sm:left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-violet-400 via-blue-400 to-transparent"
+              />
+            )}
+
+            {journeyMilestones.map((item, idx) => (
+              <motion.div
+                key={item.date + item.title}
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className="relative pb-8 border-b border-white/[0.06] last:border-b-0 last:pb-0 group"
+              >
+                <span className="absolute -left-[25px] sm:-left-[34px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#070709] border-2 border-violet-400 group-hover:scale-125 group-hover:bg-violet-400 transition-all" />
+
+                <div className="text-xs font-mono uppercase tracking-wider text-violet-400 mb-1.5">
+                  {item.date}
+                </div>
+                <h4 className="text-lg sm:text-xl font-bold text-[#F5F4F0]">
+                  {item.title}
+                </h4>
+                <div className="text-xs sm:text-sm font-medium text-zinc-400 mt-0.5">
+                  {item.institution}
+                </div>
+                <p className="mt-3 text-sm text-zinc-400 leading-relaxed max-w-2xl">
+                  {item.desc}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* ================= 6. PERSONAL VALUES ("WHAT DRIVES MY WORK.") ================= */}
+        <div className="pt-12 border-t border-white/[0.08] space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div className="text-xs font-mono tracking-[0.2em] uppercase text-violet-400 mb-2">
+                04 / PRINCIPLES
               </div>
-
-              <Timeline />
-            </SpotlightCard>
+              <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F5F4F0]">
+                What Drives My Work.
+              </h3>
+            </div>
           </div>
 
+          <div className="flex flex-wrap gap-3 sm:gap-4">
+            {coreValues.map((value, idx) => (
+              <motion.div
+                key={value}
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                whileHover={reduceMotion ? undefined : { y: -3 }}
+                className="px-5 py-3 rounded-full border border-white/[0.1] bg-white/[0.02] hover:border-violet-400/50 hover:bg-white/[0.05] text-sm sm:text-base font-medium text-zinc-200 transition cursor-default flex items-center gap-2.5"
+              >
+                <span className="text-[11px] font-mono text-violet-400">
+                  0{idx + 1}
+                </span>
+                <span>{value}</span>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
