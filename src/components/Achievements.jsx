@@ -2,46 +2,58 @@ import { useState, useMemo, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
   Award,
-  Sparkles,
-  FileCheck,
-  ExternalLink,
   BookOpen,
   Cpu,
   Layers,
-  CheckCircle,
   ShieldCheck,
-  Calendar,
+  GraduationCap,
+  Briefcase,
+  ChevronDown,
+  FileCheck,
   Building2,
   Copy,
   Check,
-  ArrowRight,
-  Download,
-  Share2,
-  LayoutGrid,
-  GitCommitVertical,
 } from "lucide-react";
 import Modal from "./ui/Modal";
 import CertificateViewer from "./ui/CertificateViewer";
-import { sounds } from "../utils/audio";
-import { SpotlightCard } from "./MotionPrimitives";
 import { ContentLoader, MilestoneTimelineSkeleton } from "./motion/ShimmerSkeletons";
+import { sounds } from "../utils/audio";
 
-const achievements = [
+const MILESTONES = [
+  {
+    id: "amacc-lipa-instructor",
+    year: "September 2024 – Present",
+    title: "IT Instructor — AMA Computer College Lipa",
+    category: "Career",
+    badge: "Academic Faculty",
+    organization: "AMA Computer College – Lipa Campus",
+    featured: true,
+    icon: Briefcase,
+    desc: "Teaching computer science and IT courses, mentoring students in software engineering, and connecting classroom theory with practical systems development.",
+    longDesc:
+      "Serving as an IT Instructor at AMA Computer College – Lipa Campus, delivering instruction across programming, systems analysis, and full-stack web development while guiding students on capstone software architecture.",
+    skills: ["IT Education", "Software Engineering", "Curriculum Mentorship", "Full-Stack Web"],
+    highlights: [
+      "Instructing college students in core computer science and software development tracks",
+      "Guiding academic capstone teams from requirements analysis to working deployments",
+    ],
+  },
   {
     id: "capstone-architecture-honor",
     year: "2025",
     title: "Full-Stack Systems Architect & Capstone Honor",
-    desc: "Architected and delivered the iLab Reservation and Barangay Cloud ERP platforms. Recognized by academic faculty panels for zero-downtime reliability, relational normalization, and high-availability architecture.",
-    longDesc: "Conducted end-to-end systems design and production engineering for high-concurrency academic reservation systems and municipal administrative portals. Overcame challenging database transaction locking contention and delivered a fully paperless clearance engine utilizing cryptographically signed QR verification.",
-    category: "Architecture",
+    category: "Achievements",
     badge: "Architecture Distinction",
     organization: "Batangas State University - The National Engineering University",
     credentialId: "BSU-CICS-ARCH-2025-081",
     featured: true,
     icon: Award,
-    skills: ["React 18", "Node.js / Express", "MySQL Architecture", "RBAC Security", "SHA-256 Verifiable QR", "High Availability"],
+    desc: "Architected and delivered the iLab Reservation and Barangay Cloud ERP platforms. Recognized by academic faculty panels for zero-downtime reliability and relational normalization.",
+    longDesc:
+      "Conducted end-to-end systems design and production engineering for high-concurrency academic reservation systems and municipal administrative portals. Delivered a fully paperless clearance engine utilizing cryptographically signed QR verification.",
+    skills: ["React 18", "Node.js / Express", "MySQL Architecture", "RBAC Security", "SHA-256 QR"],
     highlights: [
-      "Engineered automated lab conflict resolution algorithm eliminating scheduling overlap across 500+ daily sessions",
+      "Engineered automated lab conflict resolution eliminating scheduling overlap across 48 workstations",
       "Normalized relational schema across 14 tables reducing complex query response times by 68%",
       "Awarded highest capstone rating by the academic evaluation panel",
     ],
@@ -54,74 +66,22 @@ const achievements = [
     },
   },
   {
-    id: "campus-journalism-research",
-    year: "2024",
-    title: "Campus Journalism Action Research Lead",
-    desc: "Authored and published institutional action research delivering systematic technological rubrics and digital workflow pipelines for regional secondary school journalism coaches.",
-    longDesc: "Spearheaded empirical investigation into transitioning traditional campus student newspapers into modern digital publishing platforms. Designed standardized evaluation rubrics for digital publication, reducing layout turnaround time while improving technological literacy across regional school advisers.",
-    category: "Research",
-    badge: "Published Research",
-    organization: "Department of Education / Regional Research Council",
-    credentialId: "DEPED-RR-2024-C38",
-    featured: false,
-    icon: BookOpen,
-    skills: ["Action Research", "Quantitative Pedagogy", "Digital Publication", "Workflow Automation", "Educational Technology"],
-    highlights: [
-      "Published regional research paper endorsed by secondary education supervisors",
-      "Trained over 40 faculty advisers across Batangas province in automated layout tools",
-      "Standardized rubrics adopted in division-wide press conferences",
-    ],
-    certificate: {
-      title: "Action Research & Publication Certificate",
-      src: "/certificates/research.pdf",
-      issuer: "Department of Education",
-      date: "2024",
-      credentialId: "DEPED-RR-2024-C38",
-    },
-  },
-  {
-    id: "iot-telemetry-instructor",
-    year: "2023 – 2024",
-    title: "IoT Telemetry & Web Systems Instructor",
-    desc: "Delivered hands-on university coursework integrating ESP32 microcontroller sensor arrays with cloud APIs and real-time interactive telemetry dashboards for graduating computer science seniors.",
-    longDesc: "Mentored aspiring engineers in hardware-to-cloud telemetry. Developed comprehensive laboratory modules connecting physical DHT22, ultrasonic, and RFID sensors to Node.js backend services and reactive React web cockpits via MQTT and RESTful protocols.",
-    category: "IoT",
-    badge: "Instructional Excellence",
-    organization: "College of Informatics & Computing Sciences (CICS)",
-    credentialId: "CICS-FAC-2023-019",
-    featured: false,
-    icon: Cpu,
-    skills: ["ESP32 Microcontrollers", "MQTT & HTTP REST", "Hardware Circuitry", "Real-Time Telemetry", "Coursework Pedagogy"],
-    highlights: [
-      "Designed 12 progressive hands-on laboratory modules from breadboard wiring to cloud deployment",
-      "Mentored 60+ graduating students on hardware-driven software capstones",
-      "Recognized by faculty administration for exemplary student satisfaction and practical rigor",
-    ],
-    certificate: {
-      title: "Faculty Recognition in Embedded Systems & IoT",
-      src: "/certificates/architecture.pdf",
-      issuer: "College of Informatics & Computing Sciences",
-      date: "2024",
-      credentialId: "CICS-FAC-2023-019",
-    },
-  },
-  {
     id: "civic-govtech-innovation",
     year: "2025",
     title: "Civic GovTech & Paperless Administration Citation",
-    desc: "Recognized for architecting an end-to-end community administrative cloud suite eliminating paper friction, speeding up document issuance from 3 days to under 4 minutes.",
-    longDesc: "Collaborated with local barangay councils to replace physical binders and carbon-copy forms with a unified resident registry, automated blotter incident ledger, and instant clearance issuing engine compliant with the Philippine Data Privacy Act of 2012 (RA 10173).",
-    category: "Architecture",
+    category: "Projects",
     badge: "Civic Innovation",
     organization: "Local Government Unit & Community Innovation Council",
     credentialId: "CIVIC-GOVTECH-2025-092",
     featured: false,
     icon: Layers,
-    skills: ["Paperless Government", "Data Privacy RA 10173", "Cryptographic QR", "Audit Trails", "Tailwind CSS"],
+    desc: "Recognized for architecting the Barangay Cloud ERP administrative suite with centralized resident registries and QR-verified digital clearances.",
+    longDesc:
+      "Collaborated with local barangay councils to replace physical binders and carbon-copy forms with a unified resident registry, automated blotter incident ledger, and instant clearance issuing engine compliant with the Philippine Data Privacy Act of 2012 (RA 10173).",
+    skills: ["Paperless Government", "Data Privacy RA 10173", "Cryptographic QR", "PHP & MySQL"],
     highlights: [
-      "Digitized over 3,000+ local community resident records with strict role-based access",
+      "Digitized local community resident records with strict role-based access control",
       "Integrated instant tamper-proof QR code clearance validation",
-      "Reduced municipal operational processing time by over 90%",
     ],
     certificate: {
       title: "Civic Innovation & Community Impact Citation",
@@ -132,22 +92,48 @@ const achievements = [
     },
   },
   {
+    id: "campus-journalism-research",
+    year: "2024",
+    title: "Campus Journalism Action Research Lead",
+    category: "Achievements",
+    badge: "Published Research",
+    organization: "Department of Education / Regional Research Council",
+    credentialId: "DEPED-RR-2024-C38",
+    featured: false,
+    icon: BookOpen,
+    desc: "Authored institutional action research delivering systematic technological rubrics and digital workflow pipelines for regional school journalism coaches.",
+    longDesc:
+      "Spearheaded empirical investigation into transitioning traditional campus student newspapers into modern digital publishing platforms. Designed standardized evaluation rubrics for digital publication across regional school advisers.",
+    skills: ["Action Research", "Quantitative Pedagogy", "Digital Publication", "Educational Technology"],
+    highlights: [
+      "Published regional research paper endorsed by secondary education supervisors",
+      "Trained over 40 faculty advisers across Batangas province in digital layout tools",
+    ],
+    certificate: {
+      title: "Action Research & Publication Certificate",
+      src: "/certificates/research.pdf",
+      issuer: "Department of Education",
+      date: "2024",
+      credentialId: "DEPED-RR-2024-C38",
+    },
+  },
+  {
     id: "advanced-fullstack-certification",
     year: "2024",
     title: "Advanced Full-Stack Engineering & Cloud Credential",
-    desc: "Rigorous professional credential validating high-performance client state management, database normalization, concurrency locking, and secure API architecture.",
-    longDesc: "Validation of advanced competencies spanning scalable frontend component design with React 18, high-throughput asynchronous services in Node.js, relational constraint modeling in MySQL, and defense-in-depth security invariants.",
-    category: "Certifications",
-    badge: "Professional Credential",
+    category: "Education",
+    badge: "Technical Credential",
     organization: "Technical Architecture Standards Council",
     credentialId: "CERT-ADV-FS-2024-511",
     featured: false,
     icon: ShieldCheck,
-    skills: ["Defense-in-Depth", "CSRF Protection", "Parameterized SQL", "RESTful Contracts", "Tailwind Design Tokens"],
+    desc: "Credential validating client state management, relational database normalization, concurrency locking, and secure API architecture.",
+    longDesc:
+      "Validation of competencies spanning scalable frontend component design with React 18, asynchronous services in Node.js, relational constraint modeling in MySQL, and defense-in-depth security practices.",
+    skills: ["Defense-in-Depth", "CSRF Protection", "Parameterized SQL", "RESTful Contracts"],
     highlights: [
       "Mastery in secure session management, token authentication, and query sanitization",
-      "Demonstrated architectural proficiency in zero-render-waste state design",
-      "Scored top percentile on relational database optimization assessments",
+      "Demonstrated architectural proficiency in relational database optimization",
     ],
     certificate: {
       title: "Certified Advanced Full-Stack Systems Engineer",
@@ -157,110 +143,188 @@ const achievements = [
       credentialId: "CERT-ADV-FS-2024-511",
     },
   },
+  {
+    id: "iot-telemetry-instructor",
+    year: "2023 – 2024",
+    title: "IoT Telemetry & Web Systems Instructor",
+    category: "Career",
+    badge: "Instructional Excellence",
+    organization: "College of Informatics & Computing Sciences (CICS)",
+    credentialId: "CICS-FAC-2023-019",
+    featured: false,
+    icon: Cpu,
+    desc: "Delivered hands-on university coursework integrating ESP32 microcontroller sensor arrays with cloud APIs and real-time telemetry dashboards.",
+    longDesc:
+      "Mentored aspiring engineers in hardware-to-cloud telemetry. Developed laboratory modules connecting physical ultrasonic and RFID sensors to backend services and reactive web dashboards.",
+    skills: ["ESP32 Microcontrollers", "HTTP REST", "Hardware Circuitry", "Real-Time Telemetry"],
+    highlights: [
+      "Designed 12 progressive hands-on laboratory modules from breadboard wiring to cloud deployment",
+      "Mentored 60+ graduating students on hardware-driven software capstones",
+    ],
+    certificate: {
+      title: "Faculty Recognition in Embedded Systems & IoT",
+      src: "/certificates/architecture.pdf",
+      issuer: "College of Informatics & Computing Sciences",
+      date: "2024",
+      credentialId: "CICS-FAC-2023-019",
+    },
+  },
+  {
+    id: "amatrack-platform",
+    year: "2023",
+    title: "AMATrack Academic Telemetry & Scheduling",
+    category: "Projects",
+    badge: "Institutional System",
+    organization: "Academic Operations & Faculty Rosters",
+    featured: false,
+    icon: Layers,
+    desc: "Built an institutional attendance and lecture hall conflict detection platform orchestrating 50+ course sections and 30+ instructors.",
+    longDesc:
+      "Engineered a time-matrix conflict detection system in PHP and MySQL modeling rooms, courses, instructors, and semesters, paired with live occupancy views and exportable attendance logs.",
+    skills: ["PHP", "MySQL", "JavaScript", "Conflict Matrix"],
+    highlights: [
+      "Zero room schedule collisions across simultaneous course sections",
+      "Streamlined instructor attendance monitoring and payroll audit exports",
+    ],
+  },
+  {
+    id: "bsu-computer-science",
+    year: "BS Computer Science",
+    title: "Bachelor of Science in Computer Science",
+    category: "Education",
+    badge: "Academic Foundation",
+    organization: "Batangas State University – Alangilan",
+    featured: true,
+    icon: GraduationCap,
+    desc: "Completed undergraduate Computer Science education focusing on software engineering, database systems, algorithms, and applied computing.",
+    longDesc:
+      "Built the technical foundation in data structures, relational database design, full-stack web engineering, and systems architecture at Batangas State University – Alangilan.",
+    skills: ["Computer Science", "Algorithms", "Database Design", "Software Engineering"],
+    highlights: [
+      "Developed foundational academic systems and applied IoT research showcases",
+    ],
+  },
 ];
 
-const categories = ["All", "Architecture", "Research", "IoT", "Certifications"];
+const CATEGORIES = ["All", "Education", "Career", "Projects", "Achievements"];
 
 export default function Achievements() {
   const reduceMotion = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState("All");
-  const [viewMode, setViewMode] = useState("grid"); // "grid" | "timeline"
-  const [selectedMilestone, setSelectedMilestone] = useState(null);
-  const [modalTab, setModalTab] = useState("overview"); // overview | certificate
+  const [expandedId, setExpandedId] = useState(MILESTONES[0].id);
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
   const [copiedId, setCopiedId] = useState(false);
+  const [isHydrating, setIsHydrating] = useState(true);
 
   const timelineRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: timelineRef,
-    offset: ["start 80%", "end 60%"],
+    offset: ["start 80%", "end 70%"],
   });
-  const beamScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const [isHydrating, setIsHydrating] = useState(true);
+  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   useEffect(() => {
-    const t = window.setTimeout(() => setIsHydrating(false), 240);
+    const t = window.setTimeout(() => setIsHydrating(false), 220);
     return () => window.clearTimeout(t);
   }, []);
 
-  const filtered = useMemo(() => {
-    if (activeCategory === "All") return achievements;
-    return achievements.filter((a) => a.category === activeCategory);
+  const filteredMilestones = useMemo(() => {
+    if (activeCategory === "All") return MILESTONES;
+    return MILESTONES.filter((m) => m.category === activeCategory);
   }, [activeCategory]);
 
-  const handleOpenMilestone = (item, defaultTab = "overview") => {
-    sounds.playPop();
-    setModalTab(defaultTab);
-    setSelectedMilestone(item);
+  const scrollToMilestone = (id) => {
+    sounds.playClick();
+    setExpandedId(id);
+    const el = document.getElementById(`milestone-${id}`);
+    if (el) {
+      el.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "center",
+      });
+    }
   };
 
-  const handleCopyId = (id) => {
+  const handleCopyCredential = (id) => {
     navigator.clipboard.writeText(id);
     sounds.playSuccess();
     setCopiedId(true);
-    setTimeout(() => setCopiedId(false), 2500);
+    setTimeout(() => setCopiedId(false), 2000);
   };
 
   return (
     <section
       id="achievements"
-      className="relative py-16 sm:py-24 lg:py-32 bg-brand-bg text-brand-text overflow-hidden"
+      className="relative py-24 sm:py-32 lg:py-36 bg-[#070709] text-[#F5F4F0] overflow-hidden border-t border-white/[0.06]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* ================= HEADER ================= */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <motion.span
-            initial={!reduceMotion ? { opacity: 0, y: 10 } : false}
-            whileInView={!reduceMotion ? { opacity: 1, y: 0 } : false}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-semibold tracking-wider uppercase bg-brand-primary/10 text-brand-primary border border-brand-primary/20 mb-3 sm:mb-4"
+      {/* Subtle Atmospheric Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 w-[560px] h-[560px] rounded-full blur-[170px]"
+        style={{ background: "rgba(139, 92, 246, 0.08)" }}
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        {/* ================= SECTION HEADER ================= */}
+        <div className="max-w-3xl space-y-4 mb-12 sm:mb-16">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            className="text-xs font-mono tracking-[0.22em] uppercase text-violet-400"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            Verified Milestones & Honors
-          </motion.span>
+            06 / THE JOURNEY
+          </motion.div>
 
           <motion.h2
-            initial={!reduceMotion ? { opacity: 0, y: 14 } : false}
-            whileInView={!reduceMotion ? { opacity: 1, y: 0 } : false}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-brand-text leading-tight px-1"
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ delay: 0.06 }}
+            className="text-[clamp(2.25rem,5.2vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-[#F5F4F0]"
           >
-            Recognitions, Research &{" "}
-            <span className="gradient-brand">Certifications</span>
+            Every Milestone Shapes the{" "}
+            <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
+              Journey.
+            </span>
           </motion.h2>
 
           <motion.p
-            initial={!reduceMotion ? { opacity: 0, y: 14 } : false}
-            whileInView={!reduceMotion ? { opacity: 1, y: 0 } : false}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="mt-3 sm:mt-5 text-sm sm:text-base lg:text-lg text-brand-muted leading-relaxed px-2"
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ delay: 0.12 }}
+            className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl"
           >
-            Key academic milestones, peer-reviewed action research, and validated professional credentials acknowledging technical rigor and leadership.
+            A timeline of the experiences, achievements, and meaningful moments that continue to shape my journey in technology, software engineering, and education.
           </motion.p>
+        </div>
 
-          {/* Filter Pills (layoutId) + View Switcher */}
-          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 px-1">
-            <div className="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-full glass-panel border border-brand-border">
-              {categories.map((cat) => {
+        {/* ================= CATEGORY FILTERS & QUICK JUMP ================= */}
+        <div className="mb-14 space-y-4 pb-6 border-b border-white/[0.08]">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+              {CATEGORIES.map((cat) => {
                 const isSelected = activeCategory === cat;
                 return (
                   <button
                     key={cat}
+                    type="button"
                     onClick={() => {
-                      sounds.playPop();
+                      sounds.playClick();
                       setActiveCategory(cat);
                     }}
-                    className={`relative px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
-                      isSelected ? "text-white" : "text-brand-muted hover:text-brand-text"
+                    className={`relative px-4 py-2 rounded-full text-xs font-mono whitespace-nowrap transition-colors shrink-0 ${
+                      isSelected
+                        ? "text-white font-semibold"
+                        : "text-zinc-400 hover:text-zinc-100"
                     }`}
                   >
                     {isSelected && (
                       <motion.span
-                        layoutId="milestonesCatPill"
+                        layoutId="milestoneFilterPill"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] shadow-md shadow-brand-primary/25 -z-10"
+                        className="absolute inset-0 rounded-full bg-violet-600/25 border border-violet-400/50 -z-0"
                       />
                     )}
                     <span className="relative z-10">{cat}</span>
@@ -269,408 +333,263 @@ export default function Achievements() {
               })}
             </div>
 
-            <div className="inline-flex p-1 rounded-full glass-panel border border-brand-border">
-              {[
-                { id: "grid", label: "Grid", icon: LayoutGrid },
-                { id: "timeline", label: "Timeline", icon: GitCommitVertical },
-              ].map((mode) => {
-                const MIcon = mode.icon;
-                const active = viewMode === mode.id;
-                return (
-                  <button
-                    key={mode.id}
-                    onClick={() => {
-                      sounds.playPop();
-                      setViewMode(mode.id);
-                    }}
-                    className={`px-3 py-1.5 rounded-full text-xs font-mono font-semibold flex items-center gap-1.5 transition ${
-                      active
-                        ? "bg-brand-primary text-white shadow-sm"
-                        : "text-brand-muted hover:text-brand-text"
-                    }`}
-                  >
-                    <MIcon className="w-3.5 h-3.5" />
-                    <span>{mode.label}</span>
-                  </button>
-                );
-              })}
+            <div className="text-xs font-mono text-zinc-400 tabular-nums">
+              <span className="text-violet-400 font-bold">{filteredMilestones.length}</span>{" "}
+              milestones
             </div>
+          </div>
+
+          {/* Timeline Jump Bar */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 shrink-0">
+              Jump to:
+            </span>
+            {filteredMilestones.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => scrollToMilestone(m.id)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-mono whitespace-nowrap border transition shrink-0 ${
+                  expandedId === m.id
+                    ? "bg-white/[0.08] border-violet-400/50 text-white"
+                    : "bg-white/[0.02] border-white/[0.06] text-zinc-400 hover:text-zinc-200"
+                }`}
+              >
+                {m.year}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* ================= MILESTONES GRID OR SCROLL-LINKED TIMELINE ================= */}
+        {/* ================= CENTRAL VERTICAL TIMELINE ================= */}
         <ContentLoader
           isLoading={isHydrating}
-          skeleton={<MilestoneTimelineSkeleton count={3} />}
+          skeleton={<MilestoneTimelineSkeleton count={4} />}
         >
-        {viewMode === "grid" ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-            <AnimatePresence>
-              {filtered.map((item, idx) => {
-                const Icon = item.icon;
-                const isAcademic = item.category === "Research" || item.category === "IoT";
-                return (
-                  <SpotlightCard
-                    key={item.id}
-                    spotlightColor={
-                      isAcademic
-                        ? "rgba(245, 158, 11, 0.16)"
-                        : "rgba(var(--brand-primary-rgb), 0.16)"
-                    }
-                    borderSpotlightColor={
-                      isAcademic
-                        ? "rgba(245, 158, 11, 0.5)"
-                        : "rgba(var(--brand-primary-rgb), 0.5)"
-                    }
-                    initial={!reduceMotion ? { opacity: 0, y: 20 } : false}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={!reduceMotion ? { opacity: 0, scale: 0.95 } : false}
-                    transition={{ duration: 0.35, delay: idx * 0.06 }}
-                    onClick={() => handleOpenMilestone(item, "overview")}
-                    className="p-4 sm:p-6 lg:p-7 rounded-2xl sm:rounded-3xl flex flex-col justify-between group cursor-pointer"
-                  >
-                    <div className="flex flex-col justify-between h-full">
-                      <div>
-                        {/* Top Meta Bar */}
-                        <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4 flex-wrap">
-                          <span
-                            className={`px-2.5 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono font-bold border shrink-0 ${
-                              isAcademic
-                                ? "bg-amber-500/10 text-amber-400 border-amber-500/25"
-                                : "bg-brand-primary/10 text-brand-primary border-brand-primary/25"
-                            }`}
-                          >
-                            {item.year}
-                          </span>
-
-                          <span className="text-[11px] sm:text-xs font-mono text-brand-muted flex items-center gap-1 shrink-0">
-                            <CheckCircle className="w-3.5 h-3.5 text-emerald-500" />
-                            <span>{item.badge}</span>
-                          </span>
-                        </div>
-
-                        {/* Icon */}
-                        <div
-                          className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-brand-surface border border-brand-border flex items-center justify-center mb-3 sm:mb-4 group-hover:scale-110 transition-transform shadow-sm ${
-                            isAcademic ? "text-amber-400" : "text-brand-primary"
-                          }`}
-                        >
-                          <Icon className="w-5 h-5" />
-                        </div>
-
-                        <h3 className="font-bold text-base sm:text-lg lg:text-xl text-brand-text mb-2 group-hover:text-brand-primary transition-colors leading-snug break-words">
-                          {item.title}
-                        </h3>
-
-                        <div className="text-xs font-mono text-brand-muted mb-2.5 sm:mb-3 flex items-start sm:items-center gap-1.5">
-                          <Building2 className="w-3.5 h-3.5 text-brand-muted/70 shrink-0 mt-0.5 sm:mt-0" />
-                          <span className="break-words line-clamp-1 sm:line-clamp-none">{item.organization}</span>
-                        </div>
-
-                        <p className="text-xs sm:text-sm text-brand-muted leading-relaxed line-clamp-3">
-                          {item.desc}
-                        </p>
-
-                        {/* Skills pills */}
-                        <div className="flex flex-wrap gap-1 sm:gap-1.5 pt-3 sm:pt-4">
-                          {item.skills?.slice(0, 3).map((sk) => (
-                            <span
-                              key={sk}
-                              className="px-2 py-0.5 rounded text-[10px] font-mono glass-panel border border-brand-border text-brand-muted"
-                            >
-                              {sk}
-                            </span>
-                          ))}
-                          {item.skills?.length > 3 && (
-                            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono text-brand-primary font-bold">
-                              +{item.skills.length - 3}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Bottom Action Footer */}
-                      <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-brand-border/60 flex items-center justify-between text-xs font-semibold text-brand-primary group-hover:text-brand-primaryHover transition gap-2">
-                        <span className="flex items-center gap-1.5 truncate">
-                          <FileCheck className="w-4 h-4 shrink-0" />
-                          <span className="truncate">{item.certificate ? "View Dossier & Certificate" : "View Milestone Dossier"}</span>
-                        </span>
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
-                      </div>
-                    </div>
-                  </SpotlightCard>
-                );
-              })}
-            </AnimatePresence>
-          </div>
-        ) : (
-          /* Scroll-Linked Milestones Timeline View */
-          <div ref={timelineRef} className="relative max-w-4xl mx-auto pl-8 sm:pl-12 space-y-8">
-            <div className="absolute left-[13px] sm:left-[17px] top-2 bottom-2 w-[2px] bg-brand-primary/15 rounded-full" />
+          <div ref={timelineRef} className="relative">
+            {/* Central Spine (Desktop md+) / Left Spine (Mobile) */}
+            <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-px bg-white/[0.08]" />
             {!reduceMotion && (
               <motion.div
-                style={{ scaleY: beamScaleY, originY: 0 }}
-                className="absolute left-[13px] sm:left-[17px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-[var(--brand-primary)] via-[var(--brand-accent)] to-amber-400 rounded-full shadow-glow-primary"
+                style={{ scaleY: lineScaleY, originY: 0 }}
+                className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-violet-400 via-blue-400 to-transparent"
               />
             )}
 
-            {filtered.map((item, idx) => {
-              const Icon = item.icon;
-              const isAcademic = item.category === "Research" || item.category === "IoT";
-              return (
-                <motion.div
-                  key={item.id}
-                  initial={!reduceMotion ? { opacity: 0, x: -18 } : false}
-                  whileInView={!reduceMotion ? { opacity: 1, x: 0 } : false}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative"
-                >
-                  <div
-                    className={`absolute -left-[32px] sm:-left-[44px] top-5 w-7 h-7 rounded-full bg-brand-card border-2 flex items-center justify-center shadow-md z-10 ${
-                      isAcademic
-                        ? "border-amber-400 text-amber-400"
-                        : "border-brand-primary text-brand-primary"
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                  </div>
+            <div className="space-y-10 sm:space-y-14">
+              <AnimatePresence mode="popLayout">
+                {filteredMilestones.map((item, idx) => {
+                  const Icon = item.icon;
+                  const isExpanded = expandedId === item.id;
+                  const isLeft = idx % 2 === 0;
 
-                  <SpotlightCard
-                    onClick={() => handleOpenMilestone(item, "overview")}
-                    className="p-5 sm:p-6 cursor-pointer group"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border ${
-                          isAcademic
-                            ? "bg-amber-500/10 text-amber-400 border-amber-500/25"
-                            : "bg-brand-primary/10 text-brand-primary border-brand-primary/25"
+                  return (
+                    <motion.div
+                      layout
+                      id={`milestone-${item.id}`}
+                      key={item.id}
+                      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      exit={reduceMotion ? undefined : { opacity: 0, scale: 0.96 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.25) }}
+                      className="relative pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-12 items-start"
+                    >
+                      {/* Center / Left Timeline Node Marker */}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sounds.playClick();
+                          setExpandedId(isExpanded ? null : item.id);
+                        }}
+                        aria-label={`Toggle details for ${item.title}`}
+                        className={`absolute left-4 md:left-1/2 -translate-x-1/2 top-6 w-8 h-8 rounded-full border flex items-center justify-center z-10 transition-all ${
+                          item.featured || isExpanded
+                            ? "bg-violet-600 border-violet-300 text-white shadow-[0_0_20px_rgba(139,92,246,0.65)] scale-105"
+                            : "bg-[#0D0D12] border-white/20 text-zinc-400 hover:border-violet-400 hover:text-white"
                         }`}
                       >
-                        {item.year}
-                      </span>
-                      <span className="text-xs font-mono text-brand-muted">{item.badge}</span>
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-brand-text group-hover:text-brand-primary transition-colors">
-                      {item.title}
-                    </h3>
-                    <div className="text-xs font-mono text-brand-muted mt-1 mb-2">
-                      {item.organization}
-                    </div>
-                    <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </SpotlightCard>
-                </motion.div>
-              );
-            })}
-          </div>
-        )}
-        </ContentLoader>
+                        <Icon className="w-3.5 h-3.5" />
+                      </button>
 
+                      {/* Card Column (Alternates Left/Right on md+) */}
+                      <div
+                        className={`${
+                          isLeft ? "md:col-start-1 md:pr-4" : "md:col-start-2 md:pl-4"
+                        }`}
+                      >
+                        <div
+                          className={`rounded-2xl border p-5 sm:p-6 transition-all ${
+                            item.featured
+                              ? "bg-gradient-to-br from-[#12101C] to-[#0D0D12] border-violet-500/35 shadow-xl shadow-violet-500/5"
+                              : "bg-[#0D0D12] border-white/[0.08] hover:border-white/20"
+                          }`}
+                        >
+                          {/* Top Metadata Row */}
+                          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-violet-500/15 text-violet-300 border border-violet-400/25">
+                              {item.year}
+                            </span>
+
+                            <div className="flex items-center gap-2">
+                              {item.featured && (
+                                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-400/25">
+                                  Featured
+                                </span>
+                              )}
+                              <span className="text-[11px] font-mono text-zinc-400 uppercase">
+                                {item.category}
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Title & Institution */}
+                          <h3 className="text-lg sm:text-xl font-bold text-[#F5F4F0] leading-snug">
+                            {item.title}
+                          </h3>
+                          <div className="mt-1 flex items-center gap-1.5 text-xs font-mono text-zinc-400">
+                            <Building2 className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+                            <span>{item.organization}</span>
+                          </div>
+
+                          {/* Concise Description */}
+                          <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
+                            {item.desc}
+                          </p>
+
+                          {/* Expand / Collapse Toggle */}
+                          <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-3">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                sounds.playClick();
+                                setExpandedId(isExpanded ? null : item.id);
+                              }}
+                              aria-expanded={isExpanded}
+                              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-violet-400 hover:text-white transition"
+                            >
+                              <span>{isExpanded ? "Hide Details" : "Expand Details"}</span>
+                              <ChevronDown
+                                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                                  isExpanded ? "rotate-180" : ""
+                                }`}
+                              />
+                            </button>
+
+                            {item.certificate && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  sounds.playPop();
+                                  setSelectedCertificate(item);
+                                }}
+                                className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 hover:text-violet-300 transition"
+                              >
+                                <FileCheck className="w-3.5 h-3.5 text-emerald-400" />
+                                <span>Credential</span>
+                              </button>
+                            )}
+                          </div>
+
+                          {/* Expandable Inline Details */}
+                          <AnimatePresence initial={false}>
+                            {isExpanded && (
+                              <motion.div
+                                initial={reduceMotion ? false : { opacity: 0, height: 0 }}
+                                animate={{ opacity: 1, height: "auto" }}
+                                exit={reduceMotion ? undefined : { opacity: 0, height: 0 }}
+                                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                                className="overflow-hidden"
+                              >
+                                <div className="pt-4 mt-4 border-t border-white/[0.08] space-y-4">
+                                  {item.longDesc && (
+                                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                                      {item.longDesc}
+                                    </p>
+                                  )}
+
+                                  {Array.isArray(item.highlights) && item.highlights.length > 0 && (
+                                    <ul className="space-y-1.5">
+                                      {item.highlights.map((h, i) => (
+                                        <li
+                                          key={i}
+                                          className="text-xs text-zinc-400 flex items-start gap-2"
+                                        >
+                                          <span className="w-1.5 h-1.5 rounded-full bg-violet-400 mt-1.5 shrink-0" />
+                                          <span>{h}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  )}
+
+                                  {Array.isArray(item.skills) && item.skills.length > 0 && (
+                                    <div className="flex flex-wrap gap-1.5">
+                                      {item.skills.map((sk) => (
+                                        <span
+                                          key={sk}
+                                          className="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-[10px] font-mono text-zinc-300"
+                                        >
+                                          {sk}
+                                        </span>
+                                      ))}
+                                    </div>
+                                  )}
+
+                                  {item.credentialId && (
+                                    <button
+                                      type="button"
+                                      onClick={() => handleCopyCredential(item.credentialId)}
+                                      className="inline-flex items-center gap-1.5 text-[11px] font-mono text-zinc-400 hover:text-white transition"
+                                    >
+                                      <span>ID: {item.credentialId}</span>
+                                      {copiedId ? (
+                                        <Check className="w-3 h-3 text-emerald-400" />
+                                      ) : (
+                                        <Copy className="w-3 h-3" />
+                                      )}
+                                    </button>
+                                  )}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </AnimatePresence>
+            </div>
+          </div>
+        </ContentLoader>
       </div>
 
-      {/* ================= FULLY RESPONSIVE MILESTONE DOSSIER MODAL ================= */}
+      {/* ================= CERTIFICATE VIEWER MODAL ================= */}
       <Modal
-        open={!!selectedMilestone}
-        onClose={() => setSelectedMilestone(null)}
+        open={Boolean(selectedCertificate)}
+        onClose={() => setSelectedCertificate(null)}
         size="xl"
       >
-        {selectedMilestone && (
-          <div className="space-y-5 sm:space-y-6">
-            
-            {/* Modal Header (with pr-8 sm:pr-12 to prevent overlapping with close button) */}
-            <div className="space-y-2.5 pr-8 sm:pr-12">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono font-bold bg-brand-primary/10 text-brand-primary border border-brand-primary/20 shrink-0">
-                  {selectedMilestone.year}
-                </span>
-                <span className="px-2.5 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 flex items-center gap-1.5 shrink-0">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>{selectedMilestone.badge}</span>
-                </span>
-                <span className="text-[11px] sm:text-xs font-mono text-brand-muted sm:ml-auto">
-                  Category: <strong className="text-brand-text">{selectedMilestone.category}</strong>
-                </span>
+        {selectedCertificate?.certificate && (
+          <div className="space-y-4">
+            <div className="pr-8">
+              <div className="text-xs font-mono uppercase tracking-wider text-violet-400">
+                Verified Credential
               </div>
-
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-brand-text tracking-tight leading-snug break-words">
-                {selectedMilestone.title}
-              </h2>
-
-              <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 text-xs font-mono text-brand-muted">
-                <span className="flex items-center gap-1.5 break-words">
-                  <Building2 className="w-3.5 h-3.5 text-brand-primary shrink-0" />
-                  <span>{selectedMilestone.organization}</span>
-                </span>
-                <span className="hidden sm:inline">•</span>
-                <button
-                  onClick={() => handleCopyId(selectedMilestone.credentialId)}
-                  className="inline-flex items-center gap-1 text-brand-muted hover:text-brand-text transition w-fit py-0.5"
-                  title="Copy Credential Verification ID"
-                >
-                  <span>ID: <strong className="text-brand-text break-all">{selectedMilestone.credentialId}</strong></span>
-                  {copiedId ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5 opacity-60 hover:opacity-100 shrink-0" />
-                  )}
-                </button>
+              <h3 className="text-xl font-bold text-brand-text">
+                {selectedCertificate.certificate.title}
+              </h3>
+              <div className="text-xs font-mono text-brand-muted mt-1">
+                {selectedCertificate.certificate.issuer} •{" "}
+                {selectedCertificate.certificate.date} • ID:{" "}
+                {selectedCertificate.certificate.credentialId}
               </div>
             </div>
 
-            {/* Tab switch between Dossier & Certificate (Responsive: 2-col grid on mobile, inline flex on tablet/desktop) */}
-            {selectedMilestone.certificate && (
-              <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 p-1 rounded-2xl glass-panel border border-brand-border w-full sm:w-fit">
-                <button
-                  onClick={() => {
-                    sounds.playPop();
-                    setModalTab("overview");
-                  }}
-                  className={`px-3 sm:px-4 py-2 sm:py-1.5 rounded-xl text-xs font-bold transition text-center justify-center ${
-                    modalTab === "overview"
-                      ? "bg-brand-primary text-white shadow-sm"
-                      : "text-brand-muted hover:text-brand-text"
-                  }`}
-                >
-                  Milestone Dossier
-                </button>
-                <button
-                  onClick={() => {
-                    sounds.playPop();
-                    setModalTab("certificate");
-                  }}
-                  className={`px-3 sm:px-4 py-2 sm:py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-center ${
-                    modalTab === "certificate"
-                      ? "bg-brand-primary text-white shadow-sm"
-                      : "text-brand-muted hover:text-brand-text"
-                  }`}
-                >
-                  <FileCheck className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">Official Certificate PDF</span>
-                </button>
-              </div>
-            )}
-
-            {/* TAB CONTENT: OVERVIEW DOSSIER */}
-            {modalTab === "overview" ? (
-              <div className="space-y-5 sm:space-y-6 text-sm">
-                
-                {/* Description */}
-                <div className="p-4 sm:p-5 rounded-xl sm:rounded-2xl glass-card border border-brand-border space-y-2">
-                  <div className="font-mono text-xs font-bold uppercase tracking-wider text-brand-primary">
-                    Scope & Architectural Significance
-                  </div>
-                  <p className="text-brand-text leading-relaxed text-xs sm:text-sm lg:text-base">
-                    {selectedMilestone.longDesc || selectedMilestone.desc}
-                  </p>
-                </div>
-
-                {/* Highlights */}
-                {selectedMilestone.highlights && (
-                  <div className="space-y-3">
-                    <h4 className="font-bold text-sm text-brand-text flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-brand-primary shrink-0" />
-                      <span>Key Verified Deliverables & Honors</span>
-                    </h4>
-                    <div className="space-y-2">
-                      {selectedMilestone.highlights.map((h, i) => (
-                        <div
-                          key={i}
-                          className="p-3 sm:p-3.5 rounded-xl glass-panel border border-brand-border flex items-start gap-3"
-                        >
-                          <CheckCircle className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
-                          <span className="text-xs sm:text-sm text-brand-muted leading-relaxed">
-                            {h}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Validated Skills */}
-                <div className="space-y-2.5">
-                  <div className="font-mono text-xs font-bold uppercase tracking-wider text-brand-muted">
-                    Competencies Validated
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                    {selectedMilestone.skills?.map((sk) => (
-                      <span
-                        key={sk}
-                        className="px-2.5 py-1 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-mono font-medium glass-panel border border-brand-border text-brand-text"
-                      >
-                        {sk}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Certificate Quick Preview Banner */}
-                {selectedMilestone.certificate && (
-                  <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl glass-card border border-brand-primary/30 bg-brand-primary/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center shrink-0">
-                        <FileCheck className="w-5 h-5" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="font-bold text-xs sm:text-sm text-brand-text truncate">
-                          Official Certificate Document Available
-                        </div>
-                        <div className="text-[11px] font-mono text-brand-muted truncate">
-                          Cryptographically logged • High-resolution PDF
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0">
-                      <button
-                        onClick={() => {
-                          sounds.playPop();
-                          setModalTab("certificate");
-                        }}
-                        className="w-full sm:w-auto px-4 py-2 rounded-xl bg-brand-primary text-white text-xs font-semibold shadow hover:opacity-95 transition text-center"
-                      >
-                        View Certificate
-                      </button>
-                      <a
-                        href={selectedMilestone.certificate.src}
-                        download
-                        className="w-full sm:w-auto p-2 rounded-xl glass-panel border border-brand-border text-brand-text hover:border-brand-primary transition flex items-center justify-center gap-1 text-xs font-semibold"
-                        title="Download Certificate PDF"
-                      >
-                        <Download className="w-4 h-4" />
-                        <span className="sm:hidden">Download</span>
-                      </a>
-                    </div>
-                  </div>
-                )}
-
-              </div>
-            ) : (
-              /* TAB CONTENT: CERTIFICATE PDF VIEWER */
-              <div>
-                {selectedMilestone.certificate && (
-                  <CertificateViewer {...selectedMilestone.certificate} />
-                )}
-              </div>
-            )}
-
-            {/* Modal Bottom Close Toolbar (stacks cleanly on mobile) */}
-            <div className="pt-4 border-t border-brand-border/70 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 text-xs">
-              <span className="font-mono text-brand-muted text-center sm:text-left text-[11px] sm:text-xs">
-                Official Credential Verification Record
-              </span>
-
-              <button
-                onClick={() => setSelectedMilestone(null)}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl glass-card border border-brand-border text-brand-text font-semibold hover:border-brand-primary transition text-center"
-              >
-                Close Milestone
-              </button>
-            </div>
-
+            <CertificateViewer
+              src={selectedCertificate.certificate.src}
+              title={selectedCertificate.certificate.title}
+            />
           </div>
         )}
       </Modal>
