@@ -34,6 +34,7 @@ import {
   Sliders,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Menu,
   X,
   Check,
@@ -87,6 +88,12 @@ import {
 import { sounds } from "../utils/audio";
 import SEO from "../components/SEO";
 import Modal from "../components/ui/Modal";
+import PageTransition from "../components/motion/PageTransition";
+import {
+  ContentLoader,
+  AdminKPIRowSkeleton,
+  AdminTableSkeleton,
+} from "../components/motion/ShimmerSkeletons";
 
 const DEFAULT_ADMIN_PASS = "tristan2025";
 
@@ -243,8 +250,17 @@ export default function AdminDashboard() {
     return localStorage.getItem("admin_sidebar_collapsed") === "true";
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
+  const [isHydrating, setIsHydrating] = useState(true);
   const [activeTab, setActiveTab] = useState("overview");
   // Tabs: overview | tracker | quotations | finance | clients | projects | articles | messages | logs | settings
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    setIsHydrating(true);
+    const t = window.setTimeout(() => setIsHydrating(false), 260);
+    return () => window.clearTimeout(t);
+  }, [isAuthenticated]);
 
   const toggleSidebarCollapse = () => {
     sounds.playPop();
@@ -1351,10 +1367,11 @@ export default function AdminDashboard() {
       </AnimatePresence>
 
       {/* ================= MODERN PERSISTENT SIDEBAR (DESKTOP) ================= */}
-      <aside
-        className={`hidden md:flex flex-col border-r border-brand-border/70 bg-brand-surface/80 dark:bg-[#0E131B]/90 backdrop-blur-2xl transition-all duration-300 z-30 select-none relative ${
-          sidebarCollapsed ? "w-20" : "w-72"
-        }`}
+      <motion.aside
+        initial={false}
+        animate={{ width: sidebarCollapsed ? 72 : 240 }}
+        transition={{ type: "spring", stiffness: 320, damping: 32 }}
+        className="hidden md:flex flex-col shrink-0 border-r border-white/10 bg-brand-surface/85 dark:bg-[#09090B]/95 backdrop-blur-2xl z-30 select-none relative"
       >
         {/* Sidebar Brand Header */}
         <div className="h-16 px-4 border-b border-brand-border/60 flex items-center justify-between gap-3">
@@ -1458,11 +1475,25 @@ export default function AdminDashboard() {
                     }`}
                   >
                     {isActive && (
-                      <motion.div
-                        layoutId="activeAdminTabDesktop"
-                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] z-0"
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      />
+                      <>
+                        <motion.span
+                          layoutId="admin-active-rail"
+                          className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.85)] z-20"
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        />
+                        <motion.div
+                          layoutId="activeAdminTabDesktop"
+                          className="absolute inset-0 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] z-0"
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        />
+                      </>
+                    )}
+
+                    {/* Collapsed Tooltip Label */}
+                    {sidebarCollapsed && (
+                      <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 text-zinc-100 text-[11px] font-mono whitespace-nowrap shadow-xl z-50">
+                        {item.label}
+                      </span>
                     )}
 
                     <div className="relative z-10 flex items-center gap-3 min-w-0">
@@ -1570,7 +1601,7 @@ export default function AdminDashboard() {
             </button>
           </div>
         </div>
-      </aside>
+      </motion.aside>
 
       {/* ================= MOBILE SLIDE-OVER DRAWER ================= */}
       <AnimatePresence>
@@ -1672,71 +1703,62 @@ export default function AdminDashboard() {
       {/* ================= RIGHT MAIN APPLICATION WORKSPACE ================= */}
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto h-screen">
         
-        {/* ================= MODERN TOP APPLICATION BAR ================= */}
-        <header className="sticky top-0 z-20 bg-brand-surface/80 dark:bg-[#07090E]/85 backdrop-blur-xl border-b border-brand-border/70 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        {/* ================= STICKY TOP CONTEXT HEADER ================= */}
+        <header className="sticky top-0 z-20 bg-brand-surface/85 dark:bg-[#09090B]/90 backdrop-blur-xl border-b border-white/10 px-4 sm:px-8 py-3 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="p-2 rounded-xl glass-panel border border-brand-border md:hidden text-brand-muted hover:text-brand-text"
+              className="p-2 rounded-xl glass-panel border border-brand-border md:hidden text-brand-muted hover:text-brand-text shrink-0"
               aria-label="Open mobile navigation"
             >
               <Menu className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-2 text-xs font-mono text-brand-muted">
-              <span className="hidden sm:inline">Enterprise Console</span>
-              <span className="hidden sm:inline text-brand-border">/</span>
-              <span className="font-bold text-brand-text">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-mono text-brand-muted truncate">
+              <span className="hidden sm:inline text-zinc-500">Admin</span>
+              <span className="hidden sm:inline text-zinc-700">/</span>
+              <span className="font-semibold text-brand-text truncate">
                 {activeTab === "overview" && "Executive Cockpit"}
-                {activeTab === "tracker" && "Active Project Management & Progress"}
-                {activeTab === "quotations" && "Client Quotations & Proposals"}
-                {activeTab === "finance" && "Company Finance & Invoicing Ledger"}
-                {activeTab === "clients" && "Client CRM & Retainer Directory"}
-                {activeTab === "projects" && "Public Portfolio Showcase"}
-                {activeTab === "articles" && "Technical Field Notes CMS"}
-                {activeTab === "messages" && "Inbound Transmissions Inbox"}
-                {activeTab === "logs" && "System Audit Telemetry"}
-                {activeTab === "settings" && "Security & Vault Parameters"}
+                {activeTab === "tracker" && "Active Projects"}
+                {activeTab === "quotations" && "Quotations"}
+                {activeTab === "finance" && "Finance Ledger"}
+                {activeTab === "clients" && "Client CRM"}
+                {activeTab === "projects" && "Projects"}
+                {activeTab === "articles" && "Field Notes"}
+                {activeTab === "messages" && "Transmissions"}
+                {activeTab === "logs" && "Audit Telemetry"}
+                {activeTab === "settings" && "Vault Settings"}
               </span>
-            </div>
+              {projectModalOpen && activeTab === "projects" && (
+                <>
+                  <span className="text-zinc-700">/</span>
+                  <span className="text-emerald-400 font-semibold">Edit</span>
+                </>
+              )}
+            </nav>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <div className="relative hidden sm:block w-56 lg:w-72">
-              <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted" />
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <div className="relative hidden sm:block w-48 lg:w-64">
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={`Filter ${activeTab}...`}
-                className="w-full pl-9 pr-3 py-1.5 rounded-xl glass-panel border border-brand-border text-xs text-brand-text placeholder-brand-muted focus:outline-none focus:border-brand-primary"
+                className="w-full pl-8 pr-3 py-1.5 rounded-xl glass-panel border border-brand-border text-xs text-brand-text placeholder-brand-muted focus:outline-none focus:border-emerald-500/60"
               />
             </div>
-
-            <button
-              onClick={() => openNewQuoteModal()}
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-primary text-white text-xs font-semibold shadow-md shadow-brand-primary/20 hover:scale-105 active:scale-95 transition"
-            >
-              <Receipt className="w-3.5 h-3.5" />
-              <span>+ Quote</span>
-            </button>
-
-            <button
-              onClick={openNewActiveProjectModal}
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-panel border border-brand-border text-xs font-semibold text-brand-text hover:border-brand-primary transition"
-            >
-              <Briefcase className="w-3.5 h-3.5 text-brand-primary" />
-              <span>+ Track Project</span>
-            </button>
 
             <Link
               to="/"
               target="_blank"
               rel="noopener noreferrer"
-              title="Open public portfolio"
-              className="p-2 rounded-xl glass-panel border border-brand-border text-brand-muted hover:text-brand-text hover:border-brand-primary transition"
+              title="View Live Portfolio"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:border-emerald-500/40 text-xs font-semibold text-brand-text transition"
             >
-              <ExternalLink className="w-4 h-4 text-brand-primary" />
+              <ExternalLink className="w-3.5 h-3.5 text-emerald-400" />
+              <span className="hidden lg:inline">View Live Portfolio</span>
             </Link>
 
             <button
@@ -1746,11 +1768,77 @@ export default function AdminDashboard() {
             >
               {theme === "dark" ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-500" />}
             </button>
+
+            {/* Authenticated Admin Profile Dropdown */}
+            <div className="relative">
+              <button
+                onClick={() => setProfileDropdownOpen((v) => !v)}
+                className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03] hover:border-emerald-500/40 transition"
+                aria-expanded={profileDropdownOpen}
+                aria-label="Admin profile menu"
+              >
+                <span className="w-6 h-6 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono font-bold text-[10px] flex items-center justify-center">
+                  TJ
+                </span>
+                <span className="hidden md:inline text-xs font-semibold text-brand-text">
+                  Tristan
+                </span>
+                <ChevronDown className="w-3.5 h-3.5 text-brand-muted" />
+              </button>
+
+              <AnimatePresence>
+                {profileDropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute right-0 mt-2 w-52 rounded-2xl bg-zinc-950/95 backdrop-blur-xl border border-white/10 shadow-2xl p-2 z-50"
+                  >
+                    <div className="px-3 py-2 border-b border-white/10 mb-1">
+                      <div className="text-xs font-bold text-zinc-100">Tristan Jorge Cuartero</div>
+                      <div className="text-[10px] font-mono text-emerald-400">Authenticated Admin</div>
+                    </div>
+                    <button
+                      onClick={() => {
+                        setActiveTab("settings");
+                        setProfileDropdownOpen(false);
+                      }}
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-zinc-300 hover:bg-white/5 hover:text-white transition"
+                    >
+                      <Sliders className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>Vault Settings</span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setProfileDropdownOpen(false);
+                        handleLogout();
+                      }}
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      <span>Sign Out</span>
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
         </header>
 
         {/* ================= MAIN CONTENT BODY ================= */}
         <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-8">
+          <AnimatePresence mode="wait">
+            <PageTransition key={activeTab} className="space-y-8">
+              <ContentLoader
+                isLoading={isHydrating}
+                skeleton={
+                  <div className="space-y-6">
+                    <AdminKPIRowSkeleton />
+                    <AdminTableSkeleton rows={5} />
+                  </div>
+                }
+              >
           
           {/* =====================================================================
              TAB 1: EXECUTIVE COCKPIT (COMPANY ERP + PORTFOLIO OVERVIEW)
@@ -3434,7 +3522,9 @@ export default function AdminDashboard() {
               </div>
             </motion.div>
           )}
-
+              </ContentLoader>
+            </PageTransition>
+          </AnimatePresence>
         </main>
       </div>
 

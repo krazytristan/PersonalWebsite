@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
-import { motion, AnimatePresence, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+  useScroll,
+  useMotionValueEvent,
+  useSpring,
+} from "framer-motion";
 import {
   Sun,
   Moon,
@@ -10,20 +17,39 @@ import {
   Command,
   Volume2,
   VolumeX,
+  Lock,
 } from "lucide-react";
 import { sounds } from "../utils/audio";
 import { MagneticButton } from "./MotionPrimitives";
 
 const sections = [
   { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "simulator", label: "Lab Sandbox" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Systems & Projects" },
   { id: "achievements", label: "Milestones" },
-  { id: "blog", label: "Insights" },
+  { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ];
+
+const drawerListVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.05,
+      delayChildren: 0.04,
+    },
+  },
+  exit: { opacity: 0 },
+};
+
+const drawerItemVariants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
 export default function Navbar({ onResume, onOpenPalette }) {
   const navigate = useNavigate();
@@ -35,18 +61,46 @@ export default function Navbar({ onResume, onOpenPalette }) {
 
   const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [theme, setTheme] = useState("dark");
   const [soundEnabled, setSoundEnabled] = useState(false);
 
   const lastScroll = useRef(0);
 
-  const { scrollYProgress } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
     damping: 30,
     restDelta: 0.001,
   });
+
+  /* ================= SCROLL-AWARE MORPH & AUTO-HIDE ================= */
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest >= 40);
+
+    if (!open) {
+      const delta = latest - lastScroll.current;
+      if (delta > 6 && latest > 150) {
+        setHidden(true);
+      } else if (delta < -4 || latest < 80) {
+        setHidden(false);
+      }
+    }
+    lastScroll.current = latest;
+  });
+
+  /* ================= BODY SCROLL LOCK FOR MOBILE DRAWER ================= */
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    if (open) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prev;
+      };
+    }
+  }, [open]);
 
   /* ================= THEME STATE ================= */
   useEffect(() => {
@@ -75,22 +129,10 @@ export default function Navbar({ onResume, onOpenPalette }) {
     setSoundEnabled(isNowOn);
   };
 
-  /* ================= SCROLL: AUTO-HIDE ================= */
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setHidden(y > lastScroll.current && y > 150);
-      lastScroll.current = y;
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   /* ================= ACTIVE SECTION OBSERVER ================= */
   useEffect(() => {
-    if (location.pathname.startsWith("/blog")) {
-      setActive("blog");
+    if (location.pathname.startsWith("/projects")) {
+      setActive("projects");
       return;
     }
 
@@ -103,9 +145,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
         });
       },
       {
-        rootMargin: isMobile
-          ? "-30% 0px -60% 0px"
-          : "-40% 0px -50% 0px",
+        rootMargin: isMobile ? "-30% 0px -60% 0px" : "-40% 0px -50% 0px",
       }
     );
 
@@ -121,13 +161,10 @@ export default function Navbar({ onResume, onOpenPalette }) {
   const go = (id) => {
     sounds.playClick();
     setOpen(false);
+    setActive(id);
 
     if (location.pathname !== "/") {
-      if (id === "home") {
-        navigate("/");
-      } else {
-        navigate(`/#${id}`);
-      }
+      navigate(id === "home" ? "/" : `/#${id}`);
       return;
     }
 
@@ -174,48 +211,60 @@ export default function Navbar({ onResume, onOpenPalette }) {
 
   return (
     <>
-      {/* Continuous GPU Reading-Progress Bar (useScroll + useSpring) */}
+      {/* Continuous GPU Reading-Progress Bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[3px] origin-left bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] z-[999] shadow-glow-primary"
+        className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 z-[999]"
         style={{ scaleX }}
         aria-hidden
       />
 
       <motion.header
         initial={false}
-        animate={{ y: hidden && !reduceMotion ? -110 : 0 }}
-        transition={{ duration: 0.28, ease: "easeOut" }}
-        className="fixed inset-x-0 top-3 sm:top-5 z-50 px-4 sm:px-6"
+        animate={{ y: hidden && !reduceMotion && !open ? -110 : 0 }}
+        transition={{ type: "spring", stiffness: 320, damping: 32 }}
+        className={`fixed inset-x-0 z-50 transition-all duration-300 ${
+          scrolled ? "top-3 sm:top-4 px-3 sm:px-6" : "top-0 px-4 sm:px-6 pt-3"
+        }`}
       >
-        <div className="max-w-7xl mx-auto">
-          <div
-            className="relative flex items-center justify-between rounded-full glass-panel px-4 sm:px-6 py-2.5 sm:py-3 shadow-lg border border-brand-border"
-          >
-            {/* Monogram Brand */}
+        <motion.div
+          layout={!reduceMotion}
+          transition={{ type: "spring", stiffness: 320, damping: 30 }}
+          className={`mx-auto transition-colors duration-300 ${
+            scrolled
+              ? "max-w-5xl rounded-full backdrop-blur-xl bg-white/85 dark:bg-zinc-950/75 border border-black/10 dark:border-white/10 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.45)] px-3.5 sm:px-5 py-2"
+              : "max-w-7xl rounded-2xl bg-transparent border border-transparent px-1 sm:px-2 py-2.5"
+          }`}
+        >
+          <div className="relative flex items-center justify-between gap-3">
+            {/* Brand Monogram & Dual-Identity Indicator */}
             <a
               href="#home"
               onClick={(e) => {
                 e.preventDefault();
                 go("home");
               }}
-              className="flex items-center gap-2.5 group cursor-pointer focus:outline-none"
+              className="flex items-center gap-2.5 group cursor-pointer focus:outline-none shrink-0"
             >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[var(--brand-primary)] to-[var(--brand-accent)] flex items-center justify-center text-white font-mono font-bold text-xs shadow-md shadow-brand-primary/30 group-hover:scale-105 transition">
+              <div className="relative w-9 h-9 rounded-full bg-zinc-900 dark:bg-zinc-900 border border-white/15 flex items-center justify-center text-emerald-400 font-mono font-black text-xs shadow-md group-hover:scale-105 transition">
                 TC
+                <span
+                  className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-zinc-950 animate-pulse"
+                  title="Available for IT Systems & Academic Consulting"
+                />
               </div>
-              <div className="flex flex-col">
-                <span className="font-bold tracking-tight text-sm text-brand-text group-hover:text-brand-primary transition">
-                  Tristan Cuartero
+              <div className="flex flex-col leading-tight">
+                <span className="font-bold tracking-tight text-sm text-brand-text group-hover:text-emerald-400 transition">
+                  TC <span className="text-brand-muted font-normal">/</span> NEXGEN
                 </span>
                 <span className="text-[10px] font-mono tracking-widest text-brand-muted hidden sm:block">
-                  SYSTEMS ARCHITECT
+                  SYSTEMS & ACADEMIC LEAD
                 </span>
               </div>
             </a>
 
-            {/* ================= DESKTOP NAV (layoutId scroll-spy) ================= */}
+            {/* ================= DESKTOP NAV (layoutId="public-nav-pill") ================= */}
             <nav
-              className="relative hidden xl:flex items-center gap-1 text-sm font-medium"
+              className="relative hidden md:flex items-center gap-0.5 lg:gap-1 text-xs font-medium"
               aria-label="Primary"
             >
               {sections.map(({ id, label }) => {
@@ -224,7 +273,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                   <button
                     key={id}
                     onClick={() => go(id)}
-                    className={`relative px-3.5 py-1.5 rounded-full transition-colors duration-200 text-xs sm:text-sm ${
+                    className={`relative px-3 lg:px-3.5 py-1.5 rounded-full transition-colors duration-200 whitespace-nowrap ${
                       isActive
                         ? "text-white font-semibold"
                         : "text-brand-muted hover:text-brand-text"
@@ -232,7 +281,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                   >
                     {isActive && (
                       <motion.span
-                        layoutId="navActivePill"
+                        layoutId="public-nav-pill"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                         className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] shadow-md shadow-brand-primary/25 -z-10"
                       />
@@ -243,17 +292,19 @@ export default function Navbar({ onResume, onOpenPalette }) {
               })}
             </nav>
 
-            {/* Right Action Cluster */}
-            <div className="flex items-center gap-2">
+            {/* Right Quick-Action Cluster */}
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               {/* Command Palette Trigger */}
               <button
                 onClick={handleOpenPalette}
                 title="Search commands (Ctrl+K)"
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-brand-border text-brand-muted hover:text-brand-text hover:border-brand-primary/40 text-xs font-mono transition"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-brand-border text-brand-muted hover:text-brand-text hover:border-brand-primary/40 text-xs font-mono transition"
               >
                 <Command className="w-3.5 h-3.5 text-brand-primary" />
-                <span>Search</span>
-                <span className="text-[10px] text-brand-muted border border-brand-border px-1 rounded">⌘K</span>
+                <span className="hidden lg:inline">Search</span>
+                <span className="text-[10px] text-brand-muted border border-brand-border px-1 rounded">
+                  ⌘K
+                </span>
               </button>
 
               {/* Audio Sound FX Toggle */}
@@ -261,45 +312,66 @@ export default function Navbar({ onResume, onOpenPalette }) {
                 onClick={toggleSound}
                 aria-label="Toggle subtle interface sounds"
                 title={soundEnabled ? "Mute interface sounds" : "Enable interface sounds"}
-                className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all ${
+                className={`hidden sm:flex w-8 h-8 rounded-full items-center justify-center border transition-all ${
                   soundEnabled
                     ? "border-brand-primary text-brand-primary bg-brand-primary/10"
                     : "border-brand-border text-brand-muted hover:text-brand-text hover:bg-black/5 dark:hover:bg-white/5"
                 }`}
               >
                 {soundEnabled ? (
-                  <Volume2 className="w-4 h-4" />
+                  <Volume2 className="w-3.5 h-3.5" />
                 ) : (
-                  <VolumeX className="w-4 h-4" />
+                  <VolumeX className="w-3.5 h-3.5" />
                 )}
               </button>
 
-              {/* Theme Toggle Button */}
+              {/* Theme Toggle with Icon Morphing */}
               <button
                 onClick={toggleTheme}
                 aria-label="Toggle color theme"
                 title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-                className="w-9 h-9 rounded-full flex items-center justify-center text-brand-muted hover:text-brand-text hover:bg-black/5 dark:hover:bg-white/5 border border-brand-border transition-all"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-brand-muted hover:text-brand-text hover:bg-black/5 dark:hover:bg-white/5 border border-brand-border transition-all overflow-hidden"
               >
-                {theme === "dark" ? (
-                  <Sun className="w-4 h-4 text-amber-400" />
-                ) : (
-                  <Moon className="w-4 h-4 text-indigo-500" />
-                )}
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={theme}
+                    initial={{ rotate: -45, opacity: 0, scale: 0.7 }}
+                    animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                    exit={{ rotate: 45, opacity: 0, scale: 0.7 }}
+                    transition={{ duration: 0.18 }}
+                    className="flex items-center justify-center"
+                  >
+                    {theme === "dark" ? (
+                      <Sun className="w-3.5 h-3.5 text-amber-400" />
+                    ) : (
+                      <Moon className="w-3.5 h-3.5 text-indigo-500" />
+                    )}
+                  </motion.span>
+                </AnimatePresence>
               </button>
+
+              {/* Subtle Admin Access Button */}
+              <Link
+                to="/admin"
+                title="Admin CMS Console"
+                aria-label="Admin CMS Console"
+                className="w-8 h-8 rounded-full flex items-center justify-center border border-brand-border text-brand-muted hover:text-emerald-400 hover:border-emerald-500/40 hover:bg-emerald-500/10 transition"
+              >
+                <Lock className="w-3.5 h-3.5" />
+              </Link>
 
               {/* Magnetic Resume Trigger */}
               <MagneticButton
                 onClick={handleResume}
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-xs tracking-wide shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 transition"
+                className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-xs tracking-wide shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 transition"
               >
                 <FileText className="w-3.5 h-3.5" />
                 Resume
               </MagneticButton>
 
-              {/* Mobile Menu Toggle */}
+              {/* Mobile Menu Toggle (< md) */}
               <button
-                className="xl:hidden w-9 h-9 flex items-center justify-center rounded-full border border-brand-border text-brand-text hover:bg-black/5 dark:hover:bg-white/5 transition"
+                className="md:hidden w-8 h-8 flex items-center justify-center rounded-full border border-brand-border text-brand-text hover:bg-black/5 dark:hover:bg-white/5 transition"
                 onClick={() => {
                   sounds.playClick();
                   setOpen((v) => !v);
@@ -311,78 +383,92 @@ export default function Navbar({ onResume, onOpenPalette }) {
               </button>
             </div>
           </div>
+        </motion.div>
+      </motion.header>
 
-          {/* ================= MOBILE MENU DRAWER ================= */}
-          <AnimatePresence mode="wait">
-            {open && (
-              <motion.div
-                initial={{ opacity: 0, y: -12, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -12, scale: 0.98 }}
-                transition={{ duration: 0.2 }}
-                className="mt-2 xl:hidden rounded-2xl glass-panel shadow-2xl p-4 space-y-1.5 border border-brand-border"
-              >
-                {sections.map(({ id, label }) => (
-                  <button
+      {/* ================= FULL-HEIGHT MOBILE GLASSMORPHIC DRAWER (< md) ================= */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            key="mobile-nav-drawer"
+            initial={{ opacity: 0, y: "-100%" }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: "-100%" }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-40 md:hidden bg-zinc-950/95 backdrop-blur-2xl flex flex-col justify-between px-6 pt-24 pb-8 overflow-y-auto"
+          >
+            <motion.nav
+              variants={drawerListVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              className="space-y-2"
+              aria-label="Mobile Navigation"
+            >
+              {sections.map(({ id, label }) => {
+                const isActive = active === id;
+                return (
+                  <motion.button
                     key={id}
+                    variants={drawerItemVariants}
                     onClick={() => go(id)}
-                    className={`block w-full text-left px-4 py-2 rounded-xl text-sm font-semibold transition ${
-                      active === id
-                        ? "bg-brand-primary/15 text-brand-primary"
-                        : "text-brand-muted hover:text-brand-text hover:bg-black/5 dark:hover:bg-white/5"
+                    className={`w-full flex items-center justify-between px-5 py-3.5 rounded-2xl text-base font-semibold transition border ${
+                      isActive
+                        ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                        : "text-zinc-300 border-white/5 hover:bg-white/5"
                     }`}
                   >
-                    {label}
-                  </button>
-                ))}
+                    <span>{label}</span>
+                    {isActive && (
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    )}
+                  </motion.button>
+                );
+              })}
+            </motion.nav>
 
-                <div className="pt-2 border-t border-brand-border space-y-2">
-                  <button
-                    onClick={toggleTheme}
-                    className="w-full flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-semibold text-brand-muted hover:text-brand-text hover:bg-black/5 dark:hover:bg-white/5 border border-brand-border transition"
-                  >
-                    <span className="flex items-center gap-2">
-                      {theme === "dark" ? (
-                        <Sun className="w-4 h-4 text-amber-400" />
-                      ) : (
-                        <Moon className="w-4 h-4 text-indigo-500" />
-                      )}
-                      <span>{theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}</span>
-                    </span>
-                    <span className="text-[10px] font-mono text-brand-primary uppercase font-bold">
-                      {theme}
-                    </span>
-                  </button>
+            <motion.div
+              variants={drawerItemVariants}
+              initial="hidden"
+              animate="visible"
+              className="pt-6 border-t border-white/10 space-y-3"
+            >
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  onClick={() => {
+                    setOpen(false);
+                    handleResume();
+                  }}
+                  className="inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-xs shadow-md"
+                >
+                  <FileText className="w-4 h-4" />
+                  Resume
+                </button>
 
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() => {
-                        setOpen(false);
-                        handleResume();
-                      }}
-                      className="flex-1 inline-flex items-center justify-center gap-2 py-2 rounded-xl bg-brand-primary text-white font-semibold text-xs shadow-md"
-                    >
-                      <FileText className="w-4 h-4" />
-                      Resume
-                    </button>
+                <button
+                  onClick={() => {
+                    setOpen(false);
+                    handleOpenPalette();
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 py-3 rounded-xl border border-white/10 bg-white/5 text-xs font-mono text-zinc-200"
+                >
+                  <Command className="w-3.5 h-3.5 text-emerald-400" />
+                  Command ⌘K
+                </button>
+              </div>
 
-                    <button
-                      onClick={() => {
-                        setOpen(false);
-                        handleOpenPalette();
-                      }}
-                      className="px-3 py-2 rounded-xl border border-brand-border text-xs font-mono text-brand-text flex items-center gap-1"
-                    >
-                      <Command className="w-3.5 h-3.5" />
-                      Search
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </motion.header>
+              <Link
+                to="/admin"
+                onClick={() => setOpen(false)}
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl border border-white/10 text-xs font-mono text-zinc-400 hover:text-emerald-400 transition"
+              >
+                <Lock className="w-3.5 h-3.5" />
+                <span>Admin Console</span>
+              </Link>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

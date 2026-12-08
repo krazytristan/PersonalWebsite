@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
@@ -16,7 +16,7 @@ import { PageTransition as RouteTransition } from "../components/MotionPrimitive
 import StickyCTA from "../components/StickyCTA";
 import ScrollToTop from "../components/ScrollToTop";
 import CommandPalette from "../components/CommandPalette";
-import IntroSplash from "../components/IntroSplash";
+import InitialPageLoader from "../components/motion/InitialPageLoader";
 
 import Modal from "../components/ui/Modal";
 import ResumeViewer from "../components/ResumeViewer";
@@ -33,7 +33,16 @@ export default function Portfolio() {
     window.matchMedia("(pointer: coarse)").matches;
 
   /* ================= STATE ================= */
-  const [showIntro, setShowIntro] = useState(true);
+  const [replayIntroKey, setReplayIntroKey] = useState(0);
+  const [forceIntro, setForceIntro] = useState(false);
+  const [heroReady, setHeroReady] = useState(() => {
+    if (typeof window === "undefined") return true;
+    try {
+      return Boolean(window.sessionStorage.getItem("tj_boot_curtain_seen"));
+    } catch {
+      return true;
+    }
+  });
   const [resumeOpen, setResumeOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -46,12 +55,15 @@ export default function Portfolio() {
         description="Systems Architect, Full-Stack Engineer & Educator from Batangas, Philippines. Architecting high-availability cloud platforms, civic systems, and real-time IoT networks."
       />
 
-      {/* ================= OPENING WELCOME INTRO ANIMATION ================= */}
-      <AnimatePresence>
-        {showIntro && (
-          <IntroSplash onComplete={() => setShowIntro(false)} />
-        )}
-      </AnimatePresence>
+      {/* ================= INITIAL BRAND BOOT CURTAIN (SESSION ONCE) ================= */}
+      <InitialPageLoader
+        key={replayIntroKey}
+        forceShow={forceIntro}
+        onComplete={() => {
+          setForceIntro(false);
+          setHeroReady(true);
+        }}
+      />
 
       {/* ================= GLOBAL EFFECTS ================= */}
       {!prefersReducedMotion && !isMobile && <CursorSpotlight />}
@@ -64,9 +76,17 @@ export default function Portfolio() {
 
       {/* ================= MAIN CONTENT ================= */}
       <main className="relative">
-        <PageTransition>
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0.92, scale: 0.98 }}
+          animate={
+            heroReady || prefersReducedMotion
+              ? { opacity: 1, scale: 1 }
+              : { opacity: 0.92, scale: 0.98 }
+          }
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
           <Hero onOpenPalette={() => setPaletteOpen(true)} />
-        </PageTransition>
+        </motion.div>
 
         <PageTransition delay={0.05}>
           <About />
@@ -116,7 +136,10 @@ export default function Portfolio() {
         onClose={() => setPaletteOpen(false)}
         onResume={() => setResumeOpen(true)}
         onOpenProject={(project) => setActiveProject(project)}
-        onReplayIntro={() => setShowIntro(true)}
+        onReplayIntro={() => {
+          setForceIntro(true);
+          setReplayIntroKey((k) => k + 1);
+        }}
       />
 
       {/* ================= RESUME MODAL ================= */}

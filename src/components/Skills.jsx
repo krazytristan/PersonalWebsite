@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   Search,
@@ -14,6 +14,7 @@ import {
 import { skills, skillCategories } from "../data/skills";
 import { sounds } from "../utils/audio";
 import { ScrollReveal, SpotlightCard } from "./MotionPrimitives";
+import { ContentLoader, SkillGridSkeleton } from "./motion/ShimmerSkeletons";
 
 const stackPresets = [
   {
@@ -43,6 +44,12 @@ export default function Skills() {
   const [selectedCat, setSelectedCat] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [activePreset, setActivePreset] = useState(null);
+  const [isHydrating, setIsHydrating] = useState(true);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setIsHydrating(false), 240);
+    return () => window.clearTimeout(t);
+  }, []);
 
   const filteredSkills = useMemo(() => {
     return skills.filter((s) => {
@@ -229,6 +236,10 @@ export default function Skills() {
         </div>
 
         {/* ================= SKILLS BENTO GRID ================= */}
+        <ContentLoader
+          isLoading={isHydrating}
+          skeleton={<SkillGridSkeleton count={8} />}
+        >
         <motion.div
           layout
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
@@ -307,6 +318,7 @@ export default function Skills() {
             })}
           </AnimatePresence>
         </motion.div>
+        </ContentLoader>
 
         {filteredSkills.length === 0 && (
           <div className="text-center py-16 text-brand-muted text-sm">

@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
   Award,
@@ -24,6 +24,7 @@ import Modal from "./ui/Modal";
 import CertificateViewer from "./ui/CertificateViewer";
 import { sounds } from "../utils/audio";
 import { SpotlightCard } from "./MotionPrimitives";
+import { ContentLoader, MilestoneTimelineSkeleton } from "./motion/ShimmerSkeletons";
 
 const achievements = [
   {
@@ -174,6 +175,12 @@ export default function Achievements() {
     offset: ["start 80%", "end 60%"],
   });
   const beamScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const [isHydrating, setIsHydrating] = useState(true);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setIsHydrating(false), 240);
+    return () => window.clearTimeout(t);
+  }, []);
 
   const filtered = useMemo(() => {
     if (activeCategory === "All") return achievements;
@@ -292,6 +299,10 @@ export default function Achievements() {
         </div>
 
         {/* ================= MILESTONES GRID OR SCROLL-LINKED TIMELINE ================= */}
+        <ContentLoader
+          isLoading={isHydrating}
+          skeleton={<MilestoneTimelineSkeleton count={3} />}
+        >
         {viewMode === "grid" ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             <AnimatePresence>
@@ -456,6 +467,7 @@ export default function Achievements() {
             })}
           </div>
         )}
+        </ContentLoader>
 
       </div>
 

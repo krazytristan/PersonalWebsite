@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { projects, getStoredProjects } from "../data/projects";
 import { ScrollReveal, SpotlightCard } from "./MotionPrimitives";
+import { ContentLoader, BentoProjectSkeletonGrid } from "./motion/ShimmerSkeletons";
 import { sounds } from "../utils/audio";
 
 const categories = [
@@ -33,11 +34,16 @@ export default function Projects({ onOpen }) {
   const [selectedCategory, setSelectedCategory] = useState("All Systems");
   const [searchQuery, setSearchQuery] = useState("");
   const [hoveredId, setHoveredId] = useState(null);
+  const [isHydrating, setIsHydrating] = useState(true);
 
   useEffect(() => {
+    const t = window.setTimeout(() => setIsHydrating(false), 240);
     const handleUpdate = () => setProjectList(getStoredProjects());
     window.addEventListener("projects-updated", handleUpdate);
-    return () => window.removeEventListener("projects-updated", handleUpdate);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("projects-updated", handleUpdate);
+    };
   }, []);
 
   const filteredProjects = useMemo(() => {
@@ -143,6 +149,10 @@ export default function Projects({ onOpen }) {
         </div>
 
         {/* ================= PROJECTS GRID ================= */}
+        <ContentLoader
+          isLoading={isHydrating}
+          skeleton={<BentoProjectSkeletonGrid count={4} />}
+        >
         <motion.div
           layout
           className="grid md:grid-cols-2 gap-8 lg:gap-10"
@@ -268,6 +278,7 @@ export default function Projects({ onOpen }) {
             })}
           </AnimatePresence>
         </motion.div>
+        </ContentLoader>
 
       </div>
     </section>

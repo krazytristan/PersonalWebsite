@@ -307,3 +307,35 @@ kbd {
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
   color: var(--brand-muted);
 }
+
+/* =====================================================
+   DIAGONAL LIGHT-SWEEP SHIMMER SKELETON
+   ===================================================== */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.shimmer-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(16, 185, 129, 0.08) 52%,
+    transparent 75%
+  );
+  animation: shimmer 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
