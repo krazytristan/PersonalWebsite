@@ -275,13 +275,18 @@ export default function About() {
                           </span>
                         </div>
 
-                        {/* Radar Pulse Visual */}
-                        <div className="relative h-28 rounded-2xl glass-panel border border-brand-border flex items-center justify-center overflow-hidden mb-4">
-                          <div className="absolute w-24 h-24 rounded-full border border-brand-primary/20 animate-ping" style={{ animationDuration: "3s" }} />
-                          <div className="absolute w-16 h-16 rounded-full border border-brand-primary/30" />
-                          <div className="relative w-8 h-8 rounded-full bg-brand-primary/20 border border-brand-primary flex items-center justify-center text-brand-primary shadow-glow-primary">
-                            <MapPin className="w-4 h-4" />
-                          </div>
+                        {/* Editorial Portrait Frame */}
+                        <div className="relative h-36 rounded-2xl overflow-hidden border border-brand-border mb-4 group">
+                          <img
+                            src="/images/BSU_6102.jpg"
+                            alt="Tristan Jorge Cuartero — Batangas State University"
+                            loading="lazy"
+                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                          <span className="absolute bottom-2 left-2.5 text-[10px] font-mono text-white/90 uppercase tracking-wider">
+                            Lipa / Batangas, PH
+                          </span>
                         </div>
 
                         <div className="text-sm font-bold text-brand-text">

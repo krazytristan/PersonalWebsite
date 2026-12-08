@@ -371,6 +371,14 @@ export default function Hero({ onOpenPalette }) {
 
       <div className="noise-overlay" />
 
+      {/* Subtle Decorative Editorial Background Watermark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute -bottom-8 left-4 sm:left-10 font-black tracking-tighter text-[clamp(4rem,13vw,11rem)] leading-none text-white/[0.025] whitespace-nowrap"
+      >
+        DIGITAL ARCHITECT
+      </div>
+
       <motion.div
         style={{ opacity: fadeOut }}
         className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full"
@@ -440,33 +448,34 @@ export default function Hero({ onOpenPalette }) {
                 </div>
               </div>
 
-              {/* Staggered Word-by-Word Masked Headline Reveal */}
-              <h1 className="text-[clamp(2.25rem,4.6vw,4.35rem)] font-extrabold tracking-[-0.03em] leading-[1.08] text-brand-text">
-                {["Engineering", "systems", "that", "are"].map((word, idx) => (
-                  <span key={word} className="inline-block overflow-hidden mr-[0.26em] align-bottom">
+              {/* Oversized Digital Architect Headline Reveal */}
+              <h1 className="text-[clamp(2.35rem,4.9vw,4.5rem)] font-black tracking-[-0.035em] leading-[1.03] text-brand-text uppercase">
+                {[
+                  { text: "I BUILD SYSTEMS.", accent: false },
+                  { text: "I DESIGN EXPERIENCES.", accent: true },
+                  { text: "I SOLVE PROBLEMS.", accent: false },
+                ].map((line, idx) => (
+                  <span key={line.text} className="block overflow-hidden">
                     <motion.span
-                      className="inline-block"
-                      initial={!reduceMotion ? { y: "100%", opacity: 0 } : false}
+                      className={`inline-block ${line.accent ? "gradient-brand" : ""}`}
+                      initial={!reduceMotion ? { y: "105%", opacity: 0 } : false}
                       animate={{ y: 0, opacity: 1 }}
                       transition={{
-                        duration: 0.55,
-                        delay: 0.08 * idx,
+                        duration: 0.6,
+                        delay: 0.1 * idx,
                         ease: [0.22, 1, 0.36, 1],
                       }}
                     >
-                      {word}
+                      {line.text}
                     </motion.span>
                   </span>
                 ))}
-                <span className="inline-block align-bottom">
-                  <RoleCycler roles={roles} activeIndex={roleIndex} />
-                </span>
               </h1>
             </div>
 
             {/* Executive Bio Narrative */}
             <p className="mt-4 text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl font-normal">
-              Systems architect and university educator bridging distributed MySQL concurrency locking invariants, defensive ESP32 IoT telemetry, and reactive interfaces. Designed and deployed 15+ production platforms serving thousands of citizens and students across Batangas, Philippines.
+              Systems Architect, Full-Stack Engineer, and IT Educator bridging distributed relational concurrency, defensive ESP32 IoT telemetry, and refined human-centered interfaces across academic and enterprise platforms in Batangas, Philippines.
             </p>
 
             {/* Categorized Tech Stack Badges */}
@@ -501,17 +510,17 @@ export default function Hero({ onOpenPalette }) {
                 onClick={() => sounds.playClick()}
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 transition group"
               >
-                <span>Explore Systems</span>
+                <span>Explore My Work</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </MagneticButton>
 
               <MagneticButton
-                href="#about"
+                href="#contact"
                 onClick={() => sounds.playClick()}
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl glass-card text-brand-text font-semibold text-sm hover:border-brand-primary/50 hover:bg-brand-primary/10 transition"
               >
-                <Award className="w-4 h-4 text-brand-primary" />
-                <span>View Academic Profile</span>
+                <Send className="w-4 h-4 text-brand-primary" />
+                <span>Let&apos;s Connect</span>
               </MagneticButton>
 
               <button
@@ -1086,6 +1095,22 @@ export default function Hero({ onOpenPalette }) {
 
         </div>
       </motion.div>
+
+      {/* Animated Scroll Indicator */}
+      <a
+        href="#about"
+        aria-label="Scroll to About section"
+        className="hidden sm:flex flex-col items-center gap-2 absolute bottom-6 left-1/2 -translate-x-1/2 z-20 text-[10px] font-mono uppercase tracking-[0.25em] text-brand-muted hover:text-brand-primary transition"
+      >
+        <span>Scroll</span>
+        <span className="w-5 h-8 rounded-full border border-brand-border flex items-start justify-center p-1">
+          <motion.span
+            animate={reduceMotion ? {} : { y: [0, 12, 0], opacity: [1, 0.3, 1] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            className="w-1 h-2 rounded-full bg-[var(--brand-primary)]"
+          />
+        </span>
+      </a>
     </section>
   );
 }
