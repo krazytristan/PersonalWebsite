@@ -3,20 +3,21 @@ import {
   motion,
   useMotionValue,
   useSpring,
+  useTransform,
   useMotionTemplate,
   useReducedMotion,
 } from "framer-motion";
 
 /**
  * <ScrollReveal>
- * Viewport-triggered GPU-composited entrance animation
- * opacity: 0, y: 24 -> 1, 0 with custom cubic-bezier [0.22, 1, 0.36, 1]
+ * Masked upward entrance (opacity: 0, y: 28 -> 1, 0) with custom cubic-bezier [0.22, 1, 0.36, 1]
+ * and viewport={{ once: true, margin: "-60px" }}.
  */
 export function ScrollReveal({
   children,
   delay = 0,
-  duration = 0.55,
-  y = 24,
+  duration = 0.6,
+  y = 28,
   className = "",
 }) {
   const reduceMotion = useReducedMotion();
@@ -29,7 +30,7 @@ export function ScrollReveal({
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, margin: "-60px" }}
       transition={{
         duration,
         delay,
@@ -44,14 +45,14 @@ export function ScrollReveal({
 
 /**
  * <SpotlightCard>
- * Elevated glassmorphism card with mouse-coordinate radial gradient spotlight
- * following the cursor across card surfaces and borders.
+ * Real-time cursor-tracking radial gradient illuminating both card surface
+ * and 1px border on hover, with multi-layered glassmorphism.
  */
 export function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(139, 92, 246, 0.18)",
-  borderSpotlightColor = "rgba(167, 139, 250, 0.45)",
+  spotlightColor = "rgba(var(--brand-primary-rgb), 0.16)",
+  borderSpotlightColor = "rgba(var(--brand-primary-rgb), 0.5)",
   onClick,
   as = "div",
   ...props
@@ -85,12 +86,12 @@ export function SpotlightCard({
         mouseY.set(-1000);
       }}
       onClick={onClick}
-      className={`relative overflow-hidden rounded-3xl glass-card border border-brand-border backdrop-blur-md transition-colors duration-300 ${className}`}
+      className={`relative overflow-hidden rounded-3xl glass-card border border-brand-border backdrop-blur-xl transition-colors duration-300 ${className}`}
       {...props}
     >
-      {/* Inner 1px specular top highlight */}
+      {/* Inner top-edge 1px specular highlight */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C4B5FD]/30 to-transparent z-10"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent z-10"
         aria-hidden
       />
 
@@ -129,8 +130,7 @@ export function SpotlightCard({
 
 /**
  * <MagneticButton>
- * Subtle cursor-pull physics and tactile spring press (stiffness: 400, damping: 25)
- * Supports rendering as <button> or <a> via `href`.
+ * Cursor-attraction pull physics and crisp spring press feedback (stiffness: 420, damping: 24).
  */
 export function MagneticButton({
   children,
@@ -147,8 +147,8 @@ export function MagneticButton({
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 400, damping: 25 });
-  const springY = useSpring(y, { stiffness: 400, damping: 25 });
+  const springX = useSpring(x, { stiffness: 420, damping: 24 });
+  const springY = useSpring(y, { stiffness: 420, damping: 24 });
 
   const handleMouseMove = (e) => {
     if (reduceMotion || disabled || !ref.current) return;
@@ -171,7 +171,7 @@ export function MagneticButton({
     style: reduceMotion ? undefined : { x: springX, y: springY },
     whileHover: reduceMotion || disabled ? undefined : { scale: 1.025 },
     whileTap: reduceMotion || disabled ? undefined : { scale: 0.96 },
-    transition: { type: "spring", stiffness: 400, damping: 25 },
+    transition: { type: "spring", stiffness: 420, damping: 24 },
     className,
     onClick,
     ...props,
@@ -189,5 +189,53 @@ export function MagneticButton({
     <motion.button type={type} disabled={disabled} {...motionProps}>
       {children}
     </motion.button>
+  );
+}
+
+/**
+ * <TiltCard>
+ * Smooth 3D rotateX/rotateY spring tilt on pointer move.
+ */
+export function TiltCard({
+  children,
+  className = "",
+  maxTilt = 7,
+}) {
+  const reduceMotion = useReducedMotion();
+  const tx = useMotionValue(0);
+  const ty = useMotionValue(0);
+
+  const rotateX = useSpring(useTransform(ty, [-150, 150], [maxTilt, -maxTilt]), {
+    stiffness: 160,
+    damping: 22,
+  });
+  const rotateY = useSpring(useTransform(tx, [-150, 150], [-maxTilt, maxTilt]), {
+    stiffness: 160,
+    damping: 22,
+  });
+
+  const handleMouseMove = (e) => {
+    if (reduceMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    tx.set(e.clientX - rect.left - rect.width / 2);
+    ty.set(e.clientY - rect.top - rect.height / 2);
+  };
+
+  const handleMouseLeave = () => {
+    tx.set(0);
+    ty.set(0);
+  };
+
+  return (
+    <div className="perspective-[1200px]">
+      <motion.div
+        style={reduceMotion ? undefined : { rotateX, rotateY }}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }

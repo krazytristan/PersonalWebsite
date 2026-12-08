@@ -46,7 +46,7 @@ import {
   Award,
 } from "lucide-react";
 import { sounds } from "../utils/audio";
-import { MagneticButton } from "./MotionPrimitives";
+import { MagneticButton, TiltCard } from "./MotionPrimitives";
 
 /* -------------------- DYNAMIC TYPEWRITER ROLE CYCLER -------------------- */
 function RoleCycler({ roles, activeIndex }) {
@@ -171,8 +171,27 @@ export default function Hero({ onOpenPalette }) {
     return () => clearInterval(interval);
   }, []);
 
-  // HUD active view: "terminal" | "topology" | "telemetry" | "benchmarks"
+  // HUD active view: "profile" | "terminal" | "topology" | "telemetry" | "benchmarks"
   const [hudView, setHudView] = useState("terminal");
+  const [persona, setPersona] = useState(() =>
+    typeof window !== "undefined" && window.__persona ? window.__persona.get() : "engineering"
+  );
+
+  useEffect(() => {
+    const onPersonaChange = (e) => {
+      setPersona(e.detail?.persona || "engineering");
+    };
+    window.addEventListener("personachange", onPersonaChange);
+    return () => window.removeEventListener("personachange", onPersonaChange);
+  }, []);
+
+  const switchPersona = (nextPersona) => {
+    sounds.playPop();
+    setPersona(nextPersona);
+    if (typeof window !== "undefined" && window.__persona) {
+      window.__persona.set(nextPersona);
+    }
+  };
 
   // Terminal interactive state
   const [inputVal, setInputVal] = useState("");
@@ -338,11 +357,16 @@ export default function Hero({ onOpenPalette }) {
       {/* Fine Architectural Grid with Radial Edge Fade */}
       <div className="absolute inset-0 bg-grid-pattern mask-radial pointer-events-none opacity-80" />
 
-      {/* Dynamic Ambient Violet & Lavender Radiant Mesh Glows */}
+      {/* Dynamic Ambient Persona Mesh Glows */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-        <div className="absolute -top-40 left-1/4 w-[700px] h-[700px] rounded-full bg-[#8B5CF6]/15 blur-[150px]" />
-        <div className="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-[#A78BFA]/12 blur-[160px]" />
-        <div className="absolute -bottom-32 left-1/3 w-[520px] h-[520px] rounded-full bg-[#C4B5FD]/10 blur-[140px]" />
+        <div
+          className="absolute -top-40 left-1/4 w-[700px] h-[700px] rounded-full blur-[150px] transition-colors duration-500"
+          style={{ background: "rgba(var(--brand-primary-rgb), 0.14)" }}
+        />
+        <div
+          className="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full blur-[160px] transition-colors duration-500"
+          style={{ background: "rgba(var(--brand-accent-rgb), 0.11)" }}
+        />
       </div>
 
       <div className="noise-overlay" />
@@ -394,8 +418,8 @@ export default function Hero({ onOpenPalette }) {
             <div className="space-y-3 mb-3">
               <div className="flex items-center gap-3.5">
                 <div className="relative group shrink-0">
-                  <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-[#8B5CF6] via-[#A78BFA] to-[#C4B5FD] opacity-65 blur-sm group-hover:opacity-100 transition duration-300" />
-                  <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 border-[#A78BFA]/40 bg-brand-card p-0.5 shadow-lg">
+                  <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-[var(--brand-primary)] to-[var(--brand-accent)] opacity-65 blur-sm group-hover:opacity-100 transition duration-300" />
+                  <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 border-brand-primary/40 bg-brand-card p-0.5 shadow-lg">
                     <img
                       src="/images/portratit.png"
                       alt="Tristan Jorge Cuartero"
@@ -409,14 +433,32 @@ export default function Hero({ onOpenPalette }) {
                     <span>Tristan Jorge Cuartero</span>
                   </div>
                   <div className="text-xs sm:text-sm font-semibold text-brand-muted mt-0.5">
-                    IT Educator • Full-Stack Software Developer • Systems Architect
+                    {persona === "academic"
+                      ? "IT Educator • Capstone Adviser • Curriculum Architect"
+                      : "Systems Architect • Full-Stack Developer • IoT Engineer"}
                   </div>
                 </div>
               </div>
 
-              <h1 className="text-[clamp(2.25rem,4.6vw,4.35rem)] font-extrabold tracking-tight leading-[1.1] text-brand-text">
-                Engineering systems that are{" "}
-                <span className="inline-block">
+              {/* Staggered Word-by-Word Masked Headline Reveal */}
+              <h1 className="text-[clamp(2.25rem,4.6vw,4.35rem)] font-extrabold tracking-[-0.03em] leading-[1.08] text-brand-text">
+                {["Engineering", "systems", "that", "are"].map((word, idx) => (
+                  <span key={word} className="inline-block overflow-hidden mr-[0.26em] align-bottom">
+                    <motion.span
+                      className="inline-block"
+                      initial={!reduceMotion ? { y: "100%", opacity: 0 } : false}
+                      animate={{ y: 0, opacity: 1 }}
+                      transition={{
+                        duration: 0.55,
+                        delay: 0.08 * idx,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      {word}
+                    </motion.span>
+                  </span>
+                ))}
+                <span className="inline-block align-bottom">
                   <RoleCycler roles={roles} activeIndex={roleIndex} />
                 </span>
               </h1>
@@ -457,7 +499,7 @@ export default function Hero({ onOpenPalette }) {
               <MagneticButton
                 href="#projects"
                 onClick={() => sounds.playClick()}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 transition group"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 transition group"
               >
                 <span>Explore Selected Systems</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -548,36 +590,62 @@ export default function Hero({ onOpenPalette }) {
             </div>
           </motion.div>
 
-          {/* ================= RIGHT COLUMN: INTERACTIVE ARCHITECTURAL CONTROL CENTER ================= */}
-          <div className="lg:col-span-5 relative perspective-[1200px]">
-            <motion.div
-              style={enableFX ? { rotateX, rotateY } : {}}
-              onMouseMove={(e) => {
-                if (!enableFX) return;
-                const rect = e.currentTarget.getBoundingClientRect();
-                tx.set(e.clientX - rect.left - rect.width / 2);
-                ty.set(e.clientY - rect.top - rect.height / 2);
-              }}
-              onMouseLeave={() => {
-                tx.set(0);
-                ty.set(0);
-              }}
-              className="relative mx-auto max-w-[440px] sm:max-w-[490px]"
-            >
-              {/* Radiant Violet & Lavender Aura Background Glow */}
-              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#8B5CF6]/30 via-[#A78BFA]/20 to-[#C4B5FD]/15 blur-2xl opacity-75 animate-pulse-glow" />
+          {/* ================= RIGHT COLUMN: INTERACTIVE 3D TILT CONTROL CENTER ================= */}
+          <div className="lg:col-span-5 relative">
+            <TiltCard maxTilt={6} className="relative mx-auto max-w-[440px] sm:max-w-[490px]">
+              {/* Radiant Persona Aura Background Glow */}
+              <div
+                className="absolute -inset-4 rounded-3xl blur-2xl opacity-70 animate-pulse-glow pointer-events-none"
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(var(--brand-primary-rgb), 0.25), rgba(var(--brand-accent-rgb), 0.18))",
+                }}
+              />
 
               {/* Main Interactive Glass HUD Window */}
-              <div className="relative rounded-3xl overflow-hidden glass-card border border-brand-border shadow-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[520px]">
+              <div className="relative rounded-3xl overflow-hidden glass-card border border-brand-border shadow-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[540px]">
                 
+                {/* System & Academic Telemetry Persona Switcher */}
+                <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-brand-border">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-brand-muted">
+                    Telemetry Mode:
+                  </span>
+                  <div className="inline-flex p-0.5 rounded-full glass-panel border border-brand-border">
+                    {[
+                      { id: "engineering", label: "Developer" },
+                      { id: "academic", label: "Educator" },
+                    ].map((mode) => {
+                      const activeMode = persona === mode.id;
+                      return (
+                        <button
+                          key={mode.id}
+                          onClick={() => switchPersona(mode.id)}
+                          className={`relative px-3 py-1 rounded-full text-[10px] font-mono font-bold transition-colors ${
+                            activeMode ? "text-white" : "text-brand-muted hover:text-brand-text"
+                          }`}
+                        >
+                          {activeMode && (
+                            <motion.span
+                              layoutId="heroPersonaPill"
+                              transition={{ type: "spring", stiffness: 400, damping: 28 }}
+                              className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] -z-10"
+                            />
+                          )}
+                          <span className="relative z-10">{mode.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 {/* HUD Header Toolbar & View Switcher */}
                 <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-brand-border">
                   <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[#8B5CF6] inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-[#A78BFA] inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-[#C4B5FD] inline-block" />
-                    <span className="text-[11px] font-mono text-brand-muted ml-1.5 hidden sm:inline">
-                      tristan-cluster // v3.5
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
+                    <span className="text-[11px] font-mono text-brand-muted ml-1 hidden sm:inline">
+                      {persona === "academic" ? "faculty-node // cics" : "tristan-cluster // v4"}
                     </span>
                   </div>
 
@@ -902,7 +970,7 @@ export default function Hero({ onOpenPalette }) {
                     <button
                       onClick={runBenchmark}
                       disabled={benchRunning}
-                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-xs tracking-wide shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 active:scale-[0.98] transition flex items-center justify-center gap-2 disabled:opacity-50"
+                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-xs tracking-wide shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 active:scale-[0.98] transition flex items-center justify-center gap-2 disabled:opacity-50"
                     >
                       <Play className="w-3.5 h-3.5" />
                       <span>{benchRunning ? "Running 500-Thread Load Test..." : "Execute Concurrency Stress Test"}</span>
@@ -932,15 +1000,15 @@ export default function Hero({ onOpenPalette }) {
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
                 className="absolute -bottom-5 -left-5 hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-xl glass-panel shadow-xl border border-brand-border"
               >
-                <div className="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                <div className="w-7 h-7 rounded-lg bg-brand-accent/15 text-brand-accent flex items-center justify-center">
                   <MapPin className="w-3.5 h-3.5" />
                 </div>
                 <div>
                   <div className="text-[9px] font-mono text-brand-muted uppercase">Base Region</div>
-                  <div className="text-xs font-bold text-brand-text">Batangas, PH 🇵🇭</div>
+                  <div className="text-xs font-bold text-brand-text">Batangas, PH</div>
                 </div>
               </motion.div>
-            </motion.div>
+            </TiltCard>
           </div>
 
         </div>

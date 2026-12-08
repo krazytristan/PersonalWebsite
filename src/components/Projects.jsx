@@ -108,7 +108,7 @@ export default function Projects({ onOpen }) {
                     <motion.span
                       layoutId="projectCatPill"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] shadow-md shadow-brand-primary/25 -z-10"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] shadow-md shadow-brand-primary/25 -z-10"
                     />
                   )}
                   <span className="relative z-10">{cat}</span>

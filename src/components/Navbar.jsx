@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import {
   Sun,
   Moon,
@@ -36,11 +36,17 @@ export default function Navbar({ onResume, onOpenPalette }) {
   const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [theme, setTheme] = useState("dark");
   const [soundEnabled, setSoundEnabled] = useState(false);
 
   const lastScroll = useRef(0);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   /* ================= THEME STATE ================= */
   useEffect(() => {
@@ -69,16 +75,10 @@ export default function Navbar({ onResume, onOpenPalette }) {
     setSoundEnabled(isNowOn);
   };
 
-  /* ================= SCROLL: AUTO-HIDE + PROGRESS ================= */
+  /* ================= SCROLL: AUTO-HIDE ================= */
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      const h = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
-
-      setProgress(Math.min(100, (y / h) * 100));
       setHidden(y > lastScroll.current && y > 150);
       lastScroll.current = y;
     };
@@ -174,10 +174,10 @@ export default function Navbar({ onResume, onOpenPalette }) {
 
   return (
     <>
-      {/* Top Scroll Progress Line */}
-      <div
-        className="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-[#8B5CF6] via-[#A78BFA] to-[#C4B5FD] z-[999] shadow-glow-primary"
-        style={{ width: `${progress}%` }}
+      {/* Continuous GPU Reading-Progress Bar (useScroll + useSpring) */}
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-[3px] origin-left bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] z-[999] shadow-glow-primary"
+        style={{ scaleX }}
         aria-hidden
       />
 
@@ -200,7 +200,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
               }}
               className="flex items-center gap-2.5 group cursor-pointer focus:outline-none"
             >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#8B5CF6] to-[#A78BFA] flex items-center justify-center text-white font-mono font-bold text-xs shadow-md shadow-brand-primary/30 group-hover:scale-105 transition">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[var(--brand-primary)] to-[var(--brand-accent)] flex items-center justify-center text-white font-mono font-bold text-xs shadow-md shadow-brand-primary/30 group-hover:scale-105 transition">
                 TC
               </div>
               <div className="flex flex-col">
@@ -226,7 +226,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                     onClick={() => go(id)}
                     className={`relative px-3.5 py-1.5 rounded-full transition-colors duration-200 text-xs sm:text-sm ${
                       isActive
-                        ? "text-[#F5F3FF] font-semibold"
+                        ? "text-white font-semibold"
                         : "text-brand-muted hover:text-brand-text"
                     }`}
                   >
@@ -234,7 +234,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                       <motion.span
                         layoutId="navActivePill"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#8B5CF6]/90 to-[#A78BFA]/90 shadow-md shadow-[#8B5CF6]/25 -z-10"
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] shadow-md shadow-brand-primary/25 -z-10"
                       />
                     )}
                     <span className="relative z-10">{label}</span>
@@ -291,7 +291,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
               {/* Magnetic Resume Trigger */}
               <MagneticButton
                 onClick={handleResume}
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-xs tracking-wide shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 transition"
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-xs tracking-wide shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 transition"
               >
                 <FileText className="w-3.5 h-3.5" />
                 Resume

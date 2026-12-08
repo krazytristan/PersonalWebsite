@@ -374,7 +374,7 @@ export default function Contact() {
                 <MagneticButton
                   type="submit"
                   disabled={status === "sending"}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 transition flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 transition flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {status === "sending" ? (
                     <span>Dispatching Transmission...</span>

@@ -3,68 +3,76 @@
 @tailwind utilities;
 
 /* =====================================================
-   MODERN PREMIUM PURPLE & VIOLET DESIGN TOKENS
+   FLAGSHIP OBSIDIAN & DYNAMIC PERSONA DESIGN TOKENS
    ===================================================== */
 :root {
-  /* Core Purple & Violet Brand Palette */
-  --brand-primary: #8B5CF6;
-  --brand-primary-rgb: 139, 92, 246;
-  --brand-primary-hover: #A78BFA;
-  --brand-secondary: #A78BFA;
-  --brand-secondary-rgb: 167, 139, 250;
-  --brand-accent: #C4B5FD;
-  --brand-accent-rgb: 196, 181, 253;
+  /* Default Engineering Persona: Emerald -> Cyan */
+  --brand-primary: #10B981;
+  --brand-primary-rgb: 16, 185, 129;
+  --brand-primary-hover: #34D399;
+  --brand-accent: #06B6D4;
+  --brand-accent-rgb: 6, 182, 212;
 
-  /* Surface & Base (Light Lavender Mode) */
-  --brand-bg: #FAF8FF;
-  --brand-bg-rgb: 250, 248, 255;
+  /* Surface & Base (Crisp High-Contrast Light Mode) */
+  --brand-bg: #F8FAFC;
+  --brand-bg-rgb: 248, 250, 252;
   --brand-surface: #FFFFFF;
   --brand-surface-rgb: 255, 255, 255;
-  --brand-card: #F3EEFF;
-  --brand-card-hover: #EAE0FF;
+  --brand-card: #F1F5F9;
+  --brand-card-hover: #E2E8F0;
 
   /* Text & Typography (Light Mode) */
-  --brand-text: #1A1029;
-  --brand-muted: #5E4F7A;
+  --brand-text: #0F172A;
+  --brand-muted: #475569;
 
   /* Borders & Dividers */
-  --brand-border: rgba(139, 92, 246, 0.18);
-  --brand-border-glow: rgba(139, 92, 246, 0.35);
-  --brand-subtle: rgba(139, 92, 246, 0.06);
+  --brand-border: rgba(15, 23, 42, 0.1);
+  --brand-border-glow: rgba(16, 185, 129, 0.35);
+  --brand-subtle: rgba(15, 23, 42, 0.04);
   --brand-inverse: #FFFFFF;
 
   /* Specular reflections */
   --specular-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
-  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-bg: rgba(255, 255, 255, 0.85);
 
   color-scheme: light;
+}
+
+/* Academic Leadership & Teaching Persona: Warm Amber -> Gold */
+:root[data-persona="academic"] {
+  --brand-primary: #F59E0B;
+  --brand-primary-rgb: 245, 158, 11;
+  --brand-primary-hover: #FBBF24;
+  --brand-accent: #FB923C;
+  --brand-accent-rgb: 251, 146, 60;
+  --brand-border-glow: rgba(245, 158, 11, 0.4);
 }
 
 :root[data-theme="dark"],
 html.dark,
 body.dark,
 [data-theme="dark"] {
-  /* Surface & Base (Dark Purple / Deep Violet Theme) */
-  --brand-bg: #0F0A1A;
-  --brand-bg-rgb: 15, 10, 26;
-  --brand-surface: #1A1029;
-  --brand-surface-rgb: 26, 16, 41;
-  --brand-card: #211633;
-  --brand-card-hover: #2B1D42;
+  /* Surface & Base (Obsidian #07090E) */
+  --brand-bg: #07090E;
+  --brand-bg-rgb: 7, 9, 14;
+  --brand-surface: #0E131B;
+  --brand-surface-rgb: 14, 19, 27;
+  --brand-card: #121822;
+  --brand-card-hover: #17202D;
 
   /* Text & Typography */
-  --brand-text: #F5F3FF;
-  --brand-muted: #B8A9CC;
+  --brand-text: #F8FAFC;
+  --brand-muted: #94A3B8;
 
   /* Borders & Dividers */
-  --brand-border: rgba(167, 139, 250, 0.18);
-  --brand-border-glow: rgba(139, 92, 246, 0.45);
-  --brand-subtle: rgba(167, 139, 250, 0.06);
-  --brand-inverse: #0F0A1A;
+  --brand-border: rgba(255, 255, 255, 0.1);
+  --brand-border-glow: rgba(var(--brand-primary-rgb), 0.45);
+  --brand-subtle: rgba(255, 255, 255, 0.03);
+  --brand-inverse: #07090E;
 
   /* Specular reflections */
-  --specular-highlight: inset 0 1px 0 0 rgba(196, 181, 253, 0.12);
-  --glass-bg: rgba(26, 16, 41, 0.75);
+  --specular-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(14, 19, 27, 0.8);
 
   color-scheme: dark;
 }
@@ -105,12 +113,12 @@ body {
    SELECTION HIGHLIGHT
    ===================================================== */
 ::selection {
-  background: rgba(139, 92, 246, 0.32);
+  background: rgba(var(--brand-primary-rgb), 0.28);
   color: inherit;
 }
 
 /* =====================================================
-   CLEAN MINIMALIST PURPLE SCROLLBAR
+   CLEAN MINIMALIST SCROLLBAR
    ===================================================== */
 ::-webkit-scrollbar {
   width: 6px;
@@ -122,13 +130,13 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(167, 139, 250, 0.25);
+  background: rgba(148, 163, 184, 0.25);
   border-radius: 9999px;
   transition: background 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.65);
+  background: rgba(var(--brand-primary-rgb), 0.65);
 }
 
 /* =====================================================
@@ -160,20 +168,20 @@ html.reduced-motion *::after {
 }
 
 /* =====================================================
-   HIGH-END PURPLE GLASSMORPHISM & SPECULAR LIGHTING
+   MULTI-LAYERED GLASSMORPHISM & SPECULAR LIGHTING
    ===================================================== */
 .glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   border: 1px solid var(--brand-border);
-  box-shadow: var(--specular-highlight), 0 8px 32px 0 rgba(15, 10, 26, 0.15);
+  box-shadow: var(--specular-highlight), 0 8px 32px 0 rgba(0, 0, 0, 0.16);
 }
 
 .glass-card {
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
-  box-shadow: var(--specular-highlight), 0 4px 20px -2px rgba(139, 92, 246, 0.06);
+  box-shadow: var(--specular-highlight), 0 4px 20px -2px rgba(0, 0, 0, 0.06);
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
 }
 
@@ -181,61 +189,32 @@ html.dark .glass-card,
 body.dark .glass-card,
 .dark .glass-card,
 [data-theme="dark"] .glass-card {
-  background: linear-gradient(145deg, rgba(33, 22, 51, 0.78) 0%, rgba(26, 16, 41, 0.72) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--brand-border);
-  box-shadow: var(--specular-highlight), 0 12px 34px -10px rgba(8, 4, 15, 0.6);
+  background: rgba(14, 19, 27, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 14px 36px -10px rgba(0, 0, 0, 0.65);
 }
 
 html.dark .glass-panel,
 body.dark .glass-panel,
 .dark .glass-panel,
 [data-theme="dark"] .glass-panel {
-  background: rgba(26, 16, 41, 0.78);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--brand-border);
-  box-shadow: var(--specular-highlight), 0 8px 32px 0 rgba(8, 4, 15, 0.55);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 8px 32px 0 rgba(0, 0, 0, 0.5);
 }
 
 .glass-card:hover {
-  border-color: rgba(167, 139, 250, 0.42);
-  box-shadow: var(--specular-highlight), 0 14px 36px -10px rgba(139, 92, 246, 0.18);
+  border-color: rgba(var(--brand-primary-rgb), 0.4);
+  box-shadow: var(--specular-highlight), 0 14px 36px -10px rgba(var(--brand-primary-rgb), 0.16);
 }
 
-/* Smooth theme transitions */
+/* Smooth theme & persona transitions */
 body, header, nav, footer, section, .glass-card, .glass-panel {
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
-}
-
-/* Specular Light Sheen across interactive cards */
-.card-sheen {
-  position: relative;
-  overflow: hidden;
-}
-
-.card-sheen::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(196, 181, 253, 0.08) 50%,
-    transparent 100%
-  );
-  transform: skewX(-25deg);
-  transition: none;
-  pointer-events: none;
-}
-
-.card-sheen:hover::after {
-  left: 200%;
-  transition: left 0.9s ease-in-out;
 }
 
 /* =====================================================
@@ -244,28 +223,28 @@ body, header, nav, footer, section, .glass-card, .glass-panel {
 .bg-grid-pattern {
   background-size: 36px 36px;
   background-image:
-    linear-gradient(to right, rgba(139, 92, 246, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 92, 246, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
 }
 
 html.dark .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(167, 139, 250, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(167, 139, 250, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
 }
 
 .bg-dot-pattern {
-  background-image: radial-gradient(rgba(139, 92, 246, 0.16) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 html.dark .bg-dot-pattern {
-  background-image: radial-gradient(rgba(167, 139, 250, 0.1) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
 }
 
 .mask-radial {
-  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 82%);
 }
 
 /* =====================================================
@@ -281,7 +260,7 @@ html.dark .bg-dot-pattern {
 }
 
 /* =====================================================
-   PURPLE & VIOLET GRADIENT TEXT UTILITIES
+   DYNAMIC PERSONA GRADIENT TEXT UTILITIES
    ===================================================== */
 .gradient-heading {
   background: linear-gradient(135deg, var(--brand-text) 30%, var(--brand-muted) 100%);
@@ -290,13 +269,7 @@ html.dark .bg-dot-pattern {
 }
 
 .gradient-brand {
-  background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 50%, #C4B5FD 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.gradient-cyan {
-  background: linear-gradient(135deg, #A78BFA 0%, #C4B5FD 100%);
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-accent) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -305,15 +278,20 @@ html.dark .bg-dot-pattern {
    GLOWS & LIGHTING EFFECTS
    ===================================================== */
 .glow-primary {
-  box-shadow: 0 0 40px -5px rgba(139, 92, 246, 0.42);
+  box-shadow: 0 0 40px -5px rgba(var(--brand-primary-rgb), 0.42);
 }
 
 .glow-subtle {
-  box-shadow: 0 0 25px -5px rgba(167, 139, 250, 0.28);
+  box-shadow: 0 0 25px -5px rgba(var(--brand-accent-rgb), 0.28);
 }
 
 .glow-beacon {
-  box-shadow: 0 0 15px rgba(139, 92, 246, 0.75);
+  box-shadow: 0 0 15px rgba(var(--brand-primary-rgb), 0.75);
+}
+
+/* Marquee pause on hover helper */
+.marquee-track:hover .marquee-inner {
+  animation-play-state: paused;
 }
 
 /* =====================================================

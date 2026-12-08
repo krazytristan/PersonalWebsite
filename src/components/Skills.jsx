@@ -138,28 +138,47 @@ export default function Skills() {
             </div>
           </div>
 
-          {/* ================= INFINITE TECH STACK MARQUEE ================= */}
-          <div className="mt-10 relative overflow-hidden py-3 mask-radial">
-            <motion.div
-              className="flex gap-4 w-max"
-              animate={!reduceMotion ? { x: ["0%", "-50%"] } : undefined}
-              transition={{ duration: 32, repeat: Infinity, ease: "linear" }}
-            >
-              {[...skills, ...skills].map((item, idx) => (
-                <div
-                  key={`${item.name}-${idx}`}
-                  className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-brand-border text-xs font-mono text-brand-text shrink-0"
-                >
-                  <img
-                    src={item.icon}
-                    alt={item.name}
-                    className="w-4 h-4 object-contain"
-                    loading="lazy"
-                  />
-                  <span>{item.name}</span>
-                </div>
-              ))}
-            </motion.div>
+          {/* ================= DUAL-ROW INFINITE TECH STACK MARQUEE ================= */}
+          <div className="mt-10 space-y-3 relative overflow-hidden py-2 mask-radial">
+            {/* Row 1: Leftward */}
+            <div className="marquee-track overflow-hidden">
+              <div className="marquee-inner flex gap-3.5 w-max animate-marquee-left">
+                {[...skills.slice(0, Math.ceil(skills.length / 2)), ...skills.slice(0, Math.ceil(skills.length / 2))].map((item, idx) => (
+                  <div
+                    key={`row1-${item.name}-${idx}`}
+                    className="group/item inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-brand-border text-xs font-mono text-brand-text hover:border-brand-primary/50 transition shrink-0"
+                  >
+                    <img
+                      src={item.icon}
+                      alt={item.name}
+                      className="w-4 h-4 object-contain grayscale opacity-75 group-hover/item:grayscale-0 group-hover/item:opacity-100 transition duration-300"
+                      loading="lazy"
+                    />
+                    <span>{item.name}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Row 2: Rightward */}
+            <div className="marquee-track overflow-hidden">
+              <div className="marquee-inner flex gap-3.5 w-max animate-marquee-right">
+                {[...skills.slice(Math.ceil(skills.length / 2)), ...skills.slice(Math.ceil(skills.length / 2))].map((item, idx) => (
+                  <div
+                    key={`row2-${item.name}-${idx}`}
+                    className="group/item inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-brand-border text-xs font-mono text-brand-text hover:border-brand-primary/50 transition shrink-0"
+                  >
+                    <img
+                      src={item.icon}
+                      alt={item.name}
+                      className="w-4 h-4 object-contain grayscale opacity-75 group-hover/item:grayscale-0 group-hover/item:opacity-100 transition duration-300"
+                      loading="lazy"
+                    />
+                    <span>{item.name}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* ================= CONTROLS: CATEGORIES & SEARCH ================= */}
@@ -186,7 +205,7 @@ export default function Skills() {
                       <motion.span
                         layoutId="skillsCatPill"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] shadow-sm shadow-brand-primary/25 -z-10"
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] shadow-sm shadow-brand-primary/25 -z-10"
                       />
                     )}
                     <span className="relative z-10">{cat}</span>
@@ -227,7 +246,7 @@ export default function Skills() {
                   animate={{
                     opacity: 1,
                     scale: 1,
-                    borderColor: isMatchedByPreset ? "#8B5CF6" : undefined,
+                    borderColor: isMatchedByPreset ? "var(--brand-primary)" : undefined,
                   }}
                   exit={!reduceMotion ? { opacity: 0, scale: 0.9 } : false}
                   transition={{ duration: 0.25 }}

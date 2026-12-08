@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   Layers,
@@ -15,10 +15,50 @@ import {
   Users,
   Award,
   BookOpen,
+  MapPin,
+  Radio,
 } from "lucide-react";
 import Timeline from "./ui/Timeline";
 import { sounds } from "../utils/audio";
 import { ScrollReveal, SpotlightCard } from "./MotionPrimitives";
+
+function AnimatedCounter({ target, suffix = "+" }) {
+  const reduceMotion = useReducedMotion();
+  const [val, setVal] = useState(0);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setVal(target);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        const start = performance.now();
+        const duration = 1400;
+        const tick = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          setVal(Math.round(eased * target));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        obs.disconnect();
+      },
+      { threshold: 0.3 }
+    );
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, [target, reduceMotion]);
+
+  return (
+    <span ref={ref}>
+      {val}
+      {suffix}
+    </span>
+  );
+}
 
 const principles = [
   {
@@ -158,7 +198,7 @@ export default function About() {
                     <motion.span
                       layoutId="aboutTabPill"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA] shadow-md shadow-brand-primary/25 -z-10"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] shadow-md shadow-brand-primary/25 -z-10"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -183,44 +223,91 @@ export default function About() {
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   className="space-y-8"
                 >
-                  {/* Story Card */}
-                  <SpotlightCard className="p-6 sm:p-8">
-                    <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-xl sm:text-2xl font-bold text-brand-text">
-                        The Architect’s Mindset
-                      </h3>
-                      <span className="text-xs font-mono text-brand-primary font-bold">
-                        PHILOSOPHY
-                      </span>
-                    </div>
-                    
-                    <div className="space-y-4 text-sm sm:text-base text-brand-muted leading-relaxed font-normal max-w-prose">
-                      <p>
-                        Over five years in computer science education in Batangas, Philippines, I have had the privilege of instructing hundreds of aspiring developers while actively architecting civic and enterprise platforms.
-                      </p>
-                      <p>
-                        As an educator, I constantly distill complex algorithms and patterns into fundamental truths. When building civic platforms like the <span className="text-brand-text font-semibold">Barangay Cloud ERP</span> or high-concurrency systems like the <span className="text-brand-text font-semibold">iLab Reservation Platform</span>, I apply that same philosophy: software should be clear, unpretentious, and bulletproof.
-                      </p>
-                    </div>
-
-                    {/* Tag Pill Highlights */}
-                    <div className="mt-6 pt-6 border-t border-brand-border flex flex-wrap gap-2.5">
-                      {[
-                        "Civic GovTech Platforms",
-                        "Academic Attendance & ERPs",
-                        "IoT Telemetry & Embedded",
-                        "Relational Database Optimization",
-                        "Curriculum Engineering",
-                      ].map((item, i) => (
-                        <span
-                          key={i}
-                          className="px-3 py-1 rounded-full text-xs font-mono font-medium glass-panel border border-brand-border text-brand-text"
-                        >
-                          {item}
+                  {/* Story Card + Radar Location Widget */}
+                  <div className="grid sm:grid-cols-12 gap-4">
+                    <SpotlightCard className="sm:col-span-8 p-6 sm:p-7">
+                      <div className="flex items-center justify-between mb-4">
+                        <h3 className="text-xl sm:text-2xl font-bold text-brand-text">
+                          The Architect’s Mindset
+                        </h3>
+                        <span className="text-xs font-mono text-brand-primary font-bold">
+                          PHILOSOPHY
                         </span>
-                      ))}
-                    </div>
-                  </SpotlightCard>
+                      </div>
+
+                      <div className="space-y-4 text-sm sm:text-base text-brand-muted leading-relaxed font-normal max-w-prose">
+                        <p>
+                          Over five years in computer science education in Batangas, Philippines, I have had the privilege of instructing hundreds of aspiring developers while actively architecting civic and enterprise platforms.
+                        </p>
+                        <p>
+                          As an educator, I constantly distill complex algorithms and patterns into fundamental truths. When building civic platforms like the <span className="text-brand-text font-semibold">Barangay Cloud ERP</span> or high-concurrency systems like the <span className="text-brand-text font-semibold">iLab Reservation Platform</span>, I apply that same philosophy: software should be clear, unpretentious, and bulletproof.
+                        </p>
+                      </div>
+
+                      <div className="mt-6 pt-5 border-t border-brand-border flex flex-wrap gap-2">
+                        {[
+                          "Civic GovTech",
+                          "Academic ERPs",
+                          "IoT Telemetry",
+                          "MySQL ACID",
+                          "Curriculum",
+                        ].map((item, i) => (
+                          <span
+                            key={i}
+                            className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium glass-panel border border-brand-border text-brand-text"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </SpotlightCard>
+
+                    {/* Interactive Location & Availability Radar Widget */}
+                    <SpotlightCard className="sm:col-span-4 p-5 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-[10px] font-mono uppercase tracking-widest text-brand-muted">
+                            NODE RADAR
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-emerald-400">
+                            <Radio className="w-3 h-3 animate-pulse" />
+                            ONLINE
+                          </span>
+                        </div>
+
+                        {/* Radar Pulse Visual */}
+                        <div className="relative h-28 rounded-2xl glass-panel border border-brand-border flex items-center justify-center overflow-hidden mb-4">
+                          <div className="absolute w-24 h-24 rounded-full border border-brand-primary/20 animate-ping" style={{ animationDuration: "3s" }} />
+                          <div className="absolute w-16 h-16 rounded-full border border-brand-primary/30" />
+                          <div className="relative w-8 h-8 rounded-full bg-brand-primary/20 border border-brand-primary flex items-center justify-center text-brand-primary shadow-glow-primary">
+                            <MapPin className="w-4 h-4" />
+                          </div>
+                        </div>
+
+                        <div className="text-sm font-bold text-brand-text">
+                          Batangas, PH
+                        </div>
+                        <div className="text-[11px] font-mono text-brand-muted mt-0.5">
+                          GMT+8 • Asia/Manila
+                        </div>
+                      </div>
+
+                      <div className="mt-4 pt-3 border-t border-brand-border space-y-2">
+                        <div className="flex items-center justify-between text-xs font-mono">
+                          <span className="text-brand-muted">Students</span>
+                          <span className="font-bold text-brand-primary">
+                            <AnimatedCounter target={500} />
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs font-mono">
+                          <span className="text-brand-muted">Systems</span>
+                          <span className="font-bold text-brand-text">
+                            <AnimatedCounter target={15} />
+                          </span>
+                        </div>
+                      </div>
+                    </SpotlightCard>
+                  </div>
 
                   {/* Architectural Principles (3 Asymmetric Cards) */}
                   <div className="grid sm:grid-cols-3 gap-4">

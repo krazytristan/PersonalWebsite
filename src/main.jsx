@@ -92,7 +92,7 @@ import "./index.css";
     try {
       ensureThemeMeta().setAttribute(
         "content",
-        resolved === "dark" ? "#0F0A1A" : "#FAF8FF"
+        resolved === "dark" ? "#07090E" : "#F8FAFC"
       );
     } catch {}
 
@@ -123,8 +123,38 @@ import "./index.css";
   };
 
   /* -------------------- Initial Run (NO FLASH) -------------------- */
+  const PERSONA_KEY = "portfolio-persona"; // "engineering" | "academic"
+  const getStoredPersona = () => {
+    const p = safeGet(PERSONA_KEY);
+    return p === "academic" ? "academic" : "engineering";
+  };
+  const applyPersona = (persona) => {
+    const valid = persona === "academic" ? "academic" : "engineering";
+    root.dataset.persona = valid;
+    try {
+      window.dispatchEvent(new CustomEvent("personachange", { detail: { persona: valid } }));
+    } catch {}
+  };
+
   applyTheme(getStoredMode());
+  applyPersona(getStoredPersona());
   applyReducedMotion();
+
+  /* -------------------- Global Persona API -------------------- */
+  window.__persona = Object.freeze({
+    get: () => getStoredPersona(),
+    set: (p) => {
+      const valid = p === "academic" ? "academic" : "engineering";
+      safeSet(PERSONA_KEY, valid);
+      applyPersona(valid);
+    },
+    toggle: () => {
+      const next = getStoredPersona() === "engineering" ? "academic" : "engineering";
+      safeSet(PERSONA_KEY, next);
+      applyPersona(next);
+      return next;
+    },
+  });
 
   /* -------------------- Global Theme API -------------------- */
   window.__theme = Object.freeze({

@@ -3,9 +3,8 @@ import { useReducedMotion } from "framer-motion";
 
 export default function CursorSpotlight({
   size = 420,
-  baseStrength = 0.16,
-  hoverStrength = 0.32,
-  color = "139,92,246",
+  baseStrength = 0.14,
+  hoverStrength = 0.28,
 }) {
   const ref = useRef(null);
   const reduceMotion = useReducedMotion();
@@ -55,10 +54,10 @@ export default function CursorSpotlight({
         height: size,
         borderRadius: "50%",
         background: `radial-gradient(circle,
-          rgba(${color}, ${strength}) 0%,
-          rgba(${color}, ${strength * 0.6}) 30%,
-          rgba(${color}, ${strength * 0.3}) 50%,
-          rgba(${color}, 0) 70%)`,
+          rgba(var(--brand-primary-rgb), ${strength}) 0%,
+          rgba(var(--brand-primary-rgb), ${strength * 0.6}) 30%,
+          rgba(var(--brand-primary-rgb), ${strength * 0.3}) 50%,
+          rgba(var(--brand-primary-rgb), 0) 70%)`,
         filter: "blur(20px)",
         mixBlendMode: "screen",
         willChange: "transform",

@@ -66,7 +66,7 @@ export default function ScrollToTop() {
               cy="22"
               r={radius}
               fill="none"
-              stroke="#8B5CF6"
+              stroke="var(--brand-primary)"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeDasharray={circumference}

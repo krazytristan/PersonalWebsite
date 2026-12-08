@@ -51,13 +51,13 @@ export default function Timeline() {
   return (
     <div ref={containerRef} className="relative pl-7 sm:pl-9 space-y-6">
       {/* Static Track Line */}
-      <div className="absolute left-[11px] top-2 bottom-2 w-[2px] bg-[#A78BFA]/15 rounded-full" />
+      <div className="absolute left-[11px] top-2 bottom-2 w-[2px] bg-brand-primary/15 rounded-full" />
 
-      {/* Scroll-Linked Glowing Purple Progress Beam */}
+      {/* Scroll-Linked Glowing Laser Progress Beam */}
       {!reduceMotion && (
         <motion.div
           style={{ scaleY: beamScaleY, originY: 0 }}
-          className="absolute left-[11px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#8B5CF6] via-[#A78BFA] to-[#C4B5FD] rounded-full shadow-[0_0_12px_rgba(139,92,246,0.7)]"
+          className="absolute left-[11px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-[var(--brand-primary)] to-[var(--brand-accent)] rounded-full shadow-glow-primary"
         />
       )}
 
@@ -72,22 +72,22 @@ export default function Timeline() {
             transition={{ duration: 0.45, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="relative group"
           >
-            {/* Glowing Purple Timeline Marker with Icon */}
-            <div className="absolute -left-[28px] sm:-left-[36px] top-1.5 w-6 h-6 rounded-full bg-brand-card border-2 border-[#8B5CF6] flex items-center justify-center text-[#A78BFA] shadow-md shadow-[#8B5CF6]/30 group-hover:scale-110 group-hover:bg-[#8B5CF6] group-hover:text-white transition-all z-10">
+            {/* Glowing Timeline Marker with Icon */}
+            <div className="absolute -left-[28px] sm:-left-[36px] top-1.5 w-6 h-6 rounded-full bg-brand-card border-2 border-brand-primary flex items-center justify-center text-brand-primary shadow-md shadow-brand-primary/30 group-hover:scale-110 group-hover:bg-brand-primary group-hover:text-white transition-all z-10">
               <Icon className="w-3 h-3" />
             </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl glass-card border border-brand-border group-hover:border-[#A78BFA]/50 transition-all">
+            <div className="p-4 sm:p-5 rounded-2xl glass-card border border-brand-border group-hover:border-brand-primary/50 transition-all">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#8B5CF6]/15 text-[#C4B5FD] border border-[#8B5CF6]/30">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-brand-primary/15 text-brand-primary border border-brand-primary/30">
                   {m.year}
                 </span>
-                <span className="text-[11px] font-mono text-[#A78BFA] font-semibold">
+                <span className="text-[11px] font-mono text-brand-accent font-semibold">
                   {m.tag}
                 </span>
               </div>
 
-              <h4 className="text-base sm:text-lg font-bold text-brand-text group-hover:text-[#A78BFA] transition-colors">
+              <h4 className="text-base sm:text-lg font-bold text-brand-text group-hover:text-brand-primary transition-colors">
                 {m.role}
               </h4>
               <p className="text-xs font-medium text-brand-primary mt-0.5">
