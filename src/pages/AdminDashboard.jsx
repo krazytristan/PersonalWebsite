@@ -94,6 +94,9 @@ import {
   AdminKPIRowSkeleton,
   AdminTableSkeleton,
 } from "../components/motion/ShimmerSkeletons";
+import { buildAdminNavSections } from "../components/admin/adminNavConfig";
+import AdminSidebar from "../components/admin/AdminSidebar";
+import AdminHeader from "../components/admin/AdminHeader";
 
 const DEFAULT_ADMIN_PASS = "tristan2025";
 
@@ -1033,89 +1036,26 @@ export default function AdminDashboard() {
   };
 
   /* ================= SIDEBAR NAVIGATION ITEMS ================= */
-  const navSections = [
-    {
-      title: "Company Management (ERP)",
-      items: [
-        {
-          id: "overview",
-          label: "Executive Cockpit",
-          icon: LayoutDashboard,
-          badge: null,
-        },
-        {
-          id: "tracker",
-          label: "Project Management",
-          icon: Briefcase,
-          badge: activeProjectsList.filter((p) => p.progress < 100).length,
-          color: "brand",
-        },
-        {
-          id: "quotations",
-          label: "Quotations & Proposals",
-          icon: Receipt,
-          badge: quotationsList.length,
-          color: "sky",
-        },
-        {
-          id: "finance",
-          label: "Finance & Ledger",
-          icon: Wallet,
-          badge: financesList.filter((f) => f.status === "Pending").length || null,
-          hasPulse: financesList.some((f) => f.status === "Pending"),
-          color: "emerald",
-        },
-        {
-          id: "clients",
-          label: "Clients & CRM",
-          icon: Users,
-          badge: clientsList.length,
-        },
-      ],
-    },
-    {
-      title: "Public Portfolio CMS",
-      items: [
-        {
-          id: "projects",
-          label: "Showcase Systems",
-          icon: FolderKanban,
-          badge: projectsList.length,
-        },
-        {
-          id: "articles",
-          label: "Field Notes CMS",
-          icon: FileText,
-          badge: postsList.length,
-        },
-        {
-          id: "messages",
-          label: "Transmission Inbox",
-          icon: Inbox,
-          badge: unreadCount > 0 ? unreadCount : null,
-          hasPulse: unreadCount > 0,
-          color: "amber",
-        },
-      ],
-    },
-    {
-      title: "System Operations",
-      items: [
-        {
-          id: "logs",
-          label: "Telemetry & Audit",
-          icon: Terminal,
-          badge: activityLogs.length,
-        },
-        {
-          id: "settings",
-          label: "Security & Vault",
-          icon: Sliders,
-          badge: null,
-        },
-      ],
-    },
-  ];
+  const navSections = buildAdminNavSections({
+    activeProjectsCount: activeProjectsList.filter((p) => p.progress < 100).length,
+    quotationsCount: quotationsList.length,
+    pendingFinancesCount: financesList.filter((f) => f.status === "Pending").length,
+    clientsCount: clientsList.length,
+    projectsCount: projectsList.length,
+    postsCount: postsList.length,
+    unreadMessagesCount: unreadCount,
+    logsCount: activityLogs.length,
+  });
+
+  const handleContextualCreate = (actionKey) => {
+    sounds.playClick();
+    if (actionKey === "tracker") return openNewActiveProjectModal();
+    if (actionKey === "quotations") return openNewQuoteModal();
+    if (actionKey === "finance") return openNewFinanceModal("income");
+    if (actionKey === "clients") return openNewClientModal();
+    if (actionKey === "articles") return openNewPostModal();
+    return openNewProjectModal();
+  };
 
   /* ================= RENDER: LOGIN GATEWAY ================= */
   if (!isAuthenticated) {
@@ -1366,465 +1306,36 @@ export default function AdminDashboard() {
         )}
       </AnimatePresence>
 
-      {/* ================= MODERN PERSISTENT SIDEBAR (DESKTOP) ================= */}
-      <motion.aside
-        initial={false}
-        animate={{ width: sidebarCollapsed ? 72 : 240 }}
-        transition={{ type: "spring", stiffness: 320, damping: 32 }}
-        className="hidden md:flex flex-col shrink-0 border-r border-white/10 bg-brand-surface/85 dark:bg-[#09090B]/95 backdrop-blur-2xl z-30 select-none relative"
-      >
-        {/* Sidebar Brand Header */}
-        <div className="h-16 px-4 border-b border-brand-border/60 flex items-center justify-between gap-3">
-          <Link
-            to="/"
-            title="Tristan Architecture & Systems"
-            className="flex items-center gap-3 group overflow-hidden"
-          >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[var(--brand-primary)] to-[var(--brand-accent)] p-[1px] shrink-0 shadow-md shadow-brand-primary/30">
-              <div className="w-full h-full rounded-[11px] bg-brand-surface flex items-center justify-center text-brand-primary font-mono font-black text-sm group-hover:scale-105 transition">
-                TC
-              </div>
-            </div>
-
-            {!sidebarCollapsed && (
-              <div className="flex flex-col min-w-0">
-                <span className="font-extrabold text-sm tracking-tight text-brand-text truncate">
-                  Tristan Enterprise
-                </span>
-                <span className="text-[10px] font-mono tracking-widest text-emerald-500 flex items-center gap-1.5 font-bold uppercase truncate">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  ERP + CMS // v4.0
-                </span>
-              </div>
-            )}
-          </Link>
-
-          <button
-            onClick={toggleSidebarCollapse}
-            title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="w-7 h-7 rounded-lg glass-panel border border-brand-border/70 text-brand-muted hover:text-brand-text flex items-center justify-center transition hover:border-brand-primary/50"
-          >
-            {sidebarCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
-          </button>
-        </div>
-
-        {/* User Monogram Card */}
-        {!sidebarCollapsed ? (
-          <div className="p-3 mx-3 mt-3 rounded-2xl glass-card border border-brand-border/70 flex items-center justify-between gap-3 shadow-sm">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-bold text-xs flex items-center justify-center shrink-0">
-                TJ
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs font-bold text-brand-text truncate">
-                  Tristan Jorge
-                </div>
-                <div className="text-[10px] font-mono text-brand-muted truncate">
-                  Founder & Chief Architect
-                </div>
-              </div>
-            </div>
-
-            <button
-              onClick={handleLogout}
-              title="Sign Out"
-              className="p-1.5 rounded-lg text-brand-muted hover:text-rose-500 hover:bg-rose-500/10 transition"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        ) : (
-          <div className="p-2 flex justify-center mt-2">
-            <button
-              onClick={handleLogout}
-              title="Sign Out"
-              className="p-2 rounded-xl text-brand-muted hover:text-rose-500 hover:bg-rose-500/10 transition"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
-          </div>
-        )}
-
-        {/* Navigation Sections */}
-        <div className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
-          {navSections.map((section) => (
-            <div key={section.title} className="space-y-1">
-              {!sidebarCollapsed && (
-                <div className="px-3 pb-1 text-[10px] font-mono font-bold tracking-wider uppercase text-brand-muted/70">
-                  {section.title}
-                </div>
-              )}
-
-              {section.items.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => {
-                      setActiveTab(item.id);
-                      sounds.playClick();
-                    }}
-                    title={sidebarCollapsed ? item.label : undefined}
-                    className={`relative w-full flex items-center ${
-                      sidebarCollapsed ? "justify-center px-0 py-2.5" : "justify-between px-3.5 py-2"
-                    } rounded-xl text-xs font-semibold transition-all group ${
-                      isActive
-                        ? "text-white shadow-md shadow-brand-primary/20"
-                        : "text-brand-muted hover:text-brand-text hover:bg-black/5 dark:hover:bg-white/5"
-                    }`}
-                  >
-                    {isActive && (
-                      <>
-                        <motion.span
-                          layoutId="admin-active-rail"
-                          className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.85)] z-20"
-                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        />
-                        <motion.div
-                          layoutId="activeAdminTabDesktop"
-                          className="absolute inset-0 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] z-0"
-                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        />
-                      </>
-                    )}
-
-                    {/* Collapsed Tooltip Label */}
-                    {sidebarCollapsed && (
-                      <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 text-zinc-100 text-[11px] font-mono whitespace-nowrap shadow-xl z-50">
-                        {item.label}
-                      </span>
-                    )}
-
-                    <div className="relative z-10 flex items-center gap-3 min-w-0">
-                      <Icon
-                        className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-110 ${
-                          isActive ? "text-white" : "text-brand-muted group-hover:text-brand-primary"
-                        }`}
-                      />
-                      {!sidebarCollapsed && <span className="truncate">{item.label}</span>}
-                    </div>
-
-                    {!sidebarCollapsed && item.badge !== null && item.badge !== undefined && (
-                      <div className="relative z-10 flex items-center gap-1">
-                        {item.hasPulse && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
-                        )}
-                        <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-                            isActive
-                              ? "bg-white/20 text-white"
-                              : "bg-brand-primary/10 text-brand-primary border border-brand-primary/20"
-                          }`}
-                        >
-                          {item.badge}
-                        </span>
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          ))}
-
-          {/* Quick Action Buttons in Sidebar */}
-          {!sidebarCollapsed ? (
-            <div className="pt-1 grid grid-cols-2 gap-2">
-              <button
-                onClick={() => openNewQuoteModal()}
-                className="py-2 px-2.5 rounded-xl bg-brand-primary/10 hover:bg-brand-primary/20 border border-brand-primary/30 text-brand-primary text-[11px] font-bold transition flex items-center justify-center gap-1"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>New Quote</span>
-              </button>
-              <button
-                onClick={openNewActiveProjectModal}
-                className="py-2 px-2.5 rounded-xl glass-panel border border-brand-border hover:border-brand-primary text-brand-text text-[11px] font-bold transition flex items-center justify-center gap-1"
-              >
-                <Plus className="w-3.5 h-3.5 text-brand-primary" />
-                <span>Track Project</span>
-              </button>
-            </div>
-          ) : (
-            <div className="flex justify-center pt-1">
-              <button
-                onClick={() => openNewQuoteModal()}
-                title="Create New Quotation"
-                className="w-10 h-10 rounded-xl bg-brand-primary/10 hover:bg-brand-primary/20 border border-brand-primary/30 text-brand-primary flex items-center justify-center transition"
-              >
-                <Plus className="w-4 h-4" />
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* Sidebar Telemetry Footer */}
-        <div className="p-3 border-t border-brand-border/60 space-y-2">
-          {!sidebarCollapsed && (
-            <div className="p-2.5 rounded-2xl glass-card border border-brand-border/60 text-xs font-mono space-y-1.5">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="text-brand-muted flex items-center gap-1.5">
-                  <HardDrive className="w-3.5 h-3.5 text-brand-primary" />
-                  <span>ERP Vault</span>
-                </span>
-                <span className="font-bold text-brand-text">{storageUsageKB} KB</span>
-              </div>
-              <div className="w-full h-1.5 rounded-full bg-brand-subtle overflow-hidden border border-brand-border/40">
-                <div
-                  className="h-full bg-gradient-to-r from-brand-primary to-emerald-400 rounded-full"
-                  style={{ width: `${Math.min(100, (parseFloat(storageUsageKB) / 5120) * 100 * 40)}%` }}
-                />
-              </div>
-            </div>
-          )}
-
-          <div className="flex items-center justify-between gap-1">
-            <Link
-              to="/"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="View live public portfolio"
-              className={`rounded-xl border border-brand-border/60 text-xs font-semibold text-brand-muted hover:text-brand-text hover:border-brand-primary transition flex items-center justify-center gap-1.5 ${
-                sidebarCollapsed ? "w-full py-2" : "flex-1 py-2 px-2.5"
-              }`}
-            >
-              <ExternalLink className="w-3.5 h-3.5 text-brand-primary" />
-              {!sidebarCollapsed && <span className="truncate">Public Site</span>}
-            </Link>
-
-            <button
-              onClick={toggleTheme}
-              title="Toggle theme"
-              className="p-2 rounded-xl border border-brand-border/60 text-brand-muted hover:text-brand-text transition"
-            >
-              {theme === "dark" ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-500" />}
-            </button>
-          </div>
-        </div>
-      </motion.aside>
-
-      {/* ================= MOBILE SLIDE-OVER DRAWER ================= */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 md:hidden"
-            />
-            <motion.div
-              initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 left-0 w-72 bg-brand-surface border-r border-brand-border z-50 p-4 flex flex-col justify-between md:hidden shadow-2xl overflow-y-auto"
-            >
-              <div className="space-y-5">
-                <div className="flex items-center justify-between pb-3 border-b border-brand-border">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-brand-primary text-white font-mono font-bold flex items-center justify-center">
-                      TC
-                    </div>
-                    <div>
-                      <div className="font-bold text-sm text-brand-text">Tristan Enterprise</div>
-                      <div className="text-[10px] font-mono text-emerald-500 font-bold uppercase">
-                        ERP + CMS // v4.0
-                      </div>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="p-1.5 rounded-lg text-brand-muted hover:text-brand-text"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-
-                <div className="space-y-4">
-                  {navSections.map((sec) => (
-                    <div key={sec.title} className="space-y-1">
-                      <div className="text-[10px] font-mono font-bold tracking-wider uppercase text-brand-muted px-2">
-                        {sec.title}
-                      </div>
-                      {sec.items.map((item) => {
-                        const Icon = item.icon;
-                        const isActive = activeTab === item.id;
-                        return (
-                          <button
-                            key={item.id}
-                            onClick={() => {
-                              setActiveTab(item.id);
-                              setMobileMenuOpen(false);
-                              sounds.playClick();
-                            }}
-                            className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
-                              isActive
-                                ? "bg-brand-primary text-white shadow-md shadow-brand-primary/20"
-                                : "text-brand-muted hover:text-brand-text hover:bg-black/5 dark:hover:bg-white/5"
-                            }`}
-                          >
-                            <div className="flex items-center gap-3">
-                              <Icon className="w-4 h-4" />
-                              <span>{item.label}</span>
-                            </div>
-                            {item.badge !== null && item.badge !== undefined && (
-                              <span
-                                className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-                                  isActive ? "bg-white/20 text-white" : "bg-brand-primary/10 text-brand-primary"
-                                }`}
-                              >
-                                {item.badge}
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-brand-border mt-4">
-                <button
-                  onClick={handleLogout}
-                  className="w-full py-2.5 rounded-xl border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 font-semibold text-xs flex items-center justify-center gap-2"
-                >
-                  <LogOut className="w-4 h-4" />
-                  <span>Sign Out</span>
-                </button>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      {/* ================= COLLAPSIBLE COMMAND RAIL & MOBILE DRAWER ================= */}
+      <AdminSidebar
+        navSections={navSections}
+        activeTab={activeTab}
+        onSelectTab={(tabId) => {
+          setActiveTab(tabId);
+          sounds.playClick();
+        }}
+        sidebarCollapsed={sidebarCollapsed}
+        onToggleCollapse={toggleSidebarCollapse}
+        mobileMenuOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+        storageUsageKB={storageUsageKB}
+        onLogout={handleLogout}
+      />
 
       {/* ================= RIGHT MAIN APPLICATION WORKSPACE ================= */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto h-screen">
-        
-        {/* ================= STICKY TOP CONTEXT HEADER ================= */}
-        <header className="sticky top-0 z-20 bg-brand-surface/85 dark:bg-[#09090B]/90 backdrop-blur-xl border-b border-white/10 px-4 sm:px-8 py-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              onClick={() => setMobileMenuOpen(true)}
-              className="p-2 rounded-xl glass-panel border border-brand-border md:hidden text-brand-muted hover:text-brand-text shrink-0"
-              aria-label="Open mobile navigation"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-
-            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-mono text-brand-muted truncate">
-              <span className="hidden sm:inline text-zinc-500">Admin</span>
-              <span className="hidden sm:inline text-zinc-700">/</span>
-              <span className="font-semibold text-brand-text truncate">
-                {activeTab === "overview" && "Executive Cockpit"}
-                {activeTab === "tracker" && "Active Projects"}
-                {activeTab === "quotations" && "Quotations"}
-                {activeTab === "finance" && "Finance Ledger"}
-                {activeTab === "clients" && "Client CRM"}
-                {activeTab === "projects" && "Projects"}
-                {activeTab === "articles" && "Field Notes"}
-                {activeTab === "messages" && "Transmissions"}
-                {activeTab === "logs" && "Audit Telemetry"}
-                {activeTab === "settings" && "Vault Settings"}
-              </span>
-              {projectModalOpen && activeTab === "projects" && (
-                <>
-                  <span className="text-zinc-700">/</span>
-                  <span className="text-emerald-400 font-semibold">Edit</span>
-                </>
-              )}
-            </nav>
-          </div>
-
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <div className="relative hidden sm:block w-48 lg:w-64">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={`Filter ${activeTab}...`}
-                className="w-full pl-8 pr-3 py-1.5 rounded-xl glass-panel border border-brand-border text-xs text-brand-text placeholder-brand-muted focus:outline-none focus:border-emerald-500/60"
-              />
-            </div>
-
-            <Link
-              to="/"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="View Live Portfolio"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:border-emerald-500/40 text-xs font-semibold text-brand-text transition"
-            >
-              <ExternalLink className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="hidden lg:inline">View Live Portfolio</span>
-            </Link>
-
-            <button
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
-              className="p-2 rounded-xl glass-panel border border-brand-border text-brand-muted hover:text-brand-text transition"
-            >
-              {theme === "dark" ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-500" />}
-            </button>
-
-            {/* Authenticated Admin Profile Dropdown */}
-            <div className="relative">
-              <button
-                onClick={() => setProfileDropdownOpen((v) => !v)}
-                className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03] hover:border-emerald-500/40 transition"
-                aria-expanded={profileDropdownOpen}
-                aria-label="Admin profile menu"
-              >
-                <span className="w-6 h-6 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono font-bold text-[10px] flex items-center justify-center">
-                  TJ
-                </span>
-                <span className="hidden md:inline text-xs font-semibold text-brand-text">
-                  Tristan
-                </span>
-                <ChevronDown className="w-3.5 h-3.5 text-brand-muted" />
-              </button>
-
-              <AnimatePresence>
-                {profileDropdownOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 6, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.96 }}
-                    transition={{ duration: 0.16 }}
-                    className="absolute right-0 mt-2 w-52 rounded-2xl bg-zinc-950/95 backdrop-blur-xl border border-white/10 shadow-2xl p-2 z-50"
-                  >
-                    <div className="px-3 py-2 border-b border-white/10 mb-1">
-                      <div className="text-xs font-bold text-zinc-100">Tristan Jorge Cuartero</div>
-                      <div className="text-[10px] font-mono text-emerald-400">Authenticated Admin</div>
-                    </div>
-                    <button
-                      onClick={() => {
-                        setActiveTab("settings");
-                        setProfileDropdownOpen(false);
-                      }}
-                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-zinc-300 hover:bg-white/5 hover:text-white transition"
-                    >
-                      <Sliders className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>Vault Settings</span>
-                    </button>
-                    <button
-                      onClick={() => {
-                        setProfileDropdownOpen(false);
-                        handleLogout();
-                      }}
-                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      <span>Sign Out</span>
-                    </button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </div>
-        </header>
+      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto h-screen bg-[#09090B]">
+        <AdminHeader
+          activeTab={activeTab}
+          isEditingRecord={projectModalOpen || postModalOpen}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          onContextualCreate={handleContextualCreate}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onNavigateTab={(tabId) => setActiveTab(tabId)}
+          onLogout={handleLogout}
+        />
 
         {/* ================= MAIN CONTENT BODY ================= */}
         <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-8">
