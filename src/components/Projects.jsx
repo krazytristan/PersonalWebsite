@@ -17,7 +17,7 @@ import {
   Search,
 } from "lucide-react";
 import { projects, getStoredProjects } from "../data/projects";
-import { ScrollReveal, SpotlightCard } from "./MotionPrimitives";
+import { ScrollReveal, SpotlightCard, ImageReveal } from "./MotionPrimitives";
 import { ContentLoader, BentoProjectSkeletonGrid } from "./motion/ShimmerSkeletons";
 import { sounds } from "../utils/audio";
 
@@ -194,7 +194,7 @@ export default function Projects({ onOpen }) {
                       </span>
                     </div>
 
-                    <div className="relative aspect-[16/10] overflow-hidden bg-brand-card border-b border-brand-border">
+                    <ImageReveal className="relative aspect-[16/10] overflow-hidden bg-brand-card border-b border-brand-border">
                       <img
                         src={project.image}
                         alt={project.imageAlt || project.title}
@@ -227,7 +227,7 @@ export default function Projects({ onOpen }) {
                           </span>
                         </div>
                       )}
-                    </div>
+                    </ImageReveal>
 
                     {/* Card Body Content */}
                     <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">

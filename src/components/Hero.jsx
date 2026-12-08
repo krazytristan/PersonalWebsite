@@ -118,6 +118,8 @@ export default function Hero({ onOpenPalette }) {
 
   const { scrollY } = useScroll();
   const fadeOut = enableFX ? useTransform(scrollY, [0, 650], [1, 0.9]) : 1;
+  const orbParallaxY1 = enableFX ? useTransform(scrollY, [0, 700], [0, 80]) : 0;
+  const orbParallaxY2 = enableFX ? useTransform(scrollY, [0, 700], [0, -55]) : 0;
 
   // 3D Parallax Tilt Calculation
   const tx = useMotionValue(0);
@@ -357,15 +359,19 @@ export default function Hero({ onOpenPalette }) {
       {/* Fine Architectural Grid with Radial Edge Fade */}
       <div className="absolute inset-0 bg-grid-pattern mask-radial pointer-events-none opacity-80" />
 
-      {/* Dynamic Ambient Persona Mesh Glows */}
+      {/* Dynamic Ambient Persona Mesh Glows with Subtle Parallax & Drift */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-        <div
-          className="absolute -top-40 left-1/4 w-[700px] h-[700px] rounded-full blur-[150px] transition-colors duration-500"
-          style={{ background: "rgba(var(--brand-primary-rgb), 0.14)" }}
+        <motion.div
+          style={{ y: orbParallaxY1, background: "rgba(var(--brand-primary-rgb), 0.14)" }}
+          animate={enableFX ? { scale: [1, 1.07, 1], x: [0, 18, 0] } : undefined}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-40 left-1/4 w-[700px] h-[700px] rounded-full blur-[150px] transition-colors duration-500 will-change-transform"
         />
-        <div
-          className="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full blur-[160px] transition-colors duration-500"
-          style={{ background: "rgba(var(--brand-accent-rgb), 0.11)" }}
+        <motion.div
+          style={{ y: orbParallaxY2, background: "rgba(var(--brand-accent-rgb), 0.11)" }}
+          animate={enableFX ? { scale: [1, 1.08, 1], x: [0, -16, 0] } : undefined}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full blur-[160px] transition-colors duration-500 will-change-transform"
         />
       </div>
 

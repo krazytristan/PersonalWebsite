@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUp, Mail, MapPin, Activity, Sparkles } from "lucide-react";
 import {
   FaGithub,
@@ -11,6 +12,7 @@ import { MagneticButton } from "./MotionPrimitives";
 import { sounds } from "../utils/audio";
 
 export default function Footer() {
+  const reduceMotion = useReducedMotion();
   const scrollToTop = () => {
     sounds.playPop();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -21,7 +23,13 @@ export default function Footer() {
       {/* Subtle Top Specular Highlight */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-primary/40 to-transparent" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
+      >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pb-10 border-b border-brand-border/60">
           {/* Brand & Live Telemetry */}
           <div className="md:col-span-5 space-y-4">
@@ -149,7 +157,7 @@ export default function Footer() {
             </MagneticButton>
           </div>
         </div>
-      </div>
+      </motion.div>
     </footer>
   );
 }

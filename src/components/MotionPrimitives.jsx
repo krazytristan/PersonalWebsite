@@ -299,3 +299,31 @@ export function TiltCard({
     </div>
   );
 }
+
+/**
+ * <ImageReveal>
+ * Smooth GPU-composited clip-path & subtle scale reveal for project screenshots and portraits.
+ */
+export function ImageReveal({
+  children,
+  className = "",
+  delay = 0,
+}) {
+  const reduceMotion = useReducedMotion();
+
+  if (reduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      initial={{ clipPath: "inset(10% 0% 0% 0%)", opacity: 0, scale: 1.05 }}
+      whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={`will-change-transform ${className}`}
+    >
+      {children}
+    </motion.div>
+  );
+}

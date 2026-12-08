@@ -18,7 +18,7 @@ import SEO from "../components/SEO";
 import CommandPalette from "../components/CommandPalette";
 import Modal from "../components/ui/Modal";
 import ResumeViewer from "../components/ResumeViewer";
-import { SpotlightCard, MagneticButton } from "../components/MotionPrimitives";
+import { SpotlightCard, MagneticButton, ImageReveal } from "../components/MotionPrimitives";
 import { getStoredProjects } from "../data/projects";
 
 export default function ProjectDetailPage() {
@@ -99,14 +99,14 @@ export default function ProjectDetailPage() {
               </span>
             </div>
 
-            <div className="relative aspect-[21/9] bg-brand-card overflow-hidden">
+            <ImageReveal className="relative aspect-[21/9] bg-brand-card overflow-hidden">
               <img
                 src={project.image}
                 alt={project.title}
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-bg via-brand-bg/20 to-transparent" />
-            </div>
+            </ImageReveal>
           </SpotlightCard>
 
           {/* Split Case Study Layout: Sticky TOC (Left 4) + Deep Dive Content (Right 8) */}
