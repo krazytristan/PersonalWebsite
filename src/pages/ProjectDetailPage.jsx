@@ -18,7 +18,7 @@ import SEO from "../components/SEO";
 import CommandPalette from "../components/CommandPalette";
 import Modal from "../components/ui/Modal";
 import ResumeViewer from "../components/ResumeViewer";
-import { PageTransition, SpotlightCard, MagneticButton } from "../components/MotionPrimitives";
+import { SpotlightCard, MagneticButton } from "../components/MotionPrimitives";
 import { getStoredProjects } from "../data/projects";
 
 export default function ProjectDetailPage() {
@@ -52,7 +52,7 @@ export default function ProjectDetailPage() {
   ];
 
   return (
-    <PageTransition className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden flex flex-col">
+    <div className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden flex flex-col">
       <SEO
         title={`${project.title} — Case Study | Tristan Jorge Cuartero`}
         description={project.desc || project.description}
@@ -301,6 +301,6 @@ export default function ProjectDetailPage() {
       <Modal open={resumeOpen} onClose={() => setResumeOpen(false)}>
         <ResumeViewer />
       </Modal>
-    </PageTransition>
+    </div>
   );
 }

@@ -7,14 +7,14 @@ import SEO from "../components/SEO";
 import CommandPalette from "../components/CommandPalette";
 import Modal from "../components/ui/Modal";
 import ResumeViewer from "../components/ResumeViewer";
-import { PageTransition, SpotlightCard, MagneticButton } from "../components/MotionPrimitives";
+import { SpotlightCard } from "../components/MotionPrimitives";
 
 export default function NotFound() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   return (
-    <PageTransition className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
+    <div className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
       <SEO
         title="404 — Route Not Found | Tristan Jorge Cuartero"
         description="The architectural route you requested does not exist."
@@ -67,13 +67,13 @@ export default function NotFound() {
             </div>
 
             <div className="pt-4 flex flex-col sm:flex-row justify-center gap-3">
-              <MagneticButton
-                onClick={() => (window.location.href = "/")}
+              <Link
+                to="/"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-xs shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 transition"
               >
                 <Home className="w-4 h-4" />
                 <span>Return Home</span>
-              </MagneticButton>
+              </Link>
 
               <Link
                 to="/blog"
@@ -100,6 +100,6 @@ export default function NotFound() {
       <Modal open={resumeOpen} onClose={() => setResumeOpen(false)}>
         <ResumeViewer />
       </Modal>
-    </PageTransition>
+    </div>
   );
 }

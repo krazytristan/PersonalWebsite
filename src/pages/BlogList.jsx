@@ -8,7 +8,6 @@ import SEO from "../components/SEO";
 import CommandPalette from "../components/CommandPalette";
 import Modal from "../components/ui/Modal";
 import ResumeViewer from "../components/ResumeViewer";
-import { PageTransition } from "../components/MotionPrimitives";
 import { getStoredPosts } from "../data/posts";
 
 export default function BlogList() {
@@ -23,7 +22,7 @@ export default function BlogList() {
   }, []);
 
   return (
-    <PageTransition className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
+    <div className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
       <SEO
         title="Technical Writings & Field Notes — Tristan Jorge Cuartero"
         description="Reflections on software architecture, computer science education, and real-world systems."
@@ -70,6 +69,6 @@ export default function BlogList() {
       <Modal open={resumeOpen} onClose={() => setResumeOpen(false)}>
         <ResumeViewer />
       </Modal>
-    </PageTransition>
+    </div>
   );
 }

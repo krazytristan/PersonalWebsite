@@ -18,7 +18,6 @@ import SEO from "../components/SEO";
 import CommandPalette from "../components/CommandPalette";
 import Modal from "../components/ui/Modal";
 import ResumeViewer from "../components/ResumeViewer";
-import { PageTransition } from "../components/MotionPrimitives";
 import { getPost, getStoredPosts } from "../data/posts";
 import { sounds } from "../utils/audio";
 
@@ -57,7 +56,7 @@ export default function PostPage() {
   };
 
   return (
-    <PageTransition className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
+    <div className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
       <SEO
         title={`${title} — Tristan Jorge Cuartero`}
         description={post?.excerpt || "Technical field notes and software engineering insights."}
@@ -282,6 +281,6 @@ export default function PostPage() {
       <Modal open={resumeOpen} onClose={() => setResumeOpen(false)}>
         <ResumeViewer />
       </Modal>
-    </PageTransition>
+    </div>
   );
 }

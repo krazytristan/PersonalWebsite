@@ -62,14 +62,14 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="/#about" className="hover:text-brand-primary transition">
+                <Link to="/#about" className="hover:text-brand-primary transition">
                   About & Philosophy
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#projects" className="hover:text-brand-primary transition">
+                <Link to="/#projects" className="hover:text-brand-primary transition">
                   Selected Systems
-                </a>
+                </Link>
               </li>
               <li>
                 <Link to="/blog" className="hover:text-brand-primary transition">
@@ -77,9 +77,9 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="/#contact" className="hover:text-brand-primary transition">
+                <Link to="/#contact" className="hover:text-brand-primary transition">
                   Transmission Center
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
