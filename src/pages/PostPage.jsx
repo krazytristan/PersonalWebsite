@@ -35,6 +35,12 @@ export default function PostPage() {
   }, []);
 
   const post = allPosts.find((p) => p.slug === slug || p.id === slug) || getPost(slug);
+  const publishedPosts = allPosts.filter(
+    (p) => p.published !== false && p.status !== "draft"
+  );
+  const relatedPosts = publishedPosts
+    .filter((p) => p.id !== post?.id)
+    .slice(0, 2);
 
   const currentIndex = post ? allPosts.findIndex((p) => p.id === post.id || p.slug === post.slug) : -1;
   const prevPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
@@ -128,12 +134,12 @@ export default function PostPage() {
             {/* Author & Date Meta */}
             <div className="pt-4 border-t border-brand-border flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-bold text-xs flex items-center justify-center">
-                  TJ
+                <div className="w-9 h-9 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-mono font-bold text-xs flex items-center justify-center">
+                  TJC
                 </div>
                 <div>
                   <div className="text-xs font-bold text-brand-text">Tristan Jorge Cuartero</div>
-                  <div className="text-[11px] font-mono text-brand-muted">Chief Systems Architect & Educator</div>
+                  <div className="text-[11px] font-mono text-brand-muted">Systems Architect &amp; IT Educator</div>
                 </div>
               </div>
 
@@ -206,6 +212,31 @@ export default function PostPage() {
               </div>
             )}
           </motion.div>
+
+          {/* Related Articles */}
+          {relatedPosts.length > 0 && (
+            <div className="space-y-4">
+              <div className="text-xs font-mono uppercase tracking-widest text-brand-muted">
+                Related Field Notes
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                {relatedPosts.map((rel) => (
+                  <Link
+                    key={rel.id}
+                    to={`/blog/${rel.slug || rel.id}`}
+                    className="p-4 rounded-2xl glass-card border border-brand-border hover:border-brand-primary transition space-y-1.5"
+                  >
+                    <div className="text-[10px] font-mono uppercase text-brand-primary">
+                      {rel.tags?.[0] || "Article"} • {rel.readTime || rel.readingTimeText}
+                    </div>
+                    <div className="text-sm font-bold text-brand-text line-clamp-2">
+                      {rel.title}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Prev / Next Article Switcher */}
           {(prevPost || nextPost) && (
