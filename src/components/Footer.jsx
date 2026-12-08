@@ -34,15 +34,15 @@ export default function Footer() {
           {/* Brand & Live Telemetry */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[var(--brand-primary)] to-[var(--brand-accent)] flex items-center justify-center text-white font-mono font-bold text-sm shadow-md shadow-brand-primary/25">
-                TC
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[var(--brand-primary)] to-[var(--brand-accent)] flex items-center justify-center text-white font-mono font-bold text-xs shadow-md shadow-brand-primary/25">
+                TJC
               </div>
               <div>
                 <div className="font-extrabold text-base text-brand-text tracking-tight">
                   Tristan Jorge Cuartero
                 </div>
                 <div className="text-xs font-mono text-brand-muted">
-                  Systems Architect • Full-Stack Developer • IT Educator
+                  Systems Architect • Full-Stack Engineer • IT Educator
                 </div>
               </div>
             </div>

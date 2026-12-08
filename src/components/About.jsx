@@ -237,10 +237,10 @@ export default function About() {
 
                       <div className="space-y-4 text-sm sm:text-base text-brand-muted leading-relaxed font-normal max-w-prose">
                         <p>
-                          Over five years in computer science education in Batangas, Philippines, I have had the privilege of instructing hundreds of aspiring developers while actively architecting civic and enterprise platforms.
+                          As a Computer Science graduate, IT Educator at AMA Computer College Lipa, and Founder of NEXGEN Technology IT Solutions, my work sits at the intersection of Systems Architecture, Full-Stack Engineering, Academic Technology, and Digital Solutions.
                         </p>
                         <p>
-                          As an educator, I constantly distill complex algorithms and patterns into fundamental truths. When building civic platforms like the <span className="text-brand-text font-semibold">Barangay Cloud ERP</span> or high-concurrency systems like the <span className="text-brand-text font-semibold">iLab Reservation Platform</span>, I apply that same philosophy: software should be clear, unpretentious, and bulletproof.
+                          In the classroom, I distill complex algorithms and software engineering principles for aspiring developers. In production—whether building civic platforms like the <span className="text-brand-text font-semibold">Barangay Cloud ERP</span> or high-concurrency academic systems like <span className="text-brand-text font-semibold">iLab</span> and <span className="text-brand-text font-semibold">AMATrack</span>—I apply the same standard: software should be clear, resilient, and built for real people.
                         </p>
                       </div>
 

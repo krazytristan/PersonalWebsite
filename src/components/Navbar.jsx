@@ -248,8 +248,8 @@ export default function Navbar({ onResume, onOpenPalette }) {
               }}
               className="flex items-center gap-2.5 group cursor-pointer focus:outline-none shrink-0"
             >
-              <div className="relative w-9 h-9 rounded-full bg-zinc-900 dark:bg-zinc-900 border border-white/15 flex items-center justify-center text-emerald-400 font-mono font-black text-xs shadow-md group-hover:scale-105 transition">
-                TC
+              <div className="relative w-9 h-9 rounded-full bg-zinc-900 dark:bg-zinc-900 border border-white/15 flex items-center justify-center text-emerald-400 font-mono font-black text-[11px] shadow-md group-hover:scale-105 transition">
+                TJC
                 <span
                   className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-zinc-950 animate-pulse"
                   title="Available for IT Systems & Academic Consulting"
@@ -257,10 +257,10 @@ export default function Navbar({ onResume, onOpenPalette }) {
               </div>
               <div className="flex flex-col leading-tight">
                 <span className="font-bold tracking-tight text-sm text-brand-text group-hover:text-emerald-400 transition">
-                  TC <span className="text-brand-muted font-normal">/</span> NEXGEN
+                  TJC <span className="text-brand-muted font-normal">/</span> NEXGEN
                 </span>
                 <span className="text-[10px] font-mono tracking-widest text-brand-muted hidden sm:block">
-                  SYSTEMS & ACADEMIC LEAD
+                  SYSTEMS ARCHITECT • IT EDUCATOR
                 </span>
               </div>
             </a>

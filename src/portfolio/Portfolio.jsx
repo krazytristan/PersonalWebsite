@@ -50,8 +50,8 @@ export default function Portfolio() {
     <div className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary">
       {/* ================= SEO ================= */}
       <SEO
-        title="Tristan Jorge Cuartero — Systems Architect & Full-Stack Engineer"
-        description="Systems Architect, Full-Stack Engineer & Educator from Batangas, Philippines. Architecting high-availability cloud platforms, civic systems, and real-time IoT networks."
+        title="Tristan Jorge Cuartero (TJC) — Systems Architect, Full-Stack Engineer & IT Educator"
+        description="Portfolio of Tristan Jorge Cuartero: multidisciplinary Systems Architect, Full-Stack Developer, Software Engineer, IT Educator, and Digital Solutions builder in Batangas, Philippines."
       />
 
       {/* ================= INITIAL BRAND BOOT CURTAIN (SESSION ONCE) ================= */}

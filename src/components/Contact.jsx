@@ -192,7 +192,7 @@ export default function Contact() {
             transition={{ delay: 0.2 }}
             className="mt-5 text-base sm:text-lg text-brand-muted leading-relaxed"
           >
-            Whether discussing scalable systems architecture, civic software initiatives, university workshops, or full-stack engineering — reach out directly.
+            Open to collaborating on systems architecture, full-stack software engineering, academic technology platforms, UI/UX digital solutions, and IT education initiatives.
           </motion.p>
         </div>
 

@@ -66,8 +66,8 @@ export default function AdminSidebar({
             className="flex items-center gap-3 group min-w-0"
           >
             <div className="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-600 p-[1px] shrink-0 shadow-md shadow-emerald-500/20">
-              <div className="w-full h-full rounded-[11px] bg-[#0B0B0E] flex items-center justify-center text-emerald-400 font-mono font-black text-xs group-hover:scale-105 transition">
-                TC
+              <div className="w-full h-full rounded-[11px] bg-[#0B0B0E] flex items-center justify-center text-emerald-400 font-mono font-black text-[11px] group-hover:scale-105 transition">
+                TJC
               </div>
               <span
                 className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#0B0B0E] animate-pulse"
@@ -229,8 +229,8 @@ export default function AdminSidebar({
                 <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-600 p-[1px]">
-                      <div className="w-full h-full rounded-[11px] bg-[#0B0B0E] flex items-center justify-center text-emerald-400 font-mono font-black text-xs">
-                        TC
+                      <div className="w-full h-full rounded-[11px] bg-[#0B0B0E] flex items-center justify-center text-emerald-400 font-mono font-black text-[11px]">
+                        TJC
                       </div>
                     </div>
                     <div>

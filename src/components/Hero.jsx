@@ -485,7 +485,7 @@ export default function Hero({ onOpenPalette }) {
 
             {/* Executive Bio Narrative */}
             <p className="mt-4 text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl font-normal">
-              Systems Architect, Full-Stack Engineer, and IT Educator bridging distributed relational concurrency, defensive ESP32 IoT telemetry, and refined human-centered interfaces across academic and enterprise platforms in Batangas, Philippines.
+              Multidisciplinary Systems Architect, Full-Stack Developer, Software Engineer, and IT Educator combining Academic Technology, UI/UX, and Digital Solutions—building dependable platforms and mentoring future engineers in Batangas, Philippines.
             </p>
 
             {/* Categorized Tech Stack Badges */}

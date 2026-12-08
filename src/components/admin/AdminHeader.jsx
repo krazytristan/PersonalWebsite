@@ -153,7 +153,7 @@ export default function AdminHeader({
             className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-lg border border-white/[0.08] bg-zinc-900/70 hover:border-white/20 transition"
           >
             <span className="w-6 h-6 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono font-bold text-[10px] flex items-center justify-center">
-              TJ
+              TJC
             </span>
             <ChevronDown className="w-3.5 h-3.5 text-zinc-400" />
           </button>

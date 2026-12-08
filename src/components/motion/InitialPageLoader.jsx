@@ -77,8 +77,8 @@ export default function InitialPageLoader({ forceShow = false, onComplete }) {
               className="flex items-center gap-3"
             >
               <div className="w-11 h-11 rounded-2xl bg-zinc-900 border border-white/10 flex items-center justify-center shadow-lg shadow-emerald-500/10">
-                <span className="font-mono font-black text-sm tracking-tight text-emerald-400">
-                  TC
+                <span className="font-mono font-black text-xs tracking-tight text-emerald-400">
+                  TJC
                 </span>
               </div>
               <div className="flex flex-col text-left">
