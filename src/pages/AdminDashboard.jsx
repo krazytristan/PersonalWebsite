@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Shield,
@@ -94,9 +94,10 @@ import {
   AdminKPIRowSkeleton,
   AdminTableSkeleton,
 } from "../components/motion/ShimmerSkeletons";
-import { buildAdminNavSections } from "../components/admin/adminNavConfig";
+import { buildAdminNavSections, ADMIN_TAB_META } from "../components/admin/adminNavConfig";
 import AdminSidebar from "../components/admin/AdminSidebar";
 import AdminHeader from "../components/admin/AdminHeader";
+import { PUBLIC_PORTFOLIO_URL } from "../config/siteConfig";
 
 const DEFAULT_ADMIN_PASS = "tristan2025";
 
@@ -246,17 +247,44 @@ export default function AdminDashboard() {
     setIsAuthenticated(false);
     sessionStorage.removeItem("admin_auth");
     setPasswordInput("");
+    navigate("/admin", { replace: true });
   };
 
-  /* ================= LAYOUT & SIDEBAR STATE ================= */
+  /* ================= LAYOUT, URL-SYNCED TAB & SIDEBAR STATE ================= */
+  const location = useLocation();
+  const navigate = useNavigate();
+
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
     return localStorage.getItem("admin_sidebar_collapsed") === "true";
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [isHydrating, setIsHydrating] = useState(true);
-  const [activeTab, setActiveTab] = useState("overview");
-  // Tabs: overview | tracker | quotations | finance | clients | projects | articles | messages | logs | settings
+
+  const validTabs = useMemo(() => Object.keys(ADMIN_TAB_META), []);
+  const urlTabSegment = useMemo(() => {
+    const clean = location.pathname.replace(/^\/admin\/?/, "").split("/")[0];
+    return clean || "overview";
+  }, [location.pathname]);
+
+  const [activeTab, setActiveTabState] = useState(() =>
+    validTabs.includes(urlTabSegment) ? urlTabSegment : "overview"
+  );
+
+  // Sync URL -> activeTab (supports browser Back/Forward & direct URLs)
+  useEffect(() => {
+    if (validTabs.includes(urlTabSegment)) {
+      setActiveTabState(urlTabSegment);
+    } else if (isAuthenticated && location.pathname !== "/admin") {
+      navigate("/admin/overview", { replace: true });
+    }
+  }, [urlTabSegment, validTabs, isAuthenticated, location.pathname, navigate]);
+
+  const setActiveTab = (tabId) => {
+    const target = validTabs.includes(tabId) ? tabId : "overview";
+    setActiveTabState(target);
+    navigate(`/admin/${target}`);
+  };
 
   useEffect(() => {
     if (!isAuthenticated) return;
@@ -1165,17 +1193,23 @@ export default function AdminDashboard() {
           </form>
 
           <div className="mt-8 pt-6 border-t border-brand-border flex items-center justify-between text-xs font-mono text-brand-muted">
-            <Link
-              to="/"
+            <a
+              href={PUBLIC_PORTFOLIO_URL}
               className="inline-flex items-center gap-1.5 hover:text-brand-primary transition"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Return to Portfolio</span>
-            </Link>
+              <span>Back to Portfolio</span>
+            </a>
 
-            <span className="text-[11px] text-brand-muted/70">
-              Encrypted Session Gateway
-            </span>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-brand-border hover:border-brand-primary transition text-brand-text"
+            >
+              {theme === "dark" ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-indigo-500" />}
+              <span>{theme === "dark" ? "Light" : "Dark"}</span>
+            </button>
           </div>
         </motion.div>
 
@@ -1323,7 +1357,7 @@ export default function AdminDashboard() {
       />
 
       {/* ================= RIGHT MAIN APPLICATION WORKSPACE ================= */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto h-screen bg-[#09090B]">
+      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto h-screen bg-brand-bg text-brand-text transition-colors">
         <AdminHeader
           activeTab={activeTab}
           isEditingRecord={projectModalOpen || postModalOpen}
