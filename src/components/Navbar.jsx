@@ -11,63 +11,41 @@ import {
 import {
   Sun,
   Moon,
-  FileText,
   Menu,
   X,
   Command,
-  Volume2,
-  VolumeX,
   Lock,
+  ArrowUpRight,
+  FileText,
 } from "lucide-react";
 import { sounds } from "../utils/audio";
-import { MagneticButton } from "./MotionPrimitives";
 
-const sections = [
+const NAV_LINKS = [
   { id: "home", label: "Home" },
-  { id: "projects", label: "Systems & Projects" },
-  { id: "achievements", label: "Milestones" },
+  { id: "about", label: "About" },
+  { id: "simulator", label: "Sandbox" },
+  { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
+  { id: "achievements", label: "Milestones" },
+  { id: "blog", label: "Blogs" },
   { id: "contact", label: "Contact" },
 ];
 
-const drawerListVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.05,
-      delayChildren: 0.04,
-    },
-  },
-  exit: { opacity: 0 },
-};
-
-const drawerItemVariants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+const NAVBAR_OFFSET_PX = 80;
 
 export default function Navbar({ onResume, onOpenPalette }) {
   const navigate = useNavigate();
   const location = useLocation();
   const reduceMotion = useReducedMotion();
-  const isMobile =
-    typeof window !== "undefined" &&
-    window.matchMedia("(pointer: coarse)").matches;
 
   const [active, setActive] = useState("home");
   const [hoveredId, setHoveredId] = useState(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [theme, setTheme] = useState("dark");
-  const [soundEnabled, setSoundEnabled] = useState(false);
 
-  const lastScroll = useRef(0);
+  const closeBtnRef = useRef(null);
+  const toggleBtnRef = useRef(null);
 
   const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -76,29 +54,19 @@ export default function Navbar({ onResume, onOpenPalette }) {
     restDelta: 0.001,
   });
 
-  /* ================= SCROLL-AWARE MORPH & AUTO-HIDE ================= */
   useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest >= 40);
-
-    if (!open) {
-      const delta = latest - lastScroll.current;
-      if (delta > 6 && latest > 150) {
-        setHidden(true);
-      } else if (delta < -4 || latest < 80) {
-        setHidden(false);
-      }
-    }
-    lastScroll.current = latest;
+    setScrolled(latest >= 24);
   });
 
-  /* ================= BODY SCROLL LOCK FOR MOBILE DRAWER ================= */
+  /* ================= BODY SCROLL LOCK & FOCUS MANAGEMENT ================= */
   useEffect(() => {
     if (typeof document === "undefined") return;
     if (open) {
-      const prev = document.body.style.overflow;
+      const prevOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
+      window.setTimeout(() => closeBtnRef.current?.focus(), 40);
       return () => {
-        document.body.style.overflow = prev;
+        document.body.style.overflow = prevOverflow;
       };
     }
   }, [open]);
@@ -108,11 +76,9 @@ export default function Navbar({ onResume, onOpenPalette }) {
     if (typeof window !== "undefined" && window.__theme) {
       setTheme(window.__theme.getResolved());
     }
-
     const onThemeChange = (e) => {
       setTheme(e.detail?.resolved || window.__theme?.getResolved());
     };
-
     window.addEventListener("themechange", onThemeChange);
     return () => window.removeEventListener("themechange", onThemeChange);
   }, []);
@@ -125,15 +91,17 @@ export default function Navbar({ onResume, onOpenPalette }) {
     }
   };
 
-  const toggleSound = () => {
-    const isNowOn = sounds.toggle();
-    setSoundEnabled(isNowOn);
-  };
-
   /* ================= ACTIVE SECTION OBSERVER ================= */
   useEffect(() => {
     if (location.pathname.startsWith("/projects")) {
       setActive("projects");
+      return;
+    }
+    if (location.pathname.startsWith("/blog") || location.pathname.startsWith("/post")) {
+      setActive("blog");
+      return;
+    }
+    if (location.pathname !== "/") {
       return;
     }
 
@@ -146,19 +114,19 @@ export default function Navbar({ onResume, onOpenPalette }) {
         });
       },
       {
-        rootMargin: isMobile ? "-30% 0px -60% 0px" : "-40% 0px -50% 0px",
+        rootMargin: "-35% 0px -55% 0px",
       }
     );
 
-    sections.forEach(({ id }) => {
+    NAV_LINKS.forEach(({ id }) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
 
     return () => observer.disconnect();
-  }, [isMobile, location.pathname]);
+  }, [location.pathname]);
 
-  /* ================= NAVIGATION ================= */
+  /* ================= SMOOTH ANCHOR NAVIGATION ================= */
   const go = (id) => {
     sounds.playClick();
     setOpen(false);
@@ -171,21 +139,17 @@ export default function Navbar({ onResume, onOpenPalette }) {
 
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({
-        behavior: reduceMotion || isMobile ? "auto" : "smooth",
+      const top =
+        id === "home"
+          ? 0
+          : Math.max(0, el.getBoundingClientRect().top + window.scrollY - NAVBAR_OFFSET_PX);
+      window.scrollTo({
+        top,
+        behavior: reduceMotion ? "auto" : "smooth",
       });
-      window.location.hash = id;
+      window.history.replaceState(null, "", id === "home" ? "/" : `/#${id}`);
     } else {
-      navigate(`/#${id}`);
-    }
-  };
-
-  const handleResume = () => {
-    sounds.playClick();
-    if (onResume) {
-      onResume();
-    } else {
-      window.open("/resume.pdf", "_blank");
+      navigate(id === "home" ? "/" : `/#${id}`);
     }
   };
 
@@ -198,7 +162,16 @@ export default function Navbar({ onResume, onOpenPalette }) {
     }
   };
 
-  /* ================= KEYBOARD PALETTE & ESCAPE SHORTCUT ================= */
+  const handleResume = () => {
+    sounds.playClick();
+    if (onResume) {
+      onResume();
+    } else {
+      window.open("/resume.pdf", "_blank");
+    }
+  };
+
+  /* ================= KEYBOARD SHORTCUTS (CMD/CTRL+K & ESCAPE) ================= */
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -206,6 +179,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
         handleOpenPalette();
       } else if (e.key === "Escape" && open) {
         setOpen(false);
+        toggleBtnRef.current?.focus();
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -214,271 +188,275 @@ export default function Navbar({ onResume, onOpenPalette }) {
 
   return (
     <>
-      {/* Continuous GPU Reading-Progress Bar */}
+      {/* Scroll Progress Indicator */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 z-[999]"
+        className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-violet-500 to-blue-500 z-[999]"
         style={{ scaleX }}
-        aria-hidden
+        aria-hidden="true"
       />
 
       <motion.header
-        initial={false}
-        animate={{ y: hidden && !reduceMotion && !open ? -110 : 0 }}
-        transition={{ type: "spring", stiffness: 320, damping: 32 }}
-        className={`fixed inset-x-0 z-50 transition-all duration-300 ${
-          scrolled ? "top-3 sm:top-4 px-3 sm:px-6" : "top-0 px-4 sm:px-6 pt-3"
+        initial={reduceMotion ? false : { y: -16, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? "bg-[#070709]/80 backdrop-blur-xl border-b border-white/[0.08] py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+            : "bg-transparent border-b border-transparent py-4"
         }`}
       >
-        <motion.div
-          layout={!reduceMotion}
-          transition={{ type: "spring", stiffness: 320, damping: 30 }}
-          className={`mx-auto transition-colors duration-300 ${
-            scrolled
-              ? "max-w-5xl rounded-full backdrop-blur-xl bg-white/85 dark:bg-zinc-950/75 border border-black/10 dark:border-white/10 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.45)] px-3.5 sm:px-5 py-2"
-              : "max-w-7xl rounded-2xl bg-transparent border border-transparent px-1 sm:px-2 py-2.5"
-          }`}
-        >
-          <div className="relative flex items-center justify-between gap-3">
-            {/* Brand Monogram & Dual-Identity Indicator */}
-            <a
-              href="#home"
-              onClick={(e) => {
-                e.preventDefault();
-                go("home");
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          {/* LEFT: Typographic Brand Identity */}
+          <a
+            href="/#home"
+            onClick={(e) => {
+              e.preventDefault();
+              go("home");
+            }}
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded-lg px-1 py-0.5 shrink-0"
+          >
+            <span className="font-mono font-black text-base sm:text-lg tracking-tight text-[#F5F4F0] group-hover:text-violet-400 transition-colors">
+              TJC<span className="text-violet-400">.</span>
+            </span>
+            <span className="hidden xl:inline-block text-[11px] font-mono tracking-[0.18em] uppercase text-zinc-400 border-l border-white/15 pl-2.5">
+              Tristan Cuartero
+            </span>
+          </a>
+
+          {/* CENTER: Desktop Navigation Links */}
+          <nav
+            aria-label="Primary Navigation"
+            onMouseLeave={() => setHoveredId(null)}
+            className="hidden lg:flex items-center gap-1 xl:gap-1.5"
+          >
+            {NAV_LINKS.map(({ id, label }) => {
+              const isActive = active === id;
+              const isHovered = hoveredId === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => go(id)}
+                  onMouseEnter={() => setHoveredId(id)}
+                  className={`relative px-2.5 xl:px-3 py-1.5 text-xs font-mono tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded-md whitespace-nowrap ${
+                    isActive
+                      ? "text-[#F5F4F0] font-semibold"
+                      : "text-zinc-400 hover:text-zinc-100"
+                  }`}
+                >
+                  <span className="relative z-10">{label}</span>
+
+                  {/* Subtle Hover Highlight */}
+                  {isHovered && !isActive && (
+                    <motion.span
+                      layoutId="navbar-hover-bg"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-md bg-white/[0.05] -z-10"
+                    />
+                  )}
+
+                  {/* Animated Active Underline */}
+                  {isActive && (
+                    <motion.span
+                      layoutId="navbar-active-underline"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute left-2.5 right-2.5 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-violet-400 to-blue-400"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* RIGHT: Availability, Utilities & "Let's Talk" CTA */}
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Subtle Availability Indicator */}
+            <span
+              className="hidden 2xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] text-[10px] font-mono uppercase tracking-wider text-zinc-300"
+              title="Available for IT Systems & Academic Consulting"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span>Available</span>
+            </span>
+
+            {/* Command Palette Shortcut */}
+            <button
+              type="button"
+              onClick={handleOpenPalette}
+              aria-label="Open Command Palette"
+              title="Command Palette (Ctrl+K)"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.02] hover:border-white/20 text-[11px] font-mono text-zinc-400 hover:text-zinc-100 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+            >
+              <Command className="w-3.5 h-3.5 text-violet-400" />
+              <span className="hidden xl:inline">⌘K</span>
+            </button>
+
+            {/* Theme Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              className="w-8 h-8 rounded-lg border border-white/[0.08] bg-white/[0.02] hover:border-white/20 flex items-center justify-center text-zinc-400 hover:text-zinc-100 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+            >
+              {theme === "dark" ? (
+                <Sun className="w-3.5 h-3.5 text-amber-400" />
+              ) : (
+                <Moon className="w-3.5 h-3.5 text-indigo-400" />
+              )}
+            </button>
+
+            {/* Admin Console Link */}
+            <Link
+              to="/admin"
+              aria-label="Admin Console"
+              title="Admin Console"
+              className="hidden sm:flex w-8 h-8 rounded-lg border border-white/[0.08] bg-white/[0.02] hover:border-violet-400/40 items-center justify-center text-zinc-400 hover:text-violet-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+            >
+              <Lock className="w-3.5 h-3.5" />
+            </Link>
+
+            {/* "Let's Talk" CTA */}
+            <button
+              type="button"
+              onClick={() => go("contact")}
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F5F4F0] text-[#070709] hover:bg-violet-400 hover:text-white font-mono font-bold text-[11px] uppercase tracking-wider transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+            >
+              <span>Let&apos;s Talk</span>
+              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </button>
+
+            {/* Mobile Menu Button (< lg) */}
+            <button
+              ref={toggleBtnRef}
+              type="button"
+              onClick={() => {
+                sounds.playClick();
+                setOpen((v) => !v);
               }}
-              className="flex items-center gap-2.5 group cursor-pointer focus:outline-none shrink-0"
+              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={open}
+              aria-controls="mobile-navigation-drawer"
+              className="lg:hidden w-9 h-9 rounded-lg border border-white/[0.1] bg-white/[0.03] flex items-center justify-center text-zinc-100 hover:border-violet-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
             >
-              <div className="relative w-9 h-9 rounded-full bg-zinc-900 dark:bg-zinc-900 border border-white/15 flex items-center justify-center text-emerald-400 font-mono font-black text-[11px] shadow-md group-hover:scale-105 transition">
-                TJC
-                <span
-                  className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-zinc-950 animate-pulse"
-                  title="Available for IT Systems & Academic Consulting"
-                />
-              </div>
-              <div className="flex flex-col leading-tight">
-                <span className="font-bold tracking-tight text-sm text-brand-text group-hover:text-emerald-400 transition">
-                  TJC <span className="text-brand-muted font-normal">/</span> NEXGEN
-                </span>
-                <span className="text-[10px] font-mono tracking-widest text-brand-muted hidden sm:block">
-                  SYSTEMS ARCHITECT • IT EDUCATOR
-                </span>
-              </div>
-            </a>
-
-            {/* ================= DESKTOP NAV (layoutId="public-nav-pill") ================= */}
-            <nav
-              className="relative hidden md:flex items-center gap-0.5 lg:gap-1 text-xs font-medium"
-              aria-label="Primary"
-              onMouseLeave={() => setHoveredId(null)}
-            >
-              {sections.map(({ id, label }) => {
-                const isActive = active === id;
-                const isHovered = hoveredId === id && !isActive;
-                return (
-                  <button
-                    key={id}
-                    onClick={() => go(id)}
-                    onMouseEnter={() => setHoveredId(id)}
-                    className={`relative px-3 lg:px-3.5 py-1.5 rounded-full transition-colors duration-200 whitespace-nowrap ${
-                      isActive
-                        ? "text-white font-semibold"
-                        : "text-brand-muted hover:text-brand-text"
-                    }`}
-                  >
-                    {isHovered && (
-                      <motion.span
-                        layoutId="public-nav-hover"
-                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-full bg-white/[0.06] border border-white/[0.08] -z-20"
-                      />
-                    )}
-                    {isActive && (
-                      <motion.span
-                        layoutId="public-nav-pill"
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] shadow-md shadow-brand-primary/25 -z-10"
-                      />
-                    )}
-                    <span className="relative z-10">{label}</span>
-                  </button>
-                );
-              })}
-            </nav>
-
-            {/* Right Quick-Action Cluster */}
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              {/* Command Palette Trigger */}
-              <button
-                onClick={handleOpenPalette}
-                title="Search commands (Ctrl+K)"
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-brand-border text-brand-muted hover:text-brand-text hover:border-brand-primary/40 text-xs font-mono transition"
-              >
-                <Command className="w-3.5 h-3.5 text-brand-primary" />
-                <span className="hidden lg:inline">Search</span>
-                <span className="text-[10px] text-brand-muted border border-brand-border px-1 rounded">
-                  ⌘K
-                </span>
-              </button>
-
-              {/* Audio Sound FX Toggle */}
-              <button
-                onClick={toggleSound}
-                aria-label="Toggle subtle interface sounds"
-                title={soundEnabled ? "Mute interface sounds" : "Enable interface sounds"}
-                className={`hidden sm:flex w-8 h-8 rounded-full items-center justify-center border transition-all ${
-                  soundEnabled
-                    ? "border-brand-primary text-brand-primary bg-brand-primary/10"
-                    : "border-brand-border text-brand-muted hover:text-brand-text hover:bg-black/5 dark:hover:bg-white/5"
-                }`}
-              >
-                {soundEnabled ? (
-                  <Volume2 className="w-3.5 h-3.5" />
-                ) : (
-                  <VolumeX className="w-3.5 h-3.5" />
-                )}
-              </button>
-
-              {/* Theme Toggle with Icon Morphing */}
-              <button
-                onClick={toggleTheme}
-                aria-label="Toggle color theme"
-                title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-brand-muted hover:text-brand-text hover:bg-black/5 dark:hover:bg-white/5 border border-brand-border transition-all overflow-hidden"
-              >
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={theme}
-                    initial={{ rotate: -45, opacity: 0, scale: 0.7 }}
-                    animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                    exit={{ rotate: 45, opacity: 0, scale: 0.7 }}
-                    transition={{ duration: 0.18 }}
-                    className="flex items-center justify-center"
-                  >
-                    {theme === "dark" ? (
-                      <Sun className="w-3.5 h-3.5 text-amber-400" />
-                    ) : (
-                      <Moon className="w-3.5 h-3.5 text-indigo-500" />
-                    )}
-                  </motion.span>
-                </AnimatePresence>
-              </button>
-
-              {/* Subtle Admin Access Button */}
-              <Link
-                to="/admin"
-                title="Admin CMS Console"
-                aria-label="Admin CMS Console"
-                className="w-8 h-8 rounded-full flex items-center justify-center border border-brand-border text-brand-muted hover:text-emerald-400 hover:border-emerald-500/40 hover:bg-emerald-500/10 transition"
-              >
-                <Lock className="w-3.5 h-3.5" />
-              </Link>
-
-              {/* Magnetic Resume Trigger */}
-              <MagneticButton
-                onClick={handleResume}
-                className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-xs tracking-wide shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 transition"
-              >
-                <FileText className="w-3.5 h-3.5" />
-                Resume
-              </MagneticButton>
-
-              {/* Mobile Menu Toggle (< md) */}
-              <button
-                className="md:hidden w-8 h-8 flex items-center justify-center rounded-full border border-brand-border text-brand-text hover:bg-black/5 dark:hover:bg-white/5 transition"
-                onClick={() => {
-                  sounds.playClick();
-                  setOpen((v) => !v);
-                }}
-                aria-label="Toggle menu"
-                aria-expanded={open}
-              >
-                {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-              </button>
-            </div>
+              {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
           </div>
-        </motion.div>
+        </div>
       </motion.header>
 
-      {/* ================= FULL-HEIGHT MOBILE GLASSMORPHIC DRAWER (< md) ================= */}
+      {/* ================= FULLSCREEN MOBILE NAVIGATION MENU (< lg) ================= */}
       <AnimatePresence>
         {open && (
           <motion.div
-            key="mobile-nav-drawer"
-            initial={{ opacity: 0, y: "-100%" }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: "-100%" }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 md:hidden bg-zinc-950/95 backdrop-blur-2xl flex flex-col justify-between px-6 pt-24 pb-8 overflow-y-auto"
+            id="mobile-navigation-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation"
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: "-100%" }}
+            animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: "-100%" }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-[60] lg:hidden bg-[#070709]/95 backdrop-blur-2xl flex flex-col justify-between px-6 py-5 overflow-y-auto"
           >
-            <motion.nav
-              variants={drawerListVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="space-y-2"
-              aria-label="Mobile Navigation"
-            >
-              {sections.map(({ id, label }) => {
+            {/* Mobile Drawer Top Bar */}
+            <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+              <span className="font-mono font-black text-lg text-[#F5F4F0]">
+                TJC<span className="text-violet-400">.</span>
+              </span>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                onClick={() => {
+                  sounds.playClick();
+                  setOpen(false);
+                  toggleBtnRef.current?.focus();
+                }}
+                aria-label="Close navigation menu"
+                className="w-9 h-9 rounded-lg border border-white/[0.1] bg-white/[0.04] flex items-center justify-center text-zinc-100 hover:border-violet-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Mobile Navigation Links */}
+            <nav className="py-6 space-y-1.5" aria-label="Mobile Links">
+              {NAV_LINKS.map(({ id, label }, idx) => {
                 const isActive = active === id;
                 return (
                   <motion.button
                     key={id}
-                    variants={drawerItemVariants}
+                    type="button"
+                    initial={reduceMotion ? false : { opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.24, delay: idx * 0.035 }}
                     onClick={() => go(id)}
-                    className={`w-full flex items-center justify-between px-5 py-3.5 rounded-2xl text-base font-semibold transition border ${
+                    className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition border focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
                       isActive
-                        ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
-                        : "text-zinc-300 border-white/5 hover:bg-white/5"
+                        ? "bg-violet-600/20 border-violet-400/50 text-white font-semibold"
+                        : "border-transparent text-zinc-300 hover:bg-white/[0.04] hover:text-white"
                     }`}
                   >
-                    <span>{label}</span>
+                    <span className="flex items-center gap-3">
+                      <span className="text-[11px] font-mono text-violet-400">
+                        0{idx + 1}
+                      </span>
+                      <span>{label}</span>
+                    </span>
                     {isActive && (
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-violet-400" />
                     )}
                   </motion.button>
                 );
               })}
-            </motion.nav>
+            </nav>
 
-            <motion.div
-              variants={drawerItemVariants}
-              initial="hidden"
-              animate="visible"
-              className="pt-6 border-t border-white/10 space-y-3"
-            >
+            {/* Mobile Drawer Bottom Actions */}
+            <div className="pt-4 border-t border-white/[0.08] space-y-3">
               <div className="grid grid-cols-2 gap-2.5">
                 <button
+                  type="button"
+                  onClick={() => go("contact")}
+                  className="inline-flex items-center justify-center gap-1.5 py-3 rounded-xl bg-[#F5F4F0] text-[#070709] font-mono font-bold text-xs uppercase tracking-wider"
+                >
+                  <span>Let&apos;s Talk</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
                   onClick={() => {
                     setOpen(false);
                     handleResume();
                   }}
-                  className="inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-xs shadow-md"
+                  className="inline-flex items-center justify-center gap-1.5 py-3 rounded-xl border border-white/[0.1] bg-white/[0.04] text-zinc-200 font-mono text-xs"
                 >
-                  <FileText className="w-4 h-4" />
-                  Resume
+                  <FileText className="w-3.5 h-3.5 text-violet-400" />
+                  <span>Resume</span>
                 </button>
+              </div>
 
+              <div className="flex items-center justify-between gap-2">
                 <button
+                  type="button"
                   onClick={() => {
                     setOpen(false);
                     handleOpenPalette();
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 py-3 rounded-xl border border-white/10 bg-white/5 text-xs font-mono text-zinc-200"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-white/[0.08] text-xs font-mono text-zinc-400 hover:text-white"
                 >
-                  <Command className="w-3.5 h-3.5 text-emerald-400" />
-                  Command ⌘K
+                  <Command className="w-3.5 h-3.5 text-violet-400" />
+                  <span>Search ⌘K</span>
                 </button>
+                <Link
+                  to="/admin"
+                  onClick={() => setOpen(false)}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-white/[0.08] text-xs font-mono text-zinc-400 hover:text-white"
+                >
+                  <Lock className="w-3.5 h-3.5 text-violet-400" />
+                  <span>Admin</span>
+                </Link>
               </div>
-
-              <Link
-                to="/admin"
-                onClick={() => setOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl border border-white/10 text-xs font-mono text-zinc-400 hover:text-emerald-400 transition"
-              >
-                <Lock className="w-3.5 h-3.5" />
-                <span>Admin Console</span>
-              </Link>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
