@@ -1820,7 +1820,7 @@ export default function AdminDashboard() {
                       <TrendingUp className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="text-2xl sm:text-3xl font-black font-mono text-emerald-500">
+                  <div className="text-2xl sm:text-3xl font-black font-mono tabular-nums text-emerald-500">
                     {formatPHP(financeMetrics.netProfit)}
                   </div>
                   <div className="text-[11px] font-mono text-brand-muted mt-2 flex items-center justify-between">
@@ -1842,7 +1842,7 @@ export default function AdminDashboard() {
                       <Briefcase className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="text-2xl sm:text-3xl font-black font-mono text-brand-text">
+                  <div className="text-2xl sm:text-3xl font-black font-mono tabular-nums text-brand-text">
                     {activeProjectsList.length} <span className="text-sm font-normal text-brand-muted">Projects</span>
                   </div>
                   <div className="mt-2.5 space-y-1">
@@ -1872,7 +1872,7 @@ export default function AdminDashboard() {
                       <Receipt className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="text-2xl sm:text-3xl font-black font-mono text-brand-text">
+                  <div className="text-2xl sm:text-3xl font-black font-mono tabular-nums text-brand-text">
                     {formatPHP(financeMetrics.totalQuotedValue)}
                   </div>
                   <div className="text-[11px] font-mono text-sky-400 mt-2 flex items-center justify-between">
@@ -1894,7 +1894,7 @@ export default function AdminDashboard() {
                       <Clock className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="text-2xl sm:text-3xl font-black font-mono text-amber-500">
+                  <div className="text-2xl sm:text-3xl font-black font-mono tabular-nums text-amber-500">
                     {formatPHP(financeMetrics.pendingReceivables)}
                   </div>
                   <div className="text-[11px] font-mono text-brand-muted mt-2 flex items-center justify-between">
@@ -4216,13 +4216,13 @@ export default function AdminDashboard() {
       )}
 
       {/* ========================================================================
-         MODAL 6: EDIT / CREATE PORTFOLIO SHOWCASE PROJECT
+         MODAL 6: TWO-COLUMN SHOWCASE PROJECT EDITOR + LIVE CARD PREVIEW
          ======================================================================== */}
       {projectModalOpen && editingProject && (
         <Modal
           open={projectModalOpen}
           onClose={() => setProjectModalOpen(false)}
-          size="lg"
+          size="full"
         >
           <div className="space-y-5">
             <div className="flex items-center gap-2 border-b border-brand-border pb-3 pr-8">
@@ -4232,134 +4232,189 @@ export default function AdminDashboard() {
               </h3>
             </div>
 
-            <form onSubmit={handleSaveProject} className="space-y-4 text-xs">
-              <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid lg:grid-cols-12 gap-6 items-start">
+              {/* Left Column: Structured Form Inputs */}
+              <form onSubmit={handleSaveProject} className="lg:col-span-7 space-y-4 text-xs">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block font-mono text-brand-muted mb-1 uppercase">Project Title</label>
+                    <input
+                      type="text"
+                      required
+                      value={editingProject.title}
+                      onChange={(e) => setEditingProject({ ...editingProject, title: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl glass-panel border border-brand-border text-brand-text"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-mono text-brand-muted mb-1 uppercase">Category</label>
+                    <select
+                      value={editingProject.category}
+                      onChange={(e) => setEditingProject({ ...editingProject, category: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl glass-panel border border-brand-border text-brand-text"
+                    >
+                      <option value="Academic Platforms">Academic Platforms</option>
+                      <option value="GovTech & Civic">GovTech & Civic</option>
+                      <option value="IoT & Hardware">IoT & Hardware</option>
+                      <option value="Enterprise Systems">Enterprise Systems</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid sm:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block font-mono text-brand-muted mb-1 uppercase">Badge / Tag</label>
+                    <input
+                      type="text"
+                      value={editingProject.badge}
+                      onChange={(e) => setEditingProject({ ...editingProject, badge: e.target.value })}
+                      className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-mono text-brand-muted mb-1 uppercase">Year</label>
+                    <input
+                      type="number"
+                      value={editingProject.year}
+                      onChange={(e) => setEditingProject({ ...editingProject, year: parseInt(e.target.value) || 2026 })}
+                      className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text tabular-nums"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-mono text-brand-muted mb-1 uppercase">Image URL</label>
+                    <input
+                      type="text"
+                      value={editingProject.image}
+                      onChange={(e) => setEditingProject({ ...editingProject, image: e.target.value })}
+                      className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text"
+                    />
+                  </div>
+                </div>
+
                 <div>
-                  <label className="block font-mono text-brand-muted mb-1 uppercase">Project Title</label>
+                  <label className="block font-mono text-brand-muted mb-1 uppercase">Role in System</label>
                   <input
                     type="text"
+                    value={editingProject.role}
+                    onChange={(e) => setEditingProject({ ...editingProject, role: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-mono text-brand-muted mb-1 uppercase">Short Summary</label>
+                  <textarea
+                    rows={2}
                     required
-                    value={editingProject.title}
-                    onChange={(e) => setEditingProject({ ...editingProject, title: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl glass-panel border border-brand-border text-brand-text"
+                    value={editingProject.desc}
+                    onChange={(e) => setEditingProject({ ...editingProject, desc: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-brand-muted mb-1 uppercase">Category</label>
-                  <select
-                    value={editingProject.category}
-                    onChange={(e) => setEditingProject({ ...editingProject, category: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl glass-panel border border-brand-border text-brand-text"
+                  <label className="block font-mono text-brand-muted mb-1 uppercase">
+                    Tech Stack (Comma Separated)
+                  </label>
+                  <input
+                    type="text"
+                    value={Array.isArray(editingProject.stack) ? editingProject.stack.join(", ") : ""}
+                    onChange={(e) =>
+                      setEditingProject({
+                        ...editingProject,
+                        stack: e.target.value.split(",").map((s) => s.trim()).filter(Boolean),
+                      })
+                    }
+                    placeholder="React, Node.js, MySQL, Tailwind CSS"
+                    className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text font-mono"
+                  />
+                </div>
+
+                <div className="flex items-center gap-2 pt-2">
+                  <input
+                    type="checkbox"
+                    id="featured-checkbox"
+                    checked={editingProject.featured || false}
+                    onChange={(e) => setEditingProject({ ...editingProject, featured: e.target.checked })}
+                    className="rounded border-brand-border text-brand-primary"
+                  />
+                  <label htmlFor="featured-checkbox" className="text-xs font-semibold text-brand-text cursor-pointer">
+                    Pin to Hero cockpit showcase (Featured System)
+                  </label>
+                </div>
+
+                <div className="pt-4 border-t border-brand-border flex justify-end gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setProjectModalOpen(false)}
+                    className="px-4 py-2 rounded-xl glass-panel border border-brand-border text-brand-muted hover:text-brand-text"
                   >
-                    <option value="Academic Platforms">Academic Platforms</option>
-                    <option value="GovTech & Civic">GovTech & Civic</option>
-                    <option value="IoT & Hardware">IoT & Hardware</option>
-                    <option value="Enterprise Systems">Enterprise Systems</option>
-                  </select>
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-5 py-2 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold shadow-md shadow-brand-primary/25 hover:opacity-95"
+                  >
+                    Save System Dossier
+                  </button>
+                </div>
+              </form>
+
+              {/* Right Column: Live Card Preview */}
+              <div className="lg:col-span-5 space-y-3">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-brand-muted">
+                  Live Portfolio Card Preview
+                </div>
+                <div className="rounded-3xl glass-card border border-brand-border overflow-hidden shadow-xl">
+                  <div className="px-4 py-2.5 bg-brand-surface/90 border-b border-brand-border flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-rose-400/80" />
+                      <span className="w-2 h-2 rounded-full bg-amber-400/80" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-400/80" />
+                    </div>
+                    <span className="text-[10px] font-mono text-brand-muted truncate">
+                      app://{editingProject.slug || "preview"}
+                    </span>
+                    <span className="text-[10px] font-mono font-bold text-brand-primary tabular-nums">
+                      {editingProject.year}
+                    </span>
+                  </div>
+                  <div className="relative aspect-[16/10] bg-brand-card">
+                    <img
+                      src={editingProject.image || "/images/tech.jpg"}
+                      alt={editingProject.title || "Preview"}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute top-3 left-3">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#09090B]/85 text-white border border-white/10">
+                        {editingProject.badge || "Production System"}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-5 space-y-3">
+                    <div className="text-base font-bold text-brand-text">
+                      {editingProject.title || "Untitled System Architecture"}
+                    </div>
+                    <p className="text-xs text-brand-muted line-clamp-2">
+                      {editingProject.desc || "System architecture summary will appear here."}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {(editingProject.stack || []).slice(0, 4).map((t) => (
+                        <span
+                          key={t}
+                          className="px-2 py-0.5 rounded text-[10px] font-mono glass-panel border border-brand-border text-brand-text"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <div className="grid sm:grid-cols-3 gap-4">
-                <div>
-                  <label className="block font-mono text-brand-muted mb-1 uppercase">Badge / Tag</label>
-                  <input
-                    type="text"
-                    value={editingProject.badge}
-                    onChange={(e) => setEditingProject({ ...editingProject, badge: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-mono text-brand-muted mb-1 uppercase">Year</label>
-                  <input
-                    type="number"
-                    value={editingProject.year}
-                    onChange={(e) => setEditingProject({ ...editingProject, year: parseInt(e.target.value) || 2026 })}
-                    className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-mono text-brand-muted mb-1 uppercase">Image URL</label>
-                  <input
-                    type="text"
-                    value={editingProject.image}
-                    onChange={(e) => setEditingProject({ ...editingProject, image: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-mono text-brand-muted mb-1 uppercase">Role in System</label>
-                <input
-                  type="text"
-                  value={editingProject.role}
-                  onChange={(e) => setEditingProject({ ...editingProject, role: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text"
-                />
-              </div>
-
-              <div>
-                <label className="block font-mono text-brand-muted mb-1 uppercase">Short Summary</label>
-                <textarea
-                  rows={2}
-                  required
-                  value={editingProject.desc}
-                  onChange={(e) => setEditingProject({ ...editingProject, desc: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text"
-                />
-              </div>
-
-              <div>
-                <label className="block font-mono text-brand-muted mb-1 uppercase">
-                  Tech Stack (Comma Separated)
-                </label>
-                <input
-                  type="text"
-                  value={Array.isArray(editingProject.stack) ? editingProject.stack.join(", ") : ""}
-                  onChange={(e) =>
-                    setEditingProject({
-                      ...editingProject,
-                      stack: e.target.value.split(",").map((s) => s.trim()).filter(Boolean),
-                    })
-                  }
-                  placeholder="React, Node.js, MySQL, Tailwind CSS"
-                  className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text font-mono"
-                />
-              </div>
-
-              <div className="flex items-center gap-2 pt-2">
-                <input
-                  type="checkbox"
-                  id="featured-checkbox"
-                  checked={editingProject.featured || false}
-                  onChange={(e) => setEditingProject({ ...editingProject, featured: e.target.checked })}
-                  className="rounded border-brand-border text-brand-primary"
-                />
-                <label htmlFor="featured-checkbox" className="text-xs font-semibold text-brand-text cursor-pointer">
-                  Pin to Hero cockpit showcase (Featured System)
-                </label>
-              </div>
-
-              <div className="pt-4 border-t border-brand-border flex justify-end gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setProjectModalOpen(false)}
-                  className="px-4 py-2 rounded-xl glass-panel border border-brand-border text-brand-muted hover:text-brand-text"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 rounded-xl bg-brand-primary text-white font-semibold shadow-md shadow-brand-primary/20 hover:opacity-90"
-                >
-                  Save System Dossier
-                </button>
-              </div>
-            </form>
+            </div>
           </div>
         </Modal>
       )}

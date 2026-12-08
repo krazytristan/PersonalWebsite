@@ -55,11 +55,44 @@ export function ScrollReveal({
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={{
         duration,
         delay,
         ease: [0.22, 1, 0.36, 1],
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export const FadeInUp = ScrollReveal;
+
+export function StaggerContainer({
+  children,
+  staggerDelay = 0.08,
+  className = "",
+}) {
+  const reduceMotion = useReducedMotion();
+
+  if (reduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: staggerDelay,
+          },
+        },
       }}
       className={className}
     >
@@ -152,6 +185,8 @@ export function SpotlightCard({
     </Component>
   );
 }
+
+export const CardSpotlight = SpotlightCard;
 
 /**
  * <MagneticButton>

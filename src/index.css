@@ -3,17 +3,17 @@
 @tailwind utilities;
 
 /* =====================================================
-   FLAGSHIP OBSIDIAN & DYNAMIC PERSONA DESIGN TOKENS
+   EXECUTIVE TECH & ACADEMIC EDITORIAL DESIGN TOKENS
    ===================================================== */
 :root {
-  /* Default Engineering Persona: Emerald -> Cyan */
+  /* NEXGEN Technology IT Solutions (Default): Emerald + Amber/Gold */
   --brand-primary: #10B981;
   --brand-primary-rgb: 16, 185, 129;
   --brand-primary-hover: #34D399;
-  --brand-accent: #06B6D4;
-  --brand-accent-rgb: 6, 182, 212;
+  --brand-accent: #F59E0B;
+  --brand-accent-rgb: 245, 158, 11;
 
-  /* Surface & Base (Crisp High-Contrast Light Mode) */
+  /* Surface & Base (Crisp Light Mode) */
   --brand-bg: #F8FAFC;
   --brand-bg-rgb: 248, 250, 252;
   --brand-surface: #FFFFFF;
@@ -22,13 +22,13 @@
   --brand-card-hover: #E2E8F0;
 
   /* Text & Typography (Light Mode) */
-  --brand-text: #0F172A;
-  --brand-muted: #475569;
+  --brand-text: #09090B;
+  --brand-muted: #52525B;
 
   /* Borders & Dividers */
-  --brand-border: rgba(15, 23, 42, 0.1);
+  --brand-border: rgba(9, 9, 11, 0.1);
   --brand-border-glow: rgba(16, 185, 129, 0.35);
-  --brand-subtle: rgba(15, 23, 42, 0.04);
+  --brand-subtle: rgba(9, 9, 11, 0.04);
   --brand-inverse: #FFFFFF;
 
   /* Specular reflections */
@@ -38,41 +38,41 @@
   color-scheme: light;
 }
 
-/* Academic Leadership & Teaching Persona: Warm Amber -> Gold */
+/* Academic & Institutional Leadership (AMACC Lipa): Deep Crimson/Maroon + Royal/Slate Blue */
 :root[data-persona="academic"] {
-  --brand-primary: #F59E0B;
-  --brand-primary-rgb: 245, 158, 11;
-  --brand-primary-hover: #FBBF24;
-  --brand-accent: #FB923C;
-  --brand-accent-rgb: 251, 146, 60;
-  --brand-border-glow: rgba(245, 158, 11, 0.4);
+  --brand-primary: #991B1B;
+  --brand-primary-rgb: 153, 27, 27;
+  --brand-primary-hover: #DC2626;
+  --brand-accent: #3B82F6;
+  --brand-accent-rgb: 59, 130, 246;
+  --brand-border-glow: rgba(153, 27, 27, 0.45);
 }
 
 :root[data-theme="dark"],
 html.dark,
 body.dark,
 [data-theme="dark"] {
-  /* Surface & Base (Obsidian #07090E) */
-  --brand-bg: #07090E;
-  --brand-bg-rgb: 7, 9, 14;
-  --brand-surface: #0E131B;
-  --brand-surface-rgb: 14, 19, 27;
-  --brand-card: #121822;
-  --brand-card-hover: #17202D;
+  /* Surface & Base (Obsidian #09090B + #121215) */
+  --brand-bg: #09090B;
+  --brand-bg-rgb: 9, 9, 11;
+  --brand-surface: #121215;
+  --brand-surface-rgb: 18, 18, 21;
+  --brand-card: #16161A;
+  --brand-card-hover: #1C1C22;
 
   /* Text & Typography */
-  --brand-text: #F8FAFC;
-  --brand-muted: #94A3B8;
+  --brand-text: #FAFAFA;
+  --brand-muted: #A1A1AA;
 
-  /* Borders & Dividers */
-  --brand-border: rgba(255, 255, 255, 0.1);
+  /* Borders & Dividers (1px solid rgba(255,255,255,0.08)) */
+  --brand-border: rgba(255, 255, 255, 0.08);
   --brand-border-glow: rgba(var(--brand-primary-rgb), 0.45);
   --brand-subtle: rgba(255, 255, 255, 0.03);
-  --brand-inverse: #07090E;
+  --brand-inverse: #09090B;
 
   /* Specular reflections */
-  --specular-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-  --glass-bg: rgba(14, 19, 27, 0.8);
+  --specular-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(18, 18, 21, 0.82);
 
   color-scheme: dark;
 }
@@ -189,11 +189,11 @@ html.dark .glass-card,
 body.dark .glass-card,
 .dark .glass-card,
 [data-theme="dark"] .glass-card {
-  background: rgba(14, 19, 27, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 14px 36px -10px rgba(0, 0, 0, 0.65);
+  background: rgba(18, 18, 21, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 14px 36px -10px rgba(0, 0, 0, 0.65);
 }
 
 html.dark .glass-panel,
@@ -201,10 +201,10 @@ body.dark .glass-panel,
 .dark .glass-panel,
 [data-theme="dark"] .glass-panel {
   background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 8px 32px 0 rgba(0, 0, 0, 0.5);
 }
 
 .glass-card:hover {
