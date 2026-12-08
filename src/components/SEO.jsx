@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 
 export default function SEO({
-  title = "Tristan Cuartero | Systems Architect & Educator",
-  description = "I design and build scalable systems, dashboards, and human-centered platforms.",
-  image = "/og-image.jpg",
-  url = "https://yourdomain.com",
+  title = "Tristan Jorge Cuartero (TJC) — Systems Architect, Full-Stack Engineer & IT Educator",
+  description = "Multidisciplinary Systems Architect, Full-Stack Developer, Software Engineer, and IT Educator building academic technology and digital solutions in Batangas, Philippines.",
+  image = "/images/portratit.png",
+  url = "https://personal-website-sage-tau.vercel.app/",
 }) {
   useEffect(() => {
     document.title = title;

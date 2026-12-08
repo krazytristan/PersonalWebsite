@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 export default function ResumeViewer({
   src = "/resume.pdf",
   filename = "Tristan-Cuartero-Resume.pdf",
-  thumbnail = "/images/resume-thumb.jpg",
+  thumbnail = "/images/portratit.png",
   forceFallback = false,
 }) {
   const reduceMotion = useReducedMotion();
