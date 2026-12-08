@@ -47,6 +47,7 @@ import {
 } from "lucide-react";
 import { sounds } from "../utils/audio";
 import { MagneticButton, TiltCard } from "./MotionPrimitives";
+import ArchitecturalCanvas3D from "./motion/ArchitecturalCanvas3D";
 
 /* -------------------- DYNAMIC TYPEWRITER ROLE CYCLER -------------------- */
 function RoleCycler({ roles, activeIndex }) {
@@ -376,6 +377,9 @@ export default function Hero({ onOpenPalette }) {
       </div>
 
       <div className="noise-overlay" />
+
+      {/* Interactive 3D Architectural Wireframe Lattice & Particle Field (Desktop Only) */}
+      <ArchitecturalCanvas3D className="absolute inset-0 w-full h-full z-0 opacity-80" />
 
       {/* Subtle Decorative Editorial Background Watermark */}
       <div

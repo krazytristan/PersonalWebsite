@@ -270,14 +270,18 @@ export default function Skills() {
                   <div className="flex flex-col justify-between h-full">
                     <div>
                       <div className="flex items-center justify-between gap-3 mb-3">
-                        <div className="w-10 h-10 rounded-xl glass-panel p-2 flex items-center justify-center border border-brand-border group-hover:scale-105 group-hover:border-[#A78BFA]/50 transition-all">
+                        <motion.div
+                          whileHover={!reduceMotion ? { y: -3, scale: 1.08, rotate: 3 } : undefined}
+                          transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                          className="w-10 h-10 rounded-xl glass-panel p-2 flex items-center justify-center border border-brand-border group-hover:border-[#A78BFA]/50 transition-colors"
+                        >
                           <img
                             src={skill.icon}
                             alt={skill.name}
                             className="w-full h-full object-contain"
                             loading="lazy"
                           />
-                        </div>
+                        </motion.div>
 
                         <div className="flex items-center gap-1.5">
                           {isMatchedByPreset && (
