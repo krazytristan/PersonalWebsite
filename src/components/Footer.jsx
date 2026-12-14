@@ -85,7 +85,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#070709] text-[#F5F4F0] border-t border-white/[0.08] overflow-hidden">
+    <footer className="relative bg-brand-bg text-brand-text border-t border-brand-border overflow-hidden">
       {/* Subtle Top Specular Line & Atmospheric Glow */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/40 to-transparent" />
       <div
@@ -102,20 +102,20 @@ export default function Footer() {
         className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-20 sm:pt-28 pb-10 sm:pb-12"
       >
         {/* ================= 1. LARGE CLOSING STATEMENT ================= */}
-        <div className="pb-16 sm:pb-20 border-b border-white/[0.08] flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="pb-16 sm:pb-20 border-b border-brand-border flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-mono tracking-[0.22em] uppercase text-violet-400">
               THANK YOU FOR VISITING
             </div>
 
-            <h2 className="text-[clamp(2.25rem,5.5vw,4.5rem)] font-black tracking-[-0.035em] leading-[0.96] text-[#F5F4F0]">
+            <h2 className="text-[clamp(2.25rem,5.5vw,4.5rem)] font-black tracking-[-0.035em] leading-[0.96] text-brand-text">
               Let&apos;s Create Something That{" "}
               <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
                 Matters.
               </span>
             </h2>
 
-            <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl">
               Great ideas begin with meaningful conversations. Let&apos;s connect, exchange ideas, and turn possibilities into impactful digital experiences.
             </p>
           </div>
@@ -132,11 +132,11 @@ export default function Footer() {
         </div>
 
         {/* ================= 2 & 3. BRAND + NAVIGATION COLUMNS ================= */}
-        <div className="py-14 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 border-b border-white/[0.08]">
+        <div className="py-14 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 border-b border-brand-border">
           {/* Personal Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <div>
-              <div className="font-mono font-black text-2xl tracking-tight text-[#F5F4F0]">
+              <div className="font-mono font-black text-2xl tracking-tight text-brand-text">
                 TJC<span className="text-violet-400">.</span>
               </div>
               <div className="text-sm font-bold text-zinc-200 mt-1">
@@ -147,11 +147,11 @@ export default function Footer() {
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-sm">
+            <p className="text-xs sm:text-sm text-brand-muted leading-relaxed max-w-sm">
               Designing resilient cloud platforms, academic technology systems, and practical digital experiences from Batangas, Philippines.
             </p>
 
-            <div className="space-y-2 text-xs font-mono text-zinc-400">
+            <div className="space-y-2 text-xs font-mono text-brand-muted">
               <a
                 href="mailto:trstnjorge@gmail.com"
                 className="inline-flex items-center gap-2 text-zinc-200 hover:text-violet-400 transition"
@@ -168,7 +168,7 @@ export default function Footer() {
 
           {/* EXPLORE Column */}
           <div className="lg:col-span-3 space-y-4">
-            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-semibold">
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-brand-muted font-semibold">
               Explore
             </div>
             <ul className="grid grid-cols-2 lg:grid-cols-1 gap-y-2.5 gap-x-4 text-xs sm:text-sm">
@@ -177,7 +177,7 @@ export default function Footer() {
                   <button
                     type="button"
                     onClick={() => handleSectionNav(item.id)}
-                    className="text-zinc-400 hover:text-[#F5F4F0] hover:translate-x-1 transition-all text-left"
+                    className="text-brand-muted hover:text-brand-text hover:translate-x-1 transition-all text-left"
                   >
                     {item.label}
                   </button>
@@ -188,7 +188,7 @@ export default function Footer() {
 
           {/* CONNECT Column */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-semibold">
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-brand-muted font-semibold">
               Connect
             </div>
             <ul className="space-y-2.5 text-xs sm:text-sm">
@@ -199,7 +199,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => sounds.playClick()}
-                    className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-violet-400 transition group"
+                    className="inline-flex items-center gap-1.5 text-brand-muted hover:text-violet-400 transition group"
                   >
                     <span>{s.label}</span>
                     <ArrowUpRight className="w-3 h-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
@@ -212,7 +212,7 @@ export default function Footer() {
           {/* RESOURCES & SOCIAL ICONS Column */}
           <div className="lg:col-span-3 space-y-5">
             <div className="space-y-4">
-              <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-semibold">
+              <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-brand-muted font-semibold">
                 Resources
               </div>
               <ul className="space-y-2.5 text-xs sm:text-sm">
@@ -222,7 +222,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => sounds.playClick()}
-                    className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-[#F5F4F0] transition"
+                    className="inline-flex items-center gap-1.5 text-brand-muted hover:text-brand-text transition"
                   >
                     <span>Resume / CV (PDF)</span>
                     <ArrowUpRight className="w-3 h-3" />
@@ -232,7 +232,7 @@ export default function Footer() {
                   <Link
                     to="/blog"
                     onClick={() => sounds.playClick()}
-                    className="text-zinc-400 hover:text-[#F5F4F0] transition"
+                    className="text-brand-muted hover:text-brand-text transition"
                   >
                     Field Notes &amp; Blogs
                   </Link>
@@ -241,7 +241,7 @@ export default function Footer() {
                   <Link
                     to="/admin"
                     onClick={() => sounds.playClick()}
-                    className="text-zinc-400 hover:text-[#F5F4F0] transition"
+                    className="text-brand-muted hover:text-brand-text transition"
                   >
                     Admin Console
                   </Link>
@@ -262,7 +262,7 @@ export default function Footer() {
                     aria-label={s.label}
                     title={s.label}
                     onClick={() => sounds.playClick()}
-                    className="w-9 h-9 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-violet-400/50 hover:text-violet-400 flex items-center justify-center text-zinc-400 hover:-translate-y-0.5 transition-all"
+                    className="w-9 h-9 rounded-xl bg-brand-subtle border border-brand-border hover:border-violet-400/50 hover:text-violet-400 flex items-center justify-center text-brand-muted hover:-translate-y-0.5 transition-all"
                   >
                     <Icon className="w-3.5 h-3.5" />
                   </a>
@@ -273,7 +273,7 @@ export default function Footer() {
         </div>
 
         {/* ================= 5 & 6. COPYRIGHT + BACK TO TOP ================= */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-brand-muted">
           <div>
             © {new Date().getFullYear()} Tristan Jorge Cuartero. All rights reserved.
           </div>
@@ -282,7 +282,7 @@ export default function Footer() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.1] hover:border-violet-400/60 text-zinc-200 hover:text-white transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-subtle border border-brand-border hover:border-violet-400/60 text-zinc-200 hover:text-white transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
           >
             <span>Back to Top</span>
             <ArrowUp className="w-3.5 h-3.5 text-violet-400 group-hover:-translate-y-0.5 transition-transform" />

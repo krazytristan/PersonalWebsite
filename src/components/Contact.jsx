@@ -196,7 +196,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative py-24 sm:py-32 lg:py-36 bg-[#070709] text-[#F5F4F0] overflow-hidden border-t border-white/[0.06]"
+      className="relative py-24 sm:py-32 lg:py-36 bg-brand-bg text-brand-text overflow-hidden border-t border-brand-border"
     >
       {/* Subtle Atmospheric Glow */}
       <div
@@ -238,7 +238,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ delay: 0.06 }}
-            className="text-[clamp(2.25rem,5.2vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-[#F5F4F0]"
+            className="text-[clamp(2.25rem,5.2vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
           >
             Have an Idea? Let&apos;s Build Something{" "}
             <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
@@ -251,7 +251,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ delay: 0.12 }}
-            className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl"
+            className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl"
           >
             Whether you&apos;re interested in collaborating on a project, discussing technology, exploring opportunities, or simply connecting, I&apos;d be glad to hear from you.
           </motion.p>
@@ -268,17 +268,17 @@ export default function Contact() {
             className="lg:col-span-5 space-y-8"
           >
             {/* Availability & Location Card */}
-            <div className="p-6 rounded-2xl bg-[#0D0D12] border border-white/[0.08] space-y-5">
+            <div className="p-6 rounded-2xl bg-brand-card border border-brand-border space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-mono text-emerald-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>Open for Systems &amp; Academic Collaboration</span>
               </div>
 
               <div className="space-y-3">
-                <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+                <div className="text-[11px] font-mono uppercase tracking-widest text-brand-muted">
                   Direct Email
                 </div>
-                <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#070709] border border-white/[0.08]">
+                <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-brand-bg border border-brand-border">
                   <a
                     href={`mailto:${emailAddress}`}
                     className="flex items-center gap-2.5 text-xs sm:text-sm font-mono text-zinc-200 hover:text-violet-400 transition truncate"
@@ -290,7 +290,7 @@ export default function Contact() {
                     type="button"
                     onClick={copyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-[11px] font-mono text-zinc-200 transition shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-brand-border text-[11px] font-mono text-zinc-200 transition shrink-0"
                   >
                     {copied ? (
                       <>
@@ -307,9 +307,9 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/[0.08] grid grid-cols-2 gap-4 text-xs">
+              <div className="pt-4 border-t border-brand-border grid grid-cols-2 gap-4 text-xs">
                 <div className="space-y-1">
-                  <div className="text-[10px] font-mono uppercase text-zinc-500 flex items-center gap-1.5">
+                  <div className="text-[10px] font-mono uppercase text-brand-muted flex items-center gap-1.5">
                     <MapPin className="w-3 h-3 text-violet-400" />
                     <span>Location</span>
                   </div>
@@ -319,7 +319,7 @@ export default function Contact() {
                 </div>
 
                 <div className="space-y-1">
-                  <div className="text-[10px] font-mono uppercase text-zinc-500 flex items-center gap-1.5">
+                  <div className="text-[10px] font-mono uppercase text-brand-muted flex items-center gap-1.5">
                     <Clock className="w-3 h-3 text-blue-400" />
                     <span>Local Time</span>
                   </div>
@@ -332,10 +332,10 @@ export default function Contact() {
 
             {/* Social & Professional Profiles */}
             <div className="space-y-3">
-              <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+              <div className="text-[11px] font-mono uppercase tracking-widest text-brand-muted">
                 Social &amp; Professional Profiles
               </div>
-              <div className="divide-y divide-white/[0.06] border-y border-white/[0.08]">
+              <div className="divide-y divide-white/[0.06] border-y border-brand-border">
                 {SOCIAL_PROFILES.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -348,15 +348,15 @@ export default function Contact() {
                       className="group py-3.5 flex items-center justify-between gap-4 hover:px-2 transition-all"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <Icon className="w-4 h-4 text-zinc-400 group-hover:text-violet-400 transition-colors shrink-0" />
+                        <Icon className="w-4 h-4 text-brand-muted group-hover:text-violet-400 transition-colors shrink-0" />
                         <span className="text-sm font-medium text-zinc-200 group-hover:text-white">
                           {item.name}
                         </span>
-                        <span className="text-xs font-mono text-zinc-500 truncate hidden sm:inline">
+                        <span className="text-xs font-mono text-brand-muted truncate hidden sm:inline">
                           {item.handle}
                         </span>
                       </div>
-                      <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-violet-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                      <ArrowUpRight className="w-4 h-4 text-brand-muted group-hover:text-violet-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
                     </a>
                   );
                 })}
@@ -370,7 +370,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-[#0D0D12] border border-white/[0.09] shadow-2xl"
+            className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-brand-card border border-brand-border shadow-2xl"
           >
             <AnimatePresence mode="wait">
               {status === "success" ? (
@@ -385,10 +385,10 @@ export default function Contact() {
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
                   <div className="space-y-2">
-                    <h3 className="text-2xl font-bold text-[#F5F4F0]">
+                    <h3 className="text-2xl font-bold text-brand-text">
                       Message Sent Successfully
                     </h3>
-                    <p className="text-sm text-zinc-400 max-w-md mx-auto leading-relaxed">
+                    <p className="text-sm text-brand-muted max-w-md mx-auto leading-relaxed">
                       Thank you for reaching out. Your inquiry has been dispatched and logged. I&apos;ll get back to you as soon as possible.
                     </p>
                   </div>
@@ -434,7 +434,7 @@ export default function Contact() {
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5"
+                        className="block text-[11px] font-mono uppercase tracking-wider text-brand-muted mb-1.5"
                       >
                         Full Name *
                       </label>
@@ -445,10 +445,10 @@ export default function Contact() {
                         onChange={(e) => handleFieldChange("name", e.target.value)}
                         aria-invalid={Boolean(errors.name)}
                         placeholder="Tristan Jorge Cuartero"
-                        className={`w-full px-4 py-3 rounded-xl bg-[#070709] border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition ${
+                        className={`w-full px-4 py-3 rounded-xl bg-brand-bg border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition ${
                           errors.name
                             ? "border-rose-500/70 focus:border-rose-400"
-                            : "border-white/[0.1] focus:border-violet-400"
+                            : "border-brand-border focus:border-violet-400"
                         }`}
                       />
                       {errors.name && (
@@ -459,7 +459,7 @@ export default function Contact() {
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5"
+                        className="block text-[11px] font-mono uppercase tracking-wider text-brand-muted mb-1.5"
                       >
                         Email Address *
                       </label>
@@ -470,10 +470,10 @@ export default function Contact() {
                         onChange={(e) => handleFieldChange("email", e.target.value)}
                         aria-invalid={Boolean(errors.email)}
                         placeholder="you@example.com"
-                        className={`w-full px-4 py-3 rounded-xl bg-[#070709] border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition ${
+                        className={`w-full px-4 py-3 rounded-xl bg-brand-bg border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition ${
                           errors.email
                             ? "border-rose-500/70 focus:border-rose-400"
-                            : "border-white/[0.1] focus:border-violet-400"
+                            : "border-brand-border focus:border-violet-400"
                         }`}
                       />
                       {errors.email && (
@@ -486,7 +486,7 @@ export default function Contact() {
                     <div>
                       <label
                         htmlFor="contact-subject"
-                        className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5"
+                        className="block text-[11px] font-mono uppercase tracking-wider text-brand-muted mb-1.5"
                       >
                         Subject *
                       </label>
@@ -497,10 +497,10 @@ export default function Contact() {
                         onChange={(e) => handleFieldChange("subject", e.target.value)}
                         aria-invalid={Boolean(errors.subject)}
                         placeholder="System Architecture Inquiry"
-                        className={`w-full px-4 py-3 rounded-xl bg-[#070709] border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition ${
+                        className={`w-full px-4 py-3 rounded-xl bg-brand-bg border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition ${
                           errors.subject
                             ? "border-rose-500/70 focus:border-rose-400"
-                            : "border-white/[0.1] focus:border-violet-400"
+                            : "border-brand-border focus:border-violet-400"
                         }`}
                       />
                       {errors.subject && (
@@ -511,7 +511,7 @@ export default function Contact() {
                     <div>
                       <label
                         htmlFor="contact-inquiry-type"
-                        className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5"
+                        className="block text-[11px] font-mono uppercase tracking-wider text-brand-muted mb-1.5"
                       >
                         Inquiry Type
                       </label>
@@ -521,7 +521,7 @@ export default function Contact() {
                         onChange={(e) =>
                           handleFieldChange("inquiryType", e.target.value)
                         }
-                        className="w-full px-4 py-3 rounded-xl bg-[#070709] border border-white/[0.1] text-sm text-zinc-100 focus:outline-none focus:border-violet-400 transition"
+                        className="w-full px-4 py-3 rounded-xl bg-brand-bg border border-brand-border text-sm text-zinc-100 focus:outline-none focus:border-violet-400 transition"
                       >
                         {INQUIRY_TYPES.map((type) => (
                           <option key={type} value={type}>
@@ -535,7 +535,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5"
+                      className="block text-[11px] font-mono uppercase tracking-wider text-brand-muted mb-1.5"
                     >
                       Message *
                     </label>
@@ -546,10 +546,10 @@ export default function Contact() {
                       onChange={(e) => handleFieldChange("message", e.target.value)}
                       aria-invalid={Boolean(errors.message)}
                       placeholder="Share details about your project, collaboration idea, or inquiry..."
-                      className={`w-full px-4 py-3 rounded-xl bg-[#070709] border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition resize-y ${
+                      className={`w-full px-4 py-3 rounded-xl bg-brand-bg border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition resize-y ${
                         errors.message
                           ? "border-rose-500/70 focus:border-rose-400"
-                          : "border-white/[0.1] focus:border-violet-400"
+                          : "border-brand-border focus:border-violet-400"
                       }`}
                     />
                     {errors.message && (

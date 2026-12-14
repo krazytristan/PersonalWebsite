@@ -165,7 +165,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative py-24 sm:py-32 lg:py-36 bg-[#070709] text-[#F5F4F0] overflow-hidden border-t border-white/[0.06]"
+      className="relative py-24 sm:py-32 lg:py-36 bg-brand-bg text-brand-text overflow-hidden border-t border-brand-border"
     >
       {/* Subtle Atmospheric Glow */}
       <div
@@ -192,7 +192,7 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ delay: 0.06 }}
-              className="text-[clamp(2.35rem,5.5vw,4.5rem)] font-black tracking-[-0.035em] leading-[0.96] text-[#F5F4F0]"
+              className="text-[clamp(2.35rem,5.5vw,4.5rem)] font-black tracking-[-0.035em] leading-[0.96] text-brand-text"
             >
               Tools Behind the{" "}
               <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
@@ -205,28 +205,28 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ delay: 0.12 }}
-              className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl"
+              className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl"
             >
               Technology is my medium. Problem-solving is my approach. Explore the tools, technologies, and disciplines I use to transform ideas into working digital solutions.
             </motion.p>
           </div>
 
           <div className="relative w-full lg:w-72 shrink-0">
-            <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+            <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search technologies..."
               aria-label="Search technologies"
-              className="w-full pl-9 pr-8 py-2.5 rounded-full bg-white/[0.03] border border-white/[0.1] text-xs font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-violet-400 transition"
+              className="w-full pl-9 pr-8 py-2.5 rounded-full bg-brand-subtle border border-brand-border text-xs font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-violet-400 transition"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear technology search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-white"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -236,7 +236,7 @@ export default function Skills() {
 
         {/* ================= 4. INTERACTIVE CATEGORY FILTERS ================= */}
         <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/[0.08]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-brand-border">
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
               {skillCategories.map((cat) => {
                 const isActive = selectedCat === cat;
@@ -252,7 +252,7 @@ export default function Skills() {
                     className={`relative px-4 py-2 rounded-full text-xs font-mono whitespace-nowrap transition-colors shrink-0 ${
                       isActive
                         ? "text-white font-semibold"
-                        : "text-zinc-400 hover:text-zinc-100"
+                        : "text-brand-muted hover:text-zinc-100"
                     }`}
                   >
                     {isActive && (
@@ -268,7 +268,7 @@ export default function Skills() {
               })}
             </div>
 
-            <div className="text-xs font-mono text-zinc-400 tabular-nums shrink-0">
+            <div className="text-xs font-mono text-brand-muted tabular-nums shrink-0">
               Showing <span className="text-violet-400 font-bold">{filteredSkills.length}</span> technologies
             </div>
           </div>
@@ -296,11 +296,11 @@ export default function Skills() {
                       sounds.playPop();
                       setSelectedSkill(skill);
                     }}
-                    className="group text-left p-5 rounded-2xl bg-[#0D0D12] border border-white/[0.08] hover:border-violet-400/50 hover:bg-white/[0.03] transition-all flex flex-col justify-between gap-4"
+                    className="group text-left p-5 rounded-2xl bg-brand-card border border-brand-border hover:border-violet-400/50 hover:bg-brand-subtle transition-all flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] p-2 flex items-center justify-center group-hover:scale-110 group-hover:border-violet-400/40 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-brand-border p-2 flex items-center justify-center group-hover:scale-110 group-hover:border-violet-400/40 transition-transform">
                           <img
                             src={skill.icon}
                             alt={skill.name}
@@ -312,15 +312,15 @@ export default function Skills() {
                       </div>
 
                       <div>
-                        <h3 className="font-bold text-base text-[#F5F4F0] group-hover:text-violet-300 transition-colors">
+                        <h3 className="font-bold text-base text-brand-text group-hover:text-violet-300 transition-colors">
                           {skill.name}
                         </h3>
-                        <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mt-0.5">
+                        <div className="text-[10px] font-mono uppercase tracking-wider text-brand-muted mt-0.5">
                           {skill.category}
                         </div>
                       </div>
 
-                      <p className="text-xs text-zinc-400 leading-relaxed line-clamp-2">
+                      <p className="text-xs text-brand-muted leading-relaxed line-clamp-2">
                         {skill.desc}
                       </p>
                     </div>
@@ -330,7 +330,7 @@ export default function Skills() {
             </motion.div>
 
             {filteredSkills.length === 0 && (
-              <div className="text-center py-12 rounded-2xl border border-white/[0.08] bg-white/[0.02] text-sm font-mono text-zinc-400">
+              <div className="text-center py-12 rounded-2xl border border-brand-border bg-brand-subtle text-sm font-mono text-brand-muted">
                 No technologies match &ldquo;{searchQuery}&rdquo;.
               </div>
             )}
@@ -338,12 +338,12 @@ export default function Skills() {
         </div>
 
         {/* ================= 5. TECHNICAL EXPERTISE SPOTLIGHT ================= */}
-        <div className="space-y-8 pt-6 border-t border-white/[0.08]">
+        <div className="space-y-8 pt-6 border-t border-brand-border">
           <div>
             <div className="text-xs font-mono tracking-[0.2em] uppercase text-violet-400 mb-2">
               CAPABILITY SPOTLIGHT
             </div>
-            <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F5F4F0]">
+            <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-brand-text">
               Core Engineering Disciplines
             </h3>
           </div>
@@ -352,29 +352,29 @@ export default function Skills() {
             {EXPERTISE_SPOTLIGHT.map((item) => (
               <div
                 key={item.num}
-                className="pt-4 border-t border-white/[0.08] space-y-2"
+                className="pt-4 border-t border-brand-border space-y-2"
               >
                 <div className="text-[11px] font-mono text-violet-400">{item.num}</div>
-                <h4 className="text-lg font-bold text-[#F5F4F0]">{item.title}</h4>
-                <p className="text-sm text-zinc-400 leading-relaxed">{item.desc}</p>
+                <h4 className="text-lg font-bold text-brand-text">{item.title}</h4>
+                <p className="text-sm text-brand-muted leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* ================= 7. TECH STACK RELATIONSHIPS DIAGRAM ================= */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-[#0D0D12] border border-white/[0.08] space-y-6">
+        <div className="p-6 sm:p-8 rounded-3xl bg-brand-card border border-brand-border space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div className="text-xs font-mono tracking-[0.2em] uppercase text-violet-400 mb-1.5 flex items-center gap-2">
                 <Layers className="w-3.5 h-3.5" />
                 <span>TECHNOLOGY ECOSYSTEM</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-[#F5F4F0]">
+              <h3 className="text-xl sm:text-2xl font-bold text-brand-text">
                 How Layers Connect in Practice
               </h3>
             </div>
-            <span className="text-[11px] font-mono text-zinc-500">
+            <span className="text-[11px] font-mono text-brand-muted">
               Click any layer to inspect its role
             </span>
           </div>
@@ -396,17 +396,17 @@ export default function Skills() {
                       className={`px-4 py-3 rounded-xl border text-left transition flex items-center gap-3 ${
                         isSelected
                           ? "bg-violet-600/20 border-violet-400 text-white shadow-[0_0_20px_rgba(139,92,246,0.25)]"
-                          : "bg-white/[0.02] border-white/[0.08] text-zinc-300 hover:border-white/25"
+                          : "bg-brand-subtle border-brand-border text-zinc-300 hover:border-white/25"
                       }`}
                     >
                       <Icon
                         className={`w-4 h-4 shrink-0 ${
-                          isSelected ? "text-violet-400" : "text-zinc-500"
+                          isSelected ? "text-violet-400" : "text-brand-muted"
                         }`}
                       />
                       <div>
                         <div className="text-xs font-bold">{node.label}</div>
-                        <div className="text-[10px] font-mono text-zinc-400">
+                        <div className="text-[10px] font-mono text-brand-muted">
                           {node.tools.split("•")[0].trim()}
                         </div>
                       </div>
@@ -422,17 +422,17 @@ export default function Skills() {
             </div>
 
             {/* Selected Layer Details */}
-            <div className="lg:col-span-5 p-5 rounded-2xl bg-[#070709] border border-white/[0.08] space-y-2.5">
+            <div className="lg:col-span-5 p-5 rounded-2xl bg-brand-bg border border-brand-border space-y-2.5">
               <div className="text-xs font-mono uppercase text-violet-400">
                 {selectedEcoNode.label}
               </div>
               <div className="text-xs font-mono text-zinc-300">
                 {selectedEcoNode.tools}
               </div>
-              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
                 {selectedEcoNode.desc}
               </p>
-              <div className="pt-2 border-t border-white/[0.06] text-[11px] font-mono text-zinc-500">
+              <div className="pt-2 border-t border-brand-border text-[11px] font-mono text-brand-muted">
                 {selectedEcoNode.example}
               </div>
             </div>
@@ -449,7 +449,7 @@ export default function Skills() {
         {selectedSkill && (
           <div className="space-y-5">
             <div className="flex items-center gap-4 pb-4 border-b border-brand-border pr-8">
-              <div className="w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/[0.1] p-2.5 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-white/[0.04] border border-brand-border p-2.5 flex items-center justify-center shrink-0">
                 <img
                   src={selectedSkill.icon}
                   alt={selectedSkill.name}

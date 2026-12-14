@@ -82,7 +82,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative py-24 sm:py-32 lg:py-36 bg-[#070709] text-[#F5F4F0] overflow-hidden border-t border-white/[0.06]"
+      className="relative py-24 sm:py-32 lg:py-36 bg-brand-bg text-brand-text overflow-hidden border-t border-brand-border"
     >
       {/* Subtle Atmospheric Gradient */}
       <div
@@ -104,7 +104,7 @@ export default function About() {
             01 / ABOUT ME
           </motion.div>
 
-          <h2 className="text-[clamp(2.5rem,6vw,5.25rem)] font-black tracking-[-0.035em] leading-[0.95] text-[#F5F4F0] overflow-hidden">
+          <h2 className="text-[clamp(2.5rem,6vw,5.25rem)] font-black tracking-[-0.035em] leading-[0.95] text-brand-text overflow-hidden">
             <motion.span
               initial={reduceMotion ? false : { y: "100%", opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
@@ -134,7 +134,7 @@ export default function About() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* LEFT: Editorial Portrait Framing (5 Cols) */}
           <div className="lg:col-span-5 space-y-4">
-            <ImageReveal className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/[0.1] bg-[#111115] group">
+            <ImageReveal className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-brand-border bg-[#111115] group">
               <img
                 src="/images/BSU_6102.jpg"
                 alt="Tristan Jorge Cuartero — Systems Architect and IT Educator"
@@ -148,7 +148,7 @@ export default function About() {
               </div>
             </ImageReveal>
 
-            <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 px-1">
+            <div className="flex items-center justify-between text-[11px] font-mono text-brand-muted px-1">
               <span>BS COMPUTER SCIENCE — BSU ALANGILAN</span>
               <span>IT EDUCATOR — AMACC LIPA</span>
             </div>
@@ -162,8 +162,8 @@ export default function About() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7 space-y-8"
           >
-            <div className="space-y-2 pb-6 border-b border-white/[0.08]">
-              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F4F0]">
+            <div className="space-y-2 pb-6 border-b border-brand-border">
+              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-brand-text">
                 Tristan Jorge Cuartero
               </h3>
               <p className="text-xs sm:text-sm font-mono tracking-widest uppercase text-violet-400">
@@ -188,33 +188,33 @@ export default function About() {
             </div>
 
             {/* 7. PERSONAL DETAILS */}
-            <div className="pt-6 border-t border-white/[0.08] grid sm:grid-cols-2 gap-6 text-sm">
+            <div className="pt-6 border-t border-brand-border grid sm:grid-cols-2 gap-6 text-sm">
               <div className="space-y-1">
-                <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+                <div className="text-[11px] font-mono uppercase tracking-widest text-brand-muted">
                   Education
                 </div>
                 <div className="text-zinc-200 font-medium">
                   BS Computer Science
                 </div>
-                <div className="text-xs text-zinc-400">
+                <div className="text-xs text-brand-muted">
                   Batangas State University – Alangilan
                 </div>
               </div>
 
               <div className="space-y-1">
-                <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+                <div className="text-[11px] font-mono uppercase tracking-widest text-brand-muted">
                   Current Academic Role
                 </div>
                 <div className="text-zinc-200 font-medium">
                   IT Instructor
                 </div>
-                <div className="text-xs text-zinc-400">
+                <div className="text-xs text-brand-muted">
                   AMA Computer College – Lipa Campus
                 </div>
               </div>
 
               <div className="space-y-1">
-                <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+                <div className="text-[11px] font-mono uppercase tracking-widest text-brand-muted">
                   Specializations
                 </div>
                 <div className="text-xs text-zinc-300 leading-relaxed">
@@ -223,7 +223,7 @@ export default function About() {
               </div>
 
               <div className="space-y-2">
-                <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+                <div className="text-[11px] font-mono uppercase tracking-widest text-brand-muted">
                   Profiles
                 </div>
                 <div className="flex items-center gap-3">
@@ -257,21 +257,21 @@ export default function About() {
 
         {/* ================= 4. WHAT I DO (EDITORIAL EXPERTISE SHOWCASE) ================= */}
         <div className="space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/[0.08]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-brand-border">
             <div>
               <div className="text-xs font-mono tracking-[0.2em] uppercase text-violet-400 mb-2">
                 02 / WHAT I DO
               </div>
-              <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F5F4F0]">
+              <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-brand-text">
                 Core Disciplines
               </h3>
             </div>
-            <p className="text-xs font-mono text-zinc-500 uppercase tracking-wider">
+            <p className="text-xs font-mono text-brand-muted uppercase tracking-wider">
               Architecture • Engineering • Education
             </p>
           </div>
 
-          <div className="divide-y divide-white/[0.08] border-b border-white/[0.08]">
+          <div className="divide-y divide-white/[0.08] border-b border-brand-border">
             {expertiseAreas.map((area, idx) => (
               <motion.div
                 key={area.num}
@@ -284,10 +284,10 @@ export default function About() {
                 <div className="md:col-span-2 text-xs font-mono tracking-widest text-violet-400">
                   {area.num}
                 </div>
-                <div className="md:col-span-4 text-lg sm:text-xl font-bold tracking-tight text-[#F5F4F0] group-hover:translate-x-1.5 transition-transform duration-300">
+                <div className="md:col-span-4 text-lg sm:text-xl font-bold tracking-tight text-brand-text group-hover:translate-x-1.5 transition-transform duration-300">
                   {area.title}
                 </div>
-                <div className="md:col-span-6 text-sm sm:text-base text-zinc-400 leading-relaxed">
+                <div className="md:col-span-6 text-sm sm:text-base text-brand-muted leading-relaxed">
                   {area.desc}
                 </div>
               </motion.div>
@@ -301,10 +301,10 @@ export default function About() {
             <div className="text-xs font-mono tracking-[0.2em] uppercase text-violet-400">
               03 / JOURNEY
             </div>
-            <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F5F4F0]">
+            <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-brand-text">
               Professional &amp; Academic Path
             </h3>
-            <p className="text-sm text-zinc-400 leading-relaxed max-w-sm">
+            <p className="text-sm text-brand-muted leading-relaxed max-w-sm">
               Key milestones across university studies, higher education instruction, and production systems engineering.
             </p>
           </div>
@@ -328,20 +328,20 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="relative pb-8 border-b border-white/[0.06] last:border-b-0 last:pb-0 group"
+                className="relative pb-8 border-b border-brand-border last:border-b-0 last:pb-0 group"
               >
-                <span className="absolute -left-[25px] sm:-left-[34px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#070709] border-2 border-violet-400 group-hover:scale-125 group-hover:bg-violet-400 transition-all" />
+                <span className="absolute -left-[25px] sm:-left-[34px] top-1.5 w-2.5 h-2.5 rounded-full bg-brand-bg border-2 border-violet-400 group-hover:scale-125 group-hover:bg-violet-400 transition-all" />
 
                 <div className="text-xs font-mono uppercase tracking-wider text-violet-400 mb-1.5">
                   {item.date}
                 </div>
-                <h4 className="text-lg sm:text-xl font-bold text-[#F5F4F0]">
+                <h4 className="text-lg sm:text-xl font-bold text-brand-text">
                   {item.title}
                 </h4>
-                <div className="text-xs sm:text-sm font-medium text-zinc-400 mt-0.5">
+                <div className="text-xs sm:text-sm font-medium text-brand-muted mt-0.5">
                   {item.institution}
                 </div>
-                <p className="mt-3 text-sm text-zinc-400 leading-relaxed max-w-2xl">
+                <p className="mt-3 text-sm text-brand-muted leading-relaxed max-w-2xl">
                   {item.desc}
                 </p>
               </motion.div>
@@ -350,13 +350,13 @@ export default function About() {
         </div>
 
         {/* ================= 6. PERSONAL VALUES ("WHAT DRIVES MY WORK.") ================= */}
-        <div className="pt-12 border-t border-white/[0.08] space-y-8">
+        <div className="pt-12 border-t border-brand-border space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div className="text-xs font-mono tracking-[0.2em] uppercase text-violet-400 mb-2">
                 04 / PRINCIPLES
               </div>
-              <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F5F4F0]">
+              <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-brand-text">
                 What Drives My Work.
               </h3>
             </div>
@@ -371,7 +371,7 @@ export default function About() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
                 whileHover={reduceMotion ? undefined : { y: -3 }}
-                className="px-5 py-3 rounded-full border border-white/[0.1] bg-white/[0.02] hover:border-violet-400/50 hover:bg-white/[0.05] text-sm sm:text-base font-medium text-zinc-200 transition cursor-default flex items-center gap-2.5"
+                className="px-5 py-3 rounded-full border border-brand-border bg-brand-subtle hover:border-violet-400/50 hover:bg-white/[0.05] text-sm sm:text-base font-medium text-zinc-200 transition cursor-default flex items-center gap-2.5"
               >
                 <span className="text-[11px] font-mono text-violet-400">
                   0{idx + 1}

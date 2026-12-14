@@ -255,7 +255,7 @@ export default function Achievements() {
   return (
     <section
       id="achievements"
-      className="relative py-24 sm:py-32 lg:py-36 bg-[#070709] text-[#F5F4F0] overflow-hidden border-t border-white/[0.06]"
+      className="relative py-24 sm:py-32 lg:py-36 bg-brand-bg text-brand-text overflow-hidden border-t border-brand-border"
     >
       {/* Subtle Atmospheric Glow */}
       <div
@@ -281,7 +281,7 @@ export default function Achievements() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ delay: 0.06 }}
-            className="text-[clamp(2.25rem,5.2vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-[#F5F4F0]"
+            className="text-[clamp(2.25rem,5.2vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
           >
             Every Milestone Shapes the{" "}
             <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
@@ -294,14 +294,14 @@ export default function Achievements() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ delay: 0.12 }}
-            className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl"
+            className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl"
           >
             A timeline of the experiences, achievements, and meaningful moments that continue to shape my journey in technology, software engineering, and education.
           </motion.p>
         </div>
 
         {/* ================= CATEGORY FILTERS & QUICK JUMP ================= */}
-        <div className="mb-14 space-y-4 pb-6 border-b border-white/[0.08]">
+        <div className="mb-14 space-y-4 pb-6 border-b border-brand-border">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
               {CATEGORIES.map((cat) => {
@@ -317,7 +317,7 @@ export default function Achievements() {
                     className={`relative px-4 py-2 rounded-full text-xs font-mono whitespace-nowrap transition-colors shrink-0 ${
                       isSelected
                         ? "text-white font-semibold"
-                        : "text-zinc-400 hover:text-zinc-100"
+                        : "text-brand-muted hover:text-zinc-100"
                     }`}
                   >
                     {isSelected && (
@@ -333,7 +333,7 @@ export default function Achievements() {
               })}
             </div>
 
-            <div className="text-xs font-mono text-zinc-400 tabular-nums">
+            <div className="text-xs font-mono text-brand-muted tabular-nums">
               <span className="text-violet-400 font-bold">{filteredMilestones.length}</span>{" "}
               milestones
             </div>
@@ -341,7 +341,7 @@ export default function Achievements() {
 
           {/* Timeline Jump Bar */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 shrink-0">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-brand-muted shrink-0">
               Jump to:
             </span>
             {filteredMilestones.map((m) => (
@@ -352,7 +352,7 @@ export default function Achievements() {
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-mono whitespace-nowrap border transition shrink-0 ${
                   expandedId === m.id
                     ? "bg-white/[0.08] border-violet-400/50 text-white"
-                    : "bg-white/[0.02] border-white/[0.06] text-zinc-400 hover:text-zinc-200"
+                    : "bg-brand-subtle border-brand-border text-brand-muted hover:text-zinc-200"
                 }`}
               >
                 {m.year}
@@ -406,7 +406,7 @@ export default function Achievements() {
                         className={`absolute left-4 md:left-1/2 -translate-x-1/2 top-6 w-8 h-8 rounded-full border flex items-center justify-center z-10 transition-all ${
                           item.featured || isExpanded
                             ? "bg-violet-600 border-violet-300 text-white shadow-[0_0_20px_rgba(139,92,246,0.65)] scale-105"
-                            : "bg-[#0D0D12] border-white/20 text-zinc-400 hover:border-violet-400 hover:text-white"
+                            : "bg-brand-card border-white/20 text-brand-muted hover:border-violet-400 hover:text-white"
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -422,7 +422,7 @@ export default function Achievements() {
                           className={`rounded-2xl border p-5 sm:p-6 transition-all ${
                             item.featured
                               ? "bg-gradient-to-br from-[#12101C] to-[#0D0D12] border-violet-500/35 shadow-xl shadow-violet-500/5"
-                              : "bg-[#0D0D12] border-white/[0.08] hover:border-white/20"
+                              : "bg-brand-card border-brand-border hover:border-white/20"
                           }`}
                         >
                           {/* Top Metadata Row */}
@@ -437,28 +437,28 @@ export default function Achievements() {
                                   Featured
                                 </span>
                               )}
-                              <span className="text-[11px] font-mono text-zinc-400 uppercase">
+                              <span className="text-[11px] font-mono text-brand-muted uppercase">
                                 {item.category}
                               </span>
                             </div>
                           </div>
 
                           {/* Title & Institution */}
-                          <h3 className="text-lg sm:text-xl font-bold text-[#F5F4F0] leading-snug">
+                          <h3 className="text-lg sm:text-xl font-bold text-brand-text leading-snug">
                             {item.title}
                           </h3>
-                          <div className="mt-1 flex items-center gap-1.5 text-xs font-mono text-zinc-400">
+                          <div className="mt-1 flex items-center gap-1.5 text-xs font-mono text-brand-muted">
                             <Building2 className="w-3.5 h-3.5 text-violet-400 shrink-0" />
                             <span>{item.organization}</span>
                           </div>
 
                           {/* Concise Description */}
-                          <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
+                          <p className="mt-3 text-sm text-brand-muted leading-relaxed">
                             {item.desc}
                           </p>
 
                           {/* Expand / Collapse Toggle */}
-                          <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-3">
+                          <div className="mt-4 pt-3 border-t border-brand-border flex items-center justify-between gap-3">
                             <button
                               type="button"
                               onClick={() => {
@@ -501,7 +501,7 @@ export default function Achievements() {
                                 transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                                 className="overflow-hidden"
                               >
-                                <div className="pt-4 mt-4 border-t border-white/[0.08] space-y-4">
+                                <div className="pt-4 mt-4 border-t border-brand-border space-y-4">
                                   {item.longDesc && (
                                     <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                                       {item.longDesc}
@@ -513,7 +513,7 @@ export default function Achievements() {
                                       {item.highlights.map((h, i) => (
                                         <li
                                           key={i}
-                                          className="text-xs text-zinc-400 flex items-start gap-2"
+                                          className="text-xs text-brand-muted flex items-start gap-2"
                                         >
                                           <span className="w-1.5 h-1.5 rounded-full bg-violet-400 mt-1.5 shrink-0" />
                                           <span>{h}</span>
@@ -527,7 +527,7 @@ export default function Achievements() {
                                       {item.skills.map((sk) => (
                                         <span
                                           key={sk}
-                                          className="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-[10px] font-mono text-zinc-300"
+                                          className="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-brand-border text-[10px] font-mono text-zinc-300"
                                         >
                                           {sk}
                                         </span>
@@ -539,7 +539,7 @@ export default function Achievements() {
                                     <button
                                       type="button"
                                       onClick={() => handleCopyCredential(item.credentialId)}
-                                      className="inline-flex items-center gap-1.5 text-[11px] font-mono text-zinc-400 hover:text-white transition"
+                                      className="inline-flex items-center gap-1.5 text-[11px] font-mono text-brand-muted hover:text-white transition"
                                     >
                                       <span>ID: {item.credentialId}</span>
                                       {copiedId ? (

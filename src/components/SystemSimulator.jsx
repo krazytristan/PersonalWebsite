@@ -78,7 +78,7 @@ export default function SystemSimulator() {
   return (
     <section
       id="simulator"
-      className="relative py-24 sm:py-32 bg-[#070709] text-[#F5F4F0] overflow-hidden border-t border-white/[0.06]"
+      className="relative py-24 sm:py-32 bg-brand-bg text-brand-text overflow-hidden border-t border-brand-border"
     >
       {/* Subtle Ambient Lab Glow */}
       <div
@@ -95,20 +95,20 @@ export default function SystemSimulator() {
               04 / INTERACTIVE LAB
             </div>
 
-            <h2 className="text-[clamp(2.25rem,5vw,4.25rem)] font-black tracking-[-0.035em] leading-[0.98] text-[#F5F4F0]">
+            <h2 className="text-[clamp(2.25rem,5vw,4.25rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text">
               Curiosity Meets{" "}
               <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
                 Creation.
               </span>
             </h2>
 
-            <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl">
               A space where ideas become experiments. Explore interactive experiences, discover how things work, and experience technology beyond the screen.
             </p>
           </div>
 
           {/* Animated Status Indicator */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.1] text-xs font-mono tracking-widest uppercase text-zinc-200 w-fit shrink-0">
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-brand-subtle border border-brand-border text-xs font-mono tracking-widest uppercase text-zinc-200 w-fit shrink-0">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
@@ -118,23 +118,23 @@ export default function SystemSimulator() {
         </div>
 
         {/* ================= CENTRAL SANDBOX WORKSPACE ================= */}
-        <div className="rounded-3xl bg-[#0D0D12] border border-white/[0.09] shadow-2xl overflow-hidden">
+        <div className="rounded-3xl bg-brand-card border border-brand-border shadow-2xl overflow-hidden">
           {/* Top Lab Toolbar */}
-          <div className="px-5 py-3.5 bg-[#09090D] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
+          <div className="px-5 py-3.5 bg-brand-surface border-b border-brand-border flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-xs font-mono text-brand-muted">
               <span className="text-violet-400 font-bold">THE DIGITAL LAB</span>
               <span className="text-zinc-700">/</span>
               <span>EXPERIMENT. INTERACT. CREATE.</span>
             </div>
-            <div className="text-[11px] font-mono text-zinc-500">
+            <div className="text-[11px] font-mono text-brand-muted">
               {activeExperiment.code} • {activeExperiment.subtitle}
             </div>
           </div>
 
           <div className="grid lg:grid-cols-12">
             {/* Left Experiment Navigation Panel (Desktop) / Compact Tabs (Mobile) */}
-            <aside className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-white/[0.08] bg-[#0A0A0E] p-3 sm:p-4">
-              <div className="hidden lg:block px-3 pb-2 text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+            <aside className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-brand-border bg-brand-surface p-3 sm:p-4">
+              <div className="hidden lg:block px-3 pb-2 text-[10px] font-mono uppercase tracking-widest text-brand-muted">
                 Experiments ({EXPERIMENTS.length})
               </div>
 
@@ -156,24 +156,24 @@ export default function SystemSimulator() {
                       className={`relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-medium transition-colors shrink-0 lg:w-full ${
                         isActive
                           ? "text-white"
-                          : "text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.03]"
+                          : "text-brand-muted hover:text-zinc-100 hover:bg-brand-subtle"
                       }`}
                     >
                       {isActive && (
                         <motion.span
                           layoutId="digital-lab-tab"
                           transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                          className="absolute inset-0 rounded-xl bg-white/[0.07] border border-white/[0.1] -z-0"
+                          className="absolute inset-0 rounded-xl bg-white/[0.07] border border-brand-border -z-0"
                         />
                       )}
                       <Icon
                         className={`relative z-10 w-4 h-4 shrink-0 ${
-                          isActive ? "text-violet-400" : "text-zinc-500"
+                          isActive ? "text-violet-400" : "text-brand-muted"
                         }`}
                       />
                       <div className="relative z-10 min-w-0">
                         <div className="truncate font-semibold">{exp.label}</div>
-                        <div className="hidden lg:block text-[10px] font-mono text-zinc-500 truncate">
+                        <div className="hidden lg:block text-[10px] font-mono text-brand-muted truncate">
                           {exp.code}
                         </div>
                       </div>
