@@ -7,6 +7,7 @@ import About from "../components/About";
 import SystemSimulator from "../components/SystemSimulator";
 import Projects from "../components/Projects";
 import Skills from "../components/Skills";
+import Services from "../components/Services";
 import Achievements from "../components/Achievements";
 import BlogSection from "../components/BlogSection";
 import Contact from "../components/Contact";
@@ -84,7 +85,10 @@ export default function Portfolio() {
           }
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Hero onOpenPalette={() => setPaletteOpen(true)} />
+          <Hero
+            onOpenPalette={() => setPaletteOpen(true)}
+            onResume={() => setResumeOpen(true)}
+          />
         </motion.div>
 
         <PageTransition delay={0.05}>
@@ -101,6 +105,10 @@ export default function Portfolio() {
 
         <PageTransition delay={0.2}>
           <Skills />
+        </PageTransition>
+
+        <PageTransition delay={0.22}>
+          <Services />
         </PageTransition>
 
         <PageTransition delay={0.25}>

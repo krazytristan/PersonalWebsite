@@ -23,11 +23,9 @@ import { sounds } from "../utils/audio";
 const NAV_LINKS = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "simulator", label: "Sandbox" },
+  { id: "achievements", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
-  { id: "achievements", label: "Milestones" },
-  { id: "blog", label: "Blogs" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -201,7 +199,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-[#070709]/80 backdrop-blur-xl border-b border-white/[0.08] py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+            ? "bg-brand-surface/85 dark:bg-[#070709]/80 backdrop-blur-xl border-b border-brand-border py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
             : "bg-transparent border-b border-transparent py-4"
         }`}
       >
@@ -215,10 +213,10 @@ export default function Navbar({ onResume, onOpenPalette }) {
             }}
             className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded-lg px-1 py-0.5 shrink-0"
           >
-            <span className="font-mono font-black text-base sm:text-lg tracking-tight text-[#F5F4F0] group-hover:text-violet-400 transition-colors">
-              TJC<span className="text-violet-400">.</span>
+            <span className="font-mono font-black text-base sm:text-lg tracking-tight text-brand-text group-hover:text-brand-primary transition-colors">
+              TJC<span className="text-brand-primary">.</span>
             </span>
-            <span className="hidden xl:inline-block text-[11px] font-mono tracking-[0.18em] uppercase text-zinc-400 border-l border-white/15 pl-2.5">
+            <span className="hidden xl:inline-block text-[11px] font-mono tracking-[0.18em] uppercase text-brand-muted border-l border-brand-border pl-2.5">
               Tristan Cuartero
             </span>
           </a>
@@ -240,8 +238,8 @@ export default function Navbar({ onResume, onOpenPalette }) {
                   onMouseEnter={() => setHoveredId(id)}
                   className={`relative px-2.5 xl:px-3 py-1.5 text-xs font-mono tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded-md whitespace-nowrap ${
                     isActive
-                      ? "text-[#F5F4F0] font-semibold"
-                      : "text-zinc-400 hover:text-zinc-100"
+                      ? "text-brand-text font-semibold"
+                      : "text-brand-muted hover:text-brand-text"
                   }`}
                 >
                   <span className="relative z-10">{label}</span>
@@ -316,14 +314,14 @@ export default function Navbar({ onResume, onOpenPalette }) {
               <Lock className="w-3.5 h-3.5" />
             </Link>
 
-            {/* "Let's Talk" CTA */}
+            {/* Download Resume CTA */}
             <button
               type="button"
-              onClick={() => go("contact")}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F5F4F0] text-[#070709] hover:bg-violet-400 hover:text-white font-mono font-bold text-[11px] uppercase tracking-wider transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+              onClick={handleResume}
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-text text-brand-bg hover:bg-brand-primary hover:text-white font-mono font-bold text-[11px] uppercase tracking-wider transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
             >
-              <span>Let&apos;s Talk</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <FileText className="w-3.5 h-3.5" />
+              <span>Resume</span>
             </button>
 
             {/* Mobile Menu Button (< lg) */}
