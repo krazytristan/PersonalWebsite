@@ -110,7 +110,7 @@ export default function Hero({ onResume }) {
               delay: 0.25,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="pointer-events-none relative -mt-28 sm:-mt-36 lg:-mt-44 z-20 text-center select-none"
+            className="pointer-events-none relative -mt-32 sm:-mt-44 lg:-mt-52 z-20 text-center select-none"
           >
             <div className="relative inline-block">
               <h1
@@ -139,7 +139,7 @@ export default function Hero({ onResume }) {
             initial={animateEntrance ? { opacity: 0, y: 10 } : false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 sm:mt-12 text-center space-y-1"
+            className="mt-6 sm:mt-10 text-center space-y-1"
           >
             <div className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.22em] uppercase text-brand-text">
               IT EDUCATOR

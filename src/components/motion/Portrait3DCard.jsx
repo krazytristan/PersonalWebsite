@@ -90,7 +90,7 @@ export default function Portrait3DCard({ entranceDelay = 0.12 }) {
               src="/images/portrait-cutout.png"
               alt="Tristan Jorge Cuartero — IT Educator & Software Developer"
               onError={() => setImgError(true)}
-              className="w-auto h-[52vh] min-h-[340px] max-h-[640px] object-contain object-top grayscale contrast-[1.12] brightness-[0.94] dark:brightness-[0.9]"
+              className="w-auto h-[56vh] sm:h-[64vh] lg:h-[68vh] min-h-[360px] max-h-[680px] object-contain object-top grayscale contrast-[1.12] brightness-[0.94] dark:brightness-[0.9]"
               style={{
                 maskImage:
                   "linear-gradient(to bottom, black 72%, rgba(0,0,0,0.65) 88%, transparent 100%)",
