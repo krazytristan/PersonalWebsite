@@ -228,9 +228,9 @@ export default function Contact() {
             initial={reduceMotion ? false : { opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            className="text-xs font-mono tracking-[0.22em] uppercase text-violet-400"
+            className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
           >
-            LET&apos;S CONNECT / 07
+            08 / LET&apos;S CONNECT
           </motion.div>
 
           <motion.h2
@@ -348,15 +348,15 @@ export default function Contact() {
                       className="group py-3.5 flex items-center justify-between gap-4 hover:px-2 transition-all"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <Icon className="w-4 h-4 text-brand-muted group-hover:text-violet-400 transition-colors shrink-0" />
-                        <span className="text-sm font-medium text-zinc-200 group-hover:text-white">
+                        <Icon className="w-4 h-4 text-brand-muted group-hover:text-brand-primary transition-colors shrink-0" />
+                        <span className="text-sm font-medium text-brand-text group-hover:text-brand-primary transition-colors">
                           {item.name}
                         </span>
                         <span className="text-xs font-mono text-brand-muted truncate hidden sm:inline">
                           {item.handle}
                         </span>
                       </div>
-                      <ArrowUpRight className="w-4 h-4 text-brand-muted group-hover:text-violet-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                      <ArrowUpRight className="w-4 h-4 text-brand-muted group-hover:text-brand-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
                     </a>
                   );
                 })}
@@ -370,7 +370,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-brand-card border border-brand-border shadow-2xl"
+            className="lg:col-span-7 p-6 sm:p-8 rounded-3xl glass-elevated"
           >
             <AnimatePresence mode="wait">
               {status === "success" ? (
@@ -398,7 +398,7 @@ export default function Contact() {
                       sounds.playClick();
                       setStatus("idle");
                     }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 hover:border-violet-400 text-xs font-mono font-semibold text-zinc-200 transition"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-subtle hover:border-brand-primary text-xs font-mono font-semibold text-brand-text transition"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Send Another Message</span>
@@ -417,7 +417,7 @@ export default function Contact() {
                   {status === "error" && (
                     <div
                       role="alert"
-                      className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm flex items-start gap-2.5"
+                      className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-xs sm:text-sm flex items-start gap-2.5"
                     >
                       <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                       <span>

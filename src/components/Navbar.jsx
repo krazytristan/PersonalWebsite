@@ -271,7 +271,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
           <div className="flex items-center gap-2 shrink-0">
             {/* Subtle Availability Indicator */}
             <span
-              className="hidden 2xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-subtle border border-brand-border text-[10px] font-mono uppercase tracking-wider text-zinc-300"
+              className="hidden 2xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full glass-subtle text-[10px] font-mono uppercase tracking-wider text-brand-text"
               title="Available for IT Systems & Academic Consulting"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -284,9 +284,9 @@ export default function Navbar({ onResume, onOpenPalette }) {
               onClick={handleOpenPalette}
               aria-label="Open Command Palette"
               title="Command Palette (Ctrl+K)"
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-brand-border bg-brand-subtle hover:border-white/20 text-[11px] font-mono text-brand-muted hover:text-zinc-100 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg glass-subtle hover:border-brand-primary/40 text-[11px] font-mono text-brand-muted hover:text-brand-text transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
             >
-              <Command className="w-3.5 h-3.5 text-violet-400" />
+              <Command className="w-3.5 h-3.5 text-brand-primary" />
               <span className="hidden xl:inline">⌘K</span>
             </button>
 

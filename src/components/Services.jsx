@@ -9,7 +9,7 @@ import {
   Terminal,
   ArrowUpRight,
 } from "lucide-react";
-import { SpotlightCard } from "./MotionPrimitives";
+import { SpotlightCard, TiltCard } from "./MotionPrimitives";
 
 const SERVICES = [
   {
@@ -120,26 +120,28 @@ export default function Services() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
               >
-                <SpotlightCard className="h-full p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-primary/50 transition-colors flex flex-col justify-between space-y-5">
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono text-brand-primary font-bold">
-                        {service.num}
-                      </span>
-                      <div className="w-9 h-9 rounded-xl bg-brand-primary/10 border border-brand-primary/20 text-brand-primary flex items-center justify-center">
-                        <Icon className="w-4 h-4" />
+                <TiltCard maxTilt={5} className="h-full">
+                  <SpotlightCard className="h-full p-6 rounded-2xl glass-card hover:border-brand-primary/50 transition-colors flex flex-col justify-between space-y-5">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-mono text-brand-primary font-bold">
+                          {service.num}
+                        </span>
+                        <div className="w-9 h-9 rounded-xl bg-brand-primary/10 border border-brand-primary/20 text-brand-primary flex items-center justify-center">
+                          <Icon className="w-4 h-4" />
+                        </div>
                       </div>
+
+                      <h3 className="text-lg font-bold text-brand-text leading-snug">
+                        {service.title}
+                      </h3>
+
+                      <p className="text-sm text-brand-muted leading-relaxed">
+                        {service.desc}
+                      </p>
                     </div>
-
-                    <h3 className="text-lg font-bold text-brand-text leading-snug">
-                      {service.title}
-                    </h3>
-
-                    <p className="text-sm text-brand-muted leading-relaxed">
-                      {service.desc}
-                    </p>
-                  </div>
-                </SpotlightCard>
+                  </SpotlightCard>
+                </TiltCard>
               </motion.div>
             );
           })}

@@ -183,7 +183,7 @@ export default function Skills() {
               initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
-              className="text-xs font-mono tracking-[0.22em] uppercase text-violet-400"
+              className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
             >
               04 / EXPERTISE &amp; TECHNOLOGIES
             </motion.div>
@@ -196,7 +196,7 @@ export default function Skills() {
               className="text-[clamp(2.35rem,5.5vw,4.5rem)] font-black tracking-[-0.035em] leading-[0.96] text-brand-text"
             >
               Tools Behind the{" "}
-              <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
+              <span className="gradient-brand">
                 Ideas.
               </span>
             </motion.h2>
@@ -220,14 +220,14 @@ export default function Skills() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search technologies..."
               aria-label="Search technologies"
-              className="w-full pl-9 pr-8 py-2.5 rounded-full bg-brand-subtle border border-brand-border text-xs font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-violet-400 transition"
+              className="w-full pl-9 pr-8 py-2.5 rounded-full glass-subtle text-xs font-mono text-brand-text placeholder-brand-muted focus:outline-none focus:border-brand-primary transition"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear technology search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-white"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-text"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -252,15 +252,15 @@ export default function Skills() {
                     }}
                     className={`relative px-4 py-2 rounded-full text-xs font-mono whitespace-nowrap transition-colors shrink-0 ${
                       isActive
-                        ? "text-white font-semibold"
-                        : "text-brand-muted hover:text-zinc-100"
+                        ? "text-brand-text font-semibold"
+                        : "text-brand-muted hover:text-brand-text"
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="skillsFilterPill"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-violet-600/25 border border-violet-400/50 -z-0"
+                        className="absolute inset-0 rounded-full bg-brand-primary/15 border border-brand-primary/40 -z-0"
                       />
                     )}
                     <span className="relative z-10">{label}</span>
@@ -270,7 +270,7 @@ export default function Skills() {
             </div>
 
             <div className="text-xs font-mono text-brand-muted tabular-nums shrink-0">
-              Showing <span className="text-violet-400 font-bold">{filteredSkills.length}</span> technologies
+              Showing <span className="text-brand-primary font-bold">{filteredSkills.length}</span> technologies
             </div>
           </div>
 
@@ -309,17 +309,17 @@ export default function Skills() {
                         sounds.playPop();
                         setSelectedSkill(skill);
                       }}
-                      className={`group text-left p-5 rounded-2xl border transition-all flex flex-col justify-between gap-4 ${
+                      className={`group text-left p-5 rounded-2xl glass-card transition-all flex flex-col justify-between gap-4 ${
                         isHovered
-                          ? "bg-brand-subtle border-violet-400/70 shadow-lg shadow-violet-500/15"
+                          ? "border-brand-primary/70 shadow-lg shadow-brand-primary/15"
                           : isRelated
-                          ? "bg-brand-card border-violet-400/35 ring-1 ring-violet-400/20"
-                          : "bg-brand-card border-brand-border hover:border-violet-400/50 hover:bg-brand-subtle"
+                          ? "border-brand-primary/40 ring-1 ring-brand-primary/20"
+                          : "hover:border-brand-primary/50"
                       }`}
                     >
                       <div className="space-y-3">
                         <div className="flex items-center justify-between gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-brand-border p-2 flex items-center justify-center group-hover:scale-110 group-hover:border-violet-400/40 transition-transform">
+                          <div className="w-10 h-10 rounded-xl glass-subtle p-2 flex items-center justify-center group-hover:scale-110 group-hover:border-brand-primary/40 transition-transform">
                             <img
                               src={skill.icon}
                               alt={skill.name}
@@ -327,17 +327,17 @@ export default function Skills() {
                               loading="lazy"
                             />
                           </div>
-                          <ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-violet-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                          <ArrowUpRight className="w-4 h-4 text-brand-muted group-hover:text-brand-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                         </div>
 
                         <div>
-                          <h3 className="font-bold text-base text-brand-text group-hover:text-violet-400 transition-colors">
+                          <h3 className="font-bold text-base text-brand-text group-hover:text-brand-primary transition-colors">
                             {skill.name}
                           </h3>
                           <div className="text-[10px] font-mono uppercase tracking-wider text-brand-muted mt-0.5 flex items-center justify-between">
                             <span>{skill.category}</span>
                             {isRelated && (
-                              <span className="text-[9px] text-violet-400 font-semibold">
+                              <span className="text-[9px] text-brand-primary font-semibold">
                                 RELATED
                               </span>
                             )}

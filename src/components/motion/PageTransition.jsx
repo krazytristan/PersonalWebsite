@@ -29,7 +29,7 @@ export function RouteProgressBar({ active = true }) {
           repeat: Infinity,
           repeatDelay: 0.15,
         }}
-        className="h-full w-full origin-left bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 shadow-[0_0_12px_rgba(16,185,129,0.6)]"
+        className="h-full w-full origin-left bg-gradient-to-r from-[var(--brand-primary)] via-[var(--brand-accent)] to-[var(--brand-primary)] shadow-[0_0_12px_rgba(var(--brand-primary-rgb),0.5)]"
       />
     </div>
   );

@@ -24,7 +24,7 @@ export default function App() {
         fallback={
           <>
             <RouteProgressBar active />
-            <div className="min-h-screen bg-[#09090B]" aria-busy="true" />
+            <div className="min-h-screen bg-brand-bg" aria-busy="true" />
           </>
         }
       >

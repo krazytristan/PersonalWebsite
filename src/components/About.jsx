@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import { ImageReveal } from "./MotionPrimitives";
+import { ImageReveal, TiltCard } from "./MotionPrimitives";
 import { sounds } from "../utils/audio";
 
 const expertiseAreas = [
@@ -99,7 +99,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="text-xs font-mono tracking-[0.22em] uppercase text-violet-400"
+            className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
           >
             01 / ABOUT ME
           </motion.div>
@@ -113,7 +113,7 @@ export default function About() {
               className="inline-block"
             >
               Beyond the{" "}
-              <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
+              <span className="gradient-brand">
                 Code.
               </span>
             </motion.span>
@@ -124,7 +124,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-lg sm:text-xl md:text-2xl text-zinc-300 font-light leading-relaxed max-w-3xl"
+            className="text-lg sm:text-xl md:text-2xl text-brand-muted font-light leading-relaxed max-w-3xl"
           >
             Technology is more than writing code. It&apos;s about understanding problems, creating meaningful solutions, and building systems that make a difference.
           </motion.p>
@@ -134,19 +134,21 @@ export default function About() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* LEFT: Editorial Portrait Framing (5 Cols) */}
           <div className="lg:col-span-5 space-y-4">
-            <ImageReveal className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-brand-border bg-[#111115] group">
-              <img
-                src="/images/BSU_6102.jpg"
-                alt="Tristan Jorge Cuartero — Systems Architect and IT Educator"
-                loading="lazy"
-                className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#070709]/80 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono tracking-widest uppercase text-zinc-300">
-                <span>TJC // PROFILE</span>
-                <span className="text-violet-300">BATANGAS, PH</span>
-              </div>
-            </ImageReveal>
+            <TiltCard maxTilt={5}>
+              <ImageReveal className="relative aspect-[4/5] rounded-2xl overflow-hidden glass-elevated group">
+                <img
+                  src="/images/BSU_6102.jpg"
+                  alt="Tristan Jorge Cuartero — Systems Architect and IT Educator"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070709]/80 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono tracking-widest uppercase text-zinc-200">
+                  <span>TJC // PROFILE</span>
+                  <span className="text-violet-300">BATANGAS, PH</span>
+                </div>
+              </ImageReveal>
+            </TiltCard>
 
             <div className="flex items-center justify-between text-[11px] font-mono text-brand-muted px-1">
               <span>BS COMPUTER SCIENCE — BSU ALANGILAN</span>
@@ -166,13 +168,13 @@ export default function About() {
               <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-brand-text">
                 Tristan Jorge Cuartero
               </h3>
-              <p className="text-xs sm:text-sm font-mono tracking-widest uppercase text-violet-400">
+              <p className="text-xs sm:text-sm font-mono tracking-widest uppercase text-brand-primary">
                 Systems Architect • Full-Stack Engineer • Software Developer • IT Educator
               </p>
             </div>
 
             {/* 3. PROFESSIONAL BIOGRAPHY */}
-            <div className="space-y-5 text-base sm:text-lg text-zinc-300 leading-relaxed max-w-prose font-normal">
+            <div className="space-y-5 text-base sm:text-lg text-brand-muted leading-relaxed max-w-prose font-normal">
               <p>
                 I&apos;m Tristan Jorge Cuartero, a Computer Science graduate and technology professional passionate about designing, developing, and improving digital systems.
               </p>
@@ -182,7 +184,7 @@ export default function About() {
               <p>
                 Beyond software development, I work in the academic environment as an IT educator, where I share technical knowledge, guide students, and help connect classroom learning with practical technology.
               </p>
-              <p className="text-zinc-200 font-medium">
+              <p className="text-brand-text font-medium">
                 I believe that great technology should not only function efficiently but also solve real problems and create meaningful experiences.
               </p>
             </div>
@@ -193,7 +195,7 @@ export default function About() {
                 <div className="text-[11px] font-mono uppercase tracking-widest text-brand-muted">
                   Education
                 </div>
-                <div className="text-zinc-200 font-medium">
+                <div className="text-brand-text font-medium">
                   BS Computer Science
                 </div>
                 <div className="text-xs text-brand-muted">
@@ -205,7 +207,7 @@ export default function About() {
                 <div className="text-[11px] font-mono uppercase tracking-widest text-brand-muted">
                   Current Academic Role
                 </div>
-                <div className="text-zinc-200 font-medium">
+                <div className="text-brand-text font-medium">
                   IT Instructor
                 </div>
                 <div className="text-xs text-brand-muted">
@@ -217,7 +219,7 @@ export default function About() {
                 <div className="text-[11px] font-mono uppercase tracking-widest text-brand-muted">
                   Specializations
                 </div>
-                <div className="text-xs text-zinc-300 leading-relaxed">
+                <div className="text-xs text-brand-text/80 leading-relaxed">
                   Systems Architecture, Full-Stack Web Engineering, Academic &amp; Civic Platforms, Educational Technology
                 </div>
               </div>
@@ -232,7 +234,7 @@ export default function About() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => sounds.playClick()}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 hover:text-violet-400 transition"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-brand-text hover:text-brand-primary transition"
                   >
                     <FaGithub className="w-3.5 h-3.5" />
                     <span>GitHub</span>
@@ -243,7 +245,7 @@ export default function About() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => sounds.playClick()}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 hover:text-blue-400 transition"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-brand-text hover:text-brand-accent transition"
                   >
                     <FaLinkedinIn className="w-3.5 h-3.5" />
                     <span>LinkedIn</span>
@@ -259,7 +261,7 @@ export default function About() {
         <div className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-brand-border">
             <div>
-              <div className="text-xs font-mono tracking-[0.2em] uppercase text-violet-400 mb-2">
+              <div className="text-xs font-mono tracking-[0.2em] uppercase text-brand-primary mb-2">
                 02 / WHAT I DO
               </div>
               <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-brand-text">
@@ -271,7 +273,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="divide-y divide-white/[0.08] border-b border-brand-border">
+          <div className="divide-y divide-brand-border border-b border-brand-border">
             {expertiseAreas.map((area, idx) => (
               <motion.div
                 key={area.num}
@@ -279,9 +281,9 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="group py-6 sm:py-8 grid md:grid-cols-12 gap-4 md:gap-8 items-baseline hover:bg-white/[0.015] px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-xl transition-colors"
+                className="group py-6 sm:py-8 grid md:grid-cols-12 gap-4 md:gap-8 items-baseline hover:bg-brand-subtle px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-xl transition-colors"
               >
-                <div className="md:col-span-2 text-xs font-mono tracking-widest text-violet-400">
+                <div className="md:col-span-2 text-xs font-mono tracking-widest text-brand-primary">
                   {area.num}
                 </div>
                 <div className="md:col-span-4 text-lg sm:text-xl font-bold tracking-tight text-brand-text group-hover:translate-x-1.5 transition-transform duration-300">
@@ -298,7 +300,7 @@ export default function About() {
         {/* ================= 5. PROFESSIONAL JOURNEY (SCROLL-TRIGGERED TIMELINE) ================= */}
         <div className="grid lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-3">
-            <div className="text-xs font-mono tracking-[0.2em] uppercase text-violet-400">
+            <div className="text-xs font-mono tracking-[0.2em] uppercase text-brand-primary">
               03 / JOURNEY
             </div>
             <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-brand-text">
@@ -311,13 +313,13 @@ export default function About() {
 
           <div ref={timelineRef} className="lg:col-span-8 relative pl-7 sm:pl-10 space-y-8">
             {/* Static Vertical Hairline */}
-            <div className="absolute left-[7px] sm:left-[11px] top-2 bottom-2 w-px bg-white/[0.1]" />
+            <div className="absolute left-[7px] sm:left-[11px] top-2 bottom-2 w-px bg-brand-border" />
 
             {/* Scroll-Linked Animated Indicator */}
             {!reduceMotion && (
               <motion.div
                 style={{ scaleY: timelineLineScaleY, originY: 0 }}
-                className="absolute left-[7px] sm:left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-violet-400 via-blue-400 to-transparent"
+                className="absolute left-[7px] sm:left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-[var(--brand-primary)] via-[var(--brand-accent)] to-transparent"
               />
             )}
 
@@ -330,9 +332,9 @@ export default function About() {
                 transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 className="relative pb-8 border-b border-brand-border last:border-b-0 last:pb-0 group"
               >
-                <span className="absolute -left-[25px] sm:-left-[34px] top-1.5 w-2.5 h-2.5 rounded-full bg-brand-bg border-2 border-violet-400 group-hover:scale-125 group-hover:bg-violet-400 transition-all" />
+                <span className="absolute -left-[25px] sm:-left-[34px] top-1.5 w-2.5 h-2.5 rounded-full bg-brand-bg border-2 border-brand-primary group-hover:scale-125 group-hover:bg-brand-primary transition-all" />
 
-                <div className="text-xs font-mono uppercase tracking-wider text-violet-400 mb-1.5">
+                <div className="text-xs font-mono uppercase tracking-wider text-brand-primary mb-1.5">
                   {item.date}
                 </div>
                 <h4 className="text-lg sm:text-xl font-bold text-brand-text">
@@ -353,7 +355,7 @@ export default function About() {
         <div className="pt-12 border-t border-brand-border space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <div className="text-xs font-mono tracking-[0.2em] uppercase text-violet-400 mb-2">
+              <div className="text-xs font-mono tracking-[0.2em] uppercase text-brand-primary mb-2">
                 04 / PRINCIPLES
               </div>
               <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-brand-text">
@@ -371,9 +373,9 @@ export default function About() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
                 whileHover={reduceMotion ? undefined : { y: -3 }}
-                className="px-5 py-3 rounded-full border border-brand-border bg-brand-subtle hover:border-violet-400/50 hover:bg-white/[0.05] text-sm sm:text-base font-medium text-zinc-200 transition cursor-default flex items-center gap-2.5"
+                className="px-5 py-3 rounded-full glass-subtle hover:border-brand-primary/50 text-sm sm:text-base font-medium text-brand-text transition cursor-default flex items-center gap-2.5"
               >
-                <span className="text-[11px] font-mono text-violet-400">
+                <span className="text-[11px] font-mono text-brand-primary">
                   0{idx + 1}
                 </span>
                 <span>{value}</span>

@@ -81,7 +81,7 @@ export default function Projects({ onOpen }) {
               viewport={{ once: true, amount: 0.3 }}
               className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
             >
-              SELECTED WORK / 2024–2026
+              03 / SELECTED WORK • 2024–2026
             </motion.div>
 
             <motion.h2

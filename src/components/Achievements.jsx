@@ -271,7 +271,7 @@ export default function Achievements() {
             initial={reduceMotion ? false : { opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            className="text-xs font-mono tracking-[0.22em] uppercase text-violet-400"
+            className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
           >
             06 / THE JOURNEY
           </motion.div>
@@ -284,7 +284,7 @@ export default function Achievements() {
             className="text-[clamp(2.25rem,5.2vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
           >
             Every Milestone Shapes the{" "}
-            <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
+            <span className="gradient-brand">
               Journey.
             </span>
           </motion.h2>
@@ -316,15 +316,15 @@ export default function Achievements() {
                     }}
                     className={`relative px-4 py-2 rounded-full text-xs font-mono whitespace-nowrap transition-colors shrink-0 ${
                       isSelected
-                        ? "text-white font-semibold"
-                        : "text-brand-muted hover:text-zinc-100"
+                        ? "text-brand-text font-semibold"
+                        : "text-brand-muted hover:text-brand-text"
                     }`}
                   >
                     {isSelected && (
                       <motion.span
                         layoutId="milestoneFilterPill"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-violet-600/25 border border-violet-400/50 -z-0"
+                        className="absolute inset-0 rounded-full bg-brand-primary/15 border border-brand-primary/40 -z-0"
                       />
                     )}
                     <span className="relative z-10">{cat}</span>
@@ -334,7 +334,7 @@ export default function Achievements() {
             </div>
 
             <div className="text-xs font-mono text-brand-muted tabular-nums">
-              <span className="text-violet-400 font-bold">{filteredMilestones.length}</span>{" "}
+              <span className="text-brand-primary font-bold">{filteredMilestones.length}</span>{" "}
               milestones
             </div>
           </div>
@@ -351,8 +351,8 @@ export default function Achievements() {
                 onClick={() => scrollToMilestone(m.id)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-mono whitespace-nowrap border transition shrink-0 ${
                   expandedId === m.id
-                    ? "bg-white/[0.08] border-violet-400/50 text-white"
-                    : "bg-brand-subtle border-brand-border text-brand-muted hover:text-zinc-200"
+                    ? "bg-brand-primary/15 border-brand-primary/50 text-brand-primary font-semibold"
+                    : "glass-subtle text-brand-muted hover:text-brand-text"
                 }`}
               >
                 {m.year}
@@ -368,11 +368,11 @@ export default function Achievements() {
         >
           <div ref={timelineRef} className="relative">
             {/* Central Spine (Desktop md+) / Left Spine (Mobile) */}
-            <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-px bg-white/[0.08]" />
+            <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-px bg-brand-border" />
             {!reduceMotion && (
               <motion.div
                 style={{ scaleY: lineScaleY, originY: 0 }}
-                className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-violet-400 via-blue-400 to-transparent"
+                className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[var(--brand-primary)] via-[var(--brand-accent)] to-transparent"
               />
             )}
 
@@ -405,8 +405,8 @@ export default function Achievements() {
                         aria-label={`Toggle details for ${item.title}`}
                         className={`absolute left-4 md:left-1/2 -translate-x-1/2 top-6 w-8 h-8 rounded-full border flex items-center justify-center z-10 transition-all ${
                           item.featured || isExpanded
-                            ? "bg-violet-600 border-violet-300 text-white shadow-[0_0_20px_rgba(139,92,246,0.65)] scale-105"
-                            : "bg-brand-card border-white/20 text-brand-muted hover:border-violet-400 hover:text-white"
+                            ? "bg-brand-primary border-brand-primary text-white shadow-[0_0_20px_rgba(var(--brand-primary-rgb),0.55)] scale-105"
+                            : "bg-brand-card border-brand-border text-brand-muted hover:border-brand-primary hover:text-brand-primary"
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -419,21 +419,21 @@ export default function Achievements() {
                         }`}
                       >
                         <div
-                          className={`rounded-2xl border p-5 sm:p-6 transition-all ${
+                          className={`rounded-2xl p-5 sm:p-6 transition-all hover:-translate-y-0.5 ${
                             item.featured
-                              ? "bg-gradient-to-br from-[#12101C] to-[#0D0D12] border-violet-500/35 shadow-xl shadow-violet-500/5"
-                              : "bg-brand-card border-brand-border hover:border-white/20"
+                              ? "glass-elevated"
+                              : "glass-card hover:border-brand-primary/40"
                           }`}
                         >
                           {/* Top Metadata Row */}
                           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-violet-500/15 text-violet-300 border border-violet-400/25">
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-brand-primary/15 text-brand-primary border border-brand-primary/25">
                               {item.year}
                             </span>
 
                             <div className="flex items-center gap-2">
                               {item.featured && (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-400/25">
+                                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30">
                                   Featured
                                 </span>
                               )}

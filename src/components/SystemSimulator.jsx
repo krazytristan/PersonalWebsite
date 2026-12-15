@@ -91,13 +91,13 @@ export default function SystemSimulator() {
         {/* ================= SECTION INTRODUCTION ================= */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div className="max-w-3xl space-y-4">
-            <div className="text-xs font-mono tracking-[0.22em] uppercase text-violet-400">
-              04 / INTERACTIVE LAB
+            <div className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary">
+              02 / INTERACTIVE LAB
             </div>
 
             <h2 className="text-[clamp(2.25rem,5vw,4.25rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text">
               Curiosity Meets{" "}
-              <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
+              <span className="gradient-brand">
                 Creation.
               </span>
             </h2>

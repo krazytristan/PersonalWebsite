@@ -99,9 +99,9 @@ export default function BlogSection() {
               initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
-              className="text-xs font-mono tracking-[0.22em] uppercase text-violet-400"
+              className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
             >
-              08 / THOUGHTS &amp; INSIGHTS
+              07 / THOUGHTS &amp; INSIGHTS
             </motion.div>
 
             <motion.h2
@@ -112,7 +112,7 @@ export default function BlogSection() {
               className="text-[clamp(2.25rem,5.2vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
             >
               Ideas, Insights &amp;{" "}
-              <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
+              <span className="gradient-brand">
                 Perspectives.
               </span>
             </motion.h2>
@@ -138,32 +138,32 @@ export default function BlogSection() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search articles..."
                 aria-label="Search articles"
-                className="w-full pl-9 pr-8 py-2.5 rounded-full bg-brand-subtle border border-brand-border text-xs font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-violet-400 transition"
+                className="w-full pl-9 pr-8 py-2.5 rounded-full glass-subtle text-xs font-mono text-brand-text placeholder-brand-muted focus:outline-none focus:border-brand-primary transition"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear article search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-white"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-text"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
 
-            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-brand-subtle border border-brand-border text-xs font-mono text-zinc-300">
-              <ArrowUpDown className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full glass-subtle text-xs font-mono text-brand-text">
+              <ArrowUpDown className="w-3.5 h-3.5 text-brand-primary shrink-0" />
               <select
                 value={sortOrder}
                 onChange={(e) => setSortOrder(e.target.value)}
                 aria-label="Sort articles"
-                className="bg-transparent focus:outline-none cursor-pointer text-zinc-200"
+                className="bg-transparent focus:outline-none cursor-pointer text-brand-text"
               >
-                <option value="newest" className="bg-zinc-900">
+                <option value="newest" className="bg-brand-surface text-brand-text">
                   Newest First
                 </option>
-                <option value="oldest" className="bg-zinc-900">
+                <option value="oldest" className="bg-brand-surface text-brand-text">
                   Oldest First
                 </option>
               </select>
@@ -186,15 +186,15 @@ export default function BlogSection() {
                   }}
                   className={`relative px-4 py-2 rounded-full text-xs font-mono whitespace-nowrap transition-colors shrink-0 ${
                     isActive
-                      ? "text-white font-semibold"
-                      : "text-brand-muted hover:text-zinc-100"
+                      ? "text-brand-text font-semibold"
+                      : "text-brand-muted hover:text-brand-text"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="blogFilterPill"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-violet-600/25 border border-violet-400/50 -z-0"
+                      className="absolute inset-0 rounded-full bg-brand-primary/15 border border-brand-primary/40 -z-0"
                     />
                   )}
                   <span className="relative z-10">{cat}</span>
