@@ -251,35 +251,33 @@ export default function Hero({
             style={reduceMotion ? undefined : { y: textParallaxY }}
             className="relative text-center select-none"
           >
-            <div className="relative inline-block">
-              <div className="overflow-hidden pt-2">
-                <motion.h1
-                  aria-label="Tristan Jorge Cuartero"
-                  initial={reduceMotion ? false : { y: "105%", opacity: 0 }}
-                  animate={
-                    showContent
-                      ? { y: "0%", opacity: 1 }
-                      : { y: "105%", opacity: 0 }
-                  }
-                  transition={{
-                    duration: 0.72,
-                    delay: 0.18,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="text-[clamp(3.1rem,11.4vw,9.75rem)] font-black leading-[0.84] tracking-[-0.045em] uppercase text-brand-text drop-shadow-[0_6px_22px_rgba(255,255,255,0.6)] dark:drop-shadow-[0_14px_34px_rgba(0,0,0,0.7)]"
-                >
-                  TRISTAN
-                  <span className="text-brand-text">,</span>
-                </motion.h1>
-              </div>
+            <div className="relative inline-flex flex-col items-center sm:items-end">
+              <motion.h1
+                aria-label="Tristan Jorge Cuartero"
+                initial={reduceMotion ? false : { y: 24, opacity: 0 }}
+                animate={
+                  showContent
+                    ? { y: 0, opacity: 1 }
+                    : { y: 24, opacity: 0 }
+                }
+                transition={{
+                  duration: 0.72,
+                  delay: 0.18,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="text-[clamp(3.1rem,11.2vw,9.5rem)] font-black leading-[0.9] tracking-[-0.045em] uppercase text-brand-text drop-shadow-[0_6px_20px_rgba(255,255,255,0.55)] dark:drop-shadow-[0_12px_30px_rgba(0,0,0,0.65)]"
+              >
+                TRISTAN
+                <span className="text-brand-text">,</span>
+              </motion.h1>
 
-              {/* Editorial Serif Signature Tucked Below Right */}
+              {/* Editorial Serif Signature Tucked Cleanly Below Right */}
               <motion.span
-                initial={reduceMotion ? false : { opacity: 0, x: -12, y: 6 }}
+                initial={reduceMotion ? false : { opacity: 0, x: -10, y: 6 }}
                 animate={
                   showContent
                     ? { opacity: 1, x: 0, y: 0 }
-                    : { opacity: 0, x: -12, y: 6 }
+                    : { opacity: 0, x: -10, y: 6 }
                 }
                 transition={{
                   duration: 0.65,
@@ -287,7 +285,7 @@ export default function Hero({
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
-                className="block sm:absolute sm:right-6 md:right-10 sm:-bottom-6 md:-bottom-8 text-[clamp(1.65rem,3.9vw,3.25rem)] italic font-semibold tracking-normal text-brand-text/95 drop-shadow-[0_4px_16px_rgba(255,255,255,0.65)] dark:drop-shadow-[0_6px_18px_rgba(0,0,0,0.75)]"
+                className="block mt-1 sm:mt-1.5 sm:pr-5 md:pr-8 text-[clamp(1.65rem,3.8vw,3.15rem)] italic font-semibold leading-none tracking-normal text-brand-text/95 drop-shadow-[0_4px_14px_rgba(255,255,255,0.6)] dark:drop-shadow-[0_6px_18px_rgba(0,0,0,0.75)]"
               >
                 Jorge Cuartero
               </motion.span>
@@ -299,7 +297,7 @@ export default function Hero({
             initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={showContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
             transition={{ duration: 0.5, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 sm:mt-10 text-center space-y-1.5"
+            className="mt-4 sm:mt-5 text-center space-y-1.5"
           >
             <div className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.22em] uppercase text-brand-text">
               IT EDUCATOR &amp; SOFTWARE DEVELOPER
