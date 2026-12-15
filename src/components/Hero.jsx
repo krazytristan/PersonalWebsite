@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import {
   motion,
-  AnimatePresence,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -13,13 +12,6 @@ import { MagneticButton } from "./MotionPrimitives";
 import Portrait3DCard from "./motion/Portrait3DCard";
 
 const HERO_PLAYED_KEY = "tjc_hero_entrance_played";
-
-const ROTATING_ROLES = [
-  "Systems Architect",
-  "Full-Stack Engineer",
-  "IT Educator — AMACC Lipa",
-  "Software Developer",
-];
 
 const SOCIAL_LINKS = [
   {
@@ -46,7 +38,6 @@ const SOCIAL_LINKS = [
 
 export default function Hero({ onResume }) {
   const reduceMotion = useReducedMotion();
-  const [roleIndex, setRoleIndex] = useState(0);
   const [shouldAnimateEntrance] = useState(() => {
     if (typeof window === "undefined") return false;
     try {
@@ -65,17 +56,9 @@ export default function Hero({ onResume }) {
     }
   }, []);
 
-  useEffect(() => {
-    if (reduceMotion) return;
-    const interval = window.setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % ROTATING_ROLES.length);
-    }, 3200);
-    return () => window.clearInterval(interval);
-  }, [reduceMotion]);
-
   const { scrollY } = useScroll();
-  const bgParallaxY = useTransform(scrollY, [0, 600], [0, 55]);
-  const portraitParallaxY = useTransform(scrollY, [0, 600], [0, -24]);
+  const bgParallaxY = useTransform(scrollY, [0, 600], [0, 50]);
+  const portraitParallaxY = useTransform(scrollY, [0, 600], [0, -20]);
 
   const animateEntrance = shouldAnimateEntrance && !reduceMotion;
 
@@ -94,9 +77,9 @@ export default function Hero({ onResume }) {
       className="relative min-h-screen flex flex-col justify-between pt-24 sm:pt-28 pb-6 sm:pb-8 overflow-hidden bg-transparent text-brand-text transition-colors"
     >
       {/* Fine Technical Blueprint Grid */}
-      <div className="absolute inset-0 bg-grid-pattern mask-radial pointer-events-none opacity-45" />
+      <div className="absolute inset-0 bg-grid-pattern mask-radial pointer-events-none opacity-40" />
 
-      {/* Subtle Monochrome Radial Lighting */}
+      {/* Subtle Radial Lighting */}
       <motion.div
         style={reduceMotion ? undefined : { y: bgParallaxY }}
         initial={animateEntrance ? { opacity: 0 } : false}
@@ -106,88 +89,76 @@ export default function Hero({ onResume }) {
         aria-hidden="true"
       >
         <div
-          className="absolute top-[10%] left-1/2 -translate-x-1/2 w-[620px] h-[620px] rounded-full blur-[170px]"
-          style={{ background: "rgba(var(--brand-primary-rgb), 0.10)" }}
+          className="absolute top-[14%] left-1/2 -translate-x-1/2 w-[560px] h-[560px] rounded-full blur-[165px]"
+          style={{ background: "rgba(var(--brand-primary-rgb), 0.09)" }}
         />
       </motion.div>
 
       <div className="noise-overlay" />
 
-      {/* ================= CENTERED HERO COMPOSITION ================= */}
-      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 w-full my-auto py-4 flex flex-col items-center text-center">
-        {/* 1. Availability Status Pill */}
+      {/* ================= THREE-AREA EDITORIAL HERO ================= */}
+      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 w-full my-auto py-4 flex flex-col items-center text-center">
+        {/* 1. TOP AREA: Availability Label & Animated Hairline */}
         <motion.div
           initial={animateEntrance ? { opacity: 0, y: 10 } : false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-4 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-subtle text-[11px] sm:text-xs font-mono tracking-[0.14em] uppercase text-brand-secondaryText"
+          className="flex flex-col items-center gap-3 mb-4"
         >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-          </span>
-          <span>Available for Systems &amp; Academic Collaboration</span>
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-subtle text-[11px] font-mono tracking-[0.16em] uppercase text-brand-secondaryText">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            <span>Available for Systems &amp; Academic Collaboration</span>
+          </div>
+
+          <div className="w-16 h-px bg-gradient-to-r from-transparent via-[var(--brand-border)] to-transparent" />
         </motion.div>
 
-        {/* 2. Greeting + Rotating Role */}
-        <motion.div
-          initial={animateEntrance ? { opacity: 0, y: 10 } : false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-2 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm font-mono tracking-[0.14em] uppercase"
-        >
-          <span className="text-brand-muted">Hello, I&apos;m</span>
-          <span className="text-brand-border">/</span>
-          <span className="relative inline-flex items-center justify-center min-h-[1.35rem] text-brand-primary font-semibold">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={ROTATING_ROLES[roleIndex]}
-                initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {ROTATING_ROLES[roleIndex]}
-              </motion.span>
-            </AnimatePresence>
-          </span>
-        </motion.div>
-
-        {/* 3. Large Editorial Name Typography */}
-        <motion.h1
-          initial={animateEntrance ? { opacity: 0, y: 16 } : false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="text-[clamp(2.25rem,5.4vw,4.5rem)] font-black leading-[0.95] tracking-[-0.04em] uppercase text-brand-text"
-        >
-          Tristan Jorge{" "}
-          <span className="font-light text-brand-secondaryText">Cuartero</span>
-          <span className="gradient-brand">.</span>
-        </motion.h1>
-
-        {/* 4. CENTERPIECE: Background-Removed Floating 3D Portrait */}
+        {/* 2. CENTER AREA: Centered Floating Portrait + Name + Positioning + Intro */}
         <motion.div
           style={reduceMotion ? undefined : { y: portraitParallaxY }}
-          className="w-full my-2 sm:my-3"
+          className="w-full"
         >
-          <Portrait3DCard entranceDelay={animateEntrance ? 0.24 : 0} />
+          <Portrait3DCard entranceDelay={animateEntrance ? 0.16 : 0} />
         </motion.div>
 
-        {/* 5. Concise Introduction */}
-        <motion.p
-          initial={animateEntrance ? { opacity: 0, y: 14 } : false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-2 max-w-2xl text-sm sm:text-base text-brand-secondaryText leading-relaxed"
-        >
-          Computer Science graduate, IT Educator at AMA Computer College – Lipa, and software developer crafting resilient digital platforms, academic systems, and human-centered web applications.
-        </motion.p>
+        <div className="mt-4 sm:mt-5 space-y-3 max-w-3xl">
+          <motion.div
+            initial={animateEntrance ? { opacity: 0, y: 10 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[11px] sm:text-xs font-mono tracking-[0.2em] uppercase text-brand-muted"
+          >
+            IT EDUCATOR · SOFTWARE DEVELOPER · TECHNOLOGY PROFESSIONAL
+          </motion.div>
 
-        {/* 6. Primary & Secondary CTA Buttons + Social Links */}
+          <motion.h1
+            initial={animateEntrance ? { opacity: 0, y: 14 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[clamp(2.1rem,5.2vw,4.3rem)] font-black leading-[0.96] tracking-[-0.04em] uppercase text-brand-text"
+          >
+            Tristan Jorge{" "}
+            <span className="font-light text-brand-secondaryText">Cuartero</span>
+          </motion.h1>
+
+          <motion.p
+            initial={animateEntrance ? { opacity: 0, y: 12 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.44, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto max-w-xl text-sm sm:text-base text-brand-secondaryText leading-relaxed"
+          >
+            Building digital experiences and practical technology solutions through software development, education, and innovation.
+          </motion.p>
+        </div>
+
+        {/* 3. BOTTOM AREA: CTAs & Social Links */}
         <motion.div
-          initial={animateEntrance ? { opacity: 0, y: 14 } : false}
+          initial={animateEntrance ? { opacity: 0, y: 12 } : false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.56, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.5, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
           className="mt-6 flex flex-wrap items-center justify-center gap-3.5"
         >
           <MagneticButton
@@ -195,7 +166,7 @@ export default function Hero({ onResume }) {
             onClick={() => sounds.playClick()}
             className="btn-mono-primary inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full font-mono font-bold text-xs tracking-[0.14em] uppercase shadow-lg group"
           >
-            <span>View My Projects</span>
+            <span>Explore My Work</span>
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </MagneticButton>
 
@@ -205,7 +176,7 @@ export default function Hero({ onResume }) {
             className="btn-mono-outline inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full glass-subtle font-mono font-semibold text-xs tracking-[0.14em] uppercase group"
           >
             <MessageSquare className="w-3.5 h-3.5 text-brand-primary" />
-            <span>Contact Me</span>
+            <span>Get In Touch</span>
           </MagneticButton>
 
           <button
@@ -221,7 +192,7 @@ export default function Hero({ onResume }) {
         <motion.div
           initial={animateEntrance ? { opacity: 0, y: 10 } : false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.66 }}
+          transition={{ duration: 0.45, delay: 0.64 }}
           className="mt-5 flex items-center justify-center gap-2.5"
         >
           {SOCIAL_LINKS.map((item) => {
@@ -246,7 +217,7 @@ export default function Hero({ onResume }) {
         </motion.div>
       </div>
 
-      {/* ================= MINIMAL BOTTOM BAR ================= */}
+      {/* ================= MINIMAL METADATA & SCROLL BAR ================= */}
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full flex items-end justify-between gap-4 pt-5 border-t border-brand-border">
         <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-mono tracking-[0.16em] uppercase text-brand-muted">
           <MapPin className="w-3.5 h-3.5 text-brand-primary shrink-0" />
