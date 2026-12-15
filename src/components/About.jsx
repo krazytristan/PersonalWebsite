@@ -307,7 +307,7 @@ export default function About({ onResume }) {
   return (
     <section
       id="about"
-      className="relative py-24 sm:py-32 lg:py-36 bg-transparent text-brand-text overflow-hidden border-t border-brand-border"
+      className="relative py-20 sm:py-24 lg:py-28 bg-transparent text-brand-text overflow-x-clip border-t border-brand-border"
     >
       {/* Subtle Atmospheric Studio Glows */}
       <div
@@ -321,45 +321,43 @@ export default function About({ onResume }) {
         style={{ background: "rgba(var(--brand-accent-rgb), 0.08)" }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 space-y-24 sm:space-y-32">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 space-y-16 sm:space-y-20">
         {/* ================= 1. EDITORIAL HEADER & IMPACT METRICS ================= */}
-        <div className="space-y-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <div className="max-w-4xl space-y-5">
+        <div className="space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-4xl space-y-4">
               <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
               >
                 01 / ABOUT ME
               </motion.div>
 
-              <h2 className="text-[clamp(2.2rem,5.2vw,4.5rem)] font-black tracking-[-0.035em] leading-[1.02] text-brand-text overflow-hidden">
-                <motion.span
-                  initial={reduceMotion ? false : { y: "100%", opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                  className="inline-block"
-                >
-                  Building Technology.{" "}
-                  <span className="gradient-brand">Empowering People.</span>{" "}
-                  Creating Meaningful Digital Experiences.
-                </motion.span>
-              </h2>
+              <motion.h2
+                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+                className="text-[clamp(2.2rem,4.8vw,4.15rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
+              >
+                Building Technology.{" "}
+                <span className="gradient-brand">Empowering People.</span>{" "}
+                Creating Meaningful Digital Experiences.
+              </motion.h2>
 
               <motion.p
-                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  duration: 0.55,
+                  duration: 0.5,
                   delay: 0.1,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="text-base sm:text-xl text-brand-secondaryText font-light leading-relaxed max-w-3xl"
+                className="text-base sm:text-lg text-brand-secondaryText font-light leading-relaxed max-w-3xl"
               >
                 I&apos;m{" "}
                 <strong className="font-semibold text-brand-text">
@@ -426,7 +424,7 @@ export default function About({ onResume }) {
         </div>
 
         {/* ================= 2. INTERACTIVE 3D PORTRAIT & EDITORIAL DOSSIER ================= */}
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* LEFT: Studio 3D Portrait Composition (5 Cols) */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
             <div className="relative">
@@ -857,7 +855,7 @@ export default function About({ onResume }) {
         </div>
 
         {/* ================= 5. WORK PHILOSOPHY ================= */}
-        <div className="pt-12 border-t border-brand-border space-y-8">
+        <div className="pt-10 border-t border-brand-border space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-2">
               <div className="text-xs font-mono tracking-[0.2em] uppercase text-brand-primary">
@@ -907,7 +905,7 @@ export default function About({ onResume }) {
 
         {/* ================= 6. CONNECT ABOUT TO MY PROJECTS ================= */}
         {featuredPreview.length > 0 && (
-          <div className="pt-12 border-t border-brand-border space-y-8">
+          <div className="pt-10 border-t border-brand-border space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <div className="text-xs font-mono tracking-[0.2em] uppercase text-brand-primary mb-2">
