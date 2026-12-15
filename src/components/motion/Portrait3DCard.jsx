@@ -57,7 +57,7 @@ export default function Portrait3DCard({ entranceDelay = 0.12 }) {
       ref={stageRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full flex items-center justify-center select-none perspective-[1400px]"
+      className="relative w-full h-full flex items-end justify-center select-none perspective-[1400px]"
     >
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.97 }}
@@ -90,7 +90,7 @@ export default function Portrait3DCard({ entranceDelay = 0.12 }) {
               src="/images/portrait-cutout.png"
               alt="Tristan Jorge Cuartero — IT Educator & Software Developer"
               onError={() => setImgError(true)}
-              className="w-auto h-[56vh] sm:h-[64vh] lg:h-[68vh] min-h-[360px] max-h-[680px] object-contain object-top grayscale contrast-[1.12] brightness-[0.94] dark:brightness-[0.9]"
+              className="w-auto h-[78vh] sm:h-[86vh] lg:h-[90vh] min-h-[440px] max-h-[920px] object-contain object-bottom grayscale contrast-[1.12] brightness-[0.94] dark:brightness-[0.9]"
               style={{
                 maskImage:
                   "linear-gradient(to bottom, black 72%, rgba(0,0,0,0.65) 88%, transparent 100%)",
