@@ -64,8 +64,8 @@ export default function InitialPageLoader({ forceShow = false, onComplete }) {
           aria-live="polite"
           aria-label="Initializing portfolio"
         >
-          {/* Subtle Obsidian Emerald/Amber Radial Glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] rounded-full bg-emerald-500/10 blur-[120px] pointer-events-none" />
+          {/* Subtle Monochrome Studio Radial Glow */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] rounded-full bg-white/[0.04] blur-[120px] pointer-events-none" />
           <div className="absolute inset-0 bg-grid-pattern opacity-25 pointer-events-none" />
 
           <div className="relative z-10 flex flex-col items-center gap-5 w-full max-w-xs">
@@ -76,8 +76,8 @@ export default function InitialPageLoader({ forceShow = false, onComplete }) {
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               className="flex items-center gap-3"
             >
-              <div className="w-11 h-11 rounded-2xl bg-zinc-900 border border-white/10 flex items-center justify-center shadow-lg shadow-emerald-500/10">
-                <span className="font-mono font-black text-xs tracking-tight text-emerald-400">
+              <div className="w-11 h-11 rounded-2xl bg-zinc-900 border border-white/15 flex items-center justify-center shadow-lg shadow-black/40">
+                <span className="font-mono font-black text-xs tracking-tight text-white">
                   TJC
                 </span>
               </div>
@@ -87,19 +87,19 @@ export default function InitialPageLoader({ forceShow = false, onComplete }) {
                 </span>
                 <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-400 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  NEXGEN // AMACC LIPA
+                  SYSTEMS // AMACC LIPA
                 </span>
               </div>
             </motion.div>
 
-            {/* Fast 0% -> 100% Progress Bar */}
+            {/* Fast 0% -> 100% Monochrome Progress Bar */}
             <div className="w-full space-y-2">
               <div className="w-full h-[2px] rounded-full bg-zinc-800/90 overflow-hidden">
                 <motion.div
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full w-full origin-left bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400"
+                  className="h-full w-full origin-left bg-gradient-to-r from-zinc-500 via-zinc-200 to-white"
                 />
               </div>
               <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 uppercase tracking-widest">

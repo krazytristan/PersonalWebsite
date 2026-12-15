@@ -1,11 +1,19 @@
 import { useEffect, useState } from "react";
 import {
+  AnimatePresence,
   motion,
   useReducedMotion,
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ArrowUpRight, Download, Mail, MessageSquare } from "lucide-react";
+import {
+  ArrowUpRight,
+  Command,
+  Download,
+  Mail,
+  MapPin,
+  MessageSquare,
+} from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaFacebookF } from "react-icons/fa";
 import { sounds } from "../utils/audio";
 import { MagneticButton } from "./MotionPrimitives";
@@ -13,6 +21,13 @@ import Portrait3DCard from "./motion/Portrait3DCard";
 import TechOrbit3DCarousel from "./motion/TechOrbit3DCarousel";
 
 const HERO_PLAYED_KEY = "tjc_hero_entrance_played";
+
+const SPECIALIZATIONS = [
+  "Scalable Cloud & Web Systems",
+  "Academic & Civic Digital Solutions",
+  "IoT Hardware & Real-Time Telemetry",
+  "CS Instruction & Engineering Mentorship",
+];
 
 const SOCIAL_LINKS = [
   {
@@ -37,8 +52,23 @@ const SOCIAL_LINKS = [
   },
 ];
 
-export default function Hero({ onResume }) {
+function formatManilaTime() {
+  try {
+    return new Intl.DateTimeFormat("en-PH", {
+      timeZone: "Asia/Manila",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(new Date());
+  } catch {
+    return "GMT+8";
+  }
+}
+
+export default function Hero({ onResume, onOpenPalette }) {
   const reduceMotion = useReducedMotion();
+  const [specIndex, setSpecIndex] = useState(0);
+  const [manilaTime, setManilaTime] = useState(() => formatManilaTime());
   const [shouldAnimateEntrance] = useState(() => {
     if (typeof window === "undefined") return false;
     try {
@@ -57,9 +87,24 @@ export default function Hero({ onResume }) {
     }
   }, []);
 
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setManilaTime(formatManilaTime());
+    }, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const interval = window.setInterval(() => {
+      setSpecIndex((prev) => (prev + 1) % SPECIALIZATIONS.length);
+    }, 3400);
+    return () => window.clearInterval(interval);
+  }, [reduceMotion]);
+
   const { scrollY } = useScroll();
-  const portraitParallaxY = useTransform(scrollY, [0, 600], [0, -32]);
-  const textParallaxY = useTransform(scrollY, [0, 600], [0, 20]);
+  const portraitParallaxY = useTransform(scrollY, [0, 600], [0, -34]);
+  const textParallaxY = useTransform(scrollY, [0, 600], [0, 18]);
 
   const animateEntrance = shouldAnimateEntrance && !reduceMotion;
 
@@ -72,28 +117,57 @@ export default function Hero({ onResume }) {
     }
   };
 
+  const handleOpenPalette = () => {
+    sounds.playPop();
+    if (onOpenPalette) {
+      onOpenPalette();
+    } else {
+      window.dispatchEvent(new CustomEvent("open-command-palette"));
+    }
+  };
+
+  const scrollToSection = (id) => {
+    sounds.playClick();
+    const el = document.getElementById(id);
+    if (el) {
+      const top = Math.max(
+        0,
+        el.getBoundingClientRect().top + window.scrollY - 84
+      );
+      window.scrollTo({
+        top,
+        behavior: reduceMotion ? "auto" : "smooth",
+      });
+    }
+  };
+
   return (
     <section
       id="home"
-      className="relative h-screen min-h-[640px] max-h-[1080px] flex flex-col justify-end pt-16 sm:pt-20 pb-5 sm:pb-7 overflow-hidden bg-transparent text-brand-text transition-colors"
+      className="relative min-h-[100svh] lg:h-[100svh] lg:min-h-[660px] lg:max-h-[1060px] flex flex-col justify-between pt-20 sm:pt-24 pb-4 sm:pb-6 overflow-hidden bg-transparent text-brand-text transition-colors"
     >
-      {/* Editorial Studio Radial Backdrop */}
+      {/* ================= LAYER 0: ARCHITECTURAL BACKDROP & LIGHTING ================= */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-grid-pattern mask-radial opacity-25 dark:opacity-35"
+      />
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 42%, rgba(var(--brand-primary-rgb), 0.12) 0%, rgba(var(--brand-accent-rgb), 0.05) 38%, transparent 74%)",
+            "radial-gradient(circle at 50% 38%, rgba(var(--brand-primary-rgb), 0.14) 0%, rgba(var(--brand-accent-rgb), 0.06) 38%, transparent 72%)",
         }}
       />
 
       {/* Subtle Film Grain Texture */}
-      <div className="noise-overlay opacity-[0.045]" />
+      <div className="noise-overlay opacity-[0.04]" />
 
-      {/* ================= LAYER 0.5 / 1.5: 3D TECH ICONS CAROUSEL (BEHIND & IN FRONT OF PORTRAIT) ================= */}
+      {/* ================= LAYER 0.5 / 1.5: 3D TECH ORBIT CAROUSEL ================= */}
       <TechOrbit3DCarousel />
 
-      {/* ================= LAYER 1: FULL-HEIGHT CENTERED PORTRAIT ================= */}
+      {/* ================= LAYER 1: FULL-HEIGHT CENTERED 3D PORTRAIT ================= */}
       <motion.div
         style={reduceMotion ? undefined : { y: portraitParallaxY }}
         className="absolute inset-x-0 top-10 sm:top-12 bottom-0 z-10 flex items-end justify-center pointer-events-auto"
@@ -101,130 +175,250 @@ export default function Hero({ onResume }) {
         <Portrait3DCard entranceDelay={animateEntrance ? 0.12 : 0} />
       </motion.div>
 
-      {/* ================= LAYER 2: FOREGROUND OVERLAPPING TYPOGRAPHY & CTAs ================= */}
-      <div className="relative z-20 max-w-6xl mx-auto px-5 sm:px-8 w-full flex flex-col items-center text-center pointer-events-none">
-        {/* Oversized Display Wordmark Overlapping Chest */}
-        <motion.div
-          style={reduceMotion ? undefined : { y: textParallaxY }}
-          initial={animateEntrance ? { opacity: 0, y: 18 } : false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.7,
-            delay: 0.25,
-            ease: [0.22, 1, 0.36, 1],
+      {/* ================= LAYER 1.8: THEME-AWARE EDITORIAL CONTRAST SCRIM ================= */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] z-[16]"
+        style={{
+          background:
+            "linear-gradient(to top, rgba(var(--brand-bg-rgb), 0.96) 0%, rgba(var(--brand-bg-rgb), 0.84) 30%, rgba(var(--brand-bg-rgb), 0.40) 58%, transparent 100%)",
+        }}
+      />
+
+      {/* ================= TOP EDITORIAL STATUS & TELEMETRY ROW ================= */}
+      <motion.div
+        initial={animateEntrance ? { opacity: 0, y: -8 } : false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full flex items-center justify-center md:justify-between gap-3 pointer-events-none"
+      >
+        <a
+          href="#contact"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection("contact");
           }}
-          className="relative text-center select-none"
+          className="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-subtle hover:border-brand-primary/50 text-[10px] sm:text-[11px] font-mono tracking-[0.14em] uppercase text-brand-secondaryText hover:text-brand-text transition-colors"
         >
-          <div className="relative inline-block">
-            <h1
-              aria-label="Tristan Jorge Cuartero"
-              className="text-[clamp(3.35rem,12vw,10.5rem)] font-black leading-[0.84] tracking-[-0.045em] uppercase text-brand-text drop-shadow-[0_14px_34px_rgba(0,0,0,0.55)]"
-            >
-              TRISTAN
-              <span className="text-brand-text">,</span>
-            </h1>
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+          </span>
+          <span>Available for Systems &amp; Academic Collaboration</span>
+        </a>
 
-            {/* Editorial Script/Serif Signature Tucked Below Right */}
-            <motion.span
-              initial={animateEntrance ? { opacity: 0, x: -10 } : false}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.65, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
-              className="block sm:absolute sm:right-6 md:right-10 sm:-bottom-6 md:-bottom-8 text-[clamp(1.75rem,4vw,3.35rem)] italic font-semibold tracking-normal text-brand-text/95 drop-shadow-[0_6px_18px_rgba(0,0,0,0.6)]"
-            >
-              Jorge Cuartero
-            </motion.span>
-          </div>
-        </motion.div>
+        <div className="hidden md:inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-subtle text-[10px] font-mono tracking-[0.16em] uppercase text-brand-muted">
+          <MapPin className="w-3 h-3 text-brand-primary" />
+          <span>Batangas, PH</span>
+          <span className="text-brand-border">•</span>
+          <span className="text-brand-text font-semibold tabular-nums">
+            {manilaTime} PHT
+          </span>
+        </div>
+      </motion.div>
 
-        {/* Centered Role Caption */}
-        <motion.div
-          initial={animateEntrance ? { opacity: 0, y: 10 } : false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 sm:mt-10 text-center space-y-1"
-        >
-          <div className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.22em] uppercase text-brand-text">
-            IT EDUCATOR
-          </div>
-          <div className="text-[11px] sm:text-xs font-mono tracking-[0.22em] uppercase text-brand-secondaryText">
-            &amp; SOFTWARE DEVELOPER
-          </div>
-        </motion.div>
+      {/* ================= WIDE-SCREEN EDITORIAL PERIMETER RAILS ================= */}
+      <motion.div
+        aria-hidden="true"
+        initial={animateEntrance ? { opacity: 0, x: -12 } : false}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.55, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="hidden xl:flex flex-col gap-3 pointer-events-none absolute left-10 top-[44%] -translate-y-1/2 z-20 pl-3 border-l border-brand-border"
+      >
+        <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-brand-muted">
+          00 // PORTFOLIO
+        </span>
+        <div className="space-y-1 text-[10px] font-mono tracking-[0.16em] uppercase text-brand-secondaryText">
+          <div>IT Instructor — AMACC Lipa</div>
+          <div className="text-brand-muted">5+ Deployed Systems</div>
+        </div>
+      </motion.div>
 
-        {/* Clean Bottom Action Cluster */}
-        <motion.div
-          initial={animateEntrance ? { opacity: 0, y: 12 } : false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-auto mt-5 sm:mt-6 mb-5 flex flex-wrap items-center justify-center gap-3"
-        >
-          <MagneticButton
-            href="#projects"
-            onClick={() => sounds.playClick()}
-            className="btn-mono-primary inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-mono font-bold text-[11px] tracking-[0.14em] uppercase shadow-lg group"
+      <motion.div
+        aria-hidden="true"
+        initial={animateEntrance ? { opacity: 0, x: 12 } : false}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.55, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="hidden xl:flex flex-col items-end gap-3 pointer-events-none absolute right-10 top-[44%] -translate-y-1/2 z-20 pr-3 border-r border-brand-border text-right"
+      >
+        <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-brand-muted">
+          BSCS • BSU ALANGILAN
+        </span>
+        <div className="space-y-1 text-[10px] font-mono tracking-[0.16em] uppercase text-brand-secondaryText">
+          <div>Systems Architecture</div>
+          <div className="text-brand-muted">Full-Stack &amp; IoT</div>
+        </div>
+      </motion.div>
+
+      {/* ================= LAYER 2: FOREGROUND OVERLAPPING TYPOGRAPHY, CTAs & BAR ================= */}
+      <div className="relative z-20 w-full flex flex-col items-center pointer-events-none">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 w-full flex flex-col items-center text-center">
+          {/* Oversized Editorial Wordmark + Signature */}
+          <motion.div
+            style={reduceMotion ? undefined : { y: textParallaxY }}
+            initial={animateEntrance ? { opacity: 0, y: 18 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.7,
+              delay: 0.25,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="relative text-center select-none"
           >
-            <span>Explore My Work</span>
-            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </MagneticButton>
+            <div className="relative inline-block">
+              <h1
+                aria-label="Tristan Jorge Cuartero"
+                className="text-[clamp(3.1rem,11.4vw,9.75rem)] font-black leading-[0.84] tracking-[-0.045em] uppercase text-brand-text drop-shadow-[0_6px_22px_rgba(255,255,255,0.6)] dark:drop-shadow-[0_14px_34px_rgba(0,0,0,0.7)]"
+              >
+                TRISTAN
+                <span className="text-brand-text">,</span>
+              </h1>
 
-          <MagneticButton
-            href="#contact"
-            onClick={() => sounds.playClick()}
-            className="btn-mono-outline inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full glass-subtle font-mono font-semibold text-[11px] tracking-[0.14em] uppercase group"
+              {/* Editorial Serif Signature Tucked Below Right */}
+              <motion.span
+                initial={animateEntrance ? { opacity: 0, x: -10 } : false}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: 0.65,
+                  delay: 0.42,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
+                className="block sm:absolute sm:right-6 md:right-10 sm:-bottom-6 md:-bottom-8 text-[clamp(1.65rem,3.9vw,3.25rem)] italic font-semibold tracking-normal text-brand-text/95 drop-shadow-[0_4px_16px_rgba(255,255,255,0.65)] dark:drop-shadow-[0_6px_18px_rgba(0,0,0,0.75)]"
+              >
+                Jorge Cuartero
+              </motion.span>
+            </div>
+          </motion.div>
+
+          {/* Centered Role & Dynamic Specialization Caption */}
+          <motion.div
+            initial={animateEntrance ? { opacity: 0, y: 10 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-5 sm:mt-10 text-center space-y-1.5"
           >
-            <MessageSquare className="w-3.5 h-3.5 text-brand-primary" />
-            <span>Get In Touch</span>
-          </MagneticButton>
+            <div className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.22em] uppercase text-brand-text">
+              IT EDUCATOR &amp; SOFTWARE DEVELOPER
+            </div>
+
+            <div className="h-5 overflow-hidden flex items-center justify-center">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={SPECIALIZATIONS[specIndex]}
+                  initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-[11px] sm:text-xs font-mono tracking-[0.14em] uppercase text-brand-secondaryText"
+                >
+                  {SPECIALIZATIONS[specIndex]}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </motion.div>
+
+          {/* Clean Action Cluster */}
+          <motion.div
+            initial={animateEntrance ? { opacity: 0, y: 12 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-auto mt-4 sm:mt-6 mb-4 sm:mb-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
+          >
+            <MagneticButton
+              href="#projects"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("projects");
+              }}
+              className="btn-mono-primary inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-mono font-bold text-[11px] tracking-[0.14em] uppercase shadow-lg group"
+            >
+              <span>Explore My Work</span>
+              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </MagneticButton>
+
+            <MagneticButton
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("contact");
+              }}
+              className="btn-mono-outline inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full glass-subtle font-mono font-semibold text-[11px] tracking-[0.14em] uppercase group"
+            >
+              <MessageSquare className="w-3.5 h-3.5 text-brand-primary" />
+              <span>Get In Touch</span>
+            </MagneticButton>
+
+            <button
+              type="button"
+              onClick={handleResume}
+              className="btn-mono-ghost inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] font-mono font-semibold border border-transparent hover:border-brand-border"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Resume</span>
+            </button>
+          </motion.div>
+        </div>
+
+        {/* ================= MINIMAL BOTTOM BAR ================= */}
+        <div className="pointer-events-auto max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full flex items-center justify-between gap-4 pt-3.5 border-t border-brand-border">
+          <div className="flex items-center gap-2">
+            {SOCIAL_LINKS.map((item) => {
+              const Icon = item.icon;
+              const isMail = item.href.startsWith("mailto:");
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={isMail ? undefined : "_blank"}
+                  rel={isMail ? undefined : "noopener noreferrer"}
+                  aria-label={item.label}
+                  title={item.label}
+                  onClick={() => sounds.playClick()}
+                  className="w-8 h-8 rounded-full glass-subtle hover:border-brand-primary/60 text-brand-muted hover:text-brand-text flex items-center justify-center transition-colors"
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                </a>
+              );
+            })}
+          </div>
 
           <button
             type="button"
-            onClick={handleResume}
-            className="btn-mono-ghost inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] font-mono font-semibold"
+            onClick={handleOpenPalette}
+            aria-label="Open Command Palette"
+            className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full glass-subtle hover:border-brand-primary/50 text-[10px] font-mono tracking-[0.16em] uppercase text-brand-muted hover:text-brand-text transition-colors"
           >
-            <Download className="w-3.5 h-3.5" />
-            <span>Resume</span>
+            <Command className="w-3 h-3 text-brand-primary" />
+            <span>Quick Jump</span>
+            <kbd className="text-[9px] px-1.5 py-0.5 rounded bg-brand-card border border-brand-border">
+              Ctrl+K
+            </kbd>
           </button>
-        </motion.div>
-      </div>
 
-      {/* ================= MINIMAL BOTTOM BAR ================= */}
-      <div className="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full flex items-center justify-between gap-4 pt-4 border-t border-brand-border">
-        <div className="flex items-center gap-2">
-          {SOCIAL_LINKS.map((item) => {
-            const Icon = item.icon;
-            const isMail = item.href.startsWith("mailto:");
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                target={isMail ? undefined : "_blank"}
-                rel={isMail ? undefined : "noopener noreferrer"}
-                aria-label={item.label}
-                title={item.label}
-                onClick={() => sounds.playClick()}
-                className="w-8 h-8 rounded-full glass-subtle hover:border-brand-primary/60 text-brand-muted hover:text-brand-text flex items-center justify-center transition-colors"
-              >
-                <Icon className="w-3.5 h-3.5" />
-              </a>
-            );
-          })}
+          <a
+            href="#about"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("about");
+            }}
+            aria-label="Scroll to About section"
+            className="inline-flex items-center gap-3 text-[10px] font-mono tracking-[0.24em] uppercase text-brand-muted hover:text-brand-text transition group"
+          >
+            <span>Scroll</span>
+            <span className="relative w-12 h-px bg-brand-border overflow-hidden">
+              <motion.span
+                animate={reduceMotion ? undefined : { x: ["-100%", "100%"] }}
+                transition={{
+                  duration: 1.8,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[var(--brand-primary)] to-transparent"
+              />
+            </span>
+          </a>
         </div>
-
-        <a
-          href="#about"
-          aria-label="Scroll to About section"
-          className="inline-flex items-center gap-3 text-[10px] font-mono tracking-[0.24em] uppercase text-brand-muted hover:text-brand-text transition group"
-        >
-          <span>Scroll</span>
-          <span className="relative w-12 h-px bg-brand-border overflow-hidden">
-            <motion.span
-              animate={reduceMotion ? undefined : { x: ["-100%", "100%"] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[var(--brand-primary)] to-transparent"
-            />
-          </span>
-        </a>
       </div>
     </section>
   );
