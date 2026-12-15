@@ -10,6 +10,7 @@ import { FaGithub, FaLinkedinIn, FaFacebookF } from "react-icons/fa";
 import { sounds } from "../utils/audio";
 import { MagneticButton } from "./MotionPrimitives";
 import Portrait3DCard from "./motion/Portrait3DCard";
+import TechOrbit3DCarousel from "./motion/TechOrbit3DCarousel";
 
 const HERO_PLAYED_KEY = "tjc_hero_entrance_played";
 
@@ -88,6 +89,11 @@ export default function Hero({ onResume }) {
 
       {/* Subtle Film Grain Texture */}
       <div className="noise-overlay opacity-[0.045]" />
+
+      {/* ================= LAYER 0.5: 3D TECH ICONS CAROUSEL BEHIND PORTRAIT ================= */}
+      <div className="absolute inset-x-0 top-12 bottom-16 z-[5] pointer-events-none">
+        <TechOrbit3DCarousel />
+      </div>
 
       {/* ================= LAYER 1: FULL-HEIGHT CENTERED PORTRAIT ================= */}
       <motion.div
