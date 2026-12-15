@@ -3057,30 +3057,44 @@ export default function AdminDashboard() {
                 <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-brand-border">
                   <div className="space-y-2">
                     <div className="text-xs font-mono uppercase tracking-wider text-brand-muted">
-                      Identity Accent
+                      Accent Palette
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
                         onClick={() => {
                           window.__persona?.set("engineering");
                           sounds.playClick();
-                          addActivityLog("APPEARANCE", "Switched accent to Engineering (Violet/Blue)");
+                          addActivityLog("APPEARANCE", "Switched accent to Electric Violet (#7567F8)");
                         }}
-                        className="flex-1 py-2 px-3 rounded-xl glass-panel border border-brand-border hover:border-brand-primary text-xs font-mono text-brand-text transition"
+                        className="flex-1 py-2 px-3 rounded-xl glass-subtle hover:border-brand-primary text-xs font-mono text-brand-text transition flex items-center justify-center gap-1.5"
                       >
-                        Engineering
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#7567F8]" />
+                        <span>Violet</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          window.__persona?.set("indigo");
+                          sounds.playClick();
+                          addActivityLog("APPEARANCE", "Switched accent to Indigo Cyan (#6366F1)");
+                        }}
+                        className="flex-1 py-2 px-3 rounded-xl glass-subtle hover:border-brand-primary text-xs font-mono text-brand-text transition flex items-center justify-center gap-1.5"
+                      >
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#6366F1]" />
+                        <span>Indigo</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => {
                           window.__persona?.set("academic");
                           sounds.playClick();
-                          addActivityLog("APPEARANCE", "Switched accent to Academic (Crimson/Blue)");
+                          addActivityLog("APPEARANCE", "Switched accent to Academic (#991B1B)");
                         }}
-                        className="flex-1 py-2 px-3 rounded-xl glass-panel border border-brand-border hover:border-brand-primary text-xs font-mono text-brand-text transition"
+                        className="flex-1 py-2 px-3 rounded-xl glass-subtle hover:border-brand-primary text-xs font-mono text-brand-text transition flex items-center justify-center gap-1.5"
                       >
-                        Academic
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#991B1B]" />
+                        <span>Academic</span>
                       </button>
                     </div>
                   </div>
@@ -3089,9 +3103,15 @@ export default function AdminDashboard() {
                     <div className="text-xs font-mono uppercase tracking-wider text-brand-muted">
                       Live Surface Preview
                     </div>
-                    <div className="p-3 rounded-xl glass-elevated flex items-center justify-between text-xs">
-                      <span className="font-semibold text-brand-text">Glass Level 3</span>
-                      <span className="font-mono text-brand-primary">Active Token</span>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="p-2.5 rounded-xl glass-subtle flex items-center justify-between text-[11px]">
+                        <span className="text-brand-muted">Level 1</span>
+                        <span className="font-mono text-brand-primary">Subtle</span>
+                      </div>
+                      <div className="p-2.5 rounded-xl glass-elevated flex items-center justify-between text-[11px]">
+                        <span className="font-semibold text-brand-text">Level 3</span>
+                        <span className="font-mono text-brand-primary">Elevated</span>
+                      </div>
                     </div>
                   </div>
                 </div>

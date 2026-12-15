@@ -92,7 +92,7 @@ import "./index.css";
     try {
       ensureThemeMeta().setAttribute(
         "content",
-        resolved === "dark" ? "#09090B" : "#F8FAFC"
+        resolved === "dark" ? "#090B14" : "#F6F7FB"
       );
     } catch {}
 
@@ -123,13 +123,13 @@ import "./index.css";
   };
 
   /* -------------------- Initial Run (NO FLASH) -------------------- */
-  const PERSONA_KEY = "portfolio-persona"; // "engineering" | "academic"
+  const PERSONA_KEY = "portfolio-persona"; // "engineering" | "indigo" | "academic"
   const getStoredPersona = () => {
     const p = safeGet(PERSONA_KEY);
-    return p === "academic" ? "academic" : "engineering";
+    return p === "academic" || p === "indigo" ? p : "engineering";
   };
   const applyPersona = (persona) => {
-    const valid = persona === "academic" ? "academic" : "engineering";
+    const valid = persona === "academic" || persona === "indigo" ? persona : "engineering";
     root.dataset.persona = valid;
     try {
       window.dispatchEvent(new CustomEvent("personachange", { detail: { persona: valid } }));
@@ -144,7 +144,7 @@ import "./index.css";
   window.__persona = Object.freeze({
     get: () => getStoredPersona(),
     set: (p) => {
-      const valid = p === "academic" ? "academic" : "engineering";
+      const valid = p === "academic" || p === "indigo" ? p : "engineering";
       safeSet(PERSONA_KEY, valid);
       applyPersona(valid);
     },
