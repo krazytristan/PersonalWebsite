@@ -179,6 +179,121 @@ export default function Hero({
       {/* Subtle Film Grain Texture */}
       <div className="noise-overlay opacity-[0.04]" />
 
+      {/* ================= LAYER 0.25: KINETIC EDITORIAL WATERMARK ================= */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[56%] z-[2] overflow-hidden select-none flex flex-col justify-center gap-2 sm:gap-3 pt-16 sm:pt-20"
+        style={{
+          maskImage:
+            "linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%)",
+        }}
+      >
+        {[
+          {
+            label: "TRISTAN JORGE",
+            separator: "01",
+            direction: "ltr",
+            enterFromX: "-16%",
+            enterDelay: 0.04,
+            duration: 42,
+            repeats: 3,
+            textClass:
+              "text-[clamp(3.6rem,11.2vw,9.75rem)] tracking-[-0.04em]",
+            textStyle: {
+              color: "rgba(var(--brand-primary-rgb), 0.055)",
+            },
+          },
+          {
+            label: "CUARTERO",
+            separator: "—",
+            direction: "rtl",
+            enterFromX: "16%",
+            enterDelay: 0.14,
+            duration: 36,
+            repeats: 4,
+            textClass:
+              "text-[clamp(3.75rem,12vw,10.25rem)] tracking-[0.06em]",
+            textStyle: {
+              color: "rgba(var(--brand-primary-rgb), 0.025)",
+              WebkitTextStroke: "1.25px rgba(var(--brand-primary-rgb), 0.15)",
+            },
+          },
+        ].map((band) => {
+          const wordNode = (
+            <span
+              className={`font-black uppercase leading-[0.88] whitespace-nowrap ${band.textClass}`}
+              style={band.textStyle}
+            >
+              {band.label}
+            </span>
+          );
+
+          return (
+            <motion.div
+              key={band.label}
+              initial={
+                reduceMotion ? false : { opacity: 0, x: band.enterFromX }
+              }
+              animate={
+                showContent
+                  ? { opacity: 1, x: "0%" }
+                  : { opacity: 0, x: band.enterFromX }
+              }
+              transition={{
+                duration: 1.05,
+                delay: band.enterDelay,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="w-full overflow-hidden"
+            >
+              {reduceMotion ? (
+                <div className="flex items-center justify-center">
+                  {wordNode}
+                </div>
+              ) : (
+                <motion.div
+                  className="flex w-max items-center will-change-transform"
+                  initial={{ x: band.direction === "ltr" ? "-50%" : "0%" }}
+                  animate={
+                    showContent
+                      ? {
+                          x:
+                            band.direction === "ltr"
+                              ? ["-50%", "0%"]
+                              : ["0%", "-50%"],
+                        }
+                      : undefined
+                  }
+                  transition={{
+                    duration: band.duration,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                >
+                  {[0, 1].map((half) => (
+                    <div key={half} className="flex shrink-0 items-center">
+                      {Array.from({ length: band.repeats }).map((_, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-center gap-6 sm:gap-10 pr-6 sm:pr-10"
+                        >
+                          {wordNode}
+                          <span className="text-[11px] sm:text-xs font-mono tracking-[0.3em] uppercase text-brand-text/[0.14] dark:text-white/[0.14]">
+                            {band.separator}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </motion.div>
+              )}
+            </motion.div>
+          );
+        })}
+      </div>
+
       {/* ================= LAYER 0.5 / 1.5: 3D TECH ORBIT CAROUSEL ================= */}
       <TechOrbit3DCarousel entranceReady={showContent} />
 
