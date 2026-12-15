@@ -14,14 +14,11 @@ export default function NotFound() {
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   return (
-    <div className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
+    <div className="relative min-h-screen bg-transparent text-brand-text overflow-x-clip selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
       <SEO
         title="404 — Route Not Found | Tristan Jorge Cuartero"
         description="The architectural route you requested does not exist."
       />
-
-      {/* Ambient Architectural Grid */}
-      <div className="fixed inset-0 bg-grid-pattern mask-radial pointer-events-none opacity-65 -z-10" />
 
       {/* Global Synchronized Navbar */}
       <Navbar
@@ -29,7 +26,7 @@ export default function NotFound() {
         onOpenPalette={() => setPaletteOpen(true)}
       />
 
-      <main className="flex-1 grid place-items-center px-4 pt-28 pb-20">
+      <main className="relative z-10 flex-1 grid place-items-center px-4 pt-28 pb-20">
         <SpotlightCard className="relative max-w-lg w-full p-6 sm:p-10 shadow-2xl">
           {/* Terminal Window Header */}
           <div className="flex items-center justify-between pb-4 mb-6 border-b border-brand-border">
@@ -69,7 +66,7 @@ export default function NotFound() {
             <div className="pt-4 flex flex-col sm:flex-row justify-center gap-3">
               <Link
                 to="/"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-brand-onPrimary font-semibold text-xs shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 transition"
+                className="btn-mono-primary inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-xs shadow-md transition"
               >
                 <Home className="w-4 h-4" />
                 <span>Return Home</span>

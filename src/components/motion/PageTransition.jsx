@@ -57,10 +57,10 @@ export default function PageTransition({ children, className = "" }) {
       }}
       exit={{
         opacity: 0,
-        y: -8,
-        transition: { duration: 0.18, ease: "easeIn" },
+        y: -6,
+        transition: { duration: 0.12, ease: "easeIn" },
       }}
-      className={`will-change-transform ${className}`}
+      className={className}
     >
       {children}
     </motion.div>

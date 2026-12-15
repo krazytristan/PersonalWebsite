@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu,
@@ -13,7 +14,6 @@ import {
   LogOut,
 } from "lucide-react";
 import { ADMIN_TAB_META } from "./adminNavConfig";
-import { PUBLIC_PORTFOLIO_URL } from "../../config/siteConfig";
 import ThemeToggle from "../ui/ThemeToggle";
 
 /**
@@ -123,16 +123,14 @@ export default function AdminHeader({
         </button>
 
         {/* Back to Portfolio / Live Site Preview Link */}
-        <a
-          href={PUBLIC_PORTFOLIO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          to="/"
           title="Back to Portfolio"
           className="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-brand-border bg-brand-card text-xs font-medium text-brand-text hover:border-emerald-500/50 transition"
         >
           <span>Back to Portfolio</span>
           <ArrowUpRight className="w-3.5 h-3.5 text-emerald-500" />
-        </a>
+        </Link>
 
         {/* Centralized 3-Way Theme Toggle (Light / Dark / System) */}
         <ThemeToggle />

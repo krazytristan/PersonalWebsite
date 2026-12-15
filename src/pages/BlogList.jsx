@@ -22,14 +22,11 @@ export default function BlogList() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
+    <div className="relative min-h-screen bg-transparent text-brand-text overflow-x-clip selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
       <SEO
         title="Technical Writings & Field Notes — Tristan Jorge Cuartero"
         description="Reflections on software architecture, computer science education, and real-world systems."
       />
-
-      {/* Ambient Architectural Grid */}
-      <div className="fixed inset-0 bg-grid-pattern mask-radial pointer-events-none opacity-60 -z-10" />
 
       {/* Global Synchronized Navbar */}
       <Navbar
@@ -37,7 +34,7 @@ export default function BlogList() {
         onOpenPalette={() => setPaletteOpen(true)}
       />
 
-      <main className="relative pt-24 sm:pt-32 pb-20 flex-1">
+      <main className="relative z-10 pt-24 sm:pt-32 pb-20 flex-1">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 flex flex-wrap items-center justify-between gap-4">
           <Link
             to="/"

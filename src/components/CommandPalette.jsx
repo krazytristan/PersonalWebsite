@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search,
@@ -28,6 +29,7 @@ export default function CommandPalette({
   onOpenProject,
   onReplayIntro,
 }) {
+  const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
@@ -47,10 +49,14 @@ export default function CommandPalette({
       onClose();
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-        window.location.hash = id;
+        const top =
+          id === "home"
+            ? 0
+            : Math.max(0, el.getBoundingClientRect().top + window.scrollY - 84);
+        window.scrollTo({ top, behavior: "smooth" });
+        window.history.replaceState(null, "", id === "home" ? "/" : `/#${id}`);
       } else {
-        window.location.href = `/#${id}`;
+        navigate(id === "home" ? "/" : `/#${id}`);
       }
     };
 
@@ -164,7 +170,11 @@ export default function CommandPalette({
         category: "Projects",
         icon: Sparkles,
         action: () => {
-          onOpenProject(p);
+          if (onOpenProject) {
+            onOpenProject(p);
+          } else {
+            navigate(`/projects/${p.slug || p.id}`);
+          }
           onClose();
         },
       })),
@@ -178,7 +188,7 @@ export default function CommandPalette({
         item.title.toLowerCase().includes(q) ||
         item.category.toLowerCase().includes(q)
     );
-  }, [query, onClose, onResume, onOpenProject, onReplayIntro]);
+  }, [query, onClose, onResume, onOpenProject, onReplayIntro, navigate]);
 
   // Keyboard navigation inside palette
   useEffect(() => {

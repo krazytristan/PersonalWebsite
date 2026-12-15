@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
@@ -8,7 +9,6 @@ import {
   HardDrive,
   ExternalLink,
 } from "lucide-react";
-import { PUBLIC_PORTFOLIO_URL } from "../../config/siteConfig";
 
 /**
  * Collapsible Command Rail (Desktop lg+) & Backdrop-Blurred Slide-Over Drawer (Mobile < lg)
@@ -43,7 +43,7 @@ export default function AdminSidebar({
         initial={false}
         animate={{ width: sidebarCollapsed ? 76 : 256 }}
         transition={{ type: "spring", stiffness: 320, damping: 32 }}
-        className="hidden lg:flex flex-col shrink-0 bg-brand-surface dark:bg-[#0B0B0E] border-r border-brand-border z-30 select-none relative transition-colors"
+        className="hidden lg:flex flex-col shrink-0 bg-brand-surface/85 dark:bg-[#0B0B0E]/85 backdrop-blur-xl border-r border-brand-border z-30 select-none relative transition-colors"
       >
         {/* Floating Edge Collapse Button */}
         <button
@@ -62,8 +62,8 @@ export default function AdminSidebar({
 
         {/* Dual-Identity Brand Header */}
         <div className="h-16 px-4 border-b border-brand-border flex items-center gap-3 overflow-hidden">
-          <a
-            href={PUBLIC_PORTFOLIO_URL}
+          <Link
+            to="/"
             title="Back to Public Portfolio"
             className="flex items-center gap-3 group min-w-0"
           >
@@ -87,7 +87,7 @@ export default function AdminSidebar({
                 </span>
               </div>
             )}
-          </a>
+          </Link>
         </div>
 
         {/* Grouped Navigation */}
@@ -180,8 +180,8 @@ export default function AdminSidebar({
 
         {/* Sidebar Footer: Back to Portfolio & Vault Sync Status */}
         <div className="p-3 border-t border-brand-border space-y-2.5">
-          <a
-            href={PUBLIC_PORTFOLIO_URL}
+          <Link
+            to="/"
             title="Back to Portfolio"
             className={`flex items-center justify-center gap-2 rounded-xl border border-brand-border bg-brand-card hover:border-emerald-500/50 text-xs font-semibold text-brand-text transition ${
               sidebarCollapsed ? "w-10 h-10 mx-auto" : "w-full py-2 px-3"
@@ -189,7 +189,7 @@ export default function AdminSidebar({
           >
             <ExternalLink className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
             {!sidebarCollapsed && <span className="truncate">Back to Portfolio</span>}
-          </a>
+          </Link>
 
           {!sidebarCollapsed ? (
             <div className="p-3 rounded-xl bg-brand-card border border-brand-border space-y-2">
@@ -309,13 +309,14 @@ export default function AdminSidebar({
               </div>
 
               <div className="pt-4 border-t border-brand-border mt-4 space-y-2">
-                <a
-                  href={PUBLIC_PORTFOLIO_URL}
+                <Link
+                  to="/"
+                  onClick={onCloseMobile}
                   className="w-full py-2.5 rounded-xl border border-brand-border text-brand-text hover:border-emerald-500/50 font-semibold text-xs flex items-center justify-center gap-2 transition"
                 >
                   <ExternalLink className="w-4 h-4 text-emerald-500" />
                   <span>Back to Portfolio</span>
-                </a>
+                </Link>
                 <button
                   type="button"
                   onClick={onLogout}

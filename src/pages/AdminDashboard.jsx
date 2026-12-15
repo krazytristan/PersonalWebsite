@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -88,16 +88,13 @@ import {
 import { sounds } from "../utils/audio";
 import SEO from "../components/SEO";
 import Modal from "../components/ui/Modal";
-import PageTransition from "../components/motion/PageTransition";
 import {
-  ContentLoader,
   AdminKPIRowSkeleton,
   AdminTableSkeleton,
 } from "../components/motion/ShimmerSkeletons";
 import { buildAdminNavSections, ADMIN_TAB_META } from "../components/admin/adminNavConfig";
 import AdminSidebar from "../components/admin/AdminSidebar";
 import AdminHeader from "../components/admin/AdminHeader";
-import { PUBLIC_PORTFOLIO_URL } from "../config/siteConfig";
 import ThemeToggle from "../components/ui/ThemeToggle";
 
 const DEFAULT_ADMIN_PASS = "tristan2025";
@@ -254,6 +251,7 @@ export default function AdminDashboard() {
   /* ================= LAYOUT, URL-SYNCED TAB & SIDEBAR STATE ================= */
   const location = useLocation();
   const navigate = useNavigate();
+  const workspaceRef = useRef(null);
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
     return localStorage.getItem("admin_sidebar_collapsed") === "true";
@@ -285,12 +283,13 @@ export default function AdminDashboard() {
     const target = validTabs.includes(tabId) ? tabId : "overview";
     setActiveTabState(target);
     navigate(`/admin/${target}`);
+    workspaceRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   useEffect(() => {
     if (!isAuthenticated) return;
     setIsHydrating(true);
-    const t = window.setTimeout(() => setIsHydrating(false), 260);
+    const t = window.setTimeout(() => setIsHydrating(false), 180);
     return () => window.clearTimeout(t);
   }, [isAuthenticated]);
 
@@ -1089,7 +1088,7 @@ export default function AdminDashboard() {
   /* ================= RENDER: LOGIN GATEWAY ================= */
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-brand-bg text-brand-text flex items-center justify-center px-4 py-10 relative overflow-hidden">
+      <div className="min-h-screen bg-transparent text-brand-text flex items-center justify-center px-4 py-10 relative overflow-x-clip">
         <SEO
           title="Admin Authentication Gateway — Tristan Jorge Cuartero"
           description="Enterprise ERP and portfolio administrative control center authentication."
@@ -1143,13 +1142,13 @@ export default function AdminDashboard() {
             </div>
 
             <div className="mt-8 pt-6 border-t border-brand-border flex items-center justify-between text-xs font-mono text-brand-muted">
-              <a
-                href={PUBLIC_PORTFOLIO_URL}
+              <Link
+                to="/"
                 className="inline-flex items-center gap-1.5 hover:text-brand-primary transition"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Back to Portfolio</span>
-              </a>
+              </Link>
               <span className="text-[10px] uppercase tracking-widest opacity-70">Encrypted Session</span>
             </div>
           </div>
@@ -1340,7 +1339,7 @@ export default function AdminDashboard() {
 
   /* ================= RENDER: AUTHENTICATED ENTERPRISE ERP & CMS DASHBOARD ================= */
   return (
-    <div className="min-h-screen bg-brand-bg text-brand-text flex overflow-hidden">
+    <div className="min-h-screen bg-transparent text-brand-text flex relative">
       <SEO
         title="Enterprise ERP & Admin Console — Tristan Jorge Cuartero"
         description="Company management, quotations, active project tracking, financial ledger, and portfolio CMS."
@@ -1382,7 +1381,10 @@ export default function AdminDashboard() {
       />
 
       {/* ================= RIGHT MAIN APPLICATION WORKSPACE ================= */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto h-screen bg-brand-bg text-brand-text transition-colors">
+      <div
+        ref={workspaceRef}
+        className="flex-1 flex flex-col min-w-0 overflow-y-auto overflow-x-hidden h-screen bg-transparent text-brand-text transition-colors"
+      >
         <AdminHeader
           activeTab={activeTab}
           isEditingRecord={projectModalOpen || postModalOpen}
@@ -1397,18 +1399,14 @@ export default function AdminDashboard() {
         />
 
         {/* ================= MAIN CONTENT BODY ================= */}
-        <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-8">
-          <AnimatePresence mode="wait">
-            <PageTransition key={activeTab} className="space-y-8">
-              <ContentLoader
-                isLoading={isHydrating}
-                skeleton={
-                  <div className="space-y-6">
-                    <AdminKPIRowSkeleton />
-                    <AdminTableSkeleton rows={5} />
-                  </div>
-                }
-              >
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-8">
+          {isHydrating ? (
+            <div className="space-y-6">
+              <AdminKPIRowSkeleton />
+              <AdminTableSkeleton rows={5} />
+            </div>
+          ) : (
+            <div key={activeTab} className="space-y-8">
           
           {/* =====================================================================
              TAB 1: EXECUTIVE COCKPIT (COMPANY ERP + PORTFOLIO OVERVIEW)
@@ -1601,7 +1599,7 @@ export default function AdminDashboard() {
                             className={`h-full rounded-full transition-all ${
                               proj.progress === 100
                                 ? "bg-emerald-500"
-                                : "bg-gradient-to-r from-[#8B5CF6] to-[#A78BFA]"
+                                : "bg-brand-primary"
                             }`}
                             style={{ width: `${proj.progress}%` }}
                           />
@@ -3169,9 +3167,8 @@ export default function AdminDashboard() {
               </div>
             </motion.div>
           )}
-              </ContentLoader>
-            </PageTransition>
-          </AnimatePresence>
+            </div>
+          )}
         </main>
       </div>
 

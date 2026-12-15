@@ -76,21 +76,18 @@ export default function ProjectDetailPage() {
   const githubLink = project.github || project.repoUrl;
 
   return (
-    <div className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden flex flex-col">
+    <div className="relative min-h-screen bg-transparent text-brand-text overflow-x-clip flex flex-col">
       <SEO
         title={`${project.title} — Case Study | Tristan Jorge Cuartero`}
         description={project.desc || project.description}
       />
-
-      {/* Ambient Architectural Grid */}
-      <div className="fixed inset-0 bg-grid-pattern mask-radial pointer-events-none opacity-60 -z-10" />
 
       <Navbar
         onResume={() => setResumeOpen(true)}
         onOpenPalette={() => setPaletteOpen(true)}
       />
 
-      <main className="relative pt-24 sm:pt-32 pb-24 flex-1">
+      <main className="relative z-10 pt-24 sm:pt-32 pb-24 flex-1">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Top Breadcrumb */}
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">

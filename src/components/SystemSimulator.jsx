@@ -84,7 +84,7 @@ export default function SystemSimulator() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 w-[680px] h-[420px] rounded-full blur-[160px]"
-        style={{ background: "rgba(139, 92, 246, 0.08)" }}
+        style={{ background: "rgba(var(--brand-primary-rgb), 0.08)" }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">

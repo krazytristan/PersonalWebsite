@@ -62,14 +62,11 @@ export default function PostPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
+    <div className="relative min-h-screen bg-transparent text-brand-text overflow-x-clip selection:bg-brand-primary/20 selection:text-brand-primary flex flex-col">
       <SEO
         title={`${title} — Tristan Jorge Cuartero`}
         description={post?.excerpt || "Technical field notes and software engineering insights."}
       />
-
-      {/* Ambient Architectural Grid */}
-      <div className="fixed inset-0 bg-grid-pattern mask-radial pointer-events-none opacity-60 -z-10" />
 
       {/* Global Synchronized Navbar */}
       <Navbar
@@ -77,7 +74,7 @@ export default function PostPage() {
         onOpenPalette={() => setPaletteOpen(true)}
       />
 
-      <main className="relative pt-24 sm:pt-32 pb-24 flex-1">
+      <main className="relative z-10 pt-24 sm:pt-32 pb-24 flex-1">
         {/* Top Navigation & Share Bar */}
         <div className="max-w-3xl mx-auto px-4 mb-6 flex items-center justify-between gap-4">
           <Link

@@ -23,8 +23,6 @@ import InitialPageLoader, {
 import Modal from "../components/ui/Modal";
 import ResumeViewer from "../components/ResumeViewer";
 import ProjectModal from "../components/ProjectModal";
-import CursorSpotlight from "../components/ui/CursorSpotlight";
-import ArchitecturalCanvas3D from "../components/motion/ArchitecturalCanvas3D";
 import PageTransition from "../components/ui/PageTransition";
 import SEO from "../components/SEO";
 
@@ -51,7 +49,7 @@ export default function Portfolio() {
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   return (
-    <div className="relative min-h-screen bg-brand-bg text-brand-text overflow-x-hidden selection:bg-brand-primary/20 selection:text-brand-primary">
+    <div className="relative min-h-screen bg-transparent text-brand-text overflow-x-clip selection:bg-brand-primary/20 selection:text-brand-primary">
       {/* ================= SEO ================= */}
       <SEO
         title="Tristan Jorge Cuartero (TJC) — Systems Architect, Full-Stack Engineer & IT Educator"
@@ -67,14 +65,6 @@ export default function Portfolio() {
           setHeroReady(true);
         }}
       />
-
-      {/* ================= GLOBAL 3D MONOCHROME BACKGROUND & SPOTLIGHT ================= */}
-      {!prefersReducedMotion && !isMobile && (
-        <>
-          <ArchitecturalCanvas3D className="fixed inset-0 z-[1] opacity-60 pointer-events-none" />
-          <CursorSpotlight />
-        </>
-      )}
 
       {/* ================= NAVBAR ================= */}
       <Navbar
