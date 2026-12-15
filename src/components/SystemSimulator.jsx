@@ -78,7 +78,7 @@ export default function SystemSimulator() {
   return (
     <section
       id="simulator"
-      className="relative py-24 sm:py-32 bg-brand-bg text-brand-text overflow-hidden border-t border-brand-border"
+      className="relative py-24 sm:py-32 bg-transparent text-brand-text overflow-hidden border-t border-brand-border"
     >
       {/* Subtle Ambient Lab Glow */}
       <div
@@ -108,7 +108,7 @@ export default function SystemSimulator() {
           </div>
 
           {/* Animated Status Indicator */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-brand-subtle border border-brand-border text-xs font-mono tracking-widest uppercase text-zinc-200 w-fit shrink-0">
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-subtle text-xs font-mono tracking-widest uppercase text-brand-text w-fit shrink-0">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
@@ -118,12 +118,18 @@ export default function SystemSimulator() {
         </div>
 
         {/* ================= CENTRAL SANDBOX WORKSPACE ================= */}
-        <div className="rounded-3xl bg-brand-card border border-brand-border shadow-2xl overflow-hidden">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="rounded-3xl glass-card shadow-2xl overflow-hidden"
+        >
           {/* Top Lab Toolbar */}
           <div className="px-5 py-3.5 bg-brand-surface border-b border-brand-border flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs font-mono text-brand-muted">
               <span className="text-brand-primary font-bold">THE DIGITAL LAB</span>
-              <span className="text-zinc-700">/</span>
+              <span className="text-brand-border">/</span>
               <span>EXPERIMENT. INTERACT. CREATE.</span>
             </div>
             <div className="text-[11px] font-mono text-brand-muted">
@@ -155,15 +161,15 @@ export default function SystemSimulator() {
                       }}
                       className={`relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-medium transition-colors shrink-0 lg:w-full ${
                         isActive
-                          ? "text-white"
-                          : "text-brand-muted hover:text-zinc-100 hover:bg-brand-subtle"
+                          ? "text-brand-text"
+                          : "text-brand-muted hover:text-brand-text hover:bg-brand-subtle"
                       }`}
                     >
                       {isActive && (
                         <motion.span
                           layoutId="digital-lab-tab"
                           transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                          className="absolute inset-0 rounded-xl bg-white/[0.07] border border-brand-border -z-0"
+                          className="absolute inset-0 rounded-xl bg-brand-primary/12 border border-brand-primary/35 -z-0"
                         />
                       )}
                       <Icon
@@ -198,7 +204,7 @@ export default function SystemSimulator() {
               </AnimatePresence>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

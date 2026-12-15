@@ -97,7 +97,7 @@ export default function Hero({ onResume }) {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col justify-between pt-24 sm:pt-28 pb-7 sm:pb-10 overflow-hidden bg-brand-bg text-brand-text transition-colors"
+      className="relative min-h-screen flex flex-col justify-between pt-24 sm:pt-28 pb-7 sm:pb-10 overflow-hidden bg-transparent text-brand-text transition-colors"
     >
       {/* Fine Technical Blueprint Grid */}
       <div className="absolute inset-0 bg-grid-pattern mask-radial pointer-events-none opacity-45" />

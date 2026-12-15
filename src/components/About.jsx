@@ -142,7 +142,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative py-24 sm:py-32 lg:py-36 bg-brand-bg text-brand-text overflow-hidden border-t border-brand-border"
+      className="relative py-24 sm:py-32 lg:py-36 bg-transparent text-brand-text overflow-hidden border-t border-brand-border"
     >
       {/* Subtle Atmospheric Gradient */}
       <div

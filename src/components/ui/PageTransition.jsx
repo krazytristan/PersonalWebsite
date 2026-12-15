@@ -16,23 +16,17 @@ export default function PageTransition({ children, delay = 0 }) {
     <motion.div
       initial={{
         opacity: 0,
-        y: isDesktop ? 32 : 16,
-        filter: isDesktop ? "blur(6px)" : "none",
+        y: isDesktop ? 24 : 14,
       }}
-      animate={{
+      whileInView={{
         opacity: 1,
         y: 0,
-        filter: "blur(0px)",
       }}
-      exit={{
-        opacity: 0,
-        y: isDesktop ? -20 : -10,
-        filter: isDesktop ? "blur(4px)" : "none",
-      }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{
-        duration: 0.65,
-        delay,
-        ease: [0.22, 1, 0.36, 1], // cinematic
+        duration: 0.55,
+        delay: Math.min(delay, 0.15),
+        ease: [0.22, 1, 0.36, 1],
       }}
       className="will-change-transform"
     >

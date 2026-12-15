@@ -196,7 +196,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative py-24 sm:py-32 lg:py-36 bg-brand-bg text-brand-text overflow-hidden border-t border-brand-border"
+      className="relative py-24 sm:py-32 lg:py-36 bg-transparent text-brand-text overflow-hidden border-t border-brand-border"
     >
       {/* Subtle Atmospheric Glow */}
       <div
@@ -445,7 +445,7 @@ export default function Contact() {
                         onChange={(e) => handleFieldChange("name", e.target.value)}
                         aria-invalid={Boolean(errors.name)}
                         placeholder="Tristan Jorge Cuartero"
-                        className={`w-full px-4 py-3 rounded-xl bg-brand-bg border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition ${
+                        className={`w-full px-4 py-3 rounded-xl glass-subtle text-sm text-brand-text placeholder-brand-muted focus:outline-none transition ${
                           errors.name
                             ? "border-rose-500/70 focus:border-rose-400"
                             : "border-brand-border focus:border-brand-primary"
@@ -470,7 +470,7 @@ export default function Contact() {
                         onChange={(e) => handleFieldChange("email", e.target.value)}
                         aria-invalid={Boolean(errors.email)}
                         placeholder="you@example.com"
-                        className={`w-full px-4 py-3 rounded-xl bg-brand-bg border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition ${
+                        className={`w-full px-4 py-3 rounded-xl glass-subtle text-sm text-brand-text placeholder-brand-muted focus:outline-none transition ${
                           errors.email
                             ? "border-rose-500/70 focus:border-rose-400"
                             : "border-brand-border focus:border-brand-primary"
@@ -497,7 +497,7 @@ export default function Contact() {
                         onChange={(e) => handleFieldChange("subject", e.target.value)}
                         aria-invalid={Boolean(errors.subject)}
                         placeholder="System Architecture Inquiry"
-                        className={`w-full px-4 py-3 rounded-xl bg-brand-bg border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition ${
+                        className={`w-full px-4 py-3 rounded-xl glass-subtle text-sm text-brand-text placeholder-brand-muted focus:outline-none transition ${
                           errors.subject
                             ? "border-rose-500/70 focus:border-rose-400"
                             : "border-brand-border focus:border-brand-primary"
@@ -521,7 +521,7 @@ export default function Contact() {
                         onChange={(e) =>
                           handleFieldChange("inquiryType", e.target.value)
                         }
-                        className="w-full px-4 py-3 rounded-xl bg-brand-bg border border-brand-border text-sm text-zinc-100 focus:outline-none focus:border-brand-primary transition"
+                        className="w-full px-4 py-3 rounded-xl glass-subtle text-sm text-brand-text focus:outline-none focus:border-brand-primary transition"
                       >
                         {INQUIRY_TYPES.map((type) => (
                           <option key={type} value={type}>
@@ -546,7 +546,7 @@ export default function Contact() {
                       onChange={(e) => handleFieldChange("message", e.target.value)}
                       aria-invalid={Boolean(errors.message)}
                       placeholder="Share details about your project, collaboration idea, or inquiry..."
-                      className={`w-full px-4 py-3 rounded-xl bg-brand-bg border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition resize-y ${
+                      className={`w-full px-4 py-3 rounded-xl glass-subtle text-sm text-brand-text placeholder-brand-muted focus:outline-none transition resize-y ${
                         errors.message
                           ? "border-rose-500/70 focus:border-rose-400"
                           : "border-brand-border focus:border-brand-primary"
@@ -561,7 +561,7 @@ export default function Contact() {
                     <MagneticButton
                       type="submit"
                       disabled={status === "sending"}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#F5F4F0] text-[#070709] hover:bg-brand-primary hover:text-brand-onPrimary disabled:opacity-60 font-mono font-bold text-xs uppercase tracking-[0.14em] transition-colors shadow-lg"
+                      className="btn-mono-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full font-mono font-bold text-xs uppercase tracking-[0.14em] shadow-lg"
                     >
                       {status === "sending" ? (
                         <>

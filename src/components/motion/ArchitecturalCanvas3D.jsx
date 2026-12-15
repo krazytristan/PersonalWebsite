@@ -102,14 +102,18 @@ export default function ArchitecturalCanvas3D({ className = "" }) {
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
-      angleY += 0.0028;
+      const isDark = document.documentElement.dataset.theme !== "light";
+      const rgb = isDark ? "255, 255, 255" : "23, 23, 23";
+      const silverRgb = isDark ? "163, 163, 163" : "102, 102, 102";
+
+      angleY += 0.0022;
       const ax = angleX + targetOffsetX;
       const ay = angleY + targetOffsetY;
       const cx = width * 0.78;
-      const cy = height * 0.48;
+      const cy = height * 0.45;
       const scale = Math.min(width, height) * 0.24;
 
-      // Draw particles
+      // Draw monochrome floating particles
       particles.forEach((p) => {
         p.x += p.vx;
         p.y += p.vy;
@@ -118,30 +122,32 @@ export default function ArchitecturalCanvas3D({ className = "" }) {
         const proj = project([p.x, p.y, p.z], ax * 0.6, ay * 0.6, scale * 1.4, cx, cy);
         ctx.beginPath();
         ctx.arc(proj.x, proj.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(139, 92, 246, 0.28)";
+        ctx.fillStyle = `rgba(${silverRgb}, ${isDark ? 0.26 : 0.18})`;
         ctx.fill();
       });
 
       const projected = vertices.map((v) => project(v, ax, ay, scale, cx, cy));
 
-      // Draw lattice edges
+      // Draw wireframe lattice edges
       ctx.lineWidth = 1;
       edges.forEach(([a, b]) => {
         const pa = projected[a];
         const pb = projected[b];
-        const alpha = Math.max(0.06, Math.min(0.28, (pa.z + pb.z + 2) * 0.07));
+        const alpha = Math.max(0.05, Math.min(isDark ? 0.22 : 0.14, (pa.z + pb.z + 2) * 0.055));
         ctx.beginPath();
         ctx.moveTo(pa.x, pa.y);
         ctx.lineTo(pb.x, pb.y);
-        ctx.strokeStyle = `rgba(139, 92, 246, ${alpha})`;
+        ctx.strokeStyle = `rgba(${rgb}, ${alpha})`;
         ctx.stroke();
       });
 
       // Draw vertex nodes
       projected.forEach((p, idx) => {
         ctx.beginPath();
-        ctx.arc(p.x, p.y, idx % 2 === 0 ? 2.6 : 2, 0, Math.PI * 2);
-        ctx.fillStyle = idx % 2 === 0 ? "rgba(139, 92, 246, 0.55)" : "rgba(59, 130, 246, 0.55)";
+        ctx.arc(p.x, p.y, idx % 2 === 0 ? 2.4 : 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = idx % 2 === 0
+          ? `rgba(${rgb}, ${isDark ? 0.45 : 0.32})`
+          : `rgba(${silverRgb}, ${isDark ? 0.45 : 0.32})`;
         ctx.fill();
       });
 

@@ -62,7 +62,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative py-24 sm:py-32 bg-brand-bg text-brand-text overflow-hidden border-t border-brand-border"
+      className="relative py-24 sm:py-32 bg-transparent text-brand-text overflow-hidden border-t border-brand-border"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         {/* Section Header */}

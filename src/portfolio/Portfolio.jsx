@@ -22,6 +22,7 @@ import Modal from "../components/ui/Modal";
 import ResumeViewer from "../components/ResumeViewer";
 import ProjectModal from "../components/ProjectModal";
 import CursorSpotlight from "../components/ui/CursorSpotlight";
+import ArchitecturalCanvas3D from "../components/motion/ArchitecturalCanvas3D";
 import PageTransition from "../components/ui/PageTransition";
 import SEO from "../components/SEO";
 
@@ -65,8 +66,13 @@ export default function Portfolio() {
         }}
       />
 
-      {/* ================= GLOBAL EFFECTS ================= */}
-      {!prefersReducedMotion && !isMobile && <CursorSpotlight />}
+      {/* ================= GLOBAL 3D MONOCHROME BACKGROUND & SPOTLIGHT ================= */}
+      {!prefersReducedMotion && !isMobile && (
+        <>
+          <ArchitecturalCanvas3D className="fixed inset-0 z-[1] opacity-60 pointer-events-none" />
+          <CursorSpotlight />
+        </>
+      )}
 
       {/* ================= NAVBAR ================= */}
       <Navbar
@@ -75,7 +81,7 @@ export default function Portfolio() {
       />
 
       {/* ================= MAIN CONTENT ================= */}
-      <main className="relative">
+      <main className="relative z-10">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0.92, scale: 0.98 }}
           animate={
