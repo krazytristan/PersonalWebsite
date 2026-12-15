@@ -98,7 +98,7 @@ export default function Portfolio() {
         </motion.div>
 
         <PageTransition delay={0.05}>
-          <About />
+          <About onResume={() => setResumeOpen(true)} />
         </PageTransition>
 
         <PageTransition delay={0.1}>
