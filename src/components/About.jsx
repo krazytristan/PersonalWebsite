@@ -31,6 +31,7 @@ import {
 import { getStoredProjects } from "../data/projects";
 import { CANCER_STARS } from "../data/cancerConstellation";
 import CancerConstellation from "./motion/CancerConstellation";
+import SectionWatermark from "./motion/SectionWatermark";
 import { sounds } from "../utils/audio";
 
 const EMAIL_ADDRESS = "trstnjorge@gmail.com";
@@ -318,6 +319,13 @@ export default function About({ onResume }) {
       id="about"
       className="relative py-20 sm:py-24 lg:py-28 bg-transparent text-brand-text overflow-x-clip border-t border-brand-border"
     >
+      <SectionWatermark
+        index="01"
+        label="ABOUT"
+        sublabel="PROFILE & PHILOSOPHY"
+        direction="ltr"
+      />
+
       {/* Subtle Atmospheric Studio Glows */}
       <div
         aria-hidden="true"

@@ -10,6 +10,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { SpotlightCard, TiltCard } from "./MotionPrimitives";
+import SectionWatermark from "./motion/SectionWatermark";
 
 const SERVICES = [
   {
@@ -64,6 +65,13 @@ export default function Services() {
       id="services"
       className="relative py-24 sm:py-32 bg-transparent text-brand-text overflow-hidden border-t border-brand-border"
     >
+      <SectionWatermark
+        index="05"
+        label="SERVICES"
+        sublabel="CAPABILITIES & ADVISORY"
+        direction="ltr"
+      />
+
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-18">

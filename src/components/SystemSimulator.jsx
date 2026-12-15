@@ -15,6 +15,7 @@ import TypingTestLab from "./lab/TypingTestLab";
 import InteractiveTerminalLab from "./lab/InteractiveTerminalLab";
 import ArchitectureExplorerLab from "./lab/ArchitectureExplorerLab";
 import JsPlaygroundLab from "./lab/JsPlaygroundLab";
+import SectionWatermark from "./motion/SectionWatermark";
 
 const EXPERIMENTS = [
   {
@@ -80,6 +81,13 @@ export default function SystemSimulator() {
       id="simulator"
       className="relative py-24 sm:py-32 bg-transparent text-brand-text overflow-hidden border-t border-brand-border"
     >
+      <SectionWatermark
+        index="02"
+        label="DIGITAL LAB"
+        sublabel="INTERACTIVE SANDBOX"
+        direction="rtl"
+      />
+
       {/* Subtle Ambient Lab Glow */}
       <div
         aria-hidden="true"

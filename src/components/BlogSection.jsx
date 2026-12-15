@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { getStoredPosts } from "../data/posts";
 import { ImageReveal } from "./MotionPrimitives";
+import SectionWatermark from "./motion/SectionWatermark";
 import { sounds } from "../utils/audio";
 
 export default function BlogSection() {
@@ -84,6 +85,13 @@ export default function BlogSection() {
       id="blog"
       className="relative py-24 sm:py-32 lg:py-36 bg-transparent text-brand-text overflow-hidden border-t border-brand-border"
     >
+      <SectionWatermark
+        index="07"
+        label="BLOG"
+        sublabel="FIELD NOTES & ESSAYS"
+        direction="ltr"
+      />
+
       {/* Subtle Atmospheric Glow */}
       <div
         aria-hidden="true"

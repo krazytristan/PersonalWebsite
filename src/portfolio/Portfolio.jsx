@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
 
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
@@ -16,9 +16,6 @@ import Footer from "../components/Footer";
 import StickyCTA from "../components/StickyCTA";
 import ScrollToTop from "../components/ScrollToTop";
 import CommandPalette from "../components/CommandPalette";
-import InitialPageLoader, {
-  SESSION_BOOT_KEY,
-} from "../components/motion/InitialPageLoader";
 
 import Modal from "../components/ui/Modal";
 import ResumeViewer from "../components/ResumeViewer";
@@ -35,18 +32,31 @@ export default function Portfolio() {
 
   /* ================= STATE ================= */
   const [replayIntroKey, setReplayIntroKey] = useState(0);
-  const [forceIntro, setForceIntro] = useState(false);
-  const [heroReady, setHeroReady] = useState(() => {
-    if (typeof window === "undefined") return true;
-    try {
-      return Boolean(window.sessionStorage.getItem(SESSION_BOOT_KEY));
-    } catch {
-      return true;
-    }
-  });
+  const [heroReady, setHeroReady] = useState(() => Boolean(prefersReducedMotion));
   const [resumeOpen, setResumeOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
+
+  // Trigger choreographed Hero & Navbar entrance on initial visit, reload/refresh, and replay
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setHeroReady(true);
+      return;
+    }
+
+    let raf1 = null;
+    let raf2 = null;
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        setHeroReady(true);
+      });
+    });
+
+    return () => {
+      if (raf1) window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
+  }, [prefersReducedMotion, replayIntroKey]);
 
   return (
     <div className="relative min-h-screen bg-transparent text-brand-text overflow-x-clip selection:bg-brand-primary/20 selection:text-brand-primary">
@@ -54,16 +64,6 @@ export default function Portfolio() {
       <SEO
         title="Tristan Jorge Cuartero (TJC) — Systems Architect, Full-Stack Engineer & IT Educator"
         description="Portfolio of Tristan Jorge Cuartero: multidisciplinary Systems Architect, Full-Stack Developer, Software Engineer, IT Educator, and Digital Solutions builder in Batangas, Philippines."
-      />
-
-      {/* ================= INITIAL BRAND BOOT CURTAIN (SESSION ONCE) ================= */}
-      <InitialPageLoader
-        key={replayIntroKey}
-        forceShow={forceIntro}
-        onComplete={() => {
-          setForceIntro(false);
-          setHeroReady(true);
-        }}
       />
 
       {/* ================= NAVBAR ================= */}
@@ -75,26 +75,13 @@ export default function Portfolio() {
 
       {/* ================= MAIN CONTENT ================= */}
       <main className="relative z-10">
-        <motion.div
-          key={`hero-stage-${replayIntroKey}`}
-          initial={
-            prefersReducedMotion
-              ? false
-              : { opacity: 0.18, scale: 1.04, filter: "blur(6px)" }
-          }
-          animate={
-            heroReady || prefersReducedMotion
-              ? { opacity: 1, scale: 1, filter: "blur(0px)" }
-              : { opacity: 0.18, scale: 1.04, filter: "blur(6px)" }
-          }
-          transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <div key={`hero-stage-${replayIntroKey}`}>
           <Hero
             introReady={heroReady}
             onOpenPalette={() => setPaletteOpen(true)}
             onResume={() => setResumeOpen(true)}
           />
-        </motion.div>
+        </div>
 
         <PageTransition delay={0.05}>
           <About onResume={() => setResumeOpen(true)} />
@@ -149,8 +136,11 @@ export default function Portfolio() {
         onResume={() => setResumeOpen(true)}
         onOpenProject={(project) => setActiveProject(project)}
         onReplayIntro={() => {
-          setHeroReady(false);
-          setForceIntro(true);
+          window.scrollTo({
+            top: 0,
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+          });
+          setHeroReady(Boolean(prefersReducedMotion));
           setReplayIntroKey((k) => k + 1);
         }}
       />

@@ -32,6 +32,7 @@ import { getStoredProjects } from "../data/projects";
 import { ContentLoader, SkillGridSkeleton } from "./motion/ShimmerSkeletons";
 import { SpotlightCard, TiltCard } from "./MotionPrimitives";
 import Modal from "./ui/Modal";
+import SectionWatermark from "./motion/SectionWatermark";
 import { sounds } from "../utils/audio";
 
 const LEVEL_CONFIG = {
@@ -597,6 +598,13 @@ export default function Skills() {
       id="skills"
       className="relative py-20 sm:py-24 lg:py-28 bg-transparent text-brand-text overflow-x-clip border-t border-brand-border"
     >
+      <SectionWatermark
+        index="04"
+        label="SKILLS"
+        sublabel="ENGINEERING STACK"
+        direction="rtl"
+      />
+
       {/* Subtle Monochrome Studio Glow */}
       <div
         aria-hidden="true"

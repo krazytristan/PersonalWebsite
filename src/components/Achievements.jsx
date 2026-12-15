@@ -26,6 +26,7 @@ import {
 import Modal from "./ui/Modal";
 import CertificateViewer from "./ui/CertificateViewer";
 import { SpotlightCard, TiltCard } from "./MotionPrimitives";
+import SectionWatermark from "./motion/SectionWatermark";
 import { sounds } from "../utils/audio";
 
 const MILESTONES = [
@@ -373,6 +374,13 @@ export default function Achievements() {
       id="achievements"
       className="relative py-20 sm:py-24 lg:py-28 bg-transparent text-brand-text overflow-x-clip border-t border-brand-border"
     >
+      <SectionWatermark
+        index="06"
+        label="MILESTONES"
+        sublabel="CREDENTIALS & HONORS"
+        direction="rtl"
+      />
+
       {/* Subtle Monochrome Atmospheric Glow */}
       <div
         aria-hidden="true"

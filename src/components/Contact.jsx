@@ -22,6 +22,7 @@ import {
 } from "react-icons/fa";
 import { sounds } from "../utils/audio";
 import { MagneticButton } from "./MotionPrimitives";
+import SectionWatermark from "./motion/SectionWatermark";
 
 /* ================= EMAILJS PUBLIC CLIENT CONFIG ================= */
 const EMAILJS_SERVICE_ID = "service_u6uxs3o";
@@ -198,6 +199,13 @@ export default function Contact() {
       id="contact"
       className="relative py-24 sm:py-32 lg:py-36 bg-transparent text-brand-text overflow-hidden border-t border-brand-border"
     >
+      <SectionWatermark
+        index="08"
+        label="CONTACT"
+        sublabel="TRANSMISSION CENTER"
+        direction="rtl"
+      />
+
       {/* Subtle Atmospheric Glow */}
       <div
         aria-hidden="true"

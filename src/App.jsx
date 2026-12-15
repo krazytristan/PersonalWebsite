@@ -7,8 +7,9 @@ import PageTransition, {
 } from "./components/motion/PageTransition";
 import AmbientBackdrop from "./components/motion/AmbientBackdrop";
 
-// Lazy load pages
-const Portfolio = lazy(() => import("./portfolio/Portfolio.jsx"));
+import Portfolio from "./portfolio/Portfolio.jsx";
+
+// Lazy load secondary pages
 const BlogList = lazy(() => import("./pages/BlogList.jsx"));
 const PostPage = lazy(() => import("./pages/PostPage.jsx"));
 const ProjectDetailPage = lazy(() => import("./pages/ProjectDetailPage.jsx"));
@@ -19,15 +20,7 @@ function RouteFallback() {
   return (
     <>
       <RouteProgressBar active />
-      <div
-        className="min-h-screen flex items-center justify-center bg-transparent px-4"
-        aria-busy="true"
-      >
-        <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-subtle text-xs font-mono uppercase tracking-[0.2em] text-brand-muted">
-          <span className="w-2 h-2 rounded-full bg-brand-primary animate-pulse" />
-          <span>Loading View...</span>
-        </div>
-      </div>
+      <div className="min-h-[60vh] bg-transparent" aria-hidden="true" />
     </>
   );
 }

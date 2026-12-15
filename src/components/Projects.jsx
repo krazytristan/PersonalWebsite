@@ -8,6 +8,7 @@ import FeaturedProject from "./projects/FeaturedProject";
 import ProjectCard from "./projects/ProjectCard";
 import { MagneticButton } from "./MotionPrimitives";
 import { sounds } from "../utils/audio";
+import SectionWatermark from "./motion/SectionWatermark";
 
 export default function Projects({ onOpen }) {
   const reduceMotion = useReducedMotion();
@@ -64,6 +65,13 @@ export default function Projects({ onOpen }) {
       id="projects"
       className="relative py-24 sm:py-32 lg:py-36 bg-transparent text-brand-text overflow-hidden border-t border-brand-border"
     >
+      <SectionWatermark
+        index="03"
+        label="PROJECTS"
+        sublabel="SELECTED ARCHITECTURE"
+        direction="ltr"
+      />
+
       {/* Subtle Ambient Background Gradient */}
       <div
         aria-hidden="true"
