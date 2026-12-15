@@ -24,9 +24,12 @@ import ThemeToggle from "./ui/ThemeToggle";
 const NAV_LINKS = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "achievements", label: "Experience" },
+  { id: "simulator", label: "Digital Lab" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
+  { id: "services", label: "Services" },
+  { id: "achievements", label: "Achievements" },
+  { id: "blog", label: "Blog" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -226,7 +229,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
           <nav
             aria-label="Primary Navigation"
             onMouseLeave={() => setHoveredId(null)}
-            className="hidden lg:flex items-center gap-1 xl:gap-1.5"
+            className="hidden lg:flex items-center gap-0.5 xl:gap-1"
           >
             {NAV_LINKS.map(({ id, label }) => {
               const isActive = active === id;
@@ -237,7 +240,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                   type="button"
                   onClick={() => go(id)}
                   onMouseEnter={() => setHoveredId(id)}
-                  className={`relative px-2.5 xl:px-3 py-1.5 text-xs font-mono tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded-md whitespace-nowrap ${
+                  className={`relative px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs font-mono tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-md whitespace-nowrap ${
                     isActive
                       ? "text-brand-text font-semibold"
                       : "text-brand-muted hover:text-brand-text"

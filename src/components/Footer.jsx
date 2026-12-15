@@ -104,18 +104,18 @@ export default function Footer() {
         {/* ================= 1. LARGE CLOSING STATEMENT ================= */}
         <div className="pb-16 sm:pb-20 border-b border-brand-border flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="max-w-3xl space-y-4">
-            <div className="text-xs font-mono tracking-[0.22em] uppercase text-violet-400">
+            <div className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary">
               THANK YOU FOR VISITING
             </div>
 
             <h2 className="text-[clamp(2.25rem,5.5vw,4.5rem)] font-black tracking-[-0.035em] leading-[0.96] text-brand-text">
               Let&apos;s Create Something That{" "}
-              <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
+              <span className="gradient-brand">
                 Matters.
               </span>
             </h2>
 
-            <p className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-brand-secondaryText leading-relaxed max-w-2xl">
               Great ideas begin with meaningful conversations. Let&apos;s connect, exchange ideas, and turn possibilities into impactful digital experiences.
             </p>
           </div>
@@ -123,7 +123,7 @@ export default function Footer() {
           <div className="shrink-0">
             <MagneticButton
               onClick={() => handleSectionNav("contact")}
-              className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#F5F4F0] text-[#070709] hover:bg-violet-400 hover:text-white font-mono font-bold text-xs uppercase tracking-[0.14em] transition-colors shadow-lg group"
+              className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-mono font-bold text-xs uppercase tracking-[0.14em] transition-all shadow-lg shadow-brand-primary/30 hover:opacity-95 group"
             >
               <span>Start a Conversation</span>
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -137,12 +137,12 @@ export default function Footer() {
           <div className="lg:col-span-4 space-y-5">
             <div>
               <div className="font-mono font-black text-2xl tracking-tight text-brand-text">
-                TJC<span className="text-violet-400">.</span>
+                TJC<span className="text-brand-primary">.</span>
               </div>
-              <div className="text-sm font-bold text-zinc-200 mt-1">
+              <div className="text-sm font-bold text-brand-text mt-1">
                 Tristan Jorge Cuartero
               </div>
-              <div className="text-xs font-mono text-violet-400 mt-0.5">
+              <div className="text-xs font-mono text-brand-primary mt-0.5">
                 Systems Architect · Full-Stack Engineer · IT Educator
               </div>
             </div>
@@ -154,13 +154,13 @@ export default function Footer() {
             <div className="space-y-2 text-xs font-mono text-brand-muted">
               <a
                 href="mailto:trstnjorge@gmail.com"
-                className="inline-flex items-center gap-2 text-zinc-200 hover:text-violet-400 transition"
+                className="inline-flex items-center gap-2 text-brand-text hover:text-brand-primary transition"
               >
-                <Mail className="w-3.5 h-3.5 text-violet-400" />
+                <Mail className="w-3.5 h-3.5 text-brand-primary" />
                 <span>trstnjorge@gmail.com</span>
               </a>
               <div className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-blue-400" />
+                <MapPin className="w-3.5 h-3.5 text-brand-accent" />
                 <span>Batangas, Philippines</span>
               </div>
             </div>
@@ -199,7 +199,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => sounds.playClick()}
-                    className="inline-flex items-center gap-1.5 text-brand-muted hover:text-violet-400 transition group"
+                    className="inline-flex items-center gap-1.5 text-brand-muted hover:text-brand-primary transition group"
                   >
                     <span>{s.label}</span>
                     <ArrowUpRight className="w-3 h-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
@@ -262,7 +262,7 @@ export default function Footer() {
                     aria-label={s.label}
                     title={s.label}
                     onClick={() => sounds.playClick()}
-                    className="w-9 h-9 rounded-xl bg-brand-subtle border border-brand-border hover:border-violet-400/50 hover:text-violet-400 flex items-center justify-center text-brand-muted hover:-translate-y-0.5 transition-all"
+                    className="w-9 h-9 rounded-xl glass-subtle hover:border-brand-primary/50 hover:text-brand-primary flex items-center justify-center text-brand-muted hover:-translate-y-0.5 transition-all"
                   >
                     <Icon className="w-3.5 h-3.5" />
                   </a>
@@ -282,10 +282,10 @@ export default function Footer() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-subtle border border-brand-border hover:border-violet-400/60 text-zinc-200 hover:text-white transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-subtle hover:border-brand-primary/60 text-brand-text transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
           >
             <span>Back to Top</span>
-            <ArrowUp className="w-3.5 h-3.5 text-violet-400 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUp className="w-3.5 h-3.5 text-brand-primary group-hover:-translate-y-0.5 transition-transform" />
           </button>
         </div>
       </motion.div>
