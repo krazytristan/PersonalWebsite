@@ -11,6 +11,7 @@ export default function Modal({
   size = "xl", // sm | md | lg | xl | full
   showCloseButton = true,
   className = "",
+  darkTheme = false,
 }) {
   const reduceMotion = useReducedMotion();
   const overlayRef = useRef(null);
@@ -85,6 +86,7 @@ export default function Modal({
 
           {/* Modal Container Card */}
           <motion.div
+            data-theme={darkTheme ? "dark" : undefined}
             onClick={(e) => e.stopPropagation()}
             initial={
               !reduceMotion

@@ -53,7 +53,7 @@
   <circle cx="115" cy="62" r="6" fill="#10B981" opacity="0.8" />
 
   <text x="400" y="66" fill="#D8B4FE" font-family="'JetBrains Mono', monospace" font-size="12" text-anchor="middle" letter-spacing="1">
-    LibrarySys • Barcode Attendance & Automated Circulation
+    LibrarySys • Barcode Attendance &amp; Automated Circulation
   </text>
 
   <!-- Left: Barcode Scanner Module -->

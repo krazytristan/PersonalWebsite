@@ -53,16 +53,11 @@ export default function PageTransition({
 
   return (
     <motion.div
-      initial={{ opacity: 0, ...(disableTransform ? {} : { y: 12 }) }}
+      initial={{ opacity: 0, ...(disableTransform ? {} : { y: 10 }) }}
       animate={{
         opacity: 1,
         ...(disableTransform ? {} : { y: 0 }),
-        transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
-      }}
-      exit={{
-        opacity: 0,
-        ...(disableTransform ? {} : { y: -6 }),
-        transition: { duration: 0.12, ease: "easeIn" },
+        transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
       }}
       className={className}
     >

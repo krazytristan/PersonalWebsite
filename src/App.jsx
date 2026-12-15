@@ -1,6 +1,6 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import { Suspense, lazy } from "react";
-import { MotionConfig, AnimatePresence } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 import ScrollReset from "./components/ScrollReset";
 import PageTransition, {
   RouteProgressBar,
@@ -8,11 +8,11 @@ import PageTransition, {
 import AmbientBackdrop from "./components/motion/AmbientBackdrop";
 
 import Portfolio from "./portfolio/Portfolio.jsx";
+import ProjectDetailPage from "./pages/ProjectDetailPage.jsx";
+import BlogList from "./pages/BlogList.jsx";
+import PostPage from "./pages/PostPage.jsx";
 
-// Lazy load secondary pages
-const BlogList = lazy(() => import("./pages/BlogList.jsx"));
-const PostPage = lazy(() => import("./pages/PostPage.jsx"));
-const ProjectDetailPage = lazy(() => import("./pages/ProjectDetailPage.jsx"));
+// Lazy load Admin Console & NotFound
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
@@ -42,25 +42,23 @@ export default function App() {
         <AmbientBackdrop />
 
         <div className="relative z-10">
-          <AnimatePresence mode="wait" initial={false}>
-            <PageTransition
-              key={routeTransitionKey}
-              disableTransform={routeTransitionKey === "/"}
-            >
-              <Suspense fallback={<RouteFallback />}>
-                <Routes location={location}>
-                  <Route path="/" element={<Portfolio />} />
-                  <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-                  <Route path="/blog" element={<BlogList />} />
-                  <Route path="/blog/:slug" element={<PostPage />} />
-                  <Route path="/post/:slug" element={<PostPage />} />
-                  <Route path="/admin" element={<AdminDashboard />} />
-                  <Route path="/admin/*" element={<AdminDashboard />} />
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
-              </Suspense>
-            </PageTransition>
-          </AnimatePresence>
+          <PageTransition
+            key={routeTransitionKey}
+            disableTransform={routeTransitionKey === "/"}
+          >
+            <Suspense fallback={<RouteFallback />}>
+              <Routes location={location}>
+                <Route path="/" element={<Portfolio />} />
+                <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+                <Route path="/blog" element={<BlogList />} />
+                <Route path="/blog/:slug" element={<PostPage />} />
+                <Route path="/post/:slug" element={<PostPage />} />
+                <Route path="/admin" element={<AdminDashboard />} />
+                <Route path="/admin/*" element={<AdminDashboard />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </PageTransition>
         </div>
       </div>
     </MotionConfig>

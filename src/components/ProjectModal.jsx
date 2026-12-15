@@ -43,17 +43,18 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
   const galleryImages =
     Array.isArray(project.gallery) && project.gallery.length > 0
       ? project.gallery
-      : [project.image].filter(Boolean);
+      : [project.heroImage || project.image].filter(Boolean);
 
-  const activeImage = galleryImages[activeImageIdx] || project.image;
+  const activeImage =
+    galleryImages[activeImageIdx] || project.heroImage || project.image;
   const liveLink = project.liveUrl || project.demo;
   const githubLink = project.github || project.repoUrl;
 
   return (
-    <div className="flex flex-col space-y-6">
+    <div className="flex flex-col space-y-6 text-white">
       {/* Visual Header Image + Interactive Gallery Switcher */}
       <div className="space-y-3">
-        <div className="relative rounded-2xl overflow-hidden aspect-[16/8] bg-brand-surface border border-brand-border group">
+        <div className="relative rounded-2xl overflow-hidden aspect-[16/8] bg-[#111111] border border-white/[0.12] group">
           <AnimatePresence mode="wait">
             <motion.img
               key={activeImage}
@@ -67,26 +68,34 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
               className="w-full h-full object-cover cursor-zoom-in"
             />
           </AnimatePresence>
+
           <button
             type="button"
             onClick={() => setLightboxOpen(true)}
             aria-label="Open fullscreen gallery"
-            className="absolute top-3 right-3 z-20 px-2.5 py-1.5 rounded-lg bg-black/65 backdrop-blur-md border border-white/15 text-[11px] font-mono text-white hover:border-brand-primary flex items-center gap-1.5 transition"
+            className="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-full bg-[#090909]/85 backdrop-blur-md border border-white/[0.16] text-[11px] font-mono text-white hover:border-white/40 flex items-center gap-1.5 transition-colors"
           >
             <Maximize2 className="w-3.5 h-3.5" />
             <span>Expand</span>
           </button>
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none" />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-[#090909]/90 via-transparent to-transparent pointer-events-none" />
 
           <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-2 text-white">
             <div>
-              <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-brand-primary text-brand-onPrimary shadow">
-                {project.badge}
-              </span>
-              <div className="text-xs font-mono text-slate-300 mt-1.5 flex flex-wrap items-center gap-2">
+              {project.badge && (
+                <span className="inline-block px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-white text-[#090909] shadow">
+                  {project.badge}
+                </span>
+              )}
+              <div className="text-xs font-mono text-[#B3B3B3] mt-1.5 flex flex-wrap items-center gap-2">
                 <span>{project.duration || project.year}</span>
-                <span>•</span>
-                <span>{project.role}</span>
+                {project.role && (
+                  <>
+                    <span>•</span>
+                    <span>{project.role}</span>
+                  </>
+                )}
               </div>
             </div>
 
@@ -97,10 +106,10 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
                     href={liveLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-[#090909] hover:bg-[#D4D4D4] text-xs font-mono font-bold transition-colors"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Live Demo</span>
+                    <span>Live Preview</span>
                   </a>
                 )}
                 {githubLink && (
@@ -108,10 +117,10 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
                     href={githubLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-white/15 text-brand-text hover:border-white/30 text-xs font-semibold transition"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#171717] border border-white/[0.15] text-white hover:border-white/35 text-xs font-mono font-semibold transition-colors"
                   >
-                    <Code2 className="w-3.5 h-3.5" />
-                    <span>GitHub</span>
+                    <Code2 className="w-3.5 h-3.5 text-[#A3A3A3]" />
+                    <span>Source Code</span>
                   </a>
                 )}
               </div>
@@ -132,8 +141,8 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
                 }}
                 className={`relative w-20 h-12 rounded-lg overflow-hidden border transition shrink-0 ${
                   activeImageIdx === idx
-                    ? "border-brand-primary ring-2 ring-brand-primary/30"
-                    : "border-brand-border opacity-60 hover:opacity-100"
+                    ? "border-white ring-2 ring-white/30 opacity-100"
+                    : "border-white/[0.12] opacity-55 hover:opacity-100"
                 }`}
               >
                 <img
@@ -149,13 +158,13 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
 
       {/* Overview */}
       <div>
-        <div className="text-xs font-mono font-semibold uppercase tracking-wider text-brand-primary mb-1">
+        <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#A3A3A3] mb-1">
           {project.category}
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-text">
+        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
           {project.title}
         </h2>
-        <p className="mt-3 text-sm sm:text-base text-brand-muted leading-relaxed font-normal">
+        <p className="mt-3 text-sm sm:text-base text-[#B3B3B3] leading-relaxed font-normal">
           {project.description || project.desc}
         </p>
       </div>
@@ -166,12 +175,12 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
           {Object.entries(project.metrics).map(([key, val]) => (
             <div
               key={key}
-              className="p-3.5 rounded-xl glass-panel border border-brand-border text-center"
+              className="p-3.5 rounded-xl bg-[#171717] border border-white/[0.10] text-center"
             >
-              <div className="text-base sm:text-lg font-bold font-mono text-brand-primary">
+              <div className="text-base sm:text-lg font-bold font-mono text-white">
                 {val}
               </div>
-              <div className="text-[11px] font-mono uppercase text-brand-muted mt-0.5">
+              <div className="text-[11px] font-mono uppercase text-[#858585] mt-0.5">
                 {key}
               </div>
             </div>
@@ -180,45 +189,47 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
       )}
 
       {/* Problem Statement, Proposed Solution & Objectives */}
-      {(project.problemStatement || project.proposedSolution || project.objectives) && (
+      {(project.problemStatement ||
+        project.proposedSolution ||
+        project.objectives) && (
         <div className="grid sm:grid-cols-2 gap-4">
           {project.problemStatement && (
-            <div className="p-4 rounded-xl glass-panel border border-brand-border space-y-2">
-              <div className="text-xs font-mono uppercase font-bold text-amber-400 flex items-center gap-1.5">
-                <AlertTriangle className="w-3.5 h-3.5" />
-                <span>Problem Statement</span>
+            <div className="p-4 rounded-xl bg-[#171717] border border-white/[0.10] space-y-2">
+              <div className="text-xs font-mono uppercase font-bold text-[#D4D4D4] flex items-center gap-1.5">
+                <AlertTriangle className="w-3.5 h-3.5 text-[#A3A3A3]" />
+                <span>Problem &amp; Purpose</span>
               </div>
-              <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#B3B3B3] leading-relaxed">
                 {project.problemStatement}
               </p>
             </div>
           )}
 
           {project.proposedSolution && (
-            <div className="p-4 rounded-xl glass-panel border border-brand-border space-y-2">
-              <div className="text-xs font-mono uppercase font-bold text-emerald-400 flex items-center gap-1.5">
-                <Lightbulb className="w-3.5 h-3.5" />
-                <span>Proposed Solution</span>
+            <div className="p-4 rounded-xl bg-[#171717] border border-white/[0.10] space-y-2">
+              <div className="text-xs font-mono uppercase font-bold text-white flex items-center gap-1.5">
+                <Lightbulb className="w-3.5 h-3.5 text-[#D4D4D4]" />
+                <span>Solution</span>
               </div>
-              <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#B3B3B3] leading-relaxed">
                 {project.proposedSolution}
               </p>
             </div>
           )}
 
           {Array.isArray(project.objectives) && project.objectives.length > 0 && (
-            <div className="sm:col-span-2 p-4 rounded-xl glass-panel border border-brand-border space-y-2.5">
-              <div className="text-xs font-mono uppercase font-bold text-brand-primary flex items-center gap-1.5">
-                <Target className="w-3.5 h-3.5" />
-                <span>Project Objectives</span>
+            <div className="sm:col-span-2 p-4 rounded-xl bg-[#171717] border border-white/[0.10] space-y-2.5">
+              <div className="text-xs font-mono uppercase font-bold text-[#D4D4D4] flex items-center gap-1.5">
+                <Target className="w-3.5 h-3.5 text-[#A3A3A3]" />
+                <span>Core Objectives</span>
               </div>
               <ul className="grid sm:grid-cols-3 gap-2.5">
                 {project.objectives.map((obj, idx) => (
                   <li
                     key={idx}
-                    className="text-xs text-brand-muted leading-relaxed flex items-start gap-2"
+                    className="text-xs text-[#B3B3B3] leading-relaxed flex items-start gap-2"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-1.5 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#D4D4D4] mt-1.5 shrink-0" />
                     <span>{obj}</span>
                   </li>
                 ))}
@@ -231,21 +242,21 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
       {/* Architectural Specifications */}
       {project.architecture && (
         <div>
-          <h3 className="text-base font-bold text-brand-text mb-3 flex items-center gap-2">
-            <Server className="w-4 h-4 text-brand-primary" />
-            System Architecture Specifications
+          <h3 className="text-base font-bold text-white mb-3 flex items-center gap-2">
+            <Server className="w-4 h-4 text-[#A3A3A3]" />
+            <span>System Architecture</span>
           </h3>
 
           <div className="grid sm:grid-cols-2 gap-3.5">
             {Object.entries(project.architecture).map(([layer, spec]) => (
               <div
                 key={layer}
-                className="p-4 rounded-xl glass-panel border border-brand-border"
+                className="p-4 rounded-xl bg-[#171717] border border-white/[0.10]"
               >
-                <div className="text-xs font-mono uppercase font-bold text-brand-primary mb-1">
+                <div className="text-xs font-mono uppercase font-bold text-[#D4D4D4] mb-1">
                   {layer} Layer
                 </div>
-                <div className="text-xs sm:text-sm text-brand-text leading-relaxed">
+                <div className="text-xs sm:text-sm text-[#B3B3B3] leading-relaxed">
                   {spec}
                 </div>
               </div>
@@ -254,44 +265,44 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
         </div>
       )}
 
-      {/* Key Features & Highlights */}
+      {/* Key Features */}
       {project.highlights && (
         <div>
-          <h3 className="text-base font-bold text-brand-text mb-3 flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-            Key Engineering Features & My Contributions
+          <h3 className="text-base font-bold text-white mb-3 flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-[#D4D4D4]" />
+            <span>Key Engineering Features</span>
           </h3>
 
           <div className="space-y-2">
             {project.highlights.map((h, i) => (
               <div
                 key={i}
-                className="p-3 rounded-xl glass-panel border border-brand-border flex items-start gap-3"
+                className="p-3 rounded-xl bg-[#171717] border border-white/[0.10] flex items-start gap-3"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-1.5 shrink-0" />
-                <span className="text-xs sm:text-sm text-brand-muted">{h}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A3A3A3] mt-1.5 shrink-0" />
+                <span className="text-xs sm:text-sm text-[#B3B3B3]">{h}</span>
               </div>
             ))}
           </div>
         </div>
       )}
 
-      {/* Development Process (Timeline) & Actual Outcomes */}
+      {/* Process & Outcomes */}
       {(project.timeline || project.outcomes) && (
         <div className="grid sm:grid-cols-2 gap-4">
           {Array.isArray(project.timeline) && project.timeline.length > 0 && (
-            <div className="p-4 rounded-xl glass-panel border border-brand-border space-y-3">
-              <div className="text-xs font-mono uppercase font-bold text-brand-primary flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" />
-                <span>Development Process</span>
+            <div className="p-4 rounded-xl bg-[#171717] border border-white/[0.10] space-y-3">
+              <div className="text-xs font-mono uppercase font-bold text-[#D4D4D4] flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#A3A3A3]" />
+                <span>Workflow &amp; Timeline</span>
               </div>
               <div className="space-y-2.5">
                 {project.timeline.map((step, i) => (
                   <div key={i} className="text-xs space-y-0.5">
-                    <div className="font-semibold text-brand-text">
-                      0{i + 1}. {step.title}
+                    <div className="font-semibold text-white">
+                      {String(i + 1).padStart(2, "0")}. {step.title}
                     </div>
-                    <div className="text-brand-muted">{step.note}</div>
+                    <div className="text-[#858585]">{step.note}</div>
                   </div>
                 ))}
               </div>
@@ -299,18 +310,18 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
           )}
 
           {Array.isArray(project.outcomes) && project.outcomes.length > 0 && (
-            <div className="p-4 rounded-xl glass-panel border border-brand-border space-y-3">
-              <div className="text-xs font-mono uppercase font-bold text-emerald-400 flex items-center gap-1.5">
-                <Award className="w-3.5 h-3.5" />
-                <span>Results & Actual Outcomes</span>
+            <div className="p-4 rounded-xl bg-[#171717] border border-white/[0.10] space-y-3">
+              <div className="text-xs font-mono uppercase font-bold text-white flex items-center gap-1.5">
+                <Award className="w-3.5 h-3.5 text-[#D4D4D4]" />
+                <span>Verified Outcomes</span>
               </div>
               <ul className="space-y-2">
                 {project.outcomes.map((out, i) => (
                   <li
                     key={i}
-                    className="text-xs text-brand-muted leading-relaxed flex items-start gap-2"
+                    className="text-xs text-[#B3B3B3] leading-relaxed flex items-start gap-2"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 mt-0.5 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#D4D4D4] mt-0.5 shrink-0" />
                     <span>{out}</span>
                   </li>
                 ))}
@@ -322,15 +333,15 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
 
       {/* Tech Stack */}
       {project.stack && (
-        <div className="pt-4 border-t border-brand-border">
-          <div className="text-xs font-mono uppercase tracking-wider text-brand-muted mb-2.5">
+        <div className="pt-4 border-t border-white/[0.10]">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#858585] mb-2.5">
             Technology Stack
           </div>
           <div className="flex flex-wrap gap-2">
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className="px-3 py-1 rounded-lg text-xs font-mono font-medium glass-panel border border-brand-border text-brand-text"
+                className="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-[#171717] border border-white/[0.12] text-[#D4D4D4]"
               >
                 {tech}
               </span>
@@ -339,18 +350,19 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
         </div>
       )}
 
-      {/* Bottom Actions + Next/Prev Navigation */}
-      <div className="pt-4 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {/* Bottom Actions */}
+      <div className="pt-4 border-t border-white/[0.10] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           {prevProject && onSelectProject && (
             <button
+              type="button"
               onClick={() => {
                 sounds.playPop();
                 onSelectProject(prevProject);
               }}
-              className="px-3 py-2 rounded-xl glass-panel border border-brand-border text-xs font-semibold text-brand-text hover:border-brand-primary transition flex items-center gap-1"
+              className="px-3 py-2 rounded-full bg-[#171717] border border-white/[0.12] text-xs font-mono text-[#D4D4D4] hover:border-white/35 hover:text-white transition-colors flex items-center gap-1"
             >
-              <ChevronLeft className="w-3.5 h-3.5 text-brand-primary" />
+              <ChevronLeft className="w-3.5 h-3.5 text-[#A3A3A3]" />
               <span className="truncate max-w-[120px]">
                 {prevProject.shortTitle || prevProject.title}
               </span>
@@ -358,16 +370,17 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
           )}
           {nextProject && onSelectProject && (
             <button
+              type="button"
               onClick={() => {
                 sounds.playPop();
                 onSelectProject(nextProject);
               }}
-              className="px-3 py-2 rounded-xl glass-panel border border-brand-border text-xs font-semibold text-brand-text hover:border-brand-primary transition flex items-center gap-1"
+              className="px-3 py-2 rounded-full bg-[#171717] border border-white/[0.12] text-xs font-mono text-[#D4D4D4] hover:border-white/35 hover:text-white transition-colors flex items-center gap-1"
             >
               <span className="truncate max-w-[120px]">
                 {nextProject.shortTitle || nextProject.title}
               </span>
-              <ChevronRight className="w-3.5 h-3.5 text-brand-primary" />
+              <ChevronRight className="w-3.5 h-3.5 text-[#A3A3A3]" />
             </button>
           )}
         </div>
@@ -376,17 +389,18 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
           <Link
             to={`/projects/${project.slug || project.id}`}
             onClick={onClose}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-brand-onPrimary font-semibold text-xs shadow-md shadow-brand-primary/25 hover:opacity-95 transition"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#090909] hover:bg-[#D4D4D4] font-mono font-bold text-xs uppercase tracking-wider transition-colors"
           >
-            <span>Open Full Case Study Page</span>
+            <span>Open Full Case Study</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
 
           <button
+            type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl glass-card text-brand-text font-semibold text-xs hover:border-brand-primary transition"
+            className="px-5 py-2.5 rounded-full bg-[#171717] border border-white/[0.12] text-[#D4D4D4] hover:text-white font-mono text-xs hover:border-white/35 transition-colors"
           >
-            Close Dossier
+            Close
           </button>
         </div>
       </div>

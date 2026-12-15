@@ -24,6 +24,9 @@ import ProjectModal from "../components/ProjectModal";
 import PageTransition from "../components/ui/PageTransition";
 import SEO from "../components/SEO";
 
+// Module-level flag resets on browser visit/reload while avoiding re-playing curtain on in-app Back navigation
+let hasPlayedEntranceThisLoad = false;
+
 export default function Portfolio() {
   const prefersReducedMotion = useReducedMotion();
 
@@ -33,12 +36,18 @@ export default function Portfolio() {
 
   /* ================= STATE ================= */
   const [replayIntroKey, setReplayIntroKey] = useState(0);
-  const [heroReady, setHeroReady] = useState(() => Boolean(prefersReducedMotion));
+  const [showWelcomeEntrance, setShowWelcomeEntrance] = useState(
+    () => !prefersReducedMotion && !hasPlayedEntranceThisLoad
+  );
+  const [heroReady, setHeroReady] = useState(
+    () => Boolean(prefersReducedMotion) || hasPlayedEntranceThisLoad
+  );
   const [resumeOpen, setResumeOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   const handleEntranceComplete = useCallback(() => {
+    hasPlayedEntranceThisLoad = true;
     setHeroReady(true);
   }, []);
 
@@ -51,10 +60,12 @@ export default function Portfolio() {
       />
 
       {/* ================= EDITORIAL WELCOME ENTRANCE (VISIT, RELOAD & REPLAY) ================= */}
-      <InitialPageLoader
-        key={replayIntroKey}
-        onComplete={handleEntranceComplete}
-      />
+      {showWelcomeEntrance && (
+        <InitialPageLoader
+          key={replayIntroKey}
+          onComplete={handleEntranceComplete}
+        />
+      )}
 
       {/* ================= NAVBAR ================= */}
       <Navbar
@@ -130,6 +141,7 @@ export default function Portfolio() {
             top: 0,
             behavior: prefersReducedMotion ? "auto" : "smooth",
           });
+          setShowWelcomeEntrance(true);
           setHeroReady(Boolean(prefersReducedMotion));
           setReplayIntroKey((k) => k + 1);
         }}
@@ -147,7 +159,12 @@ export default function Portfolio() {
       {/* ================= ARCHITECTURAL PROJECT DOSSIER MODAL ================= */}
       <AnimatePresence>
         {activeProject && (
-          <Modal open onClose={() => setActiveProject(null)}>
+          <Modal
+            open
+            darkTheme
+            className="!bg-[#090909] !text-white !border-white/[0.12]"
+            onClose={() => setActiveProject(null)}
+          >
             <ProjectModal
               project={activeProject}
               onClose={() => setActiveProject(null)}

@@ -1,24 +1,78 @@
 import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Search, X, ArrowUpRight } from "lucide-react";
+import { Search, X, ArrowUpRight, Layers, Grid3X3 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { getStoredProjects } from "../data/projects";
-import { ContentLoader, BentoProjectSkeletonGrid } from "./motion/ShimmerSkeletons";
+import {
+  ContentLoader,
+  BentoProjectSkeletonGrid,
+} from "./motion/ShimmerSkeletons";
 import FeaturedProject from "./projects/FeaturedProject";
 import ProjectCard from "./projects/ProjectCard";
 import { MagneticButton } from "./MotionPrimitives";
 import { sounds } from "../utils/audio";
 import SectionWatermark from "./motion/SectionWatermark";
 
+const FEATURED_VARIANTS = ["image-left", "image-right", "panoramic"];
+
+const DARK_MONO_VARS = {
+  "--brand-primary": "#FFFFFF",
+  "--brand-primary-rgb": "255, 255, 255",
+  "--brand-accent": "#A3A3A3",
+  "--brand-accent-rgb": "163, 163, 163",
+  "--brand-bg": "#090909",
+  "--brand-bg-rgb": "9, 9, 9",
+  "--brand-surface": "#111111",
+  "--brand-card": "#1E1E1E",
+  "--brand-text": "#FFFFFF",
+  "--brand-border": "rgba(255, 255, 255, 0.12)",
+  "--brand-subtle": "#171717",
+};
+
+/**
+ * Computes responsive asymmetric column spans on the 3-column desktop grid
+ * so rows stay balanced across any number of gallery items without orphan gaps.
+ */
+function getGalleryCardConfig(idx, total) {
+  if (total === 1) {
+    return {
+      spanClass: "md:col-span-2 lg:col-span-3",
+      layoutVariant: "wide",
+    };
+  }
+
+  if (total === 2) {
+    return idx === 0
+      ? { spanClass: "md:col-span-1 lg:col-span-2", layoutVariant: "wide" }
+      : { spanClass: "md:col-span-1 lg:col-span-1", layoutVariant: "medium" };
+  }
+
+  const slot = idx % 4;
+  const isTrailingSingle = idx === total - 1 && total % 2 === 1 && slot === 0;
+  if (isTrailingSingle) {
+    return {
+      spanClass: "md:col-span-2 lg:col-span-3",
+      layoutVariant: "wide",
+    };
+  }
+
+  if (slot === 0 || slot === 3) {
+    return { spanClass: "md:col-span-2 lg:col-span-2", layoutVariant: "wide" };
+  }
+
+  return { spanClass: "md:col-span-1 lg:col-span-1", layoutVariant: "medium" };
+}
+
 export default function Projects({ onOpen }) {
   const reduceMotion = useReducedMotion();
   const [projectList, setProjectList] = useState(() => getStoredProjects());
   const [selectedCategory, setSelectedCategory] = useState("All Projects");
   const [searchQuery, setSearchQuery] = useState("");
+  const [showFullGallery, setShowFullGallery] = useState(false);
   const [isHydrating, setIsHydrating] = useState(true);
 
   useEffect(() => {
-    const t = window.setTimeout(() => setIsHydrating(false), 200);
+    const t = window.setTimeout(() => setIsHydrating(false), 160);
     const handleUpdate = () => setProjectList(getStoredProjects());
     window.addEventListener("projects-updated", handleUpdate);
     return () => {
@@ -27,43 +81,77 @@ export default function Projects({ onOpen }) {
     };
   }, []);
 
-  // Derive only categories supported by actual project records
+  // Derive categories dynamically from actual dataset with project counts
   const categories = useMemo(() => {
-    const uniqueCats = Array.from(
-      new Set(projectList.map((p) => p.category).filter(Boolean))
+    const counts = new Map();
+    projectList.forEach((p) => {
+      if (p.category) {
+        counts.set(p.category, (counts.get(p.category) || 0) + 1);
+      }
+    });
+    return [
+      { label: "All Projects", count: projectList.length },
+      ...Array.from(counts.entries()).map(([label, count]) => ({
+        label,
+        count,
+      })),
+    ];
+  }, [projectList]);
+
+  const orderedProjects = useMemo(() => {
+    return [...projectList].sort(
+      (a, b) => (a.order ?? 999) - (b.order ?? 999)
     );
-    return ["All Projects", ...uniqueCats];
   }, [projectList]);
 
   const filteredProjects = useMemo(() => {
-    return projectList.filter((p) => {
+    const q = searchQuery.trim().toLowerCase();
+    return orderedProjects.filter((p) => {
       const matchCat =
         selectedCategory === "All Projects" || p.category === selectedCategory;
-      const q = searchQuery.trim().toLowerCase();
       const matchSearch =
         !q ||
         p.title?.toLowerCase().includes(q) ||
+        p.shortTitle?.toLowerCase().includes(q) ||
+        p.category?.toLowerCase().includes(q) ||
+        p.badge?.toLowerCase().includes(q) ||
         p.desc?.toLowerCase().includes(q) ||
+        p.description?.toLowerCase().includes(q) ||
         p.stack?.some((s) => s.toLowerCase().includes(q)) ||
         p.tags?.some((t) => t.toLowerCase().includes(q));
       return matchCat && matchSearch;
     });
-  }, [selectedCategory, searchQuery, projectList]);
+  }, [selectedCategory, searchQuery, orderedProjects]);
+
+  const featuredProjects = useMemo(() => {
+    return filteredProjects
+      .filter((p) => p.featured !== false)
+      .slice(0, 3);
+  }, [filteredProjects]);
+
+  const galleryProjects = useMemo(() => {
+    if (showFullGallery) return filteredProjects;
+    const featuredIds = new Set(featuredProjects.map((p) => p.id));
+    return filteredProjects.filter((p) => !featuredIds.has(p.id));
+  }, [filteredProjects, featuredProjects, showFullGallery]);
 
   const handleToggleTech = (tech) => {
     const isSelected = searchQuery.trim().toLowerCase() === tech.toLowerCase();
     setSearchQuery(isSelected ? "" : tech);
   };
 
-  const featured01 = filteredProjects[0];
-  const featured02 = filteredProjects[1];
-  const featured03 = filteredProjects[2];
-  const remainingProjects = filteredProjects.slice(3);
+  const resetFilters = () => {
+    sounds.playClick();
+    setSelectedCategory("All Projects");
+    setSearchQuery("");
+  };
 
   return (
     <section
       id="projects"
-      className="relative py-24 sm:py-32 lg:py-36 bg-transparent text-brand-text overflow-hidden border-t border-brand-border"
+      data-theme="dark"
+      style={DARK_MONO_VARS}
+      className="dark relative py-24 sm:py-32 lg:py-36 bg-[#090909] text-white overflow-hidden border-t border-white/[0.12]"
     >
       <SectionWatermark
         index="03"
@@ -72,237 +160,335 @@ export default function Projects({ onOpen }) {
         direction="ltr"
       />
 
-      {/* Subtle Ambient Background Gradient */}
+      {/* Subtle Monochrome Radial Spotlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-32 left-[-10%] w-[560px] h-[560px] rounded-full blur-[170px]"
-        style={{ background: "rgba(var(--brand-primary-rgb), 0.1)" }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-[560px]"
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 50% at 15% 15%, rgba(255, 255, 255, 0.055) 0%, rgba(163, 163, 163, 0.02) 45%, transparent 75%)",
+        }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        {/* ================= 1. PROJECTS HERO INTRODUCTION ================= */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 sm:mb-20">
-          <div className="max-w-3xl space-y-4">
+        {/* ================= 1. EDITORIAL AGENCY HERO INTRO ================= */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 sm:mb-18">
+          <div className="max-w-3xl space-y-5">
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex items-center gap-3 text-xs font-mono tracking-[0.24em] uppercase text-[#D4D4D4]"
             >
-              03 / SELECTED WORK • 2024–2026
+              <span className="w-8 h-px bg-[#A3A3A3]" />
+              <span>SELECTED WORKS / 2026</span>
             </motion.div>
 
             <motion.h2
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ delay: 0.06 }}
-              className="text-[clamp(2.5rem,6vw,4.75rem)] font-black tracking-[-0.035em] leading-[0.94] text-brand-text"
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="text-[clamp(2.5rem,6vw,4.9rem)] font-black tracking-[-0.04em] leading-[0.94] text-white"
             >
-              Things I&apos;ve{" "}
-              <span className="gradient-brand editorial-cursive">Built.</span>
+              Building Digital{" "}
+              <span className="editorial-cursive text-[#D4D4D4]">
+                Experiences.
+              </span>
             </motion.h2>
 
             <motion.p
               initial={reduceMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ delay: 0.12 }}
-              className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl"
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="text-base sm:text-lg text-[#B3B3B3] leading-relaxed max-w-2xl"
             >
-              A collection of digital experiences, systems, and solutions built through technology, creativity, and{" "}
-              <span className="editorial-cursive text-brand-text">
-                problem-solving.
-              </span>
+              A collection of software systems, digital products, web
+              applications, and technology solutions designed to solve
+              real-world{" "}
+              <span className="editorial-cursive text-white">problems.</span>
             </motion.p>
           </div>
 
-          {/* Count + Search + Scroll Indicator */}
-          <div className="flex flex-col items-start lg:items-end gap-4 shrink-0">
-            <div className="flex items-center gap-4 text-xs font-mono text-brand-muted">
+          {/* Total Counter + Search Input */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="flex flex-col items-start lg:items-end gap-4 shrink-0"
+          >
+            <div className="flex items-center gap-4 text-xs font-mono text-[#858585]">
               <span>
                 Total Systems:{" "}
-                <strong className="text-brand-text tabular-nums">
-                  {projectList.length}
+                <strong className="text-white tabular-nums">
+                  {String(projectList.length).padStart(2, "0")}
                 </strong>
               </span>
-              <span className="hidden sm:inline-flex items-center gap-2 text-[10px] uppercase tracking-widest">
-                <span>Scroll</span>
-                <span className="w-6 h-px bg-brand-primary" />
+              <span className="w-8 h-px bg-[#A3A3A3]/60 hidden sm:inline-block" />
+              <span className="hidden sm:inline text-[10px] uppercase tracking-[0.22em] text-[#A3A3A3]">
+                Studio Index
               </span>
             </div>
 
             <div className="relative w-full sm:w-72">
-              <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted" />
+              <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#858585]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Filter by stack or keyword..."
-                aria-label="Filter projects"
-                className="w-full pl-9 pr-8 py-2.5 rounded-full bg-brand-subtle border border-brand-border text-xs font-mono text-brand-text placeholder-brand-muted focus:outline-none focus:border-brand-primary transition"
+                placeholder="Search title, stack, keyword..."
+                aria-label="Search projects"
+                className="w-full pl-9 pr-9 py-2.5 rounded-full bg-[#171717] border border-white/[0.12] text-xs font-mono text-white placeholder-[#858585] focus:outline-none focus:border-white/40 transition-colors"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear project search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-text"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#858585] hover:text-white transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* ================= 5. INTERACTIVE PROJECT FILTERS ================= */}
-        <div className="mb-12 sm:mb-16 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-brand-border">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-            {categories.map((cat) => {
-              const isSelected = selectedCategory === cat;
+        {/* ================= 2. INTERACTIVE FILTER STRIP ================= */}
+        <div className="mb-14 sm:mb-18 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.12]">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+            {categories.map(({ label, count }) => {
+              const isSelected = selectedCategory === label;
               return (
                 <button
-                  key={cat}
+                  key={label}
                   type="button"
                   onClick={() => {
                     sounds.playClick();
-                    setSelectedCategory(cat);
+                    setSelectedCategory(label);
                   }}
-                  className={`relative px-4 py-2 rounded-full text-xs font-mono whitespace-nowrap transition-colors shrink-0 ${
+                  className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono whitespace-nowrap transition-colors shrink-0 border focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
                     isSelected
-                      ? "text-white font-semibold"
-                      : "text-brand-muted hover:text-brand-text"
+                      ? "text-[#090909] font-bold border-transparent"
+                      : "text-[#B3B3B3] border-white/[0.10] bg-[#111111] hover:text-white hover:border-white/25"
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="projectFilterPill"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] -z-0 shadow-md"
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 32,
+                      }}
+                      className="absolute inset-0 rounded-full bg-white -z-0 shadow-md"
                     />
                   )}
-                  <span className="relative z-10">{cat}</span>
+                  <span className="relative z-10">{label}</span>
+                  <span
+                    className={`relative z-10 text-[10px] tabular-nums ${
+                      isSelected ? "text-[#090909]/70" : "text-[#858585]"
+                    }`}
+                  >
+                    {count}
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          <div className="text-xs font-mono text-brand-muted tabular-nums">
-            Showing{" "}
-            <span className="text-brand-primary font-bold">
-              {filteredProjects.length}
-            </span>{" "}
-            {filteredProjects.length === 1 ? "project" : "projects"}
+          <div className="flex items-center gap-3 text-xs font-mono text-[#858585] tabular-nums">
+            <span>
+              Showing{" "}
+              <strong className="text-white">{filteredProjects.length}</strong>{" "}
+              of{" "}
+              <strong className="text-[#D4D4D4]">{projectList.length}</strong>{" "}
+              {projectList.length === 1 ? "project" : "projects"}
+            </span>
+
+            {(selectedCategory !== "All Projects" || searchQuery) && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="px-3 py-1 rounded-full bg-[#171717] border border-white/[0.12] hover:border-white/35 text-[11px] text-[#D4D4D4] hover:text-white transition-colors"
+              >
+                Clear
+              </button>
+            )}
           </div>
         </div>
 
-        {/* ================= 2 & 4. EDITORIAL EXHIBITION SHOWCASE ================= */}
+        {/* ================= 3. SHOWCASE & GALLERY BODY ================= */}
         <ContentLoader
           isLoading={isHydrating}
           skeleton={<BentoProjectSkeletonGrid count={4} />}
         >
           <AnimatePresence mode="wait">
             <motion.div
-              key={selectedCategory + searchQuery}
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              key={`${selectedCategory}::${searchQuery}::${showFullGallery}`}
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
               transition={{ duration: 0.28 }}
-              className="space-y-12 sm:space-y-16"
+              className="space-y-16 sm:space-y-24"
             >
-              {filteredProjects.length === 0 && (
-                <div className="py-16 text-center border border-brand-border rounded-2xl bg-brand-subtle text-sm font-mono text-brand-muted">
-                  No projects match the current filter.{" "}
+              {filteredProjects.length === 0 ? (
+                <div className="py-16 px-6 text-center rounded-3xl border border-white/[0.12] bg-[#111111] space-y-4">
+                  <p className="text-sm font-mono text-[#B3B3B3]">
+                    No projects match{" "}
+                    {searchQuery ? (
+                      <span className="text-white">
+                        &ldquo;{searchQuery}&rdquo;
+                      </span>
+                    ) : (
+                      "the current category filter"
+                    )}
+                    .
+                  </p>
                   <button
                     type="button"
-                    onClick={() => {
-                      setSelectedCategory("All Projects");
-                      setSearchQuery("");
-                    }}
-                    className="text-brand-primary underline ml-1"
+                    onClick={resetFilters}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#090909] hover:bg-[#D4D4D4] text-xs font-mono font-bold uppercase tracking-[0.14em] transition-colors"
                   >
-                    Reset filters
+                    Clear Filters
                   </button>
                 </div>
-              )}
+              ) : (
+                <>
+                  {/* ---------- 01 — FEATURED CASE STUDIES ---------- */}
+                  {featuredProjects.length > 0 && (
+                    <div className="space-y-10 sm:space-y-12">
+                      <div className="flex flex-wrap items-center justify-between gap-4">
+                        <div className="inline-flex items-center gap-3 text-xs font-mono uppercase tracking-[0.22em] text-[#D4D4D4]">
+                          <Layers className="w-3.5 h-3.5 text-[#A3A3A3]" />
+                          <span>01 — Featured Case Studies</span>
+                        </div>
+                        <span className="text-[11px] font-mono text-[#858585]">
+                          {String(featuredProjects.length).padStart(2, "0")}{" "}
+                          Flagship Deployments
+                        </span>
+                      </div>
 
-              {/* Project 01: Right-Image Editorial Presentation */}
-              {featured01 && (
-                <FeaturedProject
-                  project={featured01}
-                  index={0}
-                  variant="right-image"
-                  searchQuery={searchQuery}
-                  onToggleTech={handleToggleTech}
-                  onOpenModal={onOpen}
-                />
-              )}
+                      <div className="space-y-10 sm:space-y-14">
+                        {featuredProjects.map((project, idx) => (
+                          <FeaturedProject
+                            key={project.id}
+                            project={project}
+                            index={idx}
+                            variant={
+                              FEATURED_VARIANTS[idx % FEATURED_VARIANTS.length]
+                            }
+                            searchQuery={searchQuery}
+                            onToggleTech={handleToggleTech}
+                            onOpenModal={onOpen}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
-              {/* Project 02: Left-Image Editorial Presentation */}
-              {featured02 && (
-                <FeaturedProject
-                  project={featured02}
-                  index={1}
-                  variant="left-image"
-                  searchQuery={searchQuery}
-                  onToggleTech={handleToggleTech}
-                  onOpenModal={onOpen}
-                />
-              )}
+                  {/* ---------- 02 — COMPLETE PROJECT GALLERY ---------- */}
+                  {galleryProjects.length > 0 && (
+                    <div className="space-y-8 sm:space-y-10 pt-4">
+                      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/[0.10]">
+                        <div className="space-y-2">
+                          <div className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.22em] text-[#A3A3A3]">
+                            <Grid3X3 className="w-3.5 h-3.5" />
+                            <span>02 — Complete Project Collection</span>
+                          </div>
+                          <h3 className="text-2xl sm:text-4xl font-black tracking-[-0.03em] text-white">
+                            More Things I&apos;ve{" "}
+                            <span className="editorial-cursive text-[#D4D4D4]">
+                              Built.
+                            </span>
+                          </h3>
+                        </div>
 
-              {/* Project 03: Full-Width Panoramic Showcase */}
-              {featured03 && (
-                <FeaturedProject
-                  project={featured03}
-                  index={2}
-                  variant="full-width"
-                  searchQuery={searchQuery}
-                  onToggleTech={handleToggleTech}
-                  onOpenModal={onOpen}
-                />
-              )}
+                        {featuredProjects.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              sounds.playClick();
+                              setShowFullGallery((v) => !v);
+                            }}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#171717] border border-white/[0.14] hover:border-white/35 text-xs font-mono text-[#D4D4D4] hover:text-white transition-colors w-fit shrink-0"
+                          >
+                            <span>
+                              {showFullGallery
+                                ? "Show Additional Systems Only"
+                                : `View Full Archive (${filteredProjects.length})`}
+                            </span>
+                          </button>
+                        )}
+                      </div>
 
-              {/* Projects 04+: Asymmetric Two-Column Grid */}
-              {remainingProjects.length > 0 && (
-                <div className="grid md:grid-cols-2 gap-8">
-                  {remainingProjects.map((project, idx) => (
-                    <ProjectCard
-                      key={project.id}
-                      project={project}
-                      index={idx}
-                      numberOffset={4}
-                      searchQuery={searchQuery}
-                      onToggleTech={handleToggleTech}
-                      onOpenModal={onOpen}
-                    />
-                  ))}
-                </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+                        {galleryProjects.map((project, idx) => {
+                          const { spanClass, layoutVariant } =
+                            getGalleryCardConfig(
+                              idx,
+                              galleryProjects.length
+                            );
+                          const numberOffset = showFullGallery
+                            ? 1
+                            : featuredProjects.length + 1;
+
+                          return (
+                            <ProjectCard
+                              key={project.id}
+                              project={project}
+                              index={idx}
+                              numberOffset={numberOffset}
+                              layoutVariant={layoutVariant}
+                              spanClass={spanClass}
+                              searchQuery={searchQuery}
+                              onToggleTech={handleToggleTech}
+                              onOpenModal={onOpen}
+                            />
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
             </motion.div>
           </AnimatePresence>
         </ContentLoader>
 
-        {/* ================= 10. BOTTOM PROJECTS CTA ================= */}
+        {/* ================= 4. BOTTOM STUDIO CTA ================= */}
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5 }}
-          className="mt-20 sm:mt-24 relative p-8 sm:p-12 rounded-3xl bg-brand-card border border-brand-border overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-8"
+          className="mt-20 sm:mt-24 relative p-8 sm:p-12 rounded-3xl bg-[#111111] border border-white/[0.12] overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-8"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -bottom-16 w-72 h-72 rounded-full blur-[110px]"
-            style={{ background: "rgba(var(--brand-primary-rgb), 0.16)" }}
+            className="pointer-events-none absolute -right-16 -bottom-16 w-72 h-72 rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%)",
+            }}
           />
 
           <div className="relative z-10 max-w-2xl space-y-2.5">
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-text">
-              Have an idea? Let&apos;s build something meaningful.
+            <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#858585]">
+              Engineering Collaboration
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Have an idea? Let&apos;s engineer something{" "}
+              <span className="editorial-cursive text-[#D4D4D4]">
+                meaningful.
+              </span>
             </h3>
-            <p className="text-sm sm:text-base text-brand-muted">
-              Interested in working together or exploring a project? Let&apos;s connect.
+            <p className="text-sm sm:text-base text-[#B3B3B3]">
+              Interested in working together or discussing system architecture?
+              Let&apos;s connect.
             </p>
           </div>
 
@@ -310,7 +496,7 @@ export default function Projects({ onOpen }) {
             <MagneticButton
               href="#contact"
               onClick={() => sounds.playClick()}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-text text-brand-bg hover:bg-brand-primary hover:text-brand-onPrimary font-mono font-bold text-xs uppercase tracking-wider transition-colors shadow-lg"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#090909] hover:bg-[#D4D4D4] font-mono font-bold text-xs uppercase tracking-[0.14em] transition-colors shadow-lg"
             >
               <span>Contact Me</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -321,7 +507,7 @@ export default function Projects({ onOpen }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => sounds.playClick()}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-brand-border bg-brand-subtle hover:border-brand-primary text-xs font-mono font-semibold text-brand-text transition"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/[0.14] bg-[#171717] hover:bg-[#252525] hover:border-white/35 text-xs font-mono font-semibold text-white transition-colors"
             >
               <FaGithub className="w-4 h-4" />
               <span>GitHub</span>

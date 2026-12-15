@@ -31,7 +31,7 @@ function getTechIcon(name = "") {
 }
 
 /**
- * Interactive Technology Badge with icon, staggered entrance, and filter toggle.
+ * Monochrome Agency Technology Pill with subtle tactile interaction and optional filter callback.
  */
 export default function TechnologyBadge({
   name,
@@ -45,26 +45,26 @@ export default function TechnologyBadge({
   return (
     <motion.button
       type="button"
-      initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.94 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.95 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{
-        duration: 0.3,
-        delay: Math.min(0.18 + index * 0.04, 0.45),
+        duration: 0.28,
+        delay: Math.min(0.12 + index * 0.035, 0.35),
         ease: [0.22, 1, 0.36, 1],
       }}
-      whileHover={reduceMotion ? undefined : { y: -2, scale: 1.04 }}
-      whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+      whileHover={reduceMotion ? undefined : { y: -1.5 }}
+      whileTap={reduceMotion ? undefined : { scale: 0.97 }}
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono border transition-colors ${
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
         selected
-          ? "bg-brand-primary text-brand-onPrimary border-brand-primary shadow-sm"
-          : "bg-brand-subtle border-brand-border text-brand-text hover:border-brand-primary/60"
+          ? "bg-white text-[#090909] border-white font-semibold shadow-sm"
+          : "bg-[#171717] border-white/[0.12] text-[#D4D4D4] hover:bg-[#252525] hover:border-white/30 hover:text-white"
       }`}
     >
       <Icon
         className={`w-3 h-3 shrink-0 ${
-          selected ? "text-white" : "text-brand-primary"
+          selected ? "text-[#090909]" : "text-[#A3A3A3]"
         }`}
       />
       <span>{name}</span>
