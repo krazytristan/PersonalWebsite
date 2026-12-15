@@ -1,11 +1,13 @@
 import { motion, useReducedMotion } from "framer-motion";
 import ArchitecturalCanvas3D from "./ArchitecturalCanvas3D";
+import CancerConstellation from "./CancerConstellation";
 import CursorSpotlight from "../ui/CursorSpotlight";
 
 /**
  * Global Ambient Backdrop rendered once at the app root across every route:
  * - Subtle architectural grid & fine film grain texture
  * - Breathing dual-radial monochrome studio atmospheric glows
+ * - Subtle parallax Cancer (♋) celestial constellation across the upper sky
  * - Interactive 3D wireframe lattice & floating particle canvas
  * - Desktop cursor spotlight & precision reticle
  */
@@ -43,6 +45,11 @@ export default function AmbientBackdrop() {
           className="absolute bottom-[-18%] right-[-8%] w-[340px] h-[340px] sm:w-[520px] sm:h-[520px] rounded-full blur-[160px]"
           style={{ background: "rgba(var(--brand-accent-rgb), 0.075)" }}
         />
+
+        {/* Ambient Cancer (♋) Celestial Constellation in Upper Sky */}
+        <div className="absolute top-16 left-3 sm:top-20 sm:left-8 lg:left-14 w-[180px] sm:w-[270px] lg:w-[340px] opacity-40 dark:opacity-45">
+          <CancerConstellation variant="ambient" />
+        </div>
 
         {/* Subtle Film Grain */}
         <div className="noise-overlay opacity-[0.03]" />

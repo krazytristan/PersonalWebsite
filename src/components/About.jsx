@@ -29,6 +29,8 @@ import {
   TiltCard,
 } from "./MotionPrimitives";
 import { getStoredProjects } from "../data/projects";
+import { CANCER_STARS } from "../data/cancerConstellation";
+import CancerConstellation from "./motion/CancerConstellation";
 import { sounds } from "../utils/audio";
 
 const EMAIL_ADDRESS = "trstnjorge@gmail.com";
@@ -219,6 +221,13 @@ export default function About({ onResume }) {
   const [portraitTone, setPortraitTone] = useState("mono"); // "mono" | "color"
   const [timelineFilter, setTimelineFilter] = useState("All");
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [activeStarId, setActiveStarId] = useState("beta");
+  const [showConstellationLines, setShowConstellationLines] = useState(true);
+
+  const activeStar = useMemo(
+    () => CANCER_STARS.find((s) => s.id === activeStarId) || CANCER_STARS[0],
+    [activeStarId]
+  );
 
   useEffect(() => {
     const syncProjects = () => setAllProjects(getStoredProjects());
@@ -425,8 +434,8 @@ export default function About({ onResume }) {
 
         {/* ================= 2. INTERACTIVE 3D PORTRAIT & EDITORIAL DOSSIER ================= */}
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* LEFT: Studio 3D Portrait Composition (5 Cols) */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
+          {/* LEFT: Studio 3D Portrait Composition & Celestial Card (5 Cols) */}
+          <div className="lg:col-span-5 space-y-5">
             <div className="relative">
               {/* Decorative Corner Blueprint Accents */}
               <div
@@ -519,6 +528,80 @@ export default function About({ onResume }) {
                 )}
               </button>
             </div>
+
+            {/* Interactive Cancer (♋) Constellation Star-Chart Dossier */}
+            <SpotlightCard className="p-5 rounded-2xl glass-card space-y-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-brand-primary font-semibold">
+                    ♋ CELESTIAL SIGNATURE
+                  </div>
+                  <div className="text-sm font-bold text-brand-text mt-0.5">
+                    Cancer Constellation • Praesepe (M44)
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sounds.playClick();
+                    setShowConstellationLines((v) => !v);
+                  }}
+                  aria-pressed={showConstellationLines}
+                  className="px-2.5 py-1 rounded-full glass-subtle hover:border-brand-primary/50 text-[10px] font-mono uppercase tracking-wider text-brand-secondaryText hover:text-brand-text transition"
+                >
+                  {showConstellationLines ? "Lines On" : "Lines Off"}
+                </button>
+              </div>
+
+              <div className="rounded-xl bg-brand-bg/60 border border-brand-border p-3">
+                <CancerConstellation
+                  variant="interactive"
+                  showLines={showConstellationLines}
+                  activeStarId={activeStarId}
+                  onSelectStar={setActiveStarId}
+                  className="max-w-[290px] mx-auto"
+                />
+              </div>
+
+              {/* Star Selector Strip */}
+              <div className="flex flex-wrap gap-1.5">
+                {CANCER_STARS.map((star) => {
+                  const selected = activeStarId === star.id;
+                  return (
+                    <button
+                      key={star.id}
+                      type="button"
+                      onClick={() => {
+                        sounds.playPop();
+                        setActiveStarId(star.id);
+                      }}
+                      className={`px-2 py-0.5 rounded-md text-[10px] font-mono transition ${
+                        selected
+                          ? "btn-mono-primary font-bold"
+                          : "glass-subtle text-brand-muted hover:text-brand-text"
+                      }`}
+                    >
+                      {star.bayer}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Selected Star Astronomical Readout */}
+              <div className="p-3 rounded-xl glass-subtle space-y-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                  <span className="font-bold text-brand-text">
+                    {activeStar.name} ({activeStar.bayer})
+                  </span>
+                  <span className="text-[10px] text-brand-primary tabular-nums">
+                    mag {activeStar.mag} • {activeStar.distance}
+                  </span>
+                </div>
+                <p className="text-[11px] text-brand-secondaryText leading-relaxed">
+                  {activeStar.note}
+                </p>
+              </div>
+            </SpotlightCard>
           </div>
 
           {/* RIGHT: Structured Editorial Biography & Specs (7 Cols) */}
