@@ -173,13 +173,12 @@ export function saveStoredPosts(updatedList) {
   try {
     const serializable = updatedList.map(({ content, ...rest }) => ({
       ...rest,
+      // Preserve custom markdown/text body only; leave empty on built-in JSX articles so rich content stays intact
       contentString:
-        typeof content === "string"
-          ? content
-          : rest.contentString || rest.excerpt || "",
+        typeof content === "string" ? content : rest.contentString || "",
     }));
     localStorage.setItem("admin_portfolio_posts", JSON.stringify(serializable));
-    window.dispatchEvent(new CustomEvent("posts-updated", { detail: updatedList }));
+    window.dispatchEvent(new CustomEvent("posts-updated", { detail: getStoredPosts() }));
   } catch (e) {
     console.error("Error saving posts:", e);
   }

@@ -55,6 +55,8 @@ import {
   Phone,
   DollarSign,
   Layers,
+  Upload,
+  Image as ImageIcon,
 } from "lucide-react";
 import {
   projects as defaultProjects,
@@ -429,6 +431,7 @@ export default function AdminDashboard() {
       (p) =>
         p.title?.toLowerCase().includes(q) ||
         p.excerpt?.toLowerCase().includes(q) ||
+        p.category?.toLowerCase().includes(q) ||
         p.tags?.some((t) => t.toLowerCase().includes(q))
     );
   }, [postsList, searchQuery]);
@@ -916,45 +919,103 @@ export default function AdminDashboard() {
 
   const openNewPostModal = () => {
     sounds.playPop();
+    const ts = Date.now();
     setEditingPost({
-      id: "note-" + Date.now(),
-      slug: "note-" + Date.now().toString(36),
+      id: "note-" + ts,
+      slug: "note-" + ts.toString(36),
       title: "",
       date: new Date().toISOString().split("T")[0],
       readTime: "5 min read",
       readingTimeText: "5 min read",
+      category: "Software Development",
+      author: "Tristan Jorge Cuartero",
+      status: "published",
+      published: true,
       tags: ["Architecture", "Engineering"],
       excerpt: "",
       cover: "/images/tech.jpg",
-      contentString: "Write your technical reflections, architecture decisions, and code insights here...",
+      contentString: "",
     });
     setPostModalOpen(true);
   };
 
   const openEditPostModal = (post) => {
     sounds.playPop();
+    const isDraft = post.published === false || post.status === "draft";
     setEditingPost({
       ...post,
-      contentString: post.contentString || post.excerpt || "",
+      slug: post.slug || post.id,
+      category: post.category || "",
+      author: post.author || "Tristan Jorge Cuartero",
+      status: isDraft ? "draft" : "published",
+      published: !isDraft,
+      cover: post.cover || "/images/tech.jpg",
+      // Leave empty unless previously customized so built-in rich JSX articles stay intact
+      contentString: post.contentString || "",
     });
     setPostModalOpen(true);
+  };
+
+  const handlePostCoverUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setEditingPost((prev) => (prev ? { ...prev, cover: reader.result } : prev));
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleTogglePostStatus = (post) => {
+    sounds.playPop();
+    const currentlyDraft = post.published === false || post.status === "draft";
+    const nextDraft = !currentlyDraft;
+    const updated = postsList.map((p) =>
+      p.id === post.id || p.slug === post.slug
+        ? { ...p, published: !nextDraft, status: nextDraft ? "draft" : "published" }
+        : p
+    );
+    saveStoredPosts(updated);
+    setPostsList(getStoredPosts());
+    addActivityLog(
+      "POST_UPDATE",
+      `${nextDraft ? "Moved to draft" : "Published"} field note: "${post.title}"`
+    );
   };
 
   const handleSavePost = (e) => {
     e.preventDefault();
     sounds.playSuccess();
 
-    const exists = postsList.some((p) => p.id === editingPost.id || p.slug === editingPost.slug);
-    const updated = exists
-      ? postsList.map((p) => (p.id === editingPost.id || p.slug === editingPost.slug ? editingPost : p))
-      : [editingPost, ...postsList];
+    const cleanSlug =
+      (editingPost.slug || editingPost.title || editingPost.id)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || editingPost.id;
+    const isDraft = editingPost.published === false || editingPost.status === "draft";
+    const normalizedPost = {
+      ...editingPost,
+      slug: cleanSlug,
+      status: isDraft ? "draft" : "published",
+      published: !isDraft,
+      contentString: editingPost.contentString?.trim() ? editingPost.contentString : "",
+    };
 
-    setPostsList(updated);
+    const exists = postsList.some((p) => p.id === normalizedPost.id || p.slug === normalizedPost.slug);
+    const updated = exists
+      ? postsList.map((p) =>
+          p.id === normalizedPost.id || p.slug === normalizedPost.slug ? normalizedPost : p
+        )
+      : [normalizedPost, ...postsList];
+
     saveStoredPosts(updated);
+    setPostsList(getStoredPosts());
     setPostModalOpen(false);
     addActivityLog(
       exists ? "POST_UPDATE" : "POST_CREATE",
-      `${exists ? "Updated" : "Published"} field note: "${editingPost.title}"`
+      `${isDraft ? "Saved draft" : exists ? "Updated" : "Published"} field note: "${normalizedPost.title}"`
     );
   };
 
@@ -2665,71 +2726,119 @@ export default function AdminDashboard() {
               </div>
 
               <div className="space-y-3">
-                {filteredPosts.map((post) => (
-                  <div
-                    key={post.id || post.slug}
-                    className="p-5 rounded-2xl glass-card border border-brand-border hover:border-brand-primary/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                  >
-                    <div className="space-y-2 min-w-0">
-                      <div className="flex items-center gap-2 text-xs font-mono text-brand-muted">
-                        <span className="flex items-center gap-1.5 text-brand-primary">
-                          <Calendar className="w-3.5 h-3.5" />
-                          {post.date}
-                        </span>
-                        <span>•</span>
-                        <span className="flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5" />
-                          {post.readTime || post.readingTimeText}
-                        </span>
+                {filteredPosts.map((post) => {
+                  const isDraft = post.published === false || post.status === "draft";
+                  return (
+                    <div
+                      key={post.id || post.slug}
+                      className="p-5 rounded-2xl glass-card border border-brand-border hover:border-brand-primary/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    >
+                      <div className="flex items-start gap-4 min-w-0">
+                        {post.cover && (
+                          <div className="hidden sm:block w-24 h-16 rounded-xl overflow-hidden border border-brand-border bg-brand-surface shrink-0">
+                            <img
+                              src={post.cover}
+                              alt={post.title}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                        )}
+
+                        <div className="space-y-2 min-w-0">
+                          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-brand-muted">
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider border ${
+                                isDraft
+                                  ? "bg-amber-500/10 text-amber-400 border-amber-500/30"
+                                  : "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
+                              }`}
+                            >
+                              {isDraft ? "Draft" : "Published"}
+                            </span>
+                            {post.category && (
+                              <span className="px-2 py-0.5 rounded-full text-[10px] bg-brand-surface border border-brand-border text-brand-text">
+                                {post.category}
+                              </span>
+                            )}
+                            <span className="flex items-center gap-1.5 text-brand-primary">
+                              <Calendar className="w-3.5 h-3.5" />
+                              {post.date}
+                            </span>
+                            <span>•</span>
+                            <span className="flex items-center gap-1">
+                              <Clock className="w-3.5 h-3.5" />
+                              {post.readTime || post.readingTimeText}
+                            </span>
+                          </div>
+
+                          <h3 className="font-bold text-base text-brand-text">
+                            {post.title}
+                          </h3>
+
+                          <p className="text-xs text-brand-muted line-clamp-2 leading-relaxed max-w-2xl">
+                            {post.excerpt}
+                          </p>
+
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {post.tags?.map((t) => (
+                              <span
+                                key={t}
+                                className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-brand-primary/10 text-brand-primary border border-brand-primary/20"
+                              >
+                                #{t}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
                       </div>
 
-                      <h3 className="font-bold text-base text-brand-text">
-                        {post.title}
-                      </h3>
+                      <div className="flex flex-wrap items-center gap-2 shrink-0 self-end sm:self-center">
+                        <button
+                          type="button"
+                          onClick={() => handleTogglePostStatus(post)}
+                          title={isDraft ? "Publish Article" : "Move to Draft"}
+                          className="px-3 py-1.5 rounded-lg glass-panel border border-brand-border text-xs font-semibold text-brand-muted hover:text-brand-text hover:border-brand-primary transition flex items-center gap-1.5"
+                        >
+                          {isDraft ? (
+                            <>
+                              <Eye className="w-3.5 h-3.5 text-emerald-400" />
+                              <span>Publish</span>
+                            </>
+                          ) : (
+                            <>
+                              <EyeOff className="w-3.5 h-3.5 text-amber-400" />
+                              <span>Draft</span>
+                            </>
+                          )}
+                        </button>
 
-                      <p className="text-xs text-brand-muted line-clamp-2 leading-relaxed max-w-2xl">
-                        {post.excerpt}
-                      </p>
+                        <Link
+                          to={`/blog/${post.slug || post.id}`}
+                          target="_blank"
+                          className="px-3 py-1.5 rounded-lg glass-panel border border-brand-border text-xs font-semibold text-brand-muted hover:text-brand-text transition flex items-center gap-1"
+                        >
+                          <Eye className="w-3.5 h-3.5 text-brand-primary" />
+                          <span>View</span>
+                        </Link>
 
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {post.tags?.map((t) => (
-                          <span
-                            key={t}
-                            className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-brand-primary/10 text-brand-primary border border-brand-primary/20"
-                          >
-                            #{t}
-                          </span>
-                        ))}
+                        <button
+                          onClick={() => openEditPostModal(post)}
+                          className="px-3 py-1.5 rounded-lg glass-panel border border-brand-border text-xs font-semibold text-brand-text hover:border-brand-primary transition flex items-center gap-1.5"
+                        >
+                          <Edit3 className="w-3.5 h-3.5 text-brand-primary" />
+                          <span>Edit</span>
+                        </button>
+
+                        <button
+                          onClick={() => handleDeletePost(post.id || post.slug, post.title)}
+                          className="p-2 rounded-lg border border-brand-border text-rose-500 hover:bg-rose-500/10 transition"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
                       </div>
                     </div>
-
-                    <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                      <Link
-                        to={`/blog/${post.slug || post.id}`}
-                        target="_blank"
-                        className="px-3 py-1.5 rounded-lg glass-panel border border-brand-border text-xs font-semibold text-brand-muted hover:text-brand-text transition flex items-center gap-1"
-                      >
-                        <Eye className="w-3.5 h-3.5 text-brand-primary" />
-                        <span>View</span>
-                      </Link>
-
-                      <button
-                        onClick={() => openEditPostModal(post)}
-                        className="px-3 py-1.5 rounded-lg glass-panel border border-brand-border text-xs font-semibold text-brand-text hover:border-brand-primary transition flex items-center gap-1.5"
-                      >
-                        <Edit3 className="w-3.5 h-3.5 text-brand-primary" />
-                        <span>Edit</span>
-                      </button>
-
-                      <button
-                        onClick={() => handleDeletePost(post.id || post.slug, post.title)}
-                        className="p-2 rounded-lg border border-brand-border text-rose-500 hover:bg-rose-500/10 transition"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </motion.div>
           )}
@@ -4218,18 +4327,31 @@ export default function AdminDashboard() {
             </div>
 
             <form onSubmit={handleSavePost} className="space-y-4 text-xs">
-              <div>
-                <label className="block font-mono text-brand-muted mb-1 uppercase">Article Title</label>
-                <input
-                  type="text"
-                  required
-                  value={editingPost.title}
-                  onChange={(e) => setEditingPost({ ...editingPost, title: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl glass-panel border border-brand-border text-brand-text"
-                />
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block font-mono text-brand-muted mb-1 uppercase">Article Title</label>
+                  <input
+                    type="text"
+                    required
+                    value={editingPost.title}
+                    onChange={(e) => setEditingPost({ ...editingPost, title: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl glass-panel border border-brand-border text-brand-text"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-mono text-brand-muted mb-1 uppercase">URL Slug</label>
+                  <input
+                    type="text"
+                    value={editingPost.slug || ""}
+                    onChange={(e) => setEditingPost({ ...editingPost, slug: e.target.value })}
+                    placeholder="auto-generated-from-title"
+                    className="w-full px-3.5 py-2.5 rounded-xl glass-panel border border-brand-border text-brand-text font-mono"
+                  />
+                </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-4">
+              <div className="grid sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block font-mono text-brand-muted mb-1 uppercase">Date</label>
                   <input
@@ -4256,6 +4378,56 @@ export default function AdminDashboard() {
                     className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text"
                   />
                 </div>
+
+                <div>
+                  <label className="block font-mono text-brand-muted mb-1 uppercase">Status</label>
+                  <select
+                    value={editingPost.status === "draft" || editingPost.published === false ? "draft" : "published"}
+                    onChange={(e) => {
+                      const nextStatus = e.target.value;
+                      setEditingPost({
+                        ...editingPost,
+                        status: nextStatus,
+                        published: nextStatus !== "draft",
+                      });
+                    }}
+                    className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text bg-brand-surface"
+                  >
+                    <option value="published">Published (Public)</option>
+                    <option value="draft">Draft (Hidden)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block font-mono text-brand-muted mb-1 uppercase">Category</label>
+                  <input
+                    type="text"
+                    list="cms-journal-categories"
+                    value={editingPost.category || ""}
+                    onChange={(e) => setEditingPost({ ...editingPost, category: e.target.value })}
+                    placeholder="Software Development"
+                    className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text"
+                  />
+                  <datalist id="cms-journal-categories">
+                    <option value="Software Development" />
+                    <option value="Technology" />
+                    <option value="Educational Technology" />
+                    <option value="Tutorials" />
+                    <option value="Personal Insights" />
+                  </datalist>
+                </div>
+
+                <div>
+                  <label className="block font-mono text-brand-muted mb-1 uppercase">Author</label>
+                  <input
+                    type="text"
+                    value={editingPost.author || "Tristan Jorge Cuartero"}
+                    onChange={(e) => setEditingPost({ ...editingPost, author: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text"
+                  />
+                </div>
               </div>
 
               <div>
@@ -4272,6 +4444,36 @@ export default function AdminDashboard() {
                   placeholder="React, Architecture, IoT"
                   className="w-full px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text font-mono"
                 />
+              </div>
+
+              <div>
+                <label className="block font-mono text-brand-muted mb-1 uppercase">Cover Image (URL or Upload)</label>
+                <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+                  <div className="w-16 h-11 rounded-lg overflow-hidden border border-brand-border bg-brand-surface flex items-center justify-center shrink-0">
+                    {editingPost.cover ? (
+                      <img src={editingPost.cover} alt="Cover preview" className="w-full h-full object-cover" />
+                    ) : (
+                      <ImageIcon className="w-4 h-4 text-brand-muted" />
+                    )}
+                  </div>
+                  <input
+                    type="text"
+                    value={editingPost.cover || ""}
+                    onChange={(e) => setEditingPost({ ...editingPost, cover: e.target.value })}
+                    placeholder="/images/tech.jpg"
+                    className="flex-1 px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text font-mono"
+                  />
+                  <label className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl glass-panel border border-brand-border text-brand-text hover:border-brand-primary cursor-pointer shrink-0 transition">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>Upload</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handlePostCoverUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
               </div>
 
               <div>
@@ -4293,6 +4495,11 @@ export default function AdminDashboard() {
                   rows={6}
                   value={editingPost.contentString}
                   onChange={(e) => setEditingPost({ ...editingPost, contentString: e.target.value })}
+                  placeholder={
+                    defaultPosts.some((d) => d.id === editingPost.id || d.slug === editingPost.slug)
+                      ? "Leave blank to keep built-in rich article body, or enter custom Markdown (# Headings, > Quotes, ```code```, lists)..."
+                      : "Write your article using Markdown (# Heading, ## Section, > Blockquote, ```code```, - list items)..."
+                  }
                   className="w-full px-3.5 py-2.5 rounded-xl glass-panel border border-brand-border text-brand-text font-mono"
                 />
               </div>
@@ -4309,7 +4516,9 @@ export default function AdminDashboard() {
                   type="submit"
                   className="px-5 py-2 rounded-xl bg-brand-primary text-brand-onPrimary font-semibold shadow-md shadow-brand-primary/20 hover:opacity-90"
                 >
-                  Save & Publish Note
+                  {editingPost.status === "draft" || editingPost.published === false
+                    ? "Save Draft"
+                    : "Save & Publish Note"}
                 </button>
               </div>
             </form>

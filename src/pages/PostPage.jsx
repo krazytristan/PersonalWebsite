@@ -62,9 +62,59 @@ function estimateReadingTime(text = "") {
   return `${mins} min read`;
 }
 
+function renderInlineMarkdown(text = "") {
+  const tokenRegex = /(\[[^\]]+\]\([^)]+\)|`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g;
+  const parts = String(text).split(tokenRegex);
+
+  return parts.map((part, idx) => {
+    if (!part) return null;
+    if (part.startsWith("`") && part.endsWith("`") && part.length >= 2) {
+      return (
+        <code
+          key={idx}
+          className="px-1.5 py-0.5 rounded bg-[#1E1E1E] border border-white/[0.12] text-[#D4D4D4] font-mono text-[0.88em]"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    if (part.startsWith("**") && part.endsWith("**") && part.length >= 4) {
+      return (
+        <strong key={idx} className="font-bold text-white">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*") && part.length >= 2) {
+      return (
+        <em key={idx} className="italic text-[#D4D4D4]">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
+    const linkMatch = /^\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)$/.exec(part);
+    if (linkMatch) {
+      const isExternal = linkMatch[2].startsWith("http");
+      return (
+        <a
+          key={idx}
+          href={linkMatch[2]}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+          className="text-white underline underline-offset-4 hover:text-[#D4D4D4] transition-colors"
+        >
+          {linkMatch[1]}
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
 /**
  * Lightweight structured renderer for CMS plain-text / markdown-lite contentString:
- * Supports headings (# / ## / ###), > blockquotes, fenced ```code``` blocks, and bullet lists.
+ * Supports headings (# / ## / ###), > blockquotes, fenced ```code``` blocks,
+ * ordered & bullet lists, images with captions (![caption](url)), pipe tables, and inline styling.
  */
 function RichCmsContent({ text }) {
   if (!text) return null;
@@ -100,7 +150,7 @@ function RichCmsContent({ text }) {
           return (
             <div
               key={sIdx}
-              className="rounded-2xl overflow-hidden bg-[#111111] border border-white/[0.12]"
+              className="rounded-2xl overflow-hidden bg-[#090909] border border-white/[0.12]"
             >
               <div className="px-4 py-2 bg-[#171717] border-b border-white/[0.10] text-[10px] font-mono uppercase tracking-[0.2em] text-[#858585]">
                 {seg.lang}
@@ -122,21 +172,21 @@ function RichCmsContent({ text }) {
           if (block.startsWith("### ")) {
             return (
               <h4 key={key} className="text-lg sm:text-xl font-bold text-white pt-3">
-                {block.replace(/^###\s+/, "")}
+                {renderInlineMarkdown(block.replace(/^###\s+/, ""))}
               </h4>
             );
           }
           if (block.startsWith("## ")) {
             return (
               <h3 key={key} className="text-xl sm:text-2xl font-extrabold text-white pt-4">
-                {block.replace(/^##\s+/, "")}
+                {renderInlineMarkdown(block.replace(/^##\s+/, ""))}
               </h3>
             );
           }
           if (block.startsWith("# ")) {
             return (
               <h2 key={key} className="text-2xl sm:text-3xl font-black text-white pt-4">
-                {block.replace(/^#\s+/, "")}
+                {renderInlineMarkdown(block.replace(/^#\s+/, ""))}
               </h2>
             );
           }
@@ -144,10 +194,31 @@ function RichCmsContent({ text }) {
             return (
               <blockquote
                 key={key}
-                className="pl-5 py-2 border-l-2 border-white/40 text-sm sm:text-base italic text-[#D4D4D4] bg-[#171717]/60 rounded-r-xl pr-4"
+                className="pl-5 py-3 border-l-2 border-white/40 text-sm sm:text-base italic text-[#D4D4D4] bg-[#171717]/70 rounded-r-xl pr-4"
               >
-                {block.replace(/^>\s+/gm, "")}
+                {renderInlineMarkdown(block.replace(/^>\s+/gm, ""))}
               </blockquote>
+            );
+          }
+
+          const imageMatch = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(block);
+          if (imageMatch) {
+            return (
+              <figure
+                key={key}
+                className="rounded-2xl overflow-hidden bg-[#090909] border border-white/[0.12]"
+              >
+                <img
+                  src={imageMatch[2]}
+                  alt={imageMatch[1] || "Article illustration"}
+                  className="w-full h-auto max-h-[460px] object-cover"
+                />
+                {imageMatch[1] && (
+                  <figcaption className="px-4 py-2.5 text-xs font-mono text-[#858585] border-t border-white/[0.08] bg-[#111111]">
+                    {imageMatch[1]}
+                  </figcaption>
+                )}
+              </figure>
             );
           }
 
@@ -157,16 +228,70 @@ function RichCmsContent({ text }) {
               <ul key={key} className="space-y-2 pl-5 list-disc text-[#B3B3B3]">
                 {lines.map((l, lIdx) => (
                   <li key={lIdx} className="leading-relaxed">
-                    {l.trim().replace(/^[-*]\s+/, "")}
+                    {renderInlineMarkdown(l.trim().replace(/^[-*]\s+/, ""))}
                   </li>
                 ))}
               </ul>
             );
           }
 
+          if (lines.every((l) => /^\d+\.\s+/.test(l.trim()))) {
+            return (
+              <ol key={key} className="space-y-2 pl-5 list-decimal text-[#B3B3B3]">
+                {lines.map((l, lIdx) => (
+                  <li key={lIdx} className="leading-relaxed">
+                    {renderInlineMarkdown(l.trim().replace(/^\d+\.\s+/, ""))}
+                  </li>
+                ))}
+              </ol>
+            );
+          }
+
+          if (
+            lines.length >= 2 &&
+            lines[0].trim().startsWith("|") &&
+            /^\|[\s:|-]+\|?$/.test(lines[1].trim())
+          ) {
+            const parseRow = (row) =>
+              row
+                .trim()
+                .replace(/^\|/, "")
+                .replace(/\|$/, "")
+                .split("|")
+                .map((c) => c.trim());
+            const headers = parseRow(lines[0]);
+            const rows = lines.slice(2).map(parseRow);
+            return (
+              <div key={key} className="overflow-x-auto rounded-2xl border border-white/[0.12] bg-[#090909]">
+                <table className="w-full text-sm border-collapse">
+                  <thead>
+                    <tr className="bg-[#171717] border-b border-white/[0.12]">
+                      {headers.map((h, hIdx) => (
+                        <th key={hIdx} className="p-3 text-left font-mono text-xs uppercase tracking-wider text-white">
+                          {renderInlineMarkdown(h)}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/[0.08]">
+                    {rows.map((cols, rIdx) => (
+                      <tr key={rIdx}>
+                        {cols.map((cell, cIdx) => (
+                          <td key={cIdx} className="p-3 text-[#B3B3B3]">
+                            {renderInlineMarkdown(cell)}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          }
+
           return (
             <p key={key} className="text-[#B3B3B3] leading-[1.85] whitespace-pre-line">
-              {block}
+              {renderInlineMarkdown(block)}
             </p>
           );
         });
@@ -274,14 +399,47 @@ export default function PostPage() {
     post?.readingTimeText ||
     estimateReadingTime(post?.contentString || post?.excerpt || "");
 
-  const handleCopyLink = async () => {
+  const copyTimerRef = useRef(null);
+
+  const scheduleActionReset = () => {
+    if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => setCopiedAction(null), 2200);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const copyCurrentUrl = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
+      return true;
+    } catch {
+      try {
+        const area = document.createElement("textarea");
+        area.value = window.location.href;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        document.body.removeChild(area);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+  };
+
+  const handleCopyLink = async () => {
+    const ok = await copyCurrentUrl();
+    if (ok) {
       sounds.playSuccess();
       setCopiedAction("copy");
-      window.setTimeout(() => setCopiedAction(null), 2200);
-    } catch {
-      // ignore clipboard restrictions
+      scheduleActionReset();
     }
   };
 
@@ -295,14 +453,18 @@ export default function PostPage() {
         });
         sounds.playSuccess();
         setCopiedAction("share");
-        window.setTimeout(() => setCopiedAction(null), 2200);
+        scheduleActionReset();
         return;
       } catch {
-        // fallback to clipboard copy if user dismisses native sheet
+        // fallback to clipboard copy if native share unavailable or cancelled
       }
     }
-    await handleCopyLink();
-    setCopiedAction("share");
+    const ok = await copyCurrentUrl();
+    if (ok) {
+      sounds.playSuccess();
+      setCopiedAction("share");
+      scheduleActionReset();
+    }
   };
 
   const scrollToTop = () => {
@@ -405,6 +567,11 @@ export default function PostPage() {
             className="max-w-4xl mx-auto mb-10 sm:mb-12 space-y-6"
           >
             <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+              {(post?.published === false || post?.status === "draft") && (
+                <span className="px-3 py-1 rounded-full bg-white text-[#090909] font-bold uppercase tracking-[0.16em]">
+                  Draft Preview
+                </span>
+              )}
               <span className="px-3 py-1 rounded-full bg-[#252525] border border-white/[0.14] text-white uppercase tracking-[0.16em]">
                 {primaryCategory}
               </span>
