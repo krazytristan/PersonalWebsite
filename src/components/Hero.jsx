@@ -397,16 +397,20 @@ export default function Hero({
             <div className="relative inline-flex flex-col items-center sm:items-end">
               <motion.h1
                 aria-label="Tristan Jorge Cuartero"
-                initial={reduceMotion ? false : { y: 24, opacity: 0 }}
+                initial={
+                  reduceMotion
+                    ? false
+                    : { y: 28, opacity: 0, scale: 0.96, filter: "blur(6px)" }
+                }
                 animate={
                   showContent
-                    ? { y: 0, opacity: 1 }
-                    : { y: 24, opacity: 0 }
+                    ? { y: 0, opacity: 1, scale: 1, filter: "blur(0px)" }
+                    : { y: 28, opacity: 0, scale: 0.96, filter: "blur(6px)" }
                 }
                 transition={{
-                  duration: 0.72,
-                  delay: 0.18,
-                  ease: [0.22, 1, 0.36, 1],
+                  duration: 0.78,
+                  delay: 0.16,
+                  ease: [0.16, 1, 0.3, 1],
                 }}
                 className="text-[clamp(3.1rem,11.2vw,9.5rem)] font-black leading-[0.9] tracking-[-0.045em] uppercase text-brand-text drop-shadow-[0_6px_20px_rgba(255,255,255,0.55)] dark:drop-shadow-[0_12px_30px_rgba(0,0,0,0.65)]"
               >
@@ -416,16 +420,20 @@ export default function Hero({
 
               {/* Editorial Serif Signature Tucked Cleanly Below Right */}
               <motion.span
-                initial={reduceMotion ? false : { opacity: 0, x: -10, y: 6 }}
+                initial={
+                  reduceMotion
+                    ? false
+                    : { opacity: 0, x: -12, y: 8, filter: "blur(4px)" }
+                }
                 animate={
                   showContent
-                    ? { opacity: 1, x: 0, y: 0 }
-                    : { opacity: 0, x: -10, y: 6 }
+                    ? { opacity: 1, x: 0, y: 0, filter: "blur(0px)" }
+                    : { opacity: 0, x: -12, y: 8, filter: "blur(4px)" }
                 }
                 transition={{
-                  duration: 0.65,
-                  delay: 0.34,
-                  ease: [0.22, 1, 0.36, 1],
+                  duration: 0.72,
+                  delay: 0.32,
+                  ease: [0.16, 1, 0.3, 1],
                 }}
                 style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
                 className="block mt-1 sm:mt-1.5 sm:pr-5 md:pr-8 text-[clamp(1.65rem,3.8vw,3.15rem)] italic font-semibold leading-none tracking-normal text-brand-text/95 drop-shadow-[0_4px_14px_rgba(255,255,255,0.6)] dark:drop-shadow-[0_6px_18px_rgba(0,0,0,0.75)]"

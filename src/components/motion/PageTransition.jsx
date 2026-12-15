@@ -40,7 +40,11 @@ export function RouteProgressBar({ active = true }) {
  * Exit: opacity 0, y: -8 (0.18s)
  * Enter: opacity 0 -> 1, y: 12 -> 0 (0.32s, cubic-bezier [0.22, 1, 0.36, 1])
  */
-export default function PageTransition({ children, className = "" }) {
+export default function PageTransition({
+  children,
+  className = "",
+  disableTransform = false,
+}) {
   const reduceMotion = useReducedMotion();
 
   if (reduceMotion) {
@@ -49,15 +53,15 @@ export default function PageTransition({ children, className = "" }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, ...(disableTransform ? {} : { y: 12 }) }}
       animate={{
         opacity: 1,
-        y: 0,
+        ...(disableTransform ? {} : { y: 0 }),
         transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
       }}
       exit={{
         opacity: 0,
-        y: -6,
+        ...(disableTransform ? {} : { y: -6 }),
         transition: { duration: 0.12, ease: "easeIn" },
       }}
       className={className}

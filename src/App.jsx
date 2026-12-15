@@ -42,8 +42,11 @@ export default function App() {
         <AmbientBackdrop />
 
         <div className="relative z-10">
-          <AnimatePresence mode="wait">
-            <PageTransition key={routeTransitionKey}>
+          <AnimatePresence mode="wait" initial={false}>
+            <PageTransition
+              key={routeTransitionKey}
+              disableTransform={routeTransitionKey === "/"}
+            >
               <Suspense fallback={<RouteFallback />}>
                 <Routes location={location}>
                   <Route path="/" element={<Portfolio />} />

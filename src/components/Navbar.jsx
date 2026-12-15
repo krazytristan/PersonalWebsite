@@ -224,8 +224,16 @@ export default function Navbar({ onResume, onOpenPalette, entranceReady = true }
                   key={id}
                   type="button"
                   initial={reduceMotion ? false : { opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: idx * 0.025 }}
+                  animate={
+                    entranceReady || reduceMotion
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: -6 }
+                  }
+                  transition={{
+                    duration: 0.36,
+                    delay: 0.14 + idx * 0.028,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                   onClick={() => go(id)}
                   onMouseEnter={() => setHoveredId(id)}
                   className={`relative px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs font-mono tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-md whitespace-nowrap ${

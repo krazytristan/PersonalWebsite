@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { AnimatePresence, useReducedMotion } from "framer-motion";
 
 import Navbar from "../components/Navbar";
@@ -38,6 +38,10 @@ export default function Portfolio() {
   const [activeProject, setActiveProject] = useState(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
 
+  const handleEntranceComplete = useCallback(() => {
+    setHeroReady(true);
+  }, []);
+
   return (
     <div className="relative min-h-screen bg-transparent text-brand-text overflow-x-clip selection:bg-brand-primary/20 selection:text-brand-primary">
       {/* ================= SEO ================= */}
@@ -49,7 +53,7 @@ export default function Portfolio() {
       {/* ================= EDITORIAL WELCOME ENTRANCE (VISIT, RELOAD & REPLAY) ================= */}
       <InitialPageLoader
         key={replayIntroKey}
-        onComplete={() => setHeroReady(true)}
+        onComplete={handleEntranceComplete}
       />
 
       {/* ================= NAVBAR ================= */}
