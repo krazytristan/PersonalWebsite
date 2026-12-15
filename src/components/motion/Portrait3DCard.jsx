@@ -14,7 +14,10 @@ import {
  * - High-contrast monochrome grading with smooth bottom dissolve into foreground scrim
  * - Disables cursor tracking on touch devices and respects prefers-reduced-motion
  */
-export default function Portrait3DCard({ entranceDelay = 0.12 }) {
+export default function Portrait3DCard({
+  entranceDelay = 0.1,
+  entranceReady = true,
+}) {
   const reduceMotion = useReducedMotion();
   const stageRef = useRef(null);
   const [isCoarse, setIsCoarse] = useState(false);
@@ -64,6 +67,17 @@ export default function Portrait3DCard({ entranceDelay = 0.12 }) {
       {/* Backlit Studio Rim Halo & Architectural Aperture Rings */}
       <motion.div
         aria-hidden="true"
+        initial={reduceMotion ? false : { opacity: 0, scale: 0.86 }}
+        animate={
+          entranceReady || reduceMotion
+            ? { opacity: 1, scale: 1 }
+            : { opacity: 0, scale: 0.86 }
+        }
+        transition={{
+          duration: 1.0,
+          delay: entranceDelay + 0.05,
+          ease: [0.22, 1, 0.36, 1],
+        }}
         style={enable3D ? { x: haloShiftX, y: haloShiftY } : undefined}
         className="pointer-events-none absolute inset-x-0 top-[8%] sm:top-[10%] flex items-center justify-center"
       >
@@ -96,8 +110,12 @@ export default function Portrait3DCard({ entranceDelay = 0.12 }) {
 
       {/* 3D Perspective Portrait Stage */}
       <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.97 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 28, scale: 0.94 }}
+        animate={
+          entranceReady || reduceMotion
+            ? { opacity: 1, y: 0, scale: 1 }
+            : { opacity: 0, y: 28, scale: 0.94 }
+        }
         transition={{
           duration: 0.85,
           delay: entranceDelay,

@@ -30,13 +30,22 @@ const CAROUSEL_ICONS = CAROUSEL_TECH_NAMES.map((name) =>
  * - Hovering a front-plane icon smoothly slows orbit speed, displays its label,
  *   and allows jumping directly to the Skills architecture section.
  */
-export default function TechOrbit3DCarousel() {
+export default function TechOrbit3DCarousel({ entranceReady = true }) {
   const reduceMotion = useReducedMotion();
   const itemRefs = useRef([]);
   const trackRef = useRef(null);
   const innerTrackRef = useRef(null);
   const hoveredIdxRef = useRef(null);
   const speedFactorRef = useRef(1);
+  const revealRef = useRef(reduceMotion ? 1 : 0);
+
+  useEffect(() => {
+    if (reduceMotion) {
+      revealRef.current = 1;
+    } else if (!entranceReady) {
+      revealRef.current = 0;
+    }
+  }, [entranceReady, reduceMotion]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -85,15 +94,16 @@ export default function TechOrbit3DCarousel() {
         }
 
         const isHovered = hoveredIdxRef.current === i;
-        const baseScale = 0.68 + (depth + 1) * 0.22; // 0.68 (back) -> 1.12 (front)
+        const reveal = entranceReady || reduceMotion ? revealRef.current : 0;
+        const baseScale = (0.68 + (depth + 1) * 0.22) * (0.72 + reveal * 0.28);
         const scale = isHovered ? baseScale * 1.14 : baseScale;
-        const opacity = isHovered ? 1 : 0.28 + (depth + 1) * 0.35; // 0.28 -> 0.98
+        const opacity = (isHovered ? 1 : 0.28 + (depth + 1) * 0.35) * reveal;
         const blurPx = depth < -0.25 ? Math.min(1.6, (-0.25 - depth) * 2.1) : 0;
 
         el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
         el.style.opacity = opacity.toFixed(3);
         el.style.zIndex = depth >= 0 ? "15" : "5";
-        el.style.pointerEvents = isFrontPlane ? "auto" : "none";
+        el.style.pointerEvents = isFrontPlane && reveal > 0.85 ? "auto" : "none";
         el.style.filter = blurPx > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : "none";
       }
     };
@@ -103,6 +113,8 @@ export default function TechOrbit3DCarousel() {
 
     if (!reduceMotion) {
       const tick = () => {
+        const targetReveal = entranceReady ? 1 : 0;
+        revealRef.current += (targetReveal - revealRef.current) * 0.07;
         const targetSpeed = hoveredIdxRef.current !== null ? 0.14 : 1;
         speedFactorRef.current += (targetSpeed - speedFactorRef.current) * 0.08;
         angleOffset += 0.0038 * speedFactorRef.current;
@@ -116,7 +128,7 @@ export default function TechOrbit3DCarousel() {
       window.removeEventListener("resize", updatePositions);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [reduceMotion]);
+  }, [reduceMotion, entranceReady]);
 
   const handleSelectTech = () => {
     sounds.playClick();

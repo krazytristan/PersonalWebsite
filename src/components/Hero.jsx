@@ -20,8 +20,6 @@ import { MagneticButton } from "./MotionPrimitives";
 import Portrait3DCard from "./motion/Portrait3DCard";
 import TechOrbit3DCarousel from "./motion/TechOrbit3DCarousel";
 
-const HERO_PLAYED_KEY = "tjc_hero_entrance_played";
-
 const SPECIALIZATIONS = [
   "Scalable Cloud & Web Systems",
   "Academic & Civic Digital Solutions",
@@ -65,27 +63,14 @@ function formatManilaTime() {
   }
 }
 
-export default function Hero({ onResume, onOpenPalette }) {
+export default function Hero({
+  onResume,
+  onOpenPalette,
+  introReady = true,
+}) {
   const reduceMotion = useReducedMotion();
   const [specIndex, setSpecIndex] = useState(0);
   const [manilaTime, setManilaTime] = useState(() => formatManilaTime());
-  const [shouldAnimateEntrance] = useState(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      return !window.sessionStorage.getItem(HERO_PLAYED_KEY);
-    } catch {
-      return true;
-    }
-  });
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    try {
-      window.sessionStorage.setItem(HERO_PLAYED_KEY, "1");
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -106,7 +91,7 @@ export default function Hero({ onResume, onOpenPalette }) {
   const portraitParallaxY = useTransform(scrollY, [0, 600], [0, -34]);
   const textParallaxY = useTransform(scrollY, [0, 600], [0, 18]);
 
-  const animateEntrance = shouldAnimateEntrance && !reduceMotion;
+  const showContent = introReady || reduceMotion;
 
   const handleResume = () => {
     sounds.playClick();
@@ -147,13 +132,21 @@ export default function Hero({ onResume, onOpenPalette }) {
       className="relative min-h-[100svh] lg:h-[100svh] lg:min-h-[660px] lg:max-h-[1060px] flex flex-col justify-between pt-20 sm:pt-24 pb-4 sm:pb-6 overflow-hidden bg-transparent text-brand-text transition-colors"
     >
       {/* ================= LAYER 0: ARCHITECTURAL BACKDROP & LIGHTING ================= */}
-      <div
+      <motion.div
         aria-hidden="true"
+        initial={reduceMotion ? false : { opacity: 0 }}
+        animate={showContent ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ duration: 0.9, ease: "easeOut" }}
         className="pointer-events-none absolute inset-0 bg-grid-pattern mask-radial opacity-25 dark:opacity-35"
       />
 
-      <div
+      <motion.div
         aria-hidden="true"
+        initial={reduceMotion ? false : { opacity: 0, scale: 0.92 }}
+        animate={
+          showContent ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.92 }
+        }
+        transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
         className="pointer-events-none absolute inset-0"
         style={{
           background:
@@ -165,14 +158,14 @@ export default function Hero({ onResume, onOpenPalette }) {
       <div className="noise-overlay opacity-[0.04]" />
 
       {/* ================= LAYER 0.5 / 1.5: 3D TECH ORBIT CAROUSEL ================= */}
-      <TechOrbit3DCarousel />
+      <TechOrbit3DCarousel entranceReady={showContent} />
 
       {/* ================= LAYER 1: FULL-HEIGHT CENTERED 3D PORTRAIT ================= */}
       <motion.div
         style={reduceMotion ? undefined : { y: portraitParallaxY }}
         className="absolute inset-x-0 top-10 sm:top-12 bottom-0 z-10 flex items-end justify-center pointer-events-auto"
       >
-        <Portrait3DCard entranceDelay={animateEntrance ? 0.12 : 0} />
+        <Portrait3DCard entranceReady={showContent} entranceDelay={0.08} />
       </motion.div>
 
       {/* ================= LAYER 1.8: THEME-AWARE EDITORIAL CONTRAST SCRIM ================= */}
@@ -187,9 +180,9 @@ export default function Hero({ onResume, onOpenPalette }) {
 
       {/* ================= TOP EDITORIAL STATUS & TELEMETRY ROW ================= */}
       <motion.div
-        initial={animateEntrance ? { opacity: 0, y: -8 } : false}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        initial={reduceMotion ? false : { opacity: 0, y: -12 }}
+        animate={showContent ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
+        transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full flex items-center justify-center md:justify-between gap-3 pointer-events-none"
       >
         <a
@@ -220,9 +213,9 @@ export default function Hero({ onResume, onOpenPalette }) {
       {/* ================= WIDE-SCREEN EDITORIAL PERIMETER RAILS ================= */}
       <motion.div
         aria-hidden="true"
-        initial={animateEntrance ? { opacity: 0, x: -12 } : false}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.55, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        initial={reduceMotion ? false : { opacity: 0, x: -16 }}
+        animate={showContent ? { opacity: 1, x: 0 } : { opacity: 0, x: -16 }}
+        transition={{ duration: 0.55, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
         className="hidden xl:flex flex-col gap-3 pointer-events-none absolute left-10 top-[44%] -translate-y-1/2 z-20 pl-3 border-l border-brand-border"
       >
         <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-brand-muted">
@@ -236,9 +229,9 @@ export default function Hero({ onResume, onOpenPalette }) {
 
       <motion.div
         aria-hidden="true"
-        initial={animateEntrance ? { opacity: 0, x: 12 } : false}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.55, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        initial={reduceMotion ? false : { opacity: 0, x: 16 }}
+        animate={showContent ? { opacity: 1, x: 0 } : { opacity: 0, x: 16 }}
+        transition={{ duration: 0.55, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
         className="hidden xl:flex flex-col items-end gap-3 pointer-events-none absolute right-10 top-[44%] -translate-y-1/2 z-20 pr-3 border-r border-brand-border text-right"
       >
         <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-brand-muted">
@@ -256,31 +249,41 @@ export default function Hero({ onResume, onOpenPalette }) {
           {/* Oversized Editorial Wordmark + Signature */}
           <motion.div
             style={reduceMotion ? undefined : { y: textParallaxY }}
-            initial={animateEntrance ? { opacity: 0, y: 18 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.25,
-              ease: [0.22, 1, 0.36, 1],
-            }}
             className="relative text-center select-none"
           >
             <div className="relative inline-block">
-              <h1
-                aria-label="Tristan Jorge Cuartero"
-                className="text-[clamp(3.1rem,11.4vw,9.75rem)] font-black leading-[0.84] tracking-[-0.045em] uppercase text-brand-text drop-shadow-[0_6px_22px_rgba(255,255,255,0.6)] dark:drop-shadow-[0_14px_34px_rgba(0,0,0,0.7)]"
-              >
-                TRISTAN
-                <span className="text-brand-text">,</span>
-              </h1>
+              <div className="overflow-hidden pt-2">
+                <motion.h1
+                  aria-label="Tristan Jorge Cuartero"
+                  initial={reduceMotion ? false : { y: "105%", opacity: 0 }}
+                  animate={
+                    showContent
+                      ? { y: "0%", opacity: 1 }
+                      : { y: "105%", opacity: 0 }
+                  }
+                  transition={{
+                    duration: 0.72,
+                    delay: 0.18,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="text-[clamp(3.1rem,11.4vw,9.75rem)] font-black leading-[0.84] tracking-[-0.045em] uppercase text-brand-text drop-shadow-[0_6px_22px_rgba(255,255,255,0.6)] dark:drop-shadow-[0_14px_34px_rgba(0,0,0,0.7)]"
+                >
+                  TRISTAN
+                  <span className="text-brand-text">,</span>
+                </motion.h1>
+              </div>
 
               {/* Editorial Serif Signature Tucked Below Right */}
               <motion.span
-                initial={animateEntrance ? { opacity: 0, x: -10 } : false}
-                animate={{ opacity: 1, x: 0 }}
+                initial={reduceMotion ? false : { opacity: 0, x: -12, y: 6 }}
+                animate={
+                  showContent
+                    ? { opacity: 1, x: 0, y: 0 }
+                    : { opacity: 0, x: -12, y: 6 }
+                }
                 transition={{
                   duration: 0.65,
-                  delay: 0.42,
+                  delay: 0.34,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
@@ -293,9 +296,9 @@ export default function Hero({ onResume, onOpenPalette }) {
 
           {/* Centered Role & Dynamic Specialization Caption */}
           <motion.div
-            initial={animateEntrance ? { opacity: 0, y: 10 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={showContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: 0.5, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
             className="mt-5 sm:mt-10 text-center space-y-1.5"
           >
             <div className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.22em] uppercase text-brand-text">
@@ -320,9 +323,9 @@ export default function Hero({ onResume, onOpenPalette }) {
 
           {/* Clean Action Cluster */}
           <motion.div
-            initial={animateEntrance ? { opacity: 0, y: 12 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={showContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            transition={{ duration: 0.5, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
             className="pointer-events-auto mt-4 sm:mt-6 mb-4 sm:mb-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
           >
             <MagneticButton
@@ -361,7 +364,12 @@ export default function Hero({ onResume, onOpenPalette }) {
         </div>
 
         {/* ================= MINIMAL BOTTOM BAR ================= */}
-        <div className="pointer-events-auto max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full flex items-center justify-between gap-4 pt-3.5 border-t border-brand-border">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+          animate={showContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+          transition={{ duration: 0.5, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-auto max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full flex items-center justify-between gap-4 pt-3.5 border-t border-brand-border"
+        >
           <div className="flex items-center gap-2">
             {SOCIAL_LINKS.map((item) => {
               const Icon = item.icon;
@@ -418,7 +426,7 @@ export default function Hero({ onResume, onOpenPalette }) {
               />
             </span>
           </a>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -16,7 +16,9 @@ import Footer from "../components/Footer";
 import StickyCTA from "../components/StickyCTA";
 import ScrollToTop from "../components/ScrollToTop";
 import CommandPalette from "../components/CommandPalette";
-import InitialPageLoader from "../components/motion/InitialPageLoader";
+import InitialPageLoader, {
+  SESSION_BOOT_KEY,
+} from "../components/motion/InitialPageLoader";
 
 import Modal from "../components/ui/Modal";
 import ResumeViewer from "../components/ResumeViewer";
@@ -39,7 +41,7 @@ export default function Portfolio() {
   const [heroReady, setHeroReady] = useState(() => {
     if (typeof window === "undefined") return true;
     try {
-      return Boolean(window.sessionStorage.getItem("tj_boot_curtain_seen"));
+      return Boolean(window.sessionStorage.getItem(SESSION_BOOT_KEY));
     } catch {
       return true;
     }
@@ -76,6 +78,7 @@ export default function Portfolio() {
 
       {/* ================= NAVBAR ================= */}
       <Navbar
+        entranceReady={heroReady}
         onResume={() => setResumeOpen(true)}
         onOpenPalette={() => setPaletteOpen(true)}
       />
@@ -83,15 +86,21 @@ export default function Portfolio() {
       {/* ================= MAIN CONTENT ================= */}
       <main className="relative z-10">
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0.92, scale: 0.98 }}
+          key={`hero-stage-${replayIntroKey}`}
+          initial={
+            prefersReducedMotion
+              ? false
+              : { opacity: 0.18, scale: 1.04, filter: "blur(6px)" }
+          }
           animate={
             heroReady || prefersReducedMotion
-              ? { opacity: 1, scale: 1 }
-              : { opacity: 0.92, scale: 0.98 }
+              ? { opacity: 1, scale: 1, filter: "blur(0px)" }
+              : { opacity: 0.18, scale: 1.04, filter: "blur(6px)" }
           }
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
         >
           <Hero
+            introReady={heroReady}
             onOpenPalette={() => setPaletteOpen(true)}
             onResume={() => setResumeOpen(true)}
           />
@@ -150,6 +159,7 @@ export default function Portfolio() {
         onResume={() => setResumeOpen(true)}
         onOpenProject={(project) => setActiveProject(project)}
         onReplayIntro={() => {
+          setHeroReady(false);
           setForceIntro(true);
           setReplayIntroKey((k) => k + 1);
         }}

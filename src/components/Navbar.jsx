@@ -33,7 +33,7 @@ const NAV_LINKS = [
 
 const NAVBAR_OFFSET_PX = 84;
 
-export default function Navbar({ onResume, onOpenPalette }) {
+export default function Navbar({ onResume, onOpenPalette, entranceReady = true }) {
   const navigate = useNavigate();
   const location = useLocation();
   const reduceMotion = useReducedMotion();
@@ -175,9 +175,9 @@ export default function Navbar({ onResume, onOpenPalette }) {
       />
 
       <motion.header
-        initial={reduceMotion ? false : { y: -14, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        initial={reduceMotion ? false : { y: -18, opacity: 0 }}
+        animate={entranceReady || reduceMotion ? { y: 0, opacity: 1 } : { y: -18, opacity: 0 }}
+        transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed inset-x-0 top-0 z-50 px-3 sm:px-6 transition-all duration-300 ${
           scrolled ? "pt-2 sm:pt-2.5" : "pt-3 sm:pt-4"
         }`}
