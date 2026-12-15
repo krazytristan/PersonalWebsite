@@ -202,7 +202,7 @@ export default function Contact() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[720px] h-[380px] rounded-full blur-[160px]"
-        style={{ background: "rgba(139, 92, 246, 0.1)" }}
+        style={{ background: "rgba(var(--brand-primary-rgb), 0.08)" }}
       />
 
       {/* Copy Toast */}
@@ -241,7 +241,7 @@ export default function Contact() {
             className="text-[clamp(2.25rem,5.2vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
           >
             Have an Idea? Let&apos;s Build Something{" "}
-            <span className="bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] bg-clip-text text-transparent">
+            <span className="gradient-brand editorial-cursive">
               Meaningful.
             </span>
           </motion.h2>
@@ -253,7 +253,8 @@ export default function Contact() {
             transition={{ delay: 0.12 }}
             className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl"
           >
-            Whether you&apos;re interested in collaborating on a project, discussing technology, exploring opportunities, or simply connecting, I&apos;d be glad to hear from you.
+            Whether you&apos;re interested in collaborating on a project, discussing technology, exploring opportunities, or simply connecting, I&apos;d be glad to hear from{" "}
+            <span className="editorial-cursive text-brand-text">you.</span>
           </motion.p>
         </div>
 

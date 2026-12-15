@@ -1123,10 +1123,14 @@ export default function AdminDashboard() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-text mb-3 tracking-tight">
-                Portfolio &amp; ERP Control Center
+                Portfolio &amp; ERP Control{" "}
+                <span className="editorial-cursive">Center</span>
               </h1>
               <p className="text-xs sm:text-sm text-brand-muted leading-relaxed mb-8">
-                Unified command console for <strong className="text-brand-text">Tristan Jorge Cuartero</strong> — managing NEXGEN Technology IT Solutions operations and academic portfolio content.
+                Unified command console for <strong className="text-brand-text">Tristan Jorge Cuartero</strong> — managing NEXGEN Technology IT Solutions operations and academic portfolio{" "}
+                <span className="editorial-cursive text-brand-text">
+                  content.
+                </span>
               </p>
 
               <div className="space-y-3 text-xs font-mono">
@@ -1160,10 +1164,13 @@ export default function AdminDashboard() {
                 Identity Verification
               </p>
               <h2 className="text-xl sm:text-2xl font-bold text-brand-text tracking-tight">
-                Administrator Sign In
+                Administrator Sign <span className="editorial-cursive">In</span>
               </h2>
               <p className="text-xs sm:text-sm text-brand-muted mt-1">
-                Enter your administrative keycode to unlock the dashboard.
+                Enter your administrative keycode to unlock the{" "}
+                <span className="editorial-cursive text-brand-text">
+                  dashboard.
+                </span>
               </p>
             </div>
 
@@ -1428,10 +1435,14 @@ export default function AdminDashboard() {
                       <span>Tristan Architecture & Systems Engineering // ERP v4.0</span>
                     </div>
                     <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-text tracking-tight">
-                      Company & Architecture Command Center
+                      Company &amp; Architecture Command{" "}
+                      <span className="editorial-cursive">Center</span>
                     </h1>
                     <p className="text-xs sm:text-sm text-brand-muted max-w-2xl leading-relaxed">
-                      Monitor ongoing client deliveries, generate formal quotations, track net cashflow & receivables, and manage your public portfolio showcase from one unified cockpit.
+                      Monitor ongoing client deliveries, generate formal quotations, track net cashflow &amp; receivables, and manage your public portfolio showcase from one unified{" "}
+                      <span className="editorial-cursive text-brand-text">
+                        cockpit.
+                      </span>
                     </p>
                   </div>
 
@@ -1721,10 +1732,14 @@ export default function AdminDashboard() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-extrabold text-brand-text tracking-tight">
-                    Active Project Management & Delivery Tracker
+                    Active Project Management &amp; Delivery{" "}
+                    <span className="editorial-cursive">Tracker</span>
                   </h2>
                   <p className="text-xs text-brand-muted mt-1">
-                    Monitor ongoing client systems, adjust completion sliders, and check off engineering milestones in real time.
+                    Monitor ongoing client systems, adjust completion sliders, and check off engineering milestones in real{" "}
+                    <span className="editorial-cursive text-brand-text">
+                      time.
+                    </span>
                   </p>
                 </div>
 
@@ -1934,10 +1949,14 @@ export default function AdminDashboard() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-extrabold text-brand-text tracking-tight">
-                    Quotations & Client Proposals
+                    Quotations &amp; Client{" "}
+                    <span className="editorial-cursive">Proposals</span>
                   </h2>
                   <p className="text-xs text-brand-muted mt-1">
-                    Prepare itemized architecture quotations, preview printable client PDFs, and convert approved quotes into tracked projects.
+                    Prepare itemized architecture quotations, preview printable client PDFs, and convert approved quotes into tracked{" "}
+                    <span className="editorial-cursive text-brand-text">
+                      projects.
+                    </span>
                   </p>
                 </div>
 
@@ -2098,10 +2117,14 @@ export default function AdminDashboard() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-extrabold text-brand-text tracking-tight">
-                    Company Finance, Invoicing & Cashflow Ledger
+                    Company Finance, Invoicing &amp; Cashflow{" "}
+                    <span className="editorial-cursive">Ledger</span>
                   </h2>
                   <p className="text-xs text-brand-muted mt-1">
-                    Track client milestone payments, SLA retainers, hardware/cloud operating expenses, and net profitability.
+                    Track client milestone payments, SLA retainers, hardware/cloud operating expenses, and net{" "}
+                    <span className="editorial-cursive text-brand-text">
+                      profitability.
+                    </span>
                   </p>
                 </div>
 
@@ -2291,10 +2314,14 @@ export default function AdminDashboard() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-extrabold text-brand-text tracking-tight">
-                    Client CRM & Partner Directory
+                    Client CRM &amp; Partner{" "}
+                    <span className="editorial-cursive">Directory</span>
                   </h2>
                   <p className="text-xs text-brand-muted mt-1">
-                    Manage LGU partners, academic institutions, SLA retainers, and enterprise stakeholders.
+                    Manage LGU partners, academic institutions, SLA retainers, and enterprise{" "}
+                    <span className="editorial-cursive text-brand-text">
+                      stakeholders.
+                    </span>
                   </p>
                 </div>
 
@@ -2392,10 +2419,14 @@ export default function AdminDashboard() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-extrabold text-brand-text tracking-tight">
-                    Public Portfolio Showcase Systems
+                    Public Portfolio Showcase{" "}
+                    <span className="editorial-cursive">Systems</span>
                   </h2>
                   <p className="text-xs text-brand-muted mt-1">
-                    Manage featured engineering systems displayed publicly on your portfolio website.
+                    Manage featured engineering systems displayed publicly on your portfolio{" "}
+                    <span className="editorial-cursive text-brand-text">
+                      website.
+                    </span>
                   </p>
                 </div>
 
@@ -2613,10 +2644,14 @@ export default function AdminDashboard() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-extrabold text-brand-text tracking-tight">
-                    Technical Field Notes CMS
+                    Technical Field Notes{" "}
+                    <span className="editorial-cursive">CMS</span>
                   </h2>
                   <p className="text-xs text-brand-muted mt-1">
-                    Publish architectural perspectives, hardware write-ups, and student capstone lectures.
+                    Publish architectural perspectives, hardware write-ups, and student capstone{" "}
+                    <span className="editorial-cursive text-brand-text">
+                      lectures.
+                    </span>
                   </p>
                 </div>
 
@@ -2711,10 +2746,14 @@ export default function AdminDashboard() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-extrabold text-brand-text tracking-tight">
-                    Transmission Center Inbox
+                    Transmission Center{" "}
+                    <span className="editorial-cursive">Inbox</span>
                   </h2>
                   <p className="text-xs text-brand-muted mt-1">
-                    Manage incoming client communications and collaboration requests sent through the Contact section.
+                    Manage incoming client communications and collaboration requests sent through the Contact{" "}
+                    <span className="editorial-cursive text-brand-text">
+                      section.
+                    </span>
                   </p>
                 </div>
 
@@ -2880,10 +2919,14 @@ export default function AdminDashboard() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-extrabold text-brand-text tracking-tight">
-                    Cluster Telemetry & Audit Stream
+                    Cluster Telemetry &amp; Audit{" "}
+                    <span className="editorial-cursive">Stream</span>
                   </h2>
                   <p className="text-xs text-brand-muted mt-1">
-                    Live stream of local ERP mutations, authentication checks, and database sync events.
+                    Live stream of local ERP mutations, authentication checks, and database sync{" "}
+                    <span className="editorial-cursive text-brand-text">
+                      events.
+                    </span>
                   </p>
                 </div>
 
@@ -2948,10 +2991,14 @@ export default function AdminDashboard() {
             >
               <div>
                 <h2 className="text-2xl font-extrabold text-brand-text tracking-tight">
-                  Security Credentials & Vault Parameters
+                  Security Credentials &amp; Vault{" "}
+                  <span className="editorial-cursive">Parameters</span>
                 </h2>
                 <p className="text-xs text-brand-muted mt-1">
-                  Manage authentication passcodes, full ERP + CMS JSON database backups, and factory reset recovery.
+                  Manage authentication passcodes, full ERP + CMS JSON database backups, and factory reset{" "}
+                  <span className="editorial-cursive text-brand-text">
+                    recovery.
+                  </span>
                 </p>
               </div>
 

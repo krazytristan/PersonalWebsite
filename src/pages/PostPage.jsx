@@ -18,6 +18,7 @@ import SEO from "../components/SEO";
 import CommandPalette from "../components/CommandPalette";
 import Modal from "../components/ui/Modal";
 import ResumeViewer from "../components/ResumeViewer";
+import CursiveLastWord from "../components/ui/CursiveLastWord";
 import { getPost, getStoredPosts } from "../data/posts";
 import { sounds } from "../utils/audio";
 
@@ -125,8 +126,17 @@ export default function PostPage() {
             )}
 
             <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-brand-text leading-tight">
-              {title}
+              <CursiveLastWord text={title} />
             </h1>
+
+            {post?.excerpt && (
+              <p className="text-sm sm:text-base text-brand-muted leading-relaxed">
+                <CursiveLastWord
+                  text={post.excerpt}
+                  className="text-brand-text"
+                />
+              </p>
+            )}
 
             {/* Author & Date Meta */}
             <div className="pt-4 border-t border-brand-border flex flex-wrap items-center justify-between gap-4">
@@ -136,7 +146,12 @@ export default function PostPage() {
                 </div>
                 <div>
                   <div className="text-xs font-bold text-brand-text">Tristan Jorge Cuartero</div>
-                  <div className="text-[11px] font-mono text-brand-muted">Systems Architect &amp; IT Educator</div>
+                  <div className="text-[11px] font-mono text-brand-muted">
+                    Systems Architect &amp; IT{" "}
+                    <span className="editorial-cursive text-brand-text">
+                      Educator
+                    </span>
+                  </div>
                 </div>
               </div>
 

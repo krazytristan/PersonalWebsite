@@ -50,8 +50,15 @@ export default function NotFound() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl font-black tracking-[-0.03em] text-brand-text">
-              Endpoint Missing
+              Endpoint <span className="editorial-cursive">Missing</span>
             </h1>
+
+            <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
+              The architectural route you requested could not be located in this{" "}
+              <span className="editorial-cursive text-brand-text">
+                cluster.
+              </span>
+            </p>
 
             <div className="p-3.5 rounded-2xl glass-panel border border-brand-border text-left font-mono text-xs text-brand-muted space-y-1">
               <div>

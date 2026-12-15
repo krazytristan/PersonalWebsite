@@ -402,7 +402,9 @@ export default function Achievements() {
                 className="text-[clamp(2.2rem,5vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
               >
                 Every Milestone Shapes the{" "}
-                <span className="gradient-brand">Journey.</span>
+                <span className="gradient-brand editorial-cursive">
+                  Journey.
+                </span>
               </motion.h2>
 
               <motion.p
@@ -413,8 +415,10 @@ export default function Achievements() {
                 className="text-base sm:text-lg text-brand-secondaryText leading-relaxed max-w-2xl"
               >
                 A scroll-guided chronology of academic roles, deployed civic and
-                campus platforms, research publications, and verified technical
-                credentials.
+                campus platforms, research publications, and verified technical{" "}
+                <span className="editorial-cursive text-brand-text">
+                  credentials.
+                </span>
               </motion.p>
             </div>
 
@@ -1005,7 +1009,8 @@ export default function Achievements() {
                 VERIFIED CREDENTIALS VAULT
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-brand-text">
-                Inspect Official Certificates &amp; Citations
+                Inspect Official Certificates &amp;{" "}
+                <span className="editorial-cursive">Citations</span>
               </h3>
             </div>
             <span className="text-[11px] font-mono text-brand-muted">

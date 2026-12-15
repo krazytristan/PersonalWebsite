@@ -97,13 +97,14 @@ export default function SystemSimulator() {
 
             <h2 className="text-[clamp(2.25rem,5vw,4.25rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text">
               Curiosity Meets{" "}
-              <span className="gradient-brand">
+              <span className="gradient-brand editorial-cursive">
                 Creation.
               </span>
             </h2>
 
             <p className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl">
-              A space where ideas become experiments. Explore interactive experiences, discover how things work, and experience technology beyond the screen.
+              A space where ideas become experiments. Explore interactive experiences, discover how things work, and experience technology beyond the{" "}
+              <span className="editorial-cursive text-brand-text">screen.</span>
             </p>
           </div>
 

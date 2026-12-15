@@ -112,7 +112,7 @@ export default function BlogSection() {
               className="text-[clamp(2.25rem,5.2vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
             >
               Ideas, Insights &amp;{" "}
-              <span className="gradient-brand">
+              <span className="gradient-brand editorial-cursive">
                 Perspectives.
               </span>
             </motion.h2>
@@ -124,7 +124,10 @@ export default function BlogSection() {
               transition={{ delay: 0.12 }}
               className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl"
             >
-              A collection of thoughts, lessons, technical explorations, and experiences from my journey in technology, software engineering, and education.
+              A collection of thoughts, lessons, technical explorations, and experiences from my journey in technology, software engineering, and{" "}
+              <span className="editorial-cursive text-brand-text">
+                education.
+              </span>
             </motion.p>
           </div>
 

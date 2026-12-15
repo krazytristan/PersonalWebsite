@@ -92,7 +92,7 @@ export default function Projects({ onOpen }) {
               className="text-[clamp(2.5rem,6vw,4.75rem)] font-black tracking-[-0.035em] leading-[0.94] text-brand-text"
             >
               Things I&apos;ve{" "}
-              <span className="gradient-brand">Built.</span>
+              <span className="gradient-brand editorial-cursive">Built.</span>
             </motion.h2>
 
             <motion.p
@@ -102,7 +102,10 @@ export default function Projects({ onOpen }) {
               transition={{ delay: 0.12 }}
               className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl"
             >
-              A collection of digital experiences, systems, and solutions built through technology, creativity, and problem-solving.
+              A collection of digital experiences, systems, and solutions built through technology, creativity, and{" "}
+              <span className="editorial-cursive text-brand-text">
+                problem-solving.
+              </span>
             </motion.p>
           </div>
 

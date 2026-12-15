@@ -626,7 +626,7 @@ export default function Skills() {
                 className="text-[clamp(2.2rem,5vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
               >
                 Tools Behind the{" "}
-                <span className="gradient-brand">Ideas.</span>
+                <span className="gradient-brand editorial-cursive">Ideas.</span>
               </motion.h2>
 
               <motion.p
@@ -638,7 +638,10 @@ export default function Skills() {
               >
                 Technology is my medium. Problem-solving is my approach. Explore
                 my interactive 3D stack workbench, engineering layers, and
-                production proficiencies.
+                production{" "}
+                <span className="editorial-cursive text-brand-text">
+                  proficiencies.
+                </span>
               </motion.p>
             </div>
 
@@ -963,7 +966,8 @@ export default function Skills() {
                 <span>TECHNOLOGY ECOSYSTEM</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-brand-text">
-                How Layers Connect in Practice
+                How Layers Connect in{" "}
+                <span className="editorial-cursive">Practice</span>
               </h3>
             </div>
             <span className="text-[11px] font-mono text-brand-muted">
@@ -1107,7 +1111,8 @@ export default function Skills() {
                 CAPABILITY SPOTLIGHT
               </div>
               <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-brand-text">
-                Core Engineering Disciplines
+                Core Engineering{" "}
+                <span className="editorial-cursive">Disciplines</span>
               </h3>
             </div>
             <span className="text-xs font-mono uppercase tracking-wider text-brand-muted">

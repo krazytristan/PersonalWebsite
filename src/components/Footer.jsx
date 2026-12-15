@@ -110,13 +110,16 @@ export default function Footer() {
 
             <h2 className="text-[clamp(2.25rem,5.5vw,4.5rem)] font-black tracking-[-0.035em] leading-[0.96] text-brand-text">
               Let&apos;s Create Something That{" "}
-              <span className="gradient-brand">
+              <span className="gradient-brand editorial-cursive">
                 Matters.
               </span>
             </h2>
 
             <p className="text-base sm:text-lg text-brand-secondaryText leading-relaxed max-w-2xl">
-              Great ideas begin with meaningful conversations. Let&apos;s connect, exchange ideas, and turn possibilities into impactful digital experiences.
+              Great ideas begin with meaningful conversations. Let&apos;s connect, exchange ideas, and turn possibilities into impactful digital{" "}
+              <span className="editorial-cursive text-brand-text">
+                experiences.
+              </span>
             </p>
           </div>
 

@@ -85,7 +85,7 @@ export default function Services() {
               className="text-[clamp(2.25rem,5vw,4.15rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
             >
               How I Can{" "}
-              <span className="gradient-brand">Contribute.</span>
+              <span className="gradient-brand editorial-cursive">Contribute.</span>
             </motion.h2>
 
             <motion.p
@@ -95,7 +95,10 @@ export default function Services() {
               transition={{ delay: 0.12 }}
               className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl"
             >
-              Practical engineering, systems architecture, UI/UX craft, and IT instruction tailored for organizations, startups, and academic institutions.
+              Practical engineering, systems architecture, UI/UX craft, and IT instruction tailored for organizations, startups, and academic{" "}
+              <span className="editorial-cursive text-brand-text">
+                institutions.
+              </span>
             </motion.p>
           </div>
 

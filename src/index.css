@@ -347,6 +347,16 @@ html.dark .bg-dot-pattern {
   -webkit-text-fill-color: transparent;
 }
 
+.editorial-cursive {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.12em;
+  line-height: 0.96;
+  letter-spacing: 0.005em;
+  padding-right: 0.06em;
+}
+
 /* =====================================================
    GLOWS & LIGHTING EFFECTS
    ===================================================== */

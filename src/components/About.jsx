@@ -354,7 +354,8 @@ export default function About({ onResume }) {
               >
                 Building Technology.{" "}
                 <span className="gradient-brand">Empowering People.</span>{" "}
-                Creating Meaningful Digital Experiences.
+                Creating Meaningful Digital{" "}
+                <span className="editorial-cursive">Experiences.</span>
               </motion.h2>
 
               <motion.p
@@ -374,7 +375,10 @@ export default function About({ onResume }) {
                 </strong>{" "}
                 — a Computer Science graduate, IT Educator, and software
                 developer focused on turning complex operational needs into
-                clear, dependable digital systems.
+                clear, dependable digital{" "}
+                <span className="editorial-cursive text-brand-text">
+                  systems.
+                </span>
               </motion.p>
             </div>
 
@@ -717,7 +721,7 @@ export default function About({ onResume }) {
                 PROFESSIONAL HIGHLIGHTS
               </div>
               <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-brand-text">
-                Core Areas of Focus
+                Core Areas of <span className="editorial-cursive">Focus</span>
               </h3>
             </div>
             <p className="text-xs font-mono text-brand-muted uppercase tracking-wider">
@@ -795,11 +799,15 @@ export default function About({ onResume }) {
                 PERSONAL JOURNEY
               </div>
               <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-brand-text">
-                Academic &amp; Career Path
+                Academic &amp; Career{" "}
+                <span className="editorial-cursive">Path</span>
               </h3>
               <p className="text-sm text-brand-secondaryText leading-relaxed max-w-sm">
                 Key milestones across university studies, higher education
-                instruction, and production systems engineering.
+                instruction, and production systems{" "}
+                <span className="editorial-cursive text-brand-text">
+                  engineering.
+                </span>
               </p>
             </div>
 
@@ -945,7 +953,8 @@ export default function About({ onResume }) {
                 WORK PHILOSOPHY
               </div>
               <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-brand-text">
-                Principles That Guide My Craft.
+                Principles That Guide My{" "}
+                <span className="editorial-cursive">Craft.</span>
               </h3>
             </div>
 
@@ -995,7 +1004,8 @@ export default function About({ onResume }) {
                   SELECTED SYSTEMS PREVIEW
                 </div>
                 <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-brand-text">
-                  From Ideas to Working Software.
+                  From Ideas to Working{" "}
+                  <span className="editorial-cursive">Software.</span>
                 </h3>
               </div>
 

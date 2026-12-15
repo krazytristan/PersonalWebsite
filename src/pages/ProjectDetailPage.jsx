@@ -26,6 +26,7 @@ import SEO from "../components/SEO";
 import CommandPalette from "../components/CommandPalette";
 import Modal from "../components/ui/Modal";
 import ResumeViewer from "../components/ResumeViewer";
+import CursiveLastWord from "../components/ui/CursiveLastWord";
 import { SpotlightCard, MagneticButton, ImageReveal } from "../components/MotionPrimitives";
 import { getStoredProjects } from "../data/projects";
 
@@ -240,10 +241,13 @@ export default function ProjectDetailPage() {
               {/* 01. Overview */}
               <section id="overview" className="space-y-4 scroll-mt-28">
                 <h1 className="text-[clamp(1.85rem,3.5vw,3rem)] font-extrabold tracking-[-0.03em] text-brand-text leading-tight">
-                  {project.title}
+                  <CursiveLastWord text={project.title} />
                 </h1>
                 <p className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-prose">
-                  {project.description || project.desc}
+                  <CursiveLastWord
+                    text={project.description || project.desc}
+                    className="text-brand-text"
+                  />
                 </p>
               </section>
 
