@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -17,8 +17,10 @@ import {
 import { FaGithub, FaLinkedinIn, FaFacebookF } from "react-icons/fa";
 import { sounds } from "../utils/audio";
 import { MagneticButton } from "./MotionPrimitives";
-import Portrait3DCard from "./motion/Portrait3DCard";
+import Portrait3DCard, { HERO_PORTRAITS } from "./motion/Portrait3DCard";
 import TechOrbit3DCarousel from "./motion/TechOrbit3DCarousel";
+
+const PORTRAIT_CYCLE_MS = 5500;
 
 const SPECIALIZATIONS = [
   "Scalable Cloud & Web Systems",
@@ -71,6 +73,26 @@ export default function Hero({
   const reduceMotion = useReducedMotion();
   const [specIndex, setSpecIndex] = useState(0);
   const [manilaTime, setManilaTime] = useState(() => formatManilaTime());
+  const [portraitIndex, setPortraitIndex] = useState(0);
+  const [flashNonce, setFlashNonce] = useState(0);
+  const [portraitPaused, setPortraitPaused] = useState(false);
+  const portraitMountedRef = useRef(false);
+
+  useEffect(() => {
+    if (!portraitMountedRef.current) {
+      portraitMountedRef.current = true;
+      return;
+    }
+    setFlashNonce((n) => n + 1);
+  }, [portraitIndex]);
+
+  useEffect(() => {
+    if (reduceMotion || portraitPaused || !introReady) return;
+    const cycleTimer = window.setInterval(() => {
+      setPortraitIndex((prev) => (prev + 1) % HERO_PORTRAITS.length);
+    }, PORTRAIT_CYCLE_MS);
+    return () => window.clearInterval(cycleTimer);
+  }, [reduceMotion, portraitPaused, introReady]);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -165,7 +187,13 @@ export default function Hero({
         style={reduceMotion ? undefined : { y: portraitParallaxY }}
         className="absolute inset-x-0 top-10 sm:top-12 bottom-0 z-10 flex items-end justify-center pointer-events-auto"
       >
-        <Portrait3DCard entranceReady={showContent} entranceDelay={0.08} />
+        <Portrait3DCard
+          entranceReady={showContent}
+          entranceDelay={0.08}
+          activeIndex={portraitIndex}
+          flashNonce={flashNonce}
+          onHoverChange={setPortraitPaused}
+        />
       </motion.div>
 
       {/* ================= LAYER 1.8: THEME-AWARE EDITORIAL CONTRAST SCRIM ================= */}
@@ -389,18 +417,50 @@ export default function Hero({
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={handleOpenPalette}
-            aria-label="Open Command Palette"
-            className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full glass-subtle hover:border-brand-primary/50 text-[10px] font-mono tracking-[0.16em] uppercase text-brand-muted hover:text-brand-text transition-colors"
-          >
-            <Command className="w-3 h-3 text-brand-primary" />
-            <span>Quick Jump</span>
-            <kbd className="text-[9px] px-1.5 py-0.5 rounded bg-brand-card border border-brand-border">
-              Ctrl+K
-            </kbd>
-          </button>
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Compact Dual-Portrait Frame Switcher */}
+            <div
+              role="group"
+              aria-label="Switch Hero studio portrait"
+              className="inline-flex items-center gap-1 p-1 rounded-full glass-subtle"
+            >
+              {HERO_PORTRAITS.map((item, idx) => {
+                const isSelected = portraitIndex === idx;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      sounds.playClick();
+                      setPortraitIndex(idx);
+                    }}
+                    aria-pressed={isSelected}
+                    title={`Frame ${item.shortCode}: ${item.label}`}
+                    className={`relative px-2 py-0.5 rounded-full text-[9px] font-mono tracking-wider uppercase transition-all ${
+                      isSelected
+                        ? "btn-mono-primary font-bold"
+                        : "text-brand-muted hover:text-brand-text"
+                    }`}
+                  >
+                    {item.shortCode}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleOpenPalette}
+              aria-label="Open Command Palette"
+              className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full glass-subtle hover:border-brand-primary/50 text-[10px] font-mono tracking-[0.16em] uppercase text-brand-muted hover:text-brand-text transition-colors"
+            >
+              <Command className="w-3 h-3 text-brand-primary" />
+              <span>Quick Jump</span>
+              <kbd className="text-[9px] px-1.5 py-0.5 rounded bg-brand-card border border-brand-border">
+                Ctrl+K
+              </kbd>
+            </button>
+          </div>
 
           <a
             href="#about"
