@@ -45,9 +45,9 @@ export default function TechnologyBadge({
   return (
     <motion.button
       type="button"
-      initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.95 }}
+      initial={reduceMotion ? false : { opacity: 0.2, y: 8, scale: 0.95 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: false, amount: 0.06 }}
       transition={{
         duration: 0.28,
         delay: Math.min(0.12 + index * 0.035, 0.35),

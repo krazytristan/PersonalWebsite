@@ -140,9 +140,9 @@ export default function JsPlaygroundLab() {
         ))}
       </div>
 
-      <div className="grid lg:grid-cols-12 gap-5 items-start">
+      <div className="grid lg:grid-cols-12 gap-5 items-start min-w-0 w-full">
         {/* Read-only Predefined Code + Safe Parameter Input */}
-        <div className="lg:col-span-7 space-y-3">
+        <div className="lg:col-span-7 min-w-0 w-full space-y-3">
           <div className="p-4 rounded-2xl bg-[#050507] border border-white/[0.08]">
             <div className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-2">
               Isolated Safe Demonstration
@@ -187,7 +187,7 @@ export default function JsPlaygroundLab() {
         </div>
 
         {/* Console Output Panel */}
-        <div className="lg:col-span-5 rounded-2xl bg-[#050507] border border-white/[0.08] p-4 min-h-[210px] flex flex-col">
+        <div className="lg:col-span-5 min-w-0 w-full rounded-2xl bg-[#050507] border border-white/[0.08] p-4 min-h-[210px] flex flex-col">
           <div className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 flex items-center gap-1.5 pb-2.5 mb-3 border-b border-white/[0.08]">
             <Terminal className="w-3.5 h-3.5" />
             <span>Console Output</span>

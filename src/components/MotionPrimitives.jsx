@@ -53,9 +53,9 @@ export function ScrollReveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      initial={{ opacity: 0.15, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: false, amount: 0.06 }}
       transition={{
         duration,
         delay,
@@ -85,7 +85,7 @@ export function StaggerContainer({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: false, amount: 0.06 }}
       variants={{
         hidden: {},
         visible: {
@@ -317,9 +317,9 @@ export function ImageReveal({
 
   return (
     <motion.div
-      initial={{ clipPath: "inset(10% 0% 0% 0%)", opacity: 0, scale: 1.05 }}
+      initial={{ clipPath: "inset(8% 0% 0% 0%)", opacity: 0.2, scale: 1.04 }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scale: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: false, amount: 0.06 }}
       transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
       className={`will-change-transform ${className}`}
     >

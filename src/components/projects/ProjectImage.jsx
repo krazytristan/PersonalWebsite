@@ -99,7 +99,7 @@ export default function ProjectImage({
           reduceMotion
             ? false
             : {
-                opacity: 0,
+                opacity: 0.25,
                 scale: 0.96,
                 clipPath: "inset(8% 0% 0% 0%)",
               }
@@ -109,7 +109,7 @@ export default function ProjectImage({
           scale: 1,
           clipPath: "inset(0% 0% 0% 0%)",
         }}
-        viewport={{ once: true, amount: 0.08 }}
+        viewport={{ once: false, amount: 0.06 }}
         transition={{ duration: 0.72, delay, ease: [0.22, 1, 0.36, 1] }}
         style={
           enable3D

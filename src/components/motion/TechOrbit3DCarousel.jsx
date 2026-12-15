@@ -56,7 +56,7 @@ export default function TechOrbit3DCarousel({ entranceReady = true }) {
 
     const getRadii = () => {
       const w = window.innerWidth;
-      if (w < 640) return { rx: 146, ry: 38 };
+      if (w < 640) return { rx: 136, ry: 30 };
       if (w < 1024) return { rx: 245, ry: 62 };
       return { rx: 350, ry: 82 };
     };
@@ -157,7 +157,7 @@ export default function TechOrbit3DCarousel({ entranceReady = true }) {
           zIndex: 4,
           transform: "translate(-50%, -50%) rotate(-6.3deg)",
         }}
-        className="absolute left-1/2 top-[41%] sm:top-[43%] rounded-full border border-brand-border/60 opacity-45"
+        className="absolute left-1/2 top-[48%] sm:top-[43%] rounded-full border border-brand-border/60 opacity-45"
       />
 
       {/* Secondary Inner Dashed Calibration Track */}
@@ -167,7 +167,7 @@ export default function TechOrbit3DCarousel({ entranceReady = true }) {
           zIndex: 4,
           transform: "translate(-50%, -50%) rotate(-6.3deg)",
         }}
-        className="absolute left-1/2 top-[41%] sm:top-[43%] rounded-full border border-dashed border-brand-border/40 opacity-30"
+        className="absolute left-1/2 top-[48%] sm:top-[43%] rounded-full border border-dashed border-brand-border/40 opacity-30"
       />
 
       {/* Orbiting Technology Icon Nodes (Behind z-5 & Interactive Front z-15) */}
@@ -189,8 +189,8 @@ export default function TechOrbit3DCarousel({ entranceReady = true }) {
           }}
           onClick={handleSelectTech}
           title={`${tech.name} — ${tech.level}`}
-          style={{ left: "50%", top: "41%" }}
-          className="group/node sm:!top-[43%] absolute w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white/90 dark:bg-[#141414]/90 border border-black/10 dark:border-white/15 hover:border-brand-primary dark:hover:border-white/50 flex items-center justify-center p-2 sm:p-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.12)] dark:shadow-[0_14px_32px_rgba(0,0,0,0.55)] transition-[border-color,box-shadow] duration-200 will-change-transform cursor-pointer focus:outline-none"
+          style={{ left: "50%", top: "48%" }}
+          className="group/node sm:!top-[43%] absolute w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/90 dark:bg-[#141414]/90 border border-black/10 dark:border-white/15 hover:border-brand-primary dark:hover:border-white/50 flex items-center justify-center p-1.5 sm:p-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.12)] dark:shadow-[0_14px_32px_rgba(0,0,0,0.55)] transition-[border-color,box-shadow] duration-200 will-change-transform cursor-pointer focus:outline-none"
         >
           <img
             src={tech.icon}

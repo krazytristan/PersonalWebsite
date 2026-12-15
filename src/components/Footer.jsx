@@ -95,9 +95,9 @@ export default function Footer() {
       />
 
       <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+        initial={reduceMotion ? false : { opacity: 0.15, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: false, amount: 0.06 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-20 sm:pt-28 pb-10 sm:pb-12"
       >

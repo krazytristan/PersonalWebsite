@@ -344,9 +344,9 @@ export default function About({ onResume }) {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-4xl space-y-4">
               <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                initial={reduceMotion ? false : { opacity: 0.15, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: false, amount: 0.06 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
               >
@@ -354,10 +354,10 @@ export default function About({ onResume }) {
               </motion.div>
 
               <motion.h2
-                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                initial={reduceMotion ? false : { opacity: 0.15, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: false, amount: 0.06 }}
+                transition={{ duration: 0.55, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
                 className="text-[clamp(2.2rem,4.8vw,4.15rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
               >
                 Building Technology.{" "}
@@ -367,9 +367,9 @@ export default function About({ onResume }) {
               </motion.h2>
 
               <motion.p
-                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                initial={reduceMotion ? false : { opacity: 0.15, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: false, amount: 0.06 }}
                 transition={{
                   duration: 0.5,
                   delay: 0.1,
@@ -418,9 +418,9 @@ export default function About({ onResume }) {
             {impactMetrics.map((metric, idx) => (
               <motion.div
                 key={metric.label}
-                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
+                initial={reduceMotion ? false : { opacity: 0.15, y: 16, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.08 }}
                 transition={{
                   duration: 0.45,
                   delay: idx * 0.05,
@@ -743,9 +743,9 @@ export default function About({ onResume }) {
               return (
                 <motion.div
                   key={item.num}
-                  initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  initial={reduceMotion ? false : { opacity: 0.15, y: 18, scale: 0.98 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: false, amount: 0.06 }}
                   transition={{
                     duration: 0.45,
                     delay: idx * 0.05,
@@ -976,9 +976,9 @@ export default function About({ onResume }) {
             {WORK_PHILOSOPHY.map((item, idx) => (
               <motion.div
                 key={item.title}
-                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                initial={reduceMotion ? false : { opacity: 0.15, y: 14, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.06 }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
                 whileHover={reduceMotion ? undefined : { y: -3 }}
                 className="group relative overflow-hidden p-5 rounded-2xl glass-subtle hover:border-brand-primary/45 transition-all space-y-2"
@@ -1052,9 +1052,9 @@ export default function About({ onResume }) {
                 return (
                   <motion.div
                     key={project.id || project.slug}
-                    initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
+                    initial={reduceMotion ? false : { opacity: 0.15, y: 18, scale: 0.97 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: false, amount: 0.06 }}
                     transition={{ duration: 0.45, delay: idx * 0.06 }}
                   >
                     <TiltCard maxTilt={5} className="h-full">

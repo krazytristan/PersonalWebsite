@@ -31,10 +31,10 @@ export default function ProjectCard({
   return (
     <motion.article
       layout
-      initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduceMotion ? false : { opacity: 0.15, y: 22, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       exit={reduceMotion ? undefined : { opacity: 0, scale: 0.96 }}
-      viewport={{ once: true, amount: 0.08 }}
+      viewport={{ once: false, amount: 0.06 }}
       whileHover={reduceMotion ? undefined : { y: -4 }}
       transition={{
         duration: 0.45,

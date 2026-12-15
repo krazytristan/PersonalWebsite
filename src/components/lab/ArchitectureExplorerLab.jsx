@@ -8,7 +8,7 @@ const NODES = [
     id: "client",
     label: "Client Interface",
     sub: "React 18 • Tailwind",
-    x: 18,
+    x: 22,
     y: 26,
     icon: Globe,
     protocol: "HTTPS / WSS",
@@ -19,7 +19,7 @@ const NODES = [
     id: "iot",
     label: "Edge IoT Nodes",
     sub: "ESP32 • Ultrasonic",
-    x: 18,
+    x: 22,
     y: 74,
     icon: Cpu,
     protocol: "HTTP / JSON",
@@ -41,7 +41,7 @@ const NODES = [
     id: "engine",
     label: "Domain Engine",
     sub: "PHP MVC / Node.js",
-    x: 82,
+    x: 78,
     y: 28,
     icon: Server,
     protocol: "ACID Transactions",
@@ -52,7 +52,7 @@ const NODES = [
     id: "database",
     label: "Persistence Core",
     sub: "MySQL / Firebase",
-    x: 82,
+    x: 78,
     y: 74,
     icon: Database,
     protocol: "Indexed InnoDB / RTDB",
@@ -73,10 +73,10 @@ export default function ArchitectureExplorerLab() {
   };
 
   return (
-    <div className="grid lg:grid-cols-12 gap-6 items-start">
+    <div className="grid lg:grid-cols-12 gap-6 items-start min-w-0 w-full">
       {/* Interactive Node Canvas */}
-      <div className="lg:col-span-8 space-y-3">
-        <div className="flex items-center justify-between">
+      <div className="lg:col-span-8 min-w-0 w-full space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
             Click any node to inspect connections
           </span>
@@ -159,7 +159,7 @@ export default function ArchitectureExplorerLab() {
                   type="button"
                   onClick={() => handleSelect(node.id)}
                   style={{ left: `${node.x}%`, top: `${node.y}%` }}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 px-3 py-2 rounded-xl border text-left transition-all flex items-center gap-2.5 min-w-[130px] sm:min-w-[155px] ${
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl border text-left transition-all flex items-center gap-1.5 sm:gap-2.5 min-w-[96px] max-w-[138px] sm:max-w-none sm:min-w-[150px] ${
                     isSelected
                       ? "bg-brand-primary/20 border-brand-primary shadow-[0_0_25px_rgba(139,92,246,0.35)] scale-105 z-20"
                       : "bg-zinc-900/90 border-white/10 hover:border-white/30 z-10"
@@ -190,7 +190,7 @@ export default function ArchitectureExplorerLab() {
       </div>
 
       {/* Component Inspector Panel */}
-      <div className="lg:col-span-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.08] space-y-4">
+      <div className="lg:col-span-4 min-w-0 w-full p-5 rounded-2xl bg-white/[0.02] border border-white/[0.08] space-y-4">
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-mono uppercase tracking-widest text-brand-primary">
             Component Inspector

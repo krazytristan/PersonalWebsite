@@ -44,7 +44,7 @@ export default function ScrollToTop() {
           transition={{ duration: 0.2 }}
           whileHover={!reduceMotion ? { scale: 1.08 } : {}}
           whileTap={{ scale: 0.94 }}
-          className="fixed bottom-6 left-6 z-50 w-11 h-11 rounded-full glass-panel border border-brand-border flex items-center justify-center text-brand-text shadow-xl hover:text-brand-primary transition-colors focus:outline-none"
+          className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50 w-10 h-10 sm:w-11 sm:h-11 rounded-full glass-panel border border-brand-border flex items-center justify-center text-brand-text shadow-xl hover:text-brand-primary transition-colors focus:outline-none"
         >
           {/* Progress Ring */}
           <svg

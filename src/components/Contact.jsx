@@ -233,19 +233,19 @@ export default function Contact() {
         {/* ================= SECTION HEADER ================= */}
         <div className="max-w-3xl space-y-4 mb-14 sm:mb-20">
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+            initial={reduceMotion ? false : { opacity: 0.15, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: false, amount: 0.06 }}
             className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
           >
             08 / LET&apos;S CONNECT
           </motion.div>
 
           <motion.h2
-            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            initial={reduceMotion ? false : { opacity: 0.15, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ delay: 0.06 }}
+            viewport={{ once: false, amount: 0.06 }}
+            transition={{ delay: 0.05 }}
             className="text-[clamp(2.25rem,5.2vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
           >
             Have an Idea? Let&apos;s Build Something{" "}
@@ -255,9 +255,9 @@ export default function Contact() {
           </motion.h2>
 
           <motion.p
-            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            initial={reduceMotion ? false : { opacity: 0.15, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: false, amount: 0.06 }}
             transition={{ delay: 0.12 }}
             className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl"
           >
@@ -270,9 +270,9 @@ export default function Contact() {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* LEFT COLUMN — CONTACT INFORMATION */}
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            initial={reduceMotion ? false : { opacity: 0.15, y: 18, scale: 0.985 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.06 }}
             transition={{ duration: 0.5 }}
             className="lg:col-span-5 space-y-8"
           >
@@ -375,9 +375,9 @@ export default function Contact() {
 
           {/* RIGHT COLUMN — CONTACT FORM */}
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            initial={reduceMotion ? false : { opacity: 0.15, y: 18, scale: 0.985 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.06 }}
             transition={{ duration: 0.5, delay: 0.08 }}
             className="lg:col-span-7 p-6 sm:p-8 rounded-3xl glass-elevated"
           >

@@ -60,9 +60,9 @@ function ExpandableBlogCard({
 
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      initial={reduceMotion ? false : { opacity: 0.15, y: 18, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: false, amount: 0.06 }}
       transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.24) }}
       onMouseEnter={() => {
         if (canHover) onHoverStart(post.id);
@@ -392,19 +392,19 @@ export default function BlogSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10 sm:mb-14">
           <div className="max-w-3xl space-y-4">
             <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+              initial={reduceMotion ? false : { opacity: 0.15, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: false, amount: 0.06 }}
               className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
             >
               07 / THOUGHTS &amp; INSIGHTS
             </motion.div>
 
             <motion.h2
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              initial={reduceMotion ? false : { opacity: 0.15, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ delay: 0.06 }}
+              viewport={{ once: false, amount: 0.06 }}
+              transition={{ delay: 0.05 }}
               className="text-[clamp(2.25rem,5.2vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
             >
               Ideas, Insights &amp;{" "}
@@ -414,9 +414,9 @@ export default function BlogSection() {
             </motion.h2>
 
             <motion.p
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              initial={reduceMotion ? false : { opacity: 0.15, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: false, amount: 0.06 }}
               transition={{ delay: 0.12 }}
               className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl"
             >
@@ -479,8 +479,8 @@ export default function BlogSection() {
         </div>
 
         {/* ================= CATEGORY FILTERS ================= */}
-        <div className="mb-10 flex items-center justify-between gap-4 pb-5 border-b border-brand-border">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-brand-border">
+          <div className="flex flex-wrap items-center gap-1.5">
             {allCategories.map((cat) => {
               const isActive = selectedTag === cat;
               return (

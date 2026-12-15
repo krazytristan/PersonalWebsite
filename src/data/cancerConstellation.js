@@ -86,14 +86,42 @@ export const CANCER_LINES = [
 ];
 
 /**
- * M44 Praesepe (Beehive Cluster) subtle open cluster nestled between γ and δ Cancri.
+ * M44 Praesepe (Beehive Cluster) open cluster nestled between γ and δ Cancri.
  */
 export const PRAESEPE_CLUSTER = [
-  { x: 196, y: 118, r: 1.5, delay: 0.1 },
-  { x: 204, y: 124, r: 1.2, delay: 0.8 },
-  { x: 190, y: 126, r: 1.3, delay: 1.4 },
-  { x: 200, y: 112, r: 1.1, delay: 0.4 },
-  { x: 210, y: 117, r: 1.4, delay: 1.9 },
-  { x: 193, y: 113, r: 1.0, delay: 1.1 },
-  { x: 203, y: 131, r: 1.1, delay: 2.2 },
+  { x: 196, y: 118, r: 1.6, delay: 0.1 },
+  { x: 204, y: 124, r: 1.25, delay: 0.8 },
+  { x: 190, y: 126, r: 1.35, delay: 1.4 },
+  { x: 200, y: 112, r: 1.15, delay: 0.4 },
+  { x: 210, y: 117, r: 1.45, delay: 1.9 },
+  { x: 193, y: 113, r: 1.05, delay: 1.1 },
+  { x: 203, y: 131, r: 1.15, delay: 2.2 },
+  { x: 186, y: 116, r: 0.95, delay: 0.6 },
+  { x: 208, y: 127, r: 1.0, delay: 1.6 },
+];
+
+/**
+ * Ambient deep-space field stars distributed across the full viewport night sky.
+ */
+export const CELESTIAL_FIELD_STARS = [
+  { x: "8%", y: "14%", size: 2.0, duration: 4.2, delay: 0.1 },
+  { x: "18%", y: "28%", size: 1.5, duration: 5.5, delay: 1.2 },
+  { x: "27%", y: "11%", size: 2.5, duration: 3.8, delay: 0.7 },
+  { x: "36%", y: "22%", size: 1.5, duration: 6.1, delay: 2.0 },
+  { x: "48%", y: "9%", size: 2.0, duration: 4.8, delay: 0.4 },
+  { x: "61%", y: "16%", size: 2.5, duration: 3.9, delay: 1.5 },
+  { x: "74%", y: "12%", size: 1.5, duration: 5.2, delay: 0.9 },
+  { x: "86%", y: "19%", size: 2.2, duration: 4.4, delay: 2.3 },
+  { x: "92%", y: "31%", size: 1.8, duration: 5.8, delay: 0.3 },
+  { x: "12%", y: "47%", size: 2.0, duration: 4.9, delay: 1.8 },
+  { x: "24%", y: "62%", size: 1.5, duration: 5.4, delay: 0.6 },
+  { x: "41%", y: "53%", size: 1.8, duration: 4.1, delay: 2.5 },
+  { x: "67%", y: "44%", size: 2.2, duration: 5.0, delay: 1.1 },
+  { x: "81%", y: "56%", size: 1.5, duration: 4.6, delay: 0.2 },
+  { x: "90%", y: "68%", size: 2.5, duration: 3.7, delay: 1.9 },
+  { x: "14%", y: "79%", size: 2.2, duration: 4.5, delay: 0.8 },
+  { x: "32%", y: "86%", size: 1.5, duration: 5.9, delay: 2.1 },
+  { x: "54%", y: "74%", size: 2.0, duration: 4.3, delay: 1.4 },
+  { x: "72%", y: "83%", size: 1.8, duration: 5.1, delay: 0.5 },
+  { x: "84%", y: "91%", size: 2.2, duration: 4.0, delay: 1.7 },
 ];

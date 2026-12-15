@@ -172,9 +172,9 @@ export default function InteractiveTerminalLab() {
             e.preventDefault();
             runCommand(input);
           }}
-          className="px-4 py-3 border-t border-white/[0.08] bg-zinc-950 flex items-center gap-2"
+          className="px-3 sm:px-4 py-3 border-t border-white/[0.08] bg-zinc-950 flex items-center gap-2 min-w-0"
         >
-          <span className="text-xs font-mono text-brand-primary shrink-0">
+          <span className="text-[11px] sm:text-xs font-mono text-brand-primary shrink-0">
             tristan@lab:~$
           </span>
           <input
@@ -182,13 +182,13 @@ export default function InteractiveTerminalLab() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Type a command (e.g. help, about, projects)..."
+            placeholder="Type a command (e.g. help, about)..."
             aria-label="Simulated terminal command input"
-            className="flex-1 bg-transparent text-xs font-mono text-brand-text placeholder-zinc-600 focus:outline-none"
+            className="min-w-0 w-full flex-1 bg-transparent text-xs font-mono text-brand-text placeholder-zinc-600 focus:outline-none"
           />
           <button
             type="submit"
-            className="px-3 py-1 rounded-lg bg-brand-primary hover:bg-brand-primary text-brand-onPrimary text-[11px] font-mono font-semibold transition"
+            className="px-3 py-1 rounded-lg bg-brand-primary hover:bg-brand-primary text-brand-onPrimary text-[11px] font-mono font-semibold transition shrink-0"
           >
             Run
           </button>

@@ -394,19 +394,19 @@ export default function Achievements() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl space-y-4">
               <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                initial={reduceMotion ? false : { opacity: 0.15, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: false, amount: 0.06 }}
                 className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
               >
                 06 / MILESTONES &amp; CREDENTIALS
               </motion.div>
 
               <motion.h2
-                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                initial={reduceMotion ? false : { opacity: 0.15, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ delay: 0.06 }}
+                viewport={{ once: false, amount: 0.06 }}
+                transition={{ delay: 0.05 }}
                 className="text-[clamp(2.2rem,5vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
               >
                 Every Milestone Shapes the{" "}
@@ -416,9 +416,9 @@ export default function Achievements() {
               </motion.h2>
 
               <motion.p
-                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                initial={reduceMotion ? false : { opacity: 0.15, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: false, amount: 0.06 }}
                 transition={{ delay: 0.12 }}
                 className="text-base sm:text-lg text-brand-secondaryText leading-relaxed max-w-2xl"
               >
@@ -476,9 +476,9 @@ export default function Achievements() {
             {milestoneMetrics.map((metric, idx) => (
               <motion.div
                 key={metric.label}
-                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                initial={reduceMotion ? false : { opacity: 0.15, y: 14, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.06 }}
                 transition={{
                   duration: 0.4,
                   delay: idx * 0.04,
@@ -505,7 +505,7 @@ export default function Achievements() {
         {/* ================= 2. CATEGORY FILTERS & TIMELINE JUMP BAR ================= */}
         <div className="space-y-4 pb-5 border-b border-brand-border">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 max-w-full">
+            <div className="flex flex-wrap items-center gap-1.5 max-w-full">
               {CATEGORIES.map((cat) => {
                 const isSelected = activeCategory === cat;
                 const count = categoryCounts[cat] || 0;
@@ -553,7 +553,7 @@ export default function Achievements() {
           </div>
 
           {/* Interactive Timeline Jump Rail */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full">
+          <div className="flex flex-wrap items-center gap-2 max-w-full">
             <span className="text-[10px] font-mono uppercase tracking-widest text-brand-muted shrink-0">
               Jump to:
             </span>
@@ -634,7 +634,7 @@ export default function Achievements() {
                             ? undefined
                             : { opacity: 0, scale: 0.96 }
                         }
-                        viewport={{ once: true, amount: 0.12 }}
+                        viewport={{ once: false, amount: 0.06 }}
                         transition={{
                           duration: 0.45,
                           delay: Math.min(idx * 0.04, 0.2),

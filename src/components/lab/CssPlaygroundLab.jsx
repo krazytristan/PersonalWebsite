@@ -31,9 +31,9 @@ export default function CssPlaygroundLab() {
   };
 
   return (
-    <div className="grid lg:grid-cols-12 gap-6 items-start">
+    <div className="grid lg:grid-cols-12 gap-6 items-start min-w-0 w-full">
       {/* Controls */}
-      <div className="lg:col-span-5 space-y-4">
+      <div className="lg:col-span-5 min-w-0 w-full space-y-4">
         <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-3">
           <label className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400">
             Preview Text
@@ -46,7 +46,7 @@ export default function CssPlaygroundLab() {
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-2">
             <label className="block text-[11px] font-mono uppercase text-zinc-400">
               Background
@@ -145,7 +145,7 @@ export default function CssPlaygroundLab() {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={handleCopy}
@@ -166,7 +166,7 @@ export default function CssPlaygroundLab() {
       </div>
 
       {/* Live Preview + Generated CSS Output */}
-      <div className="lg:col-span-7 space-y-4">
+      <div className="lg:col-span-7 min-w-0 w-full space-y-4">
         <div className="h-60 rounded-2xl border border-white/[0.08] bg-grid-pattern bg-[#0B0B0F] flex items-center justify-center p-6">
           <div
             className="px-7 py-5 border border-white/15 transition-all duration-150 text-center max-w-full break-words"

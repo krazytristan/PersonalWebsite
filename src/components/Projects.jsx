@@ -175,9 +175,9 @@ export default function Projects({ onOpen }) {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 sm:mb-18">
           <div className="max-w-3xl space-y-5">
             <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+              initial={reduceMotion ? false : { opacity: 0.15, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
+              viewport={{ once: false, amount: 0.06 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-3 text-xs font-mono tracking-[0.24em] uppercase text-[#D4D4D4]"
             >
@@ -186,10 +186,10 @@ export default function Projects({ onOpen }) {
             </motion.div>
 
             <motion.h2
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              initial={reduceMotion ? false : { opacity: 0.15, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: false, amount: 0.06 }}
+              transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
               className="text-[clamp(2.5rem,6vw,4.9rem)] font-black tracking-[-0.04em] leading-[0.94] text-white"
             >
               Building Digital{" "}
@@ -199,10 +199,10 @@ export default function Projects({ onOpen }) {
             </motion.h2>
 
             <motion.p
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              initial={reduceMotion ? false : { opacity: 0.15, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: false, amount: 0.06 }}
+              transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="text-base sm:text-lg text-[#B3B3B3] leading-relaxed max-w-2xl"
             >
               A collection of software systems, digital products, web
@@ -214,9 +214,9 @@ export default function Projects({ onOpen }) {
 
           {/* Total Counter + Search Input */}
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            initial={reduceMotion ? false : { opacity: 0.15, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: false, amount: 0.06 }}
             transition={{ duration: 0.5, delay: 0.15 }}
             className="flex flex-col items-start lg:items-end gap-4 shrink-0"
           >
@@ -259,7 +259,7 @@ export default function Projects({ onOpen }) {
 
         {/* ================= 2. INTERACTIVE FILTER STRIP ================= */}
         <div className="mb-14 sm:mb-18 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.12]">
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+          <div className="flex flex-wrap items-center gap-2">
             {categories.map(({ label, count }) => {
               const isSelected = selectedCategory === label;
               return (
@@ -461,9 +461,9 @@ export default function Projects({ onOpen }) {
 
         {/* ================= 4. BOTTOM STUDIO CTA ================= */}
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          initial={reduceMotion ? false : { opacity: 0.15, y: 18, scale: 0.985 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: false, amount: 0.06 }}
           transition={{ duration: 0.5 }}
           className="mt-20 sm:mt-24 relative p-8 sm:p-12 rounded-3xl bg-[#111111] border border-white/[0.12] overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-8"
         >

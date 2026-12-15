@@ -128,9 +128,9 @@ export default function SystemSimulator() {
 
         {/* ================= CENTRAL SANDBOX WORKSPACE ================= */}
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.12 }}
+          initial={reduceMotion ? false : { opacity: 0.18, y: 20, scale: 0.985 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: false, amount: 0.06 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="rounded-3xl glass-card shadow-2xl overflow-hidden"
         >
@@ -146,16 +146,16 @@ export default function SystemSimulator() {
             </div>
           </div>
 
-          <div className="grid lg:grid-cols-12">
-            {/* Left Experiment Navigation Panel (Desktop) / Compact Tabs (Mobile) */}
-            <aside className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-brand-border bg-brand-surface p-3 sm:p-4">
+          <div className="grid lg:grid-cols-12 min-w-0 w-full">
+            {/* Left Experiment Navigation Panel (Responsive Grid on Mobile/Tablet, Vertical Stack on Desktop) */}
+            <aside className="lg:col-span-3 min-w-0 w-full border-b lg:border-b-0 lg:border-r border-brand-border bg-brand-surface p-3 sm:p-4">
               <div className="hidden lg:block px-3 pb-2 text-[10px] font-mono uppercase tracking-widest text-brand-muted">
                 Experiments ({EXPERIMENTS.length})
               </div>
 
               <nav
                 aria-label="Digital Lab Experiments"
-                className="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0"
+                className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-col gap-1.5 w-full"
               >
                 {EXPERIMENTS.map((exp) => {
                   const Icon = exp.icon;
@@ -168,7 +168,7 @@ export default function SystemSimulator() {
                         sounds.playClick();
                         setActiveId(exp.id);
                       }}
-                      className={`relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-medium transition-colors shrink-0 lg:w-full ${
+                      className={`relative flex items-center gap-2 sm:gap-3 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-left text-[11px] sm:text-xs font-medium transition-colors min-w-0 w-full ${
                         isActive
                           ? "text-brand-text"
                           : "text-brand-muted hover:text-brand-text hover:bg-brand-subtle"
@@ -182,7 +182,7 @@ export default function SystemSimulator() {
                         />
                       )}
                       <Icon
-                        className={`relative z-10 w-4 h-4 shrink-0 ${
+                        className={`relative z-10 w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${
                           isActive ? "text-brand-primary" : "text-brand-muted"
                         }`}
                       />
@@ -199,7 +199,7 @@ export default function SystemSimulator() {
             </aside>
 
             {/* Main Interaction & Output Area */}
-            <div className="lg:col-span-9 p-5 sm:p-7 lg:p-8 min-h-[430px]">
+            <div className="lg:col-span-9 min-w-0 w-full p-4 sm:p-7 lg:p-8 min-h-[380px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeId}
@@ -207,6 +207,7 @@ export default function SystemSimulator() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
                   transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  className="min-w-0 w-full"
                 >
                   <ActiveComponent />
                 </motion.div>

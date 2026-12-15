@@ -36,10 +36,10 @@ export default function FeaturedProject({
 
   const actionBar = (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+      initial={reduceMotion ? false : { opacity: 0.2, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.4, delay: 0.22 }}
+      viewport={{ once: false, amount: 0.06 }}
+      transition={{ duration: 0.4, delay: 0.15 }}
       className="pt-4 border-t border-white/[0.12] flex flex-wrap items-center gap-3"
     >
       <Link
@@ -99,10 +99,10 @@ export default function FeaturedProject({
 
   const infoBlock = (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+      initial={reduceMotion ? false : { opacity: 0.18, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.52, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: false, amount: 0.06 }}
+      transition={{ duration: 0.52, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
       className={
         isPanoramic
           ? "grid lg:grid-cols-12 gap-8 lg:gap-12 items-start pt-2"
@@ -216,10 +216,10 @@ export default function FeaturedProject({
 
   return (
     <motion.article
-      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      initial={reduceMotion ? false : { opacity: 0.2, y: 22, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: false, amount: 0.05 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       onClick={() => {
         sounds.playPop();
         onOpenModal?.(project);

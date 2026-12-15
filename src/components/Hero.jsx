@@ -111,7 +111,10 @@ export default function Hero({
 
   const { scrollY } = useScroll();
   const portraitParallaxY = useTransform(scrollY, [0, 600], [0, -34]);
+  const portraitParallaxScale = useTransform(scrollY, [0, 700], [1, 0.96]);
   const textParallaxY = useTransform(scrollY, [0, 600], [0, 18]);
+  const watermarkTopX = useTransform(scrollY, [0, 700], [0, 26]);
+  const watermarkBottomX = useTransform(scrollY, [0, 700], [0, -26]);
 
   const showContent = introReady || reduceMotion;
 
@@ -233,62 +236,75 @@ export default function Hero({
           return (
             <motion.div
               key={band.label}
-              initial={
-                reduceMotion ? false : { opacity: 0, x: band.enterFromX }
+              style={
+                reduceMotion
+                  ? undefined
+                  : {
+                      x:
+                        band.direction === "ltr"
+                          ? watermarkTopX
+                          : watermarkBottomX,
+                    }
               }
-              animate={
-                showContent
-                  ? { opacity: 1, x: "0%" }
-                  : { opacity: 0, x: band.enterFromX }
-              }
-              transition={{
-                duration: 1.05,
-                delay: band.enterDelay,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="w-full overflow-hidden"
             >
-              {reduceMotion ? (
-                <div className="flex items-center justify-center">
-                  {wordNode}
-                </div>
-              ) : (
-                <motion.div
-                  className="flex w-max items-center will-change-transform"
-                  initial={{ x: band.direction === "ltr" ? "-50%" : "0%" }}
-                  animate={
-                    showContent
-                      ? {
-                          x:
-                            band.direction === "ltr"
-                              ? ["-50%", "0%"]
-                              : ["0%", "-50%"],
-                        }
-                      : undefined
-                  }
-                  transition={{
-                    duration: band.duration,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                >
-                  {[0, 1].map((half) => (
-                    <div key={half} className="flex shrink-0 items-center">
-                      {Array.from({ length: band.repeats }).map((_, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-center gap-6 sm:gap-10 pr-6 sm:pr-10"
-                        >
-                          {wordNode}
-                          <span className="text-[11px] sm:text-xs font-mono tracking-[0.3em] uppercase text-brand-text/[0.14] dark:text-white/[0.14]">
-                            {band.separator}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  ))}
-                </motion.div>
-              )}
+              <motion.div
+                initial={
+                  reduceMotion ? false : { opacity: 0, x: band.enterFromX }
+                }
+                animate={
+                  showContent
+                    ? { opacity: 1, x: "0%" }
+                    : { opacity: 0, x: band.enterFromX }
+                }
+                transition={{
+                  duration: 1.05,
+                  delay: band.enterDelay,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="w-full overflow-hidden"
+              >
+                {reduceMotion ? (
+                  <div className="flex items-center justify-center">
+                    {wordNode}
+                  </div>
+                ) : (
+                  <motion.div
+                    className="flex w-max items-center will-change-transform"
+                    initial={{ x: band.direction === "ltr" ? "-50%" : "0%" }}
+                    animate={
+                      showContent
+                        ? {
+                            x:
+                              band.direction === "ltr"
+                                ? ["-50%", "0%"]
+                                : ["0%", "-50%"],
+                          }
+                        : undefined
+                    }
+                    transition={{
+                      duration: band.duration,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                  >
+                    {[0, 1].map((half) => (
+                      <div key={half} className="flex shrink-0 items-center">
+                        {Array.from({ length: band.repeats }).map((_, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-center gap-6 sm:gap-10 pr-6 sm:pr-10"
+                          >
+                            {wordNode}
+                            <span className="text-[11px] sm:text-xs font-mono tracking-[0.3em] uppercase text-brand-text/[0.14] dark:text-white/[0.14]">
+                              {band.separator}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </motion.div>
+                )}
+              </motion.div>
             </motion.div>
           );
         })}
@@ -299,7 +315,11 @@ export default function Hero({
 
       {/* ================= LAYER 1: FULL-HEIGHT CENTERED 3D PORTRAIT ================= */}
       <motion.div
-        style={reduceMotion ? undefined : { y: portraitParallaxY }}
+        style={
+          reduceMotion
+            ? undefined
+            : { y: portraitParallaxY, scale: portraitParallaxScale }
+        }
         className="absolute inset-x-0 top-10 sm:top-12 bottom-0 z-10 flex items-end justify-center pointer-events-auto"
       >
         <Portrait3DCard
@@ -517,9 +537,9 @@ export default function Hero({
           initial={reduceMotion ? false : { opacity: 0, y: 10 }}
           animate={showContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
           transition={{ duration: 0.5, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-auto max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full flex items-center justify-between gap-4 pt-3.5 border-t border-brand-border"
+          className="pointer-events-auto max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 w-full flex items-center justify-between gap-2 sm:gap-4 pt-3.5 border-t border-brand-border"
         >
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {SOCIAL_LINKS.map((item) => {
               const Icon = item.icon;
               const isMail = item.href.startsWith("mailto:");
@@ -532,9 +552,9 @@ export default function Hero({
                   aria-label={item.label}
                   title={item.label}
                   onClick={() => sounds.playClick()}
-                  className="w-8 h-8 rounded-full glass-subtle hover:border-brand-primary/60 text-brand-muted hover:text-brand-text flex items-center justify-center transition-colors"
+                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-full glass-subtle hover:border-brand-primary/60 text-brand-muted hover:text-brand-text flex items-center justify-center transition-colors"
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </a>
               );
             })}
@@ -592,10 +612,10 @@ export default function Hero({
               scrollToSection("about");
             }}
             aria-label="Scroll to About section"
-            className="inline-flex items-center gap-3 text-[10px] font-mono tracking-[0.24em] uppercase text-brand-muted hover:text-brand-text transition group"
+            className="inline-flex items-center gap-1.5 sm:gap-3 text-[10px] font-mono tracking-[0.14em] sm:tracking-[0.24em] uppercase text-brand-muted hover:text-brand-text transition group shrink-0"
           >
             <span>Scroll</span>
-            <span className="relative w-12 h-px bg-brand-border overflow-hidden">
+            <span className="relative w-6 sm:w-12 h-px bg-brand-border overflow-hidden">
               <motion.span
                 animate={reduceMotion ? undefined : { x: ["-100%", "100%"] }}
                 transition={{

@@ -96,7 +96,7 @@ export default function SectionWatermark({
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none select-none absolute inset-x-0 top-3 sm:top-5 lg:top-6 h-[190px] sm:h-[250px] lg:h-[300px] z-[1] overflow-hidden"
+      className="pointer-events-none select-none absolute inset-x-0 top-2 sm:top-5 lg:top-6 h-[170px] sm:h-[250px] lg:h-[300px] z-[1] overflow-hidden"
       style={{
         maskImage:
           "linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%)",

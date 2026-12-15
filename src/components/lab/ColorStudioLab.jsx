@@ -98,48 +98,48 @@ export default function ColorStudioLab() {
   };
 
   return (
-    <div className="grid lg:grid-cols-12 gap-6 items-start">
+    <div className="grid lg:grid-cols-12 gap-6 items-start min-w-0 w-full">
       {/* Controls */}
-      <div className="lg:col-span-6 space-y-5">
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-2.5">
+      <div className="lg:col-span-6 min-w-0 w-full space-y-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="min-w-0 p-4 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-2.5">
             <label className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400">
               Primary Color
             </label>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 min-w-0">
               <input
                 type="color"
                 value={primaryHex}
                 onChange={(e) => setPrimaryHex(e.target.value.toUpperCase())}
                 aria-label="Primary color picker"
-                className="w-10 h-10 rounded-lg bg-transparent border border-white/15 cursor-pointer"
+                className="w-10 h-10 shrink-0 rounded-lg bg-transparent border border-white/15 cursor-pointer"
               />
               <input
                 type="text"
                 value={primaryHex}
                 onChange={(e) => setPrimaryHex(e.target.value.toUpperCase())}
-                className="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-brand-text focus:outline-none focus:border-brand-primary"
+                className="min-w-0 w-full flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-brand-text focus:outline-none focus:border-brand-primary"
               />
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-2.5">
+          <div className="min-w-0 p-4 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-2.5">
             <label className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400">
               Gradient Stop
             </label>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 min-w-0">
               <input
                 type="color"
                 value={secondaryHex}
                 onChange={(e) => setSecondaryHex(e.target.value.toUpperCase())}
                 aria-label="Secondary gradient color picker"
-                className="w-10 h-10 rounded-lg bg-transparent border border-white/15 cursor-pointer"
+                className="w-10 h-10 shrink-0 rounded-lg bg-transparent border border-white/15 cursor-pointer"
               />
               <input
                 type="text"
                 value={secondaryHex}
                 onChange={(e) => setSecondaryHex(e.target.value.toUpperCase())}
-                className="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-brand-text focus:outline-none focus:border-brand-primary"
+                className="min-w-0 w-full flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-brand-text focus:outline-none focus:border-brand-primary"
               />
             </div>
           </div>
@@ -203,7 +203,7 @@ export default function ColorStudioLab() {
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={handleRandomize}
@@ -224,7 +224,7 @@ export default function ColorStudioLab() {
       </div>
 
       {/* Live Preview */}
-      <div className="lg:col-span-6 space-y-4">
+      <div className="lg:col-span-6 min-w-0 w-full space-y-4">
         <div
           className="relative h-64 sm:h-72 rounded-2xl border border-white/15 p-6 flex flex-col justify-between shadow-2xl transition-all duration-300"
           style={{ background: gradientCss }}
