@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, useReducedMotion } from "framer-motion";
 
 import Navbar from "../components/Navbar";
@@ -16,6 +16,7 @@ import Footer from "../components/Footer";
 import StickyCTA from "../components/StickyCTA";
 import ScrollToTop from "../components/ScrollToTop";
 import CommandPalette from "../components/CommandPalette";
+import InitialPageLoader from "../components/motion/InitialPageLoader";
 
 import Modal from "../components/ui/Modal";
 import ResumeViewer from "../components/ResumeViewer";
@@ -37,33 +38,18 @@ export default function Portfolio() {
   const [activeProject, setActiveProject] = useState(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
 
-  // Trigger choreographed Hero & Navbar entrance on initial visit, reload/refresh, and replay
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      setHeroReady(true);
-      return;
-    }
-
-    let raf1 = null;
-    let raf2 = null;
-    raf1 = window.requestAnimationFrame(() => {
-      raf2 = window.requestAnimationFrame(() => {
-        setHeroReady(true);
-      });
-    });
-
-    return () => {
-      if (raf1) window.cancelAnimationFrame(raf1);
-      if (raf2) window.cancelAnimationFrame(raf2);
-    };
-  }, [prefersReducedMotion, replayIntroKey]);
-
   return (
     <div className="relative min-h-screen bg-transparent text-brand-text overflow-x-clip selection:bg-brand-primary/20 selection:text-brand-primary">
       {/* ================= SEO ================= */}
       <SEO
         title="Tristan Jorge Cuartero (TJC) — Systems Architect, Full-Stack Engineer & IT Educator"
         description="Portfolio of Tristan Jorge Cuartero: multidisciplinary Systems Architect, Full-Stack Developer, Software Engineer, IT Educator, and Digital Solutions builder in Batangas, Philippines."
+      />
+
+      {/* ================= EDITORIAL WELCOME ENTRANCE (VISIT, RELOAD & REPLAY) ================= */}
+      <InitialPageLoader
+        key={replayIntroKey}
+        onComplete={() => setHeroReady(true)}
       />
 
       {/* ================= NAVBAR ================= */}

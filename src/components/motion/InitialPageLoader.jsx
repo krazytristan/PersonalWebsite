@@ -2,265 +2,286 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-export const SESSION_BOOT_KEY = "tjc_studio_intro_v2";
-
-const BOOT_SEQUENCE = [
-  { id: "01", label: "MONOCHROME STUDIO STAGE", threshold: 25 },
-  { id: "02", label: "3D ORBITAL MATRIX", threshold: 60 },
-  { id: "03", label: "PORTFOLIO SYSTEMS READY", threshold: 92 },
-];
+const ENTRANCE_HOLD_MS = 1480;
 
 /**
- * Monochrome Studio Split-Shutter Entrance Curtain:
- * - Runs once per browser session (or whenever replayed via Command Palette)
- * - Displays monogram TJC, masked name reveal, telemetry progress ticks, and skip control
- * - Signals onComplete right as the split shutters open so Hero reveals seamlessly underneath
+ * Editorial Monochrome Studio Welcome Entrance Curtain:
+ * - Plays smoothly on initial visit, reload/refresh, and Command Palette replay
+ * - Typography hierarchy: crisp uppercase "WELCOME", italicized serif "to my", bold architectural "Portfolio"
+ * - Parts smoothly via upper/lower split shutters directly into Hero choreography (no fake loading bars)
+ * - Strictly honors prefers-reduced-motion and supports instant skip via button or keyboard
  */
-export default function InitialPageLoader({ forceShow = false, onComplete }) {
+export default function InitialPageLoader({ onComplete }) {
   const reduceMotion = useReducedMotion();
-  const [visible, setVisible] = useState(() => {
-    if (forceShow) return true;
-    if (typeof window === "undefined") return false;
-    try {
-      return !window.sessionStorage.getItem(SESSION_BOOT_KEY);
-    } catch {
-      return false;
-    }
-  });
-  const [progress, setProgress] = useState(0);
+  const [visible, setVisible] = useState(() => !reduceMotion);
   const completedRef = useRef(false);
 
-  const finishCurtain = useCallback(() => {
+  const finishEntrance = useCallback(() => {
     if (completedRef.current) return;
     completedRef.current = true;
-    try {
-      window.sessionStorage.setItem(SESSION_BOOT_KEY, "1");
-    } catch {
-      // ignore storage errors
-    }
     setVisible(false);
     onComplete?.();
   }, [onComplete]);
 
   useEffect(() => {
-    if (!visible) {
+    if (reduceMotion || !visible) {
       if (!completedRef.current) {
         completedRef.current = true;
+        setVisible(false);
         onComplete?.();
       }
       return;
     }
 
-    if (reduceMotion) {
-      finishCurtain();
-      return;
-    }
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-    const startTime = performance.now();
-    const duration = 1150;
-    let rafId = null;
-
-    const tick = (now) => {
-      const elapsed = now - startTime;
-      const t = Math.min(1, elapsed / duration);
-      // Ease-out cubic curve for smooth 0 -> 100 ramp
-      const eased = 1 - Math.pow(1 - t, 3);
-      setProgress(Math.round(eased * 100));
-      if (t < 1) {
-        rafId = window.requestAnimationFrame(tick);
-      }
-    };
-    rafId = window.requestAnimationFrame(tick);
-
-    const doneTimer = window.setTimeout(finishCurtain, duration + 160);
+    const exitTimer = window.setTimeout(finishEntrance, ENTRANCE_HOLD_MS);
 
     const onKeyDown = (e) => {
       if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        finishCurtain();
+        finishEntrance();
       }
     };
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.clearTimeout(doneTimer);
+      document.body.style.overflow = prevOverflow;
+      window.clearTimeout(exitTimer);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [visible, reduceMotion, finishCurtain, onComplete]);
+  }, [visible, reduceMotion, finishEntrance, onComplete]);
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
-          key="initial-boot-curtain"
+          key="editorial-welcome-curtain"
           initial={{ opacity: 1 }}
           exit={{
             opacity: 1,
-            transition: { duration: 0.68, ease: [0.22, 1, 0.36, 1] },
+            transition: { duration: 0.76, ease: [0.22, 1, 0.36, 1] },
           }}
-          className="fixed inset-0 z-[9999] pointer-events-auto select-none overflow-hidden text-zinc-100"
+          className="fixed inset-0 z-[9999] pointer-events-auto select-none overflow-hidden text-brand-text"
           aria-live="polite"
-          aria-label="Initializing portfolio"
+          aria-label="Welcome to Tristan Jorge Cuartero Portfolio"
         >
-          {/* Upper Split Shutter */}
+          {/* Upper Split Curtain */}
           <motion.div
             initial={{ y: 0 }}
             exit={{
               y: "-100%",
-              transition: { duration: 0.66, ease: [0.22, 1, 0.36, 1] },
+              transition: { duration: 0.74, ease: [0.22, 1, 0.36, 1] },
             }}
-            className="absolute inset-x-0 top-0 h-1/2 bg-[#090909] border-b border-white/[0.08]"
+            className="absolute inset-x-0 top-0 h-1/2 bg-[var(--brand-bg)] border-b border-brand-border"
           />
 
-          {/* Lower Split Shutter */}
+          {/* Lower Split Curtain */}
           <motion.div
             initial={{ y: 0 }}
             exit={{
               y: "100%",
-              transition: { duration: 0.66, ease: [0.22, 1, 0.36, 1] },
+              transition: { duration: 0.74, ease: [0.22, 1, 0.36, 1] },
             }}
-            className="absolute inset-x-0 bottom-0 h-1/2 bg-[#090909] border-t border-white/[0.08]"
+            className="absolute inset-x-0 bottom-0 h-1/2 bg-[var(--brand-bg)] border-t border-brand-border"
           />
 
-          {/* Optical Center Split Horizon Beam */}
+          {/* Optical Center Horizon Beam on Curtain Split */}
           <motion.div
             initial={{ scaleX: 0, opacity: 0 }}
-            animate={{ scaleX: 0.25, opacity: 0.35 }}
+            animate={{
+              scaleX: 0.28,
+              opacity: 0.25,
+              transition: { duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] },
+            }}
             exit={{
               scaleX: 1,
-              opacity: [0.9, 0],
-              transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+              opacity: [0.75, 0],
+              transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] },
             }}
-            className="pointer-events-none absolute top-1/2 left-0 right-0 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-white to-transparent z-20"
+            className="pointer-events-none absolute top-1/2 left-0 right-0 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[var(--brand-primary)] to-transparent z-20"
           />
 
-          {/* Studio Atmospheric Grid & Radial Halo (fades right as shutters split) */}
+          {/* Editorial Atmospheric Stage (dissolves cleanly as shutters part) */}
           <motion.div
             initial={{ opacity: 1 }}
             exit={{
               opacity: 0,
-              scale: 0.96,
-              transition: { duration: 0.28, ease: "easeOut" },
+              scale: 0.97,
+              transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
             }}
             className="relative z-10 w-full h-full flex flex-col justify-between px-6 sm:px-10 py-6 sm:py-8"
           >
-            <div className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-20" />
-            <div
+            {/* Subtle Architectural Grid & Centered Spotlight */}
+            <div className="pointer-events-none absolute inset-0 bg-grid-pattern mask-radial opacity-20 dark:opacity-30" />
+            <motion.div
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-white/[0.045] blur-[130px]"
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full blur-[150px]"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(var(--brand-primary-rgb), 0.14) 0%, transparent 70%)",
+              }}
             />
 
-            {/* Corner Studio Calibration Brackets */}
-            <div aria-hidden="true" className="pointer-events-none absolute top-5 left-5 w-5 h-5 border-t border-l border-white/20" />
-            <div aria-hidden="true" className="pointer-events-none absolute top-5 right-5 w-5 h-5 border-t border-r border-white/20" />
-            <div aria-hidden="true" className="pointer-events-none absolute bottom-5 left-5 w-5 h-5 border-b border-l border-white/20" />
-            <div aria-hidden="true" className="pointer-events-none absolute bottom-5 right-5 w-5 h-5 border-b border-r border-white/20" />
+            {/* Architectural Corner Registration Marks */}
+            <div aria-hidden="true" className="pointer-events-none absolute top-5 left-5 w-4 h-4 border-t border-l border-brand-border" />
+            <div aria-hidden="true" className="pointer-events-none absolute top-5 right-5 w-4 h-4 border-t border-r border-brand-border" />
+            <div aria-hidden="true" className="pointer-events-none absolute bottom-5 left-5 w-4 h-4 border-b border-l border-brand-border" />
+            <div aria-hidden="true" className="pointer-events-none absolute bottom-5 right-5 w-4 h-4 border-b border-r border-brand-border" />
 
-            {/* Top Bar */}
-            <div className="relative z-10 max-w-6xl mx-auto w-full flex items-center justify-between">
-              <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono tracking-[0.22em] uppercase text-zinc-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span>TJC // STUDIO EDITION</span>
+            {/* Top Editorial Rail */}
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 max-w-6xl mx-auto w-full flex items-center justify-between"
+            >
+              <div className="inline-flex items-center gap-2.5 text-[10px] sm:text-[11px] font-mono tracking-[0.22em] uppercase text-brand-muted">
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-brand-primary text-brand-onPrimary font-black text-[10px] tracking-tighter">
+                  TC
+                </span>
+                <span>Tristan Jorge Cuartero</span>
               </div>
 
               <button
                 type="button"
-                onClick={finishCurtain}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/15 text-[10px] font-mono tracking-[0.16em] uppercase text-zinc-200 transition"
+                onClick={finishEntrance}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-subtle hover:border-brand-primary/50 text-[10px] font-mono tracking-[0.16em] uppercase text-brand-text transition"
               >
                 <span>Enter</span>
                 <ArrowRight className="w-3 h-3" />
               </button>
-            </div>
+            </motion.div>
 
-            {/* Center Editorial Reveal */}
-            <div className="relative z-10 flex flex-col items-center text-center gap-6 my-auto max-w-md mx-auto w-full">
-              {/* Monogram Badge */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.88 }}
+            {/* Centerpiece Typographic Entrance: WELCOME · to my (italics) · Portfolio */}
+            <div className="relative z-10 my-auto flex flex-col items-center text-center max-w-4xl mx-auto w-full px-2">
+              {/* Quiet Background Monogram Watermark */}
+              <motion.span
+                aria-hidden="true"
+                initial={{ opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="relative flex items-center justify-center"
+                transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-[clamp(5rem,18vw,13rem)] font-black uppercase tracking-[-0.06em] leading-none whitespace-nowrap text-center"
+                style={{
+                  color: "rgba(var(--brand-primary-rgb), 0.025)",
+                  WebkitTextStroke: "1px rgba(var(--brand-primary-rgb), 0.075)",
+                }}
               >
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                  className="absolute -inset-2.5 rounded-full border border-dashed border-white/20"
-                />
-                <div className="w-14 h-14 rounded-2xl bg-zinc-900 border border-white/20 flex items-center justify-center shadow-[0_14px_40px_rgba(0,0,0,0.65)]">
-                  <span className="font-mono font-black text-sm tracking-tight text-white">
-                    TJC
-                  </span>
-                </div>
+                TJC
+              </motion.span>
+
+              {/* Micro Eyebrow */}
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="mb-3 sm:mb-4 text-[10px] sm:text-[11px] font-mono tracking-[0.3em] uppercase text-brand-muted"
+              >
+                Personal Website &amp; Digital Works
               </motion.div>
 
-              {/* Masked Title Reveal */}
-              <div className="space-y-1.5">
-                <div className="overflow-hidden">
-                  <motion.div
+              {/* 1. WELCOME */}
+              <div className="overflow-hidden">
+                <motion.h2
+                  initial={{ y: "105%", opacity: 0 }}
+                  animate={{ y: "0%", opacity: 1 }}
+                  transition={{
+                    duration: 0.62,
+                    delay: 0.1,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="text-[clamp(2.85rem,9.5vw,6.75rem)] font-black uppercase tracking-[-0.04em] leading-[0.9] text-brand-text"
+                >
+                  WELCOME
+                </motion.h2>
+              </div>
+
+              {/* 2. to my (Editorial Italics with Flanking Hairlines) */}
+              <div className="my-2 sm:my-3 flex items-center justify-center gap-3 sm:gap-5 w-full max-w-sm">
+                <motion.span
+                  initial={{ scaleX: 0, opacity: 0 }}
+                  animate={{ scaleX: 1, opacity: 1 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.28,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="h-px flex-1 origin-right bg-gradient-to-l from-[var(--brand-border)] to-transparent"
+                />
+                <div className="overflow-hidden px-1">
+                  <motion.span
                     initial={{ y: "100%", opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
+                    animate={{ y: "0%", opacity: 1 }}
                     transition={{
-                      duration: 0.5,
-                      delay: 0.1,
+                      duration: 0.58,
+                      delay: 0.26,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="text-lg sm:text-xl font-black tracking-[0.14em] uppercase text-white"
+                    style={{
+                      fontFamily: '"Cormorant Garamond", Georgia, serif',
+                    }}
+                    className="block italic font-semibold text-[clamp(1.65rem,4.2vw,3rem)] leading-[1.08] tracking-[0.02em] text-brand-secondaryText"
                   >
-                    TRISTAN CUARTERO
-                  </motion.div>
+                    to my
+                  </motion.span>
                 </div>
+                <motion.span
+                  initial={{ scaleX: 0, opacity: 0 }}
+                  animate={{ scaleX: 1, opacity: 1 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.28,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="h-px flex-1 origin-left bg-gradient-to-r from-[var(--brand-border)] to-transparent"
+                />
+              </div>
 
+              {/* 3. Portfolio */}
+              <div className="overflow-hidden pb-1">
                 <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.45, delay: 0.24 }}
-                  className="text-[10px] sm:text-[11px] font-mono tracking-[0.22em] uppercase text-zinc-400"
+                  initial={{ y: "105%", opacity: 0 }}
+                  animate={{ y: "0%", opacity: 1 }}
+                  transition={{
+                    duration: 0.68,
+                    delay: 0.38,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="text-[clamp(2.75rem,9vw,6.25rem)] font-extrabold tracking-[-0.035em] leading-[0.94] text-brand-text"
                 >
-                  IT EDUCATOR • SYSTEMS ARCHITECT
+                  Portfolio
                 </motion.div>
               </div>
 
-              {/* Boot Telemetry Sequence & Progress Bar */}
-              <div className="w-full max-w-xs space-y-3 pt-1">
-                <div className="space-y-1.5 text-left">
-                  {BOOT_SEQUENCE.map((step) => {
-                    const active = progress >= step.threshold;
-                    return (
-                      <div
-                        key={step.id}
-                        className={`flex items-center justify-between text-[10px] font-mono tracking-[0.14em] transition-colors duration-200 ${
-                          active ? "text-zinc-200" : "text-zinc-600"
-                        }`}
-                      >
-                        <span>
-                          [{step.id}] {step.label}
-                        </span>
-                        <span>{active ? "OK" : "..."}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div className="w-full h-[2px] rounded-full bg-zinc-800/90 overflow-hidden">
-                  <div
-                    style={{ width: `${progress}%` }}
-                    className="h-full bg-gradient-to-r from-zinc-500 via-zinc-200 to-white transition-[width] duration-75"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 uppercase tracking-widest tabular-nums">
-                  <span>{progress < 100 ? "Initializing" : "Opening Stage"}</span>
-                  <span>{String(progress).padStart(2, "0")}%</span>
-                </div>
-              </div>
+              {/* Precision Hairline Sweep Underneath */}
+              <motion.div
+                initial={{ scaleX: 0, opacity: 0 }}
+                animate={{ scaleX: 1, opacity: 1 }}
+                transition={{
+                  duration: 0.85,
+                  delay: 0.48,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="mt-5 sm:mt-6 h-[1.5px] w-36 sm:w-48 origin-center bg-gradient-to-r from-transparent via-[var(--brand-primary)] to-transparent opacity-60"
+              />
             </div>
 
-            {/* Bottom Hint */}
-            <div className="relative z-10 text-center text-[10px] font-mono tracking-[0.2em] uppercase text-zinc-500">
-              Press <span className="text-zinc-300">Esc</span> or click Enter to skip
-            </div>
+            {/* Bottom Hint & Role Caption */}
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 max-w-6xl mx-auto w-full flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] font-mono tracking-[0.2em] uppercase text-brand-muted"
+            >
+              <span>Systems Architecture • IT Education</span>
+              <span>
+                Press <span className="text-brand-text">Esc</span> or click Enter
+              </span>
+            </motion.div>
           </motion.div>
         </motion.div>
       )}
