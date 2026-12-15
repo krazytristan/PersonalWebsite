@@ -58,7 +58,7 @@ export default function TechnologyBadge({
       onClick={onClick}
       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono border transition-colors ${
         selected
-          ? "bg-violet-600 text-white border-violet-500 shadow-sm"
+          ? "bg-brand-primary text-brand-onPrimary border-brand-primary shadow-sm"
           : "bg-brand-subtle border-brand-border text-brand-text hover:border-brand-primary/60"
       }`}
     >

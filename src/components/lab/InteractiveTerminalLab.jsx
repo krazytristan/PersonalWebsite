@@ -117,7 +117,7 @@ export default function InteractiveTerminalLab() {
             key={cmd}
             type="button"
             onClick={() => runCommand(cmd)}
-            className="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-violet-500/20 border border-white/[0.08] hover:border-violet-400/50 text-xs font-mono text-zinc-300 hover:text-white transition"
+            className="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-brand-primary/20 border border-white/[0.08] hover:border-brand-primary/50 text-xs font-mono text-zinc-300 hover:text-brand-onPrimary transition"
           >
             {cmd}
           </button>
@@ -133,7 +133,7 @@ export default function InteractiveTerminalLab() {
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
           </div>
           <span className="text-[11px] font-mono text-zinc-400 flex items-center gap-1.5">
-            <TerminalIcon className="w-3 h-3 text-violet-400" />
+            <TerminalIcon className="w-3 h-3 text-brand-primary" />
             tjc@digital-lab:~
           </span>
         </div>
@@ -152,7 +152,7 @@ export default function InteractiveTerminalLab() {
             <div key={entry.id} className="space-y-1">
               {entry.cmd && (
                 <div className="flex items-center gap-2 text-zinc-200">
-                  <span className="text-violet-400">tristan@lab:~$</span>
+                  <span className="text-brand-primary">tristan@lab:~$</span>
                   <span>{entry.cmd}</span>
                 </div>
               )}
@@ -174,7 +174,7 @@ export default function InteractiveTerminalLab() {
           }}
           className="px-4 py-3 border-t border-white/[0.08] bg-zinc-950 flex items-center gap-2"
         >
-          <span className="text-xs font-mono text-violet-400 shrink-0">
+          <span className="text-xs font-mono text-brand-primary shrink-0">
             tristan@lab:~$
           </span>
           <input
@@ -188,7 +188,7 @@ export default function InteractiveTerminalLab() {
           />
           <button
             type="submit"
-            className="px-3 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-[11px] font-mono font-semibold transition"
+            className="px-3 py-1 rounded-lg bg-brand-primary hover:bg-brand-primary text-brand-onPrimary text-[11px] font-mono font-semibold transition"
           >
             Run
           </button>

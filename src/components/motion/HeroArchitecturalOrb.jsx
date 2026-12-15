@@ -98,9 +98,9 @@ export default function HeroArchitecturalOrb() {
           animate={reduceMotion ? undefined : { rotateZ: [0, 360] }}
           transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
           style={{ transform: "rotateX(68deg) rotateY(18deg)" }}
-          className="absolute w-[88%] h-[88%] rounded-full border border-violet-400/35 shadow-[0_0_20px_rgba(139,92,246,0.12)]"
+          className="absolute w-[88%] h-[88%] rounded-full border border-brand-primary/35 shadow-[0_0_20px_rgba(139,92,246,0.12)]"
         >
-          <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-violet-400 shadow-[0_0_12px_rgba(139,92,246,0.9)]" />
+          <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-brand-primary shadow-[0_0_12px_rgba(139,92,246,0.9)]" />
         </motion.div>
 
         {/* Tilted Orbital Ring 2 */}
@@ -139,7 +139,7 @@ export default function HeroArchitecturalOrb() {
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
           className="absolute top-[10%] right-[10%] w-9 h-9 sm:w-11 sm:h-11 rounded-xl border border-white/15 bg-white/[0.03] backdrop-blur-md flex items-center justify-center"
         >
-          <div className="w-3.5 h-3.5 rotate-45 border border-violet-400/70" />
+          <div className="w-3.5 h-3.5 rotate-45 border border-brand-primary/70" />
         </motion.div>
 
         {/* Floating Geometric Structure B (Bottom Left Node) */}

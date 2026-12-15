@@ -217,26 +217,26 @@ export default function About() {
                     loading="lazy"
                     className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#090B14]/85 via-[#090B14]/15 to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#090909]/88 via-[#090909]/18 to-transparent pointer-events-none" />
 
                   {/* Floating Top-Right Role Tag */}
-                  <div className="hidden sm:flex absolute top-4 right-4 items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#090B14]/65 backdrop-blur-md border border-white/15 text-[10px] font-mono text-[#F5F6FC]">
-                    <GraduationCap className="w-3 h-3 text-[#66A6FF]" />
+                  <div className="hidden sm:flex absolute top-4 right-4 items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#090909]/70 backdrop-blur-md border border-white/15 text-[10px] font-mono text-white">
+                    <GraduationCap className="w-3 h-3 text-[#D4D4D4]" />
                     <span>BSCS • IT Educator</span>
                   </div>
 
                   {/* Floating Identity Card inside Portrait Frame */}
-                  <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-[#090B14]/70 backdrop-blur-xl border border-white/15 text-[#F5F6FC] flex items-center justify-between gap-3">
+                  <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-[#090909]/75 backdrop-blur-xl border border-white/15 text-white flex items-center justify-between gap-3">
                     <div>
                       <div className="text-xs sm:text-sm font-bold tracking-tight">
                         Tristan Jorge Cuartero
                       </div>
-                      <div className="text-[10px] font-mono text-[#A5ADC2] mt-0.5">
+                      <div className="text-[10px] font-mono text-[#B3B3B3] mt-0.5">
                         BSCS • IT Instructor • Software Developer
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#7567F8]/25 border border-[#8B7CFF]/40 text-[10px] font-mono text-[#F5F6FC] shrink-0">
-                      <Sparkles className="w-3 h-3 text-[#8B7CFF]" />
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-[10px] font-mono text-white shrink-0">
+                      <Sparkles className="w-3 h-3 text-[#D4D4D4]" />
                       <span>PH</span>
                     </span>
                   </div>
@@ -520,7 +520,7 @@ export default function About() {
                 <MagneticButton
                   href="#projects"
                   onClick={() => sounds.playClick()}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-mono font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-primary/25 hover:opacity-95 transition"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-cyan)] text-brand-onPrimary font-mono font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-primary/20 hover:opacity-95 transition"
                 >
                   <span>Explore My Projects</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />

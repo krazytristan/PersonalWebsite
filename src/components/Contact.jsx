@@ -241,7 +241,7 @@ export default function Contact() {
             className="text-[clamp(2.25rem,5.2vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
           >
             Have an Idea? Let&apos;s Build Something{" "}
-            <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] bg-clip-text text-transparent">
               Meaningful.
             </span>
           </motion.h2>
@@ -281,9 +281,9 @@ export default function Contact() {
                 <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-brand-bg border border-brand-border">
                   <a
                     href={`mailto:${emailAddress}`}
-                    className="flex items-center gap-2.5 text-xs sm:text-sm font-mono text-zinc-200 hover:text-violet-400 transition truncate"
+                    className="flex items-center gap-2.5 text-xs sm:text-sm font-mono text-zinc-200 hover:text-brand-primary transition truncate"
                   >
-                    <Mail className="w-4 h-4 text-violet-400 shrink-0" />
+                    <Mail className="w-4 h-4 text-brand-primary shrink-0" />
                     <span className="truncate">{emailAddress}</span>
                   </a>
                   <button
@@ -310,7 +310,7 @@ export default function Contact() {
               <div className="pt-4 border-t border-brand-border grid grid-cols-2 gap-4 text-xs">
                 <div className="space-y-1">
                   <div className="text-[10px] font-mono uppercase text-brand-muted flex items-center gap-1.5">
-                    <MapPin className="w-3 h-3 text-violet-400" />
+                    <MapPin className="w-3 h-3 text-brand-primary" />
                     <span>Location</span>
                   </div>
                   <div className="text-zinc-200 font-medium">
@@ -320,7 +320,7 @@ export default function Contact() {
 
                 <div className="space-y-1">
                   <div className="text-[10px] font-mono uppercase text-brand-muted flex items-center gap-1.5">
-                    <Clock className="w-3 h-3 text-blue-400" />
+                    <Clock className="w-3 h-3 text-brand-accent" />
                     <span>Local Time</span>
                   </div>
                   <div className="text-zinc-200 font-mono">
@@ -448,7 +448,7 @@ export default function Contact() {
                         className={`w-full px-4 py-3 rounded-xl bg-brand-bg border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition ${
                           errors.name
                             ? "border-rose-500/70 focus:border-rose-400"
-                            : "border-brand-border focus:border-violet-400"
+                            : "border-brand-border focus:border-brand-primary"
                         }`}
                       />
                       {errors.name && (
@@ -473,7 +473,7 @@ export default function Contact() {
                         className={`w-full px-4 py-3 rounded-xl bg-brand-bg border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition ${
                           errors.email
                             ? "border-rose-500/70 focus:border-rose-400"
-                            : "border-brand-border focus:border-violet-400"
+                            : "border-brand-border focus:border-brand-primary"
                         }`}
                       />
                       {errors.email && (
@@ -500,7 +500,7 @@ export default function Contact() {
                         className={`w-full px-4 py-3 rounded-xl bg-brand-bg border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition ${
                           errors.subject
                             ? "border-rose-500/70 focus:border-rose-400"
-                            : "border-brand-border focus:border-violet-400"
+                            : "border-brand-border focus:border-brand-primary"
                         }`}
                       />
                       {errors.subject && (
@@ -521,7 +521,7 @@ export default function Contact() {
                         onChange={(e) =>
                           handleFieldChange("inquiryType", e.target.value)
                         }
-                        className="w-full px-4 py-3 rounded-xl bg-brand-bg border border-brand-border text-sm text-zinc-100 focus:outline-none focus:border-violet-400 transition"
+                        className="w-full px-4 py-3 rounded-xl bg-brand-bg border border-brand-border text-sm text-zinc-100 focus:outline-none focus:border-brand-primary transition"
                       >
                         {INQUIRY_TYPES.map((type) => (
                           <option key={type} value={type}>
@@ -549,7 +549,7 @@ export default function Contact() {
                       className={`w-full px-4 py-3 rounded-xl bg-brand-bg border text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition resize-y ${
                         errors.message
                           ? "border-rose-500/70 focus:border-rose-400"
-                          : "border-brand-border focus:border-violet-400"
+                          : "border-brand-border focus:border-brand-primary"
                       }`}
                     />
                     {errors.message && (
@@ -561,7 +561,7 @@ export default function Contact() {
                     <MagneticButton
                       type="submit"
                       disabled={status === "sending"}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#F5F4F0] text-[#070709] hover:bg-violet-400 hover:text-white disabled:opacity-60 font-mono font-bold text-xs uppercase tracking-[0.14em] transition-colors shadow-lg"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#F5F4F0] text-[#070709] hover:bg-brand-primary hover:text-brand-onPrimary disabled:opacity-60 font-mono font-bold text-xs uppercase tracking-[0.14em] transition-colors shadow-lg"
                     >
                       {status === "sending" ? (
                         <>

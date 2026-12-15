@@ -141,7 +141,7 @@ export default function ProjectDetailPage() {
                 type="button"
                 onClick={() => setLightboxOpen(true)}
                 aria-label="Open fullscreen image gallery"
-                className="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-lg bg-black/65 backdrop-blur-md border border-white/15 text-[11px] font-mono text-white hover:border-violet-400 flex items-center gap-1.5 transition"
+                className="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-lg bg-black/65 backdrop-blur-md border border-white/15 text-[11px] font-mono text-white hover:border-brand-primary flex items-center gap-1.5 transition"
               >
                 <Maximize2 className="w-3.5 h-3.5" />
                 <span>Lightbox</span>

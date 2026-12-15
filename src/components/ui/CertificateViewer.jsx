@@ -117,7 +117,7 @@ export default function CertificateViewer({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => sounds.playClick()}
-            className="flex-1 sm:flex-initial px-3.5 py-2 sm:py-1.5 rounded-xl bg-brand-primary text-white text-xs font-semibold shadow-md shadow-brand-primary/20 hover:opacity-90 transition flex items-center justify-center gap-1.5 text-center"
+            className="flex-1 sm:flex-initial px-3.5 py-2 sm:py-1.5 rounded-xl bg-brand-primary text-brand-onPrimary text-xs font-semibold shadow-md shadow-brand-primary/20 hover:opacity-90 transition flex items-center justify-center gap-1.5 text-center"
             title="Open in fullscreen new tab"
           >
             <Maximize2 className="w-3.5 h-3.5" />
@@ -184,7 +184,7 @@ export default function CertificateViewer({
           <a
             href={src}
             download
-            className="px-3.5 py-2 sm:py-1.5 rounded-xl bg-brand-primary text-white font-semibold shadow hover:opacity-95 transition flex items-center justify-center gap-1.5 text-center"
+            className="px-3.5 py-2 sm:py-1.5 rounded-xl bg-brand-primary text-brand-onPrimary font-semibold shadow hover:opacity-95 transition flex items-center justify-center gap-1.5 text-center"
           >
             <Download className="w-3 h-3" />
             <span>Save PDF</span>

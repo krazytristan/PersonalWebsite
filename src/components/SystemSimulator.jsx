@@ -122,7 +122,7 @@ export default function SystemSimulator() {
           {/* Top Lab Toolbar */}
           <div className="px-5 py-3.5 bg-brand-surface border-b border-brand-border flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs font-mono text-brand-muted">
-              <span className="text-violet-400 font-bold">THE DIGITAL LAB</span>
+              <span className="text-brand-primary font-bold">THE DIGITAL LAB</span>
               <span className="text-zinc-700">/</span>
               <span>EXPERIMENT. INTERACT. CREATE.</span>
             </div>
@@ -168,7 +168,7 @@ export default function SystemSimulator() {
                       )}
                       <Icon
                         className={`relative z-10 w-4 h-4 shrink-0 ${
-                          isActive ? "text-violet-400" : "text-brand-muted"
+                          isActive ? "text-brand-primary" : "text-brand-muted"
                         }`}
                       />
                       <div className="relative z-10 min-w-0">

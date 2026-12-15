@@ -299,7 +299,7 @@ export default function Projects({ onOpen }) {
             <MagneticButton
               href="#contact"
               onClick={() => sounds.playClick()}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-text text-brand-bg hover:bg-brand-primary hover:text-white font-mono font-bold text-xs uppercase tracking-wider transition-colors shadow-lg"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-text text-brand-bg hover:bg-brand-primary hover:text-brand-onPrimary font-mono font-bold text-xs uppercase tracking-wider transition-colors shadow-lg"
             >
               <span>Contact Me</span>
               <ArrowUpRight className="w-4 h-4" />

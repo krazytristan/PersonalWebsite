@@ -65,7 +65,7 @@ export default function ImageLightbox({
             className="w-full max-w-6xl flex items-center justify-between gap-4 pb-4 text-xs font-mono text-zinc-300"
           >
             <div className="truncate">
-              <span className="text-violet-400 font-semibold mr-2">GALLERY</span>
+              <span className="text-brand-primary font-semibold mr-2">GALLERY</span>
               <span>{title}</span>
               {images.length > 1 && (
                 <span className="text-zinc-500 ml-2">
@@ -97,7 +97,7 @@ export default function ImageLightbox({
                   onChangeIndex?.((activeIndex - 1 + images.length) % images.length);
                 }}
                 aria-label="Previous image"
-                className="absolute left-2 sm:left-4 z-10 w-10 h-10 rounded-full bg-black/70 border border-white/15 text-white hover:border-violet-400 flex items-center justify-center transition"
+                className="absolute left-2 sm:left-4 z-10 w-10 h-10 rounded-full bg-black/70 border border-white/15 text-white hover:border-brand-primary flex items-center justify-center transition"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -124,7 +124,7 @@ export default function ImageLightbox({
                   onChangeIndex?.((activeIndex + 1) % images.length);
                 }}
                 aria-label="Next image"
-                className="absolute right-2 sm:right-4 z-10 w-10 h-10 rounded-full bg-black/70 border border-white/15 text-white hover:border-violet-400 flex items-center justify-center transition"
+                className="absolute right-2 sm:right-4 z-10 w-10 h-10 rounded-full bg-black/70 border border-white/15 text-white hover:border-brand-primary flex items-center justify-center transition"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>

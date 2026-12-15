@@ -161,14 +161,14 @@ export default function ArchitectureExplorerLab() {
                   style={{ left: `${node.x}%`, top: `${node.y}%` }}
                   className={`absolute -translate-x-1/2 -translate-y-1/2 px-3 py-2 rounded-xl border text-left transition-all flex items-center gap-2.5 min-w-[130px] sm:min-w-[155px] ${
                     isSelected
-                      ? "bg-violet-600/20 border-violet-400 shadow-[0_0_25px_rgba(139,92,246,0.35)] scale-105 z-20"
+                      ? "bg-brand-primary/20 border-brand-primary shadow-[0_0_25px_rgba(139,92,246,0.35)] scale-105 z-20"
                       : "bg-zinc-900/90 border-white/10 hover:border-white/30 z-10"
                   }`}
                 >
                   <div
                     className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
                       isSelected
-                        ? "bg-violet-500 text-white"
+                        ? "bg-brand-primary text-brand-onPrimary"
                         : "bg-white/[0.05] text-zinc-400"
                     }`}
                   >
@@ -192,10 +192,10 @@ export default function ArchitectureExplorerLab() {
       {/* Component Inspector Panel */}
       <div className="lg:col-span-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.08] space-y-4">
         <div className="flex items-center justify-between">
-          <span className="text-[10px] font-mono uppercase tracking-widest text-violet-400">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-brand-primary">
             Component Inspector
           </span>
-          <span className="px-2 py-0.5 rounded bg-violet-500/15 text-violet-300 text-[10px] font-mono">
+          <span className="px-2 py-0.5 rounded bg-brand-primary/15 text-brand-primary text-[10px] font-mono">
             {selected.protocol}
           </span>
         </div>
@@ -222,7 +222,7 @@ export default function ArchitectureExplorerLab() {
                     key={targetId}
                     type="button"
                     onClick={() => handleSelect(targetId)}
-                    className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 hover:border-violet-400 text-[11px] font-mono text-zinc-200 transition"
+                    className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 hover:border-brand-primary text-[11px] font-mono text-zinc-200 transition"
                   >
                     → {targetNode?.label}
                   </button>

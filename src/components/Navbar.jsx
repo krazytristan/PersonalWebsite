@@ -192,7 +192,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
     <>
       {/* Scroll Progress Indicator */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-violet-500 to-blue-500 z-[999]"
+        className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] z-[999]"
         style={{ scaleX }}
         aria-hidden="true"
       />
@@ -215,7 +215,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
               e.preventDefault();
               go("home");
             }}
-            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded-lg px-1 py-0.5 shrink-0"
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-lg px-1 py-0.5 shrink-0"
           >
             <span className="font-mono font-black text-base sm:text-lg tracking-tight text-brand-text group-hover:text-brand-primary transition-colors">
               TJC<span className="text-brand-primary">.</span>
@@ -262,7 +262,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                     <motion.span
                       layoutId="navbar-active-underline"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute left-2.5 right-2.5 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-violet-400 to-blue-400"
+                      className="absolute left-2.5 right-2.5 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)]"
                     />
                   )}
                 </button>
@@ -287,7 +287,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
               onClick={handleOpenPalette}
               aria-label="Open Command Palette"
               title="Command Palette (Ctrl+K)"
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg glass-subtle hover:border-brand-primary/40 text-[11px] font-mono text-brand-muted hover:text-brand-text transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg glass-subtle hover:border-brand-primary/40 text-[11px] font-mono text-brand-muted hover:text-brand-text transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               <Command className="w-3.5 h-3.5 text-brand-primary" />
               <span className="hidden xl:inline">⌘K</span>
@@ -301,7 +301,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
               to="/admin"
               aria-label="Admin Console"
               title="Admin Console"
-              className="hidden sm:flex w-8 h-8 rounded-lg border border-brand-border bg-brand-subtle hover:border-violet-400/40 items-center justify-center text-brand-muted hover:text-violet-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+              className="hidden sm:flex w-8 h-8 rounded-lg border border-brand-border bg-brand-subtle hover:border-brand-primary/40 items-center justify-center text-brand-muted hover:text-brand-primary transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               <Lock className="w-3.5 h-3.5" />
             </Link>
@@ -310,7 +310,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
             <button
               type="button"
               onClick={handleResume}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-text text-brand-bg hover:bg-brand-primary hover:text-white font-mono font-bold text-[11px] uppercase tracking-wider transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-text text-brand-bg hover:bg-brand-primary hover:text-brand-onPrimary font-mono font-bold text-[11px] uppercase tracking-wider transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
@@ -327,7 +327,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
               aria-label={open ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={open}
               aria-controls="mobile-navigation-drawer"
-              className="lg:hidden w-9 h-9 rounded-lg border border-brand-border bg-brand-subtle flex items-center justify-center text-zinc-100 hover:border-violet-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+              className="lg:hidden w-9 h-9 rounded-lg border border-brand-border bg-brand-subtle flex items-center justify-center text-zinc-100 hover:border-brand-primary transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -352,7 +352,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
             {/* Mobile Drawer Top Bar */}
             <div className="flex items-center justify-between pb-4 border-b border-brand-border">
               <span className="font-mono font-black text-lg text-brand-text">
-                TJC<span className="text-violet-400">.</span>
+                TJC<span className="text-brand-primary">.</span>
               </span>
               <button
                 ref={closeBtnRef}
@@ -363,7 +363,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                   toggleBtnRef.current?.focus();
                 }}
                 aria-label="Close navigation menu"
-                className="w-9 h-9 rounded-lg border border-brand-border bg-white/[0.04] flex items-center justify-center text-zinc-100 hover:border-violet-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                className="w-9 h-9 rounded-lg border border-brand-border bg-white/[0.04] flex items-center justify-center text-zinc-100 hover:border-brand-primary transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -381,20 +381,20 @@ export default function Navbar({ onResume, onOpenPalette }) {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.24, delay: idx * 0.035 }}
                     onClick={() => go(id)}
-                    className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition border focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+                    className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition border focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
                       isActive
-                        ? "bg-violet-600/20 border-violet-400/50 text-white font-semibold"
+                        ? "bg-brand-primary/20 border-brand-primary/50 text-white font-semibold"
                         : "border-transparent text-zinc-300 hover:bg-white/[0.04] hover:text-white"
                     }`}
                   >
                     <span className="flex items-center gap-3">
-                      <span className="text-[11px] font-mono text-violet-400">
+                      <span className="text-[11px] font-mono text-brand-primary">
                         0{idx + 1}
                       </span>
                       <span>{label}</span>
                     </span>
                     {isActive && (
-                      <span className="w-2 h-2 rounded-full bg-violet-400" />
+                      <span className="w-2 h-2 rounded-full bg-brand-primary" />
                     )}
                   </motion.button>
                 );
@@ -420,7 +420,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                   }}
                   className="inline-flex items-center justify-center gap-1.5 py-3 rounded-xl border border-brand-border bg-white/[0.04] text-zinc-200 font-mono text-xs"
                 >
-                  <FileText className="w-3.5 h-3.5 text-violet-400" />
+                  <FileText className="w-3.5 h-3.5 text-brand-primary" />
                   <span>Resume</span>
                 </button>
               </div>
@@ -434,7 +434,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                   }}
                   className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-brand-border text-xs font-mono text-brand-muted hover:text-white"
                 >
-                  <Command className="w-3.5 h-3.5 text-violet-400" />
+                  <Command className="w-3.5 h-3.5 text-brand-primary" />
                   <span>Search ⌘K</span>
                 </button>
                 <Link
@@ -442,7 +442,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                   onClick={() => setOpen(false)}
                   className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-brand-border text-xs font-mono text-brand-muted hover:text-white"
                 >
-                  <Lock className="w-3.5 h-3.5 text-violet-400" />
+                  <Lock className="w-3.5 h-3.5 text-brand-primary" />
                   <span>Admin</span>
                 </Link>
               </div>

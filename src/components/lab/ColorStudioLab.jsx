@@ -118,7 +118,7 @@ export default function ColorStudioLab() {
                 type="text"
                 value={primaryHex}
                 onChange={(e) => setPrimaryHex(e.target.value.toUpperCase())}
-                className="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-100 focus:outline-none focus:border-violet-400"
+                className="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-100 focus:outline-none focus:border-brand-primary"
               />
             </div>
           </div>
@@ -139,7 +139,7 @@ export default function ColorStudioLab() {
                 type="text"
                 value={secondaryHex}
                 onChange={(e) => setSecondaryHex(e.target.value.toUpperCase())}
-                className="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-100 focus:outline-none focus:border-violet-400"
+                className="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-100 focus:outline-none focus:border-brand-primary"
               />
             </div>
           </div>
@@ -149,7 +149,7 @@ export default function ColorStudioLab() {
         <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-2">
           <div className="flex items-center justify-between text-xs font-mono">
             <span className="text-zinc-400 uppercase">Gradient Angle</span>
-            <span className="text-violet-400 font-bold tabular-nums">{angle}°</span>
+            <span className="text-brand-primary font-bold tabular-nums">{angle}°</span>
           </div>
           <input
             type="range"
@@ -207,7 +207,7 @@ export default function ColorStudioLab() {
           <button
             type="button"
             onClick={handleRandomize}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-mono font-semibold transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primary text-brand-onPrimary text-xs font-mono font-semibold transition"
           >
             <Shuffle className="w-3.5 h-3.5" />
             <span>Random Palette</span>

@@ -229,7 +229,7 @@ export default function BlogSection() {
                     setSelectedTag("All Articles");
                     setSearchQuery("");
                   }}
-                  className="px-4 py-2 rounded-full border border-white/15 hover:border-violet-400 text-xs font-mono text-zinc-200 transition"
+                  className="px-4 py-2 rounded-full border border-white/15 hover:border-brand-primary text-xs font-mono text-zinc-200 transition"
                 >
                   Reset Filters
                 </button>
@@ -241,7 +241,7 @@ export default function BlogSection() {
                   <Link
                     to={`/blog/${featuredPost.slug || featuredPost.id}`}
                     onClick={() => sounds.playClick()}
-                    className="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center p-5 sm:p-8 rounded-3xl bg-brand-card border border-brand-border hover:border-violet-400/40 transition-colors"
+                    className="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center p-5 sm:p-8 rounded-3xl bg-brand-card border border-brand-border hover:border-brand-primary/40 transition-colors"
                   >
                     <ImageReveal className="lg:col-span-7 relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#111116] border border-brand-border">
                       {featuredPost.cover ? (
@@ -251,16 +251,16 @@ export default function BlogSection() {
                           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
                         />
                       ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-violet-900/40 to-zinc-900" />
+                        <div className="w-full h-full bg-gradient-to-br from-[var(--brand-primary)]/40 to-zinc-900" />
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-[#070709]/80 via-transparent to-transparent pointer-events-none" />
-                      <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-mono text-violet-300">
+                      <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-mono text-brand-primary">
                         FEATURED ARTICLE
                       </span>
                     </ImageReveal>
 
                     <div className="lg:col-span-5 space-y-4">
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-violet-400">
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-brand-primary">
                         <span>{featuredPost.tags?.[0] || "Engineering"}</span>
                         <span className="text-zinc-600">•</span>
                         <span className="text-brand-muted flex items-center gap-1">
@@ -278,7 +278,7 @@ export default function BlogSection() {
                         )}
                       </div>
 
-                      <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-text group-hover:text-violet-300 transition-colors leading-snug">
+                      <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-text group-hover:text-brand-primary transition-colors leading-snug">
                         {featuredPost.title}
                       </h3>
 
@@ -286,7 +286,7 @@ export default function BlogSection() {
                         {featuredPost.excerpt}
                       </p>
 
-                      <div className="pt-3 inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-brand-text group-hover:text-violet-400 transition">
+                      <div className="pt-3 inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-brand-text group-hover:text-brand-primary transition">
                         <span>Read Article</span>
                         <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                       </div>
@@ -308,7 +308,7 @@ export default function BlogSection() {
                         <Link
                           to={`/blog/${post.slug || post.id}`}
                           onClick={() => sounds.playClick()}
-                          className="group h-full rounded-2xl bg-brand-card border border-brand-border hover:border-violet-400/40 overflow-hidden flex flex-col transition-all"
+                          className="group h-full rounded-2xl bg-brand-card border border-brand-border hover:border-brand-primary/40 overflow-hidden flex flex-col transition-all"
                         >
                           <div className="relative aspect-[16/9] overflow-hidden bg-[#111116] border-b border-brand-border">
                             {post.cover ? (
@@ -319,7 +319,7 @@ export default function BlogSection() {
                                 className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700"
                               />
                             ) : (
-                              <div className="w-full h-full bg-gradient-to-br from-violet-900/30 to-zinc-900" />
+                              <div className="w-full h-full bg-gradient-to-br from-[var(--brand-primary)]/30 to-zinc-900" />
                             )}
                             <div className="absolute top-3.5 left-3.5">
                               <span className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] font-mono text-zinc-200 uppercase">
@@ -332,18 +332,18 @@ export default function BlogSection() {
                             <div className="space-y-3">
                               <div className="flex items-center gap-3 text-[11px] font-mono text-brand-muted">
                                 <span className="flex items-center gap-1">
-                                  <Calendar className="w-3 h-3 text-violet-400" />
+                                  <Calendar className="w-3 h-3 text-brand-primary" />
                                   {formatDate(post.date)}
                                 </span>
                                 {(post.readTime || post.readingTimeText) && (
                                   <span className="flex items-center gap-1">
-                                    <Clock className="w-3 h-3 text-violet-400" />
+                                    <Clock className="w-3 h-3 text-brand-primary" />
                                     {post.readTime || post.readingTimeText}
                                   </span>
                                 )}
                               </div>
 
-                              <h3 className="text-xl font-bold text-brand-text group-hover:text-violet-300 transition-colors leading-snug">
+                              <h3 className="text-xl font-bold text-brand-text group-hover:text-brand-primary transition-colors leading-snug">
                                 {post.title}
                               </h3>
 
@@ -352,7 +352,7 @@ export default function BlogSection() {
                               </p>
                             </div>
 
-                            <div className="pt-4 border-t border-brand-border flex items-center justify-between text-xs font-mono font-semibold text-violet-400 group-hover:text-white transition">
+                            <div className="pt-4 border-t border-brand-border flex items-center justify-between text-xs font-mono font-semibold text-brand-primary group-hover:text-white transition">
                               <span>Read Article</span>
                               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                             </div>

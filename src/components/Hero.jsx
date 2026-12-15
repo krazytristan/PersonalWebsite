@@ -210,7 +210,7 @@ export default function Hero({ onResume }) {
               <MagneticButton
                 href="#projects"
                 onClick={() => sounds.playClick()}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-mono font-bold text-xs tracking-[0.14em] uppercase shadow-[0_12px_32px_-8px_rgba(var(--brand-primary-rgb),0.55)] hover:shadow-[0_16px_38px_-6px_rgba(var(--brand-primary-rgb),0.7)] hover:-translate-y-0.5 transition-all duration-300 group"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-cyan)] text-brand-onPrimary font-mono font-bold text-xs tracking-[0.14em] uppercase shadow-[0_12px_32px_-8px_rgba(var(--brand-primary-rgb),0.35)] hover:shadow-[0_16px_38px_-6px_rgba(var(--brand-primary-rgb),0.45)] hover:-translate-y-0.5 transition-all duration-300 group"
               >
                 <span>View My Projects</span>
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

@@ -92,7 +92,7 @@ import "./index.css";
     try {
       ensureThemeMeta().setAttribute(
         "content",
-        resolved === "dark" ? "#090B14" : "#F6F7FB"
+        resolved === "dark" ? "#090909" : "#F5F5F5"
       );
     } catch {}
 

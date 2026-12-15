@@ -5,7 +5,7 @@ import { sounds } from "../../utils/audio";
 
 const MODES = [
   { id: "light", label: "Light", icon: Sun, colorClass: "text-amber-500" },
-  { id: "dark", label: "Dark", icon: Moon, colorClass: "text-indigo-400" },
+  { id: "dark", label: "Dark", icon: Moon, colorClass: "text-brand-primary" },
   { id: "system", label: "System", icon: Monitor, colorClass: "text-emerald-500" },
 ];
 

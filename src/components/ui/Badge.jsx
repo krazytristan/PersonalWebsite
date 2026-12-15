@@ -16,7 +16,7 @@ export default function Badge({
       ring-1 ring-brand-primary/30
     `,
     solid: `
-      bg-brand-primary text-white
+      bg-brand-primary text-brand-onPrimary
       shadow-sm
     `,
     outline: `

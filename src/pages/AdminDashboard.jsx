@@ -1212,7 +1212,7 @@ export default function AdminDashboard() {
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 hover:scale-[1.01] active:scale-[0.99] transition flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-brand-onPrimary font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 hover:scale-[1.01] active:scale-[0.99] transition flex items-center justify-center gap-2"
               >
                 <Unlock className="w-4 h-4" />
                 <span>Authenticate &amp; Enter Console</span>
@@ -1290,7 +1290,7 @@ export default function AdminDashboard() {
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-brand-primary text-white text-xs font-semibold shadow hover:opacity-90 transition flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 rounded-xl bg-brand-primary text-brand-onPrimary text-xs font-semibold shadow hover:opacity-90 transition flex items-center justify-center gap-1.5"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>Retrieve Current Passcode</span>
@@ -1440,7 +1440,7 @@ export default function AdminDashboard() {
                   <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                     <button
                       onClick={() => openNewQuoteModal()}
-                      className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-xs shadow-lg shadow-brand-primary/30 hover:scale-105 active:scale-95 transition flex items-center gap-2"
+                      className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-brand-onPrimary font-semibold text-xs shadow-lg shadow-brand-primary/30 hover:scale-105 active:scale-95 transition flex items-center gap-2"
                     >
                       <Receipt className="w-4 h-4" />
                       <span>Create Quotation</span>
@@ -1732,7 +1732,7 @@ export default function AdminDashboard() {
 
                 <button
                   onClick={openNewActiveProjectModal}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary text-white font-semibold text-xs shadow-md shadow-brand-primary/20 hover:scale-105 active:scale-95 transition shrink-0"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary text-brand-onPrimary font-semibold text-xs shadow-md shadow-brand-primary/20 hover:scale-105 active:scale-95 transition shrink-0"
                 >
                   <Plus className="w-4 h-4" />
                   <span>New Active Project</span>
@@ -1757,7 +1757,7 @@ export default function AdminDashboard() {
                     }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
                       trackerPhaseFilter === phase
-                        ? "bg-brand-primary text-white shadow-sm"
+                        ? "bg-brand-primary text-brand-onPrimary shadow-sm"
                         : "glass-panel border border-brand-border text-brand-muted hover:text-brand-text"
                     }`}
                   >
@@ -1945,7 +1945,7 @@ export default function AdminDashboard() {
 
                 <button
                   onClick={() => openNewQuoteModal()}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary text-white font-semibold text-xs shadow-md shadow-brand-primary/20 hover:scale-105 active:scale-95 transition shrink-0"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary text-brand-onPrimary font-semibold text-xs shadow-md shadow-brand-primary/20 hover:scale-105 active:scale-95 transition shrink-0"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Create Quotation</span>
@@ -1963,7 +1963,7 @@ export default function AdminDashboard() {
                     }}
                     className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
                       quoteStatusFilter === st
-                        ? "bg-brand-primary text-white shadow-sm"
+                        ? "bg-brand-primary text-brand-onPrimary shadow-sm"
                         : "glass-panel border border-brand-border text-brand-muted hover:text-brand-text"
                     }`}
                   >
@@ -2049,7 +2049,7 @@ export default function AdminDashboard() {
                               sounds.playPop();
                               setPreviewQuote(qt);
                             }}
-                            className="px-3 py-1.5 rounded-xl bg-brand-primary text-white text-xs font-semibold shadow hover:opacity-90 transition flex items-center gap-1.5"
+                            className="px-3 py-1.5 rounded-xl bg-brand-primary text-brand-onPrimary text-xs font-semibold shadow hover:opacity-90 transition flex items-center gap-1.5"
                           >
                             <Printer className="w-3.5 h-3.5" />
                             <span>View / Print Quote</span>
@@ -2196,7 +2196,7 @@ export default function AdminDashboard() {
                     }}
                     className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
                       financeTypeFilter === tab.id
-                        ? "bg-brand-primary text-white"
+                        ? "bg-brand-primary text-brand-onPrimary"
                         : "glass-panel border border-brand-border text-brand-muted hover:text-brand-text"
                     }`}
                   >
@@ -2302,7 +2302,7 @@ export default function AdminDashboard() {
 
                 <button
                   onClick={openNewClientModal}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary text-white font-semibold text-xs shadow-md shadow-brand-primary/20 hover:scale-105 active:scale-95 transition shrink-0"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary text-brand-onPrimary font-semibold text-xs shadow-md shadow-brand-primary/20 hover:scale-105 active:scale-95 transition shrink-0"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Client Organization</span>
@@ -2355,7 +2355,7 @@ export default function AdminDashboard() {
                           openNewQuoteModal(cl);
                           setActiveTab("quotations");
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-brand-primary/10 text-brand-primary hover:bg-brand-primary hover:text-white text-xs font-semibold transition flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-xl bg-brand-primary/10 text-brand-primary hover:bg-brand-primary hover:text-brand-onPrimary text-xs font-semibold transition flex items-center gap-1.5"
                       >
                         <Receipt className="w-3.5 h-3.5" />
                         <span>Create Quote</span>
@@ -2407,7 +2407,7 @@ export default function AdminDashboard() {
                       onClick={() => setProjectViewMode("grid")}
                       className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
                         projectViewMode === "grid"
-                          ? "bg-brand-primary text-white"
+                          ? "bg-brand-primary text-brand-onPrimary"
                           : "text-brand-muted hover:text-brand-text"
                       }`}
                     >
@@ -2417,7 +2417,7 @@ export default function AdminDashboard() {
                       onClick={() => setProjectViewMode("table")}
                       className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
                         projectViewMode === "table"
-                          ? "bg-brand-primary text-white"
+                          ? "bg-brand-primary text-brand-onPrimary"
                           : "text-brand-muted hover:text-brand-text"
                       }`}
                     >
@@ -2427,7 +2427,7 @@ export default function AdminDashboard() {
 
                   <button
                     onClick={openNewProjectModal}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-primary text-white font-semibold text-xs shadow-md shadow-brand-primary/20 hover:scale-105 active:scale-95 transition"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-primary text-brand-onPrimary font-semibold text-xs shadow-md shadow-brand-primary/20 hover:scale-105 active:scale-95 transition"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Add Showcase System</span>
@@ -2445,7 +2445,7 @@ export default function AdminDashboard() {
                     }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
                       projectCategoryFilter === cat
-                        ? "bg-brand-primary text-white shadow-sm"
+                        ? "bg-brand-primary text-brand-onPrimary shadow-sm"
                         : "glass-panel border border-brand-border text-brand-muted hover:text-brand-text"
                     }`}
                   >
@@ -2624,7 +2624,7 @@ export default function AdminDashboard() {
 
                 <button
                   onClick={openNewPostModal}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-primary text-white font-semibold text-xs shadow-md shadow-brand-primary/20 hover:scale-105 active:scale-95 transition shrink-0"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-primary text-brand-onPrimary font-semibold text-xs shadow-md shadow-brand-primary/20 hover:scale-105 active:scale-95 transition shrink-0"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Write Field Note</span>
@@ -2821,7 +2821,7 @@ export default function AdminDashboard() {
                           <div className="flex flex-wrap items-center gap-2">
                             <a
                               href={`mailto:${selectedMessage.email}?subject=Regarding Your Inquiry - Tristan Jorge Cuartero`}
-                              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-primary text-white text-xs font-semibold shadow-md shadow-brand-primary/20 hover:scale-105 active:scale-95 transition"
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-primary text-brand-onPrimary text-xs font-semibold shadow-md shadow-brand-primary/20 hover:scale-105 active:scale-95 transition"
                             >
                               <Send className="w-3.5 h-3.5" />
                               <span>Reply via Email</span>
@@ -3033,7 +3033,7 @@ export default function AdminDashboard() {
                   </div>
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-xl bg-brand-primary text-white text-xs font-semibold shadow-md shadow-brand-primary/20 hover:scale-105 active:scale-95 transition"
+                    className="px-5 py-2.5 rounded-xl bg-brand-primary text-brand-onPrimary text-xs font-semibold shadow-md shadow-brand-primary/20 hover:scale-105 active:scale-95 transition"
                   >
                     Save New Keycode
                   </button>
@@ -3057,7 +3057,7 @@ export default function AdminDashboard() {
                 <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-brand-border">
                   <div className="space-y-2">
                     <div className="text-xs font-mono uppercase tracking-wider text-brand-muted">
-                      Accent Palette
+                      Monochrome Contrast Preset
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <button
@@ -3065,36 +3065,36 @@ export default function AdminDashboard() {
                         onClick={() => {
                           window.__persona?.set("engineering");
                           sounds.playClick();
-                          addActivityLog("APPEARANCE", "Switched accent to Electric Violet (#7567F8)");
+                          addActivityLog("APPEARANCE", "Switched preset to Pure Monochrome");
                         }}
                         className="flex-1 py-2 px-3 rounded-xl glass-subtle hover:border-brand-primary text-xs font-mono text-brand-text transition flex items-center justify-center gap-1.5"
                       >
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#7567F8]" />
-                        <span>Violet</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-brand-text" />
+                        <span>Pure</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => {
                           window.__persona?.set("indigo");
                           sounds.playClick();
-                          addActivityLog("APPEARANCE", "Switched accent to Indigo Cyan (#6366F1)");
+                          addActivityLog("APPEARANCE", "Switched preset to Silver Slate");
                         }}
                         className="flex-1 py-2 px-3 rounded-xl glass-subtle hover:border-brand-primary text-xs font-mono text-brand-text transition flex items-center justify-center gap-1.5"
                       >
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#6366F1]" />
-                        <span>Indigo</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#858585]" />
+                        <span>Slate</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => {
                           window.__persona?.set("academic");
                           sounds.playClick();
-                          addActivityLog("APPEARANCE", "Switched accent to Academic (#991B1B)");
+                          addActivityLog("APPEARANCE", "Switched preset to Editorial Noir");
                         }}
                         className="flex-1 py-2 px-3 rounded-xl glass-subtle hover:border-brand-primary text-xs font-mono text-brand-text transition flex items-center justify-center gap-1.5"
                       >
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#991B1B]" />
-                        <span>Academic</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#292929] border border-brand-border" />
+                        <span>Noir</span>
                       </button>
                     </div>
                   </div>
@@ -3317,7 +3317,7 @@ export default function AdminDashboard() {
                       });
                       setNewTaskTitle("");
                     }}
-                    className="px-4 py-2 rounded-xl bg-brand-primary/10 text-brand-primary border border-brand-primary/30 font-semibold hover:bg-brand-primary hover:text-white transition"
+                    className="px-4 py-2 rounded-xl bg-brand-primary/10 text-brand-primary border border-brand-primary/30 font-semibold hover:bg-brand-primary hover:text-brand-onPrimary transition"
                   >
                     + Add Task
                   </button>
@@ -3372,7 +3372,7 @@ export default function AdminDashboard() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-brand-primary text-white font-semibold shadow-md shadow-brand-primary/20 hover:opacity-90"
+                  className="px-5 py-2 rounded-xl bg-brand-primary text-brand-onPrimary font-semibold shadow-md shadow-brand-primary/20 hover:opacity-90"
                 >
                   Save Active Project
                 </button>
@@ -3473,7 +3473,7 @@ export default function AdminDashboard() {
                         items: [...(editingQuote.items || []), { desc: "", qty: 1, price: 15000 }],
                       })
                     }
-                    className="px-3 py-1 rounded-lg bg-brand-primary/10 text-brand-primary font-semibold hover:bg-brand-primary hover:text-white transition"
+                    className="px-3 py-1 rounded-lg bg-brand-primary/10 text-brand-primary font-semibold hover:bg-brand-primary hover:text-brand-onPrimary transition"
                   >
                     + Add Line Item
                   </button>
@@ -3576,7 +3576,7 @@ export default function AdminDashboard() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-brand-primary text-white font-semibold shadow-md shadow-brand-primary/20 hover:opacity-90"
+                  className="px-5 py-2 rounded-xl bg-brand-primary text-brand-onPrimary font-semibold shadow-md shadow-brand-primary/20 hover:opacity-90"
                 >
                   Save Quotation
                 </button>
@@ -3609,7 +3609,7 @@ export default function AdminDashboard() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => window.print()}
-                  className="px-4 py-2 rounded-xl bg-brand-primary text-white text-xs font-semibold shadow flex items-center gap-1.5 hover:opacity-90"
+                  className="px-4 py-2 rounded-xl bg-brand-primary text-brand-onPrimary text-xs font-semibold shadow flex items-center gap-1.5 hover:opacity-90"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print / Save PDF</span>
@@ -3817,7 +3817,7 @@ export default function AdminDashboard() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-brand-primary text-white font-semibold shadow"
+                  className="px-5 py-2 rounded-xl bg-brand-primary text-brand-onPrimary font-semibold shadow"
                 >
                   Save Ledger Entry
                 </button>
@@ -3942,7 +3942,7 @@ export default function AdminDashboard() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-brand-primary text-white font-semibold shadow"
+                  className="px-5 py-2 rounded-xl bg-brand-primary text-brand-onPrimary font-semibold shadow"
                 >
                   Save Client
                 </button>
@@ -4093,7 +4093,7 @@ export default function AdminDashboard() {
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold shadow-md shadow-brand-primary/25 hover:opacity-95"
+                    className="px-5 py-2 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-brand-onPrimary font-semibold shadow-md shadow-brand-primary/25 hover:opacity-95"
                   >
                     Save System Dossier
                   </button>
@@ -4263,7 +4263,7 @@ export default function AdminDashboard() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-brand-primary text-white font-semibold shadow-md shadow-brand-primary/20 hover:opacity-90"
+                  className="px-5 py-2 rounded-xl bg-brand-primary text-brand-onPrimary font-semibold shadow-md shadow-brand-primary/20 hover:opacity-90"
                 >
                   Save & Publish Note
                 </button>

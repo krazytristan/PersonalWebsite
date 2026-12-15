@@ -268,7 +268,7 @@ export default function CommandPalette({
                         <div
                           className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                             isSelected
-                              ? "bg-brand-primary text-white"
+                              ? "bg-brand-primary text-brand-onPrimary"
                               : "glass-card text-brand-muted"
                           }`}
                         >

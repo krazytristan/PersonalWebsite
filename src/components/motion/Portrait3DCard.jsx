@@ -219,31 +219,31 @@ export default function Portrait3DCard({ entranceDelay = 0.25 }) {
             )}
 
             {/* Subtle Bottom Vignette for Profile Card Readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090B14]/85 via-[#090B14]/15 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#090909]/88 via-[#090909]/18 to-transparent pointer-events-none" />
 
             {/* Top Glass Status Pill */}
             <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
-              <span className="px-2.5 py-1 rounded-full bg-[#090B14]/65 backdrop-blur-md border border-white/15 text-[10px] font-mono text-[#F5F6FC] tracking-wider uppercase flex items-center gap-1.5">
-                <Sparkles className="w-3 h-3 text-[#8B7CFF]" />
+              <span className="px-2.5 py-1 rounded-full bg-[#090909]/70 backdrop-blur-md border border-white/15 text-[10px] font-mono text-white tracking-wider uppercase flex items-center gap-1.5">
+                <Sparkles className="w-3 h-3 text-[#D4D4D4]" />
                 <span>TJC // 3D PROFILE</span>
               </span>
               <span
-                className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.95)]"
+                className="w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.85)]"
                 title="Active"
               />
             </div>
 
             {/* Floating Profile Card (Inner Foreground Layer) */}
-            <div className="absolute bottom-3.5 left-3.5 right-3.5 p-3.5 rounded-2xl bg-[#090B14]/70 backdrop-blur-xl border border-white/15 text-[#F5F6FC] shadow-lg">
+            <div className="absolute bottom-3.5 left-3.5 right-3.5 p-3.5 rounded-2xl bg-[#090909]/75 backdrop-blur-xl border border-white/15 text-white shadow-lg">
               <div className="flex items-center justify-between gap-2">
                 <div className="text-xs sm:text-sm font-bold tracking-tight">
                   Tristan Jorge Cuartero
                 </div>
-                <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#7567F8]/25 border border-[#8B7CFF]/40 text-[#F5F6FC]">
+                <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/15 border border-white/25 text-white">
                   TJC
                 </span>
               </div>
-              <div className="text-[10px] font-mono text-[#A5ADC2] mt-1">
+              <div className="text-[10px] font-mono text-[#B3B3B3] mt-1">
                 BSCS • IT Educator • Systems Architect
               </div>
             </div>

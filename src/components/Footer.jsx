@@ -87,7 +87,7 @@ export default function Footer() {
   return (
     <footer className="relative bg-brand-bg text-brand-text border-t border-brand-border overflow-hidden">
       {/* Subtle Top Specular Line & Atmospheric Glow */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/40 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--brand-primary)]/40 to-transparent" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[280px] rounded-full blur-[150px]"
@@ -123,7 +123,7 @@ export default function Footer() {
           <div className="shrink-0">
             <MagneticButton
               onClick={() => handleSectionNav("contact")}
-              className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-mono font-bold text-xs uppercase tracking-[0.14em] transition-all shadow-lg shadow-brand-primary/30 hover:opacity-95 group"
+              className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-cyan)] text-brand-onPrimary font-mono font-bold text-xs uppercase tracking-[0.14em] transition-all shadow-lg shadow-brand-primary/20 hover:opacity-95 group"
             >
               <span>Start a Conversation</span>
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

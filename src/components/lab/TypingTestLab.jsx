@@ -78,7 +78,7 @@ export default function TypingTestLab() {
       <div className="grid grid-cols-3 gap-3">
         <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.08]">
           <div className="text-[10px] font-mono uppercase text-zinc-500">Speed</div>
-          <div className="text-xl sm:text-2xl font-bold font-mono text-violet-400 tabular-nums">
+          <div className="text-xl sm:text-2xl font-bold font-mono text-brand-primary tabular-nums">
             {wpm} <span className="text-xs text-zinc-500">WPM</span>
           </div>
         </div>
@@ -121,7 +121,7 @@ export default function TypingTestLab() {
         onChange={handleChange}
         disabled={finished}
         placeholder="Start typing the prompt above to begin the timer..."
-        className="w-full p-4 rounded-xl bg-zinc-900/90 border border-white/10 text-sm font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-violet-400 disabled:opacity-60"
+        className="w-full p-4 rounded-xl bg-zinc-900/90 border border-white/10 text-sm font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-brand-primary disabled:opacity-60"
       />
 
       {finished && (
@@ -139,7 +139,7 @@ export default function TypingTestLab() {
         <button
           type="button"
           onClick={() => resetTest(challengeIdx)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-mono font-semibold transition"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primary text-brand-onPrimary text-xs font-mono font-semibold transition"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Restart</span>

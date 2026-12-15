@@ -131,7 +131,7 @@ export default function JsPlaygroundLab() {
             onClick={() => selectSnippet(s)}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition ${
               selectedId === s.id
-                ? "bg-violet-600 text-white border-violet-500"
+                ? "bg-brand-primary text-brand-onPrimary border-brand-primary"
                 : "bg-white/[0.03] border-white/[0.08] text-zinc-300 hover:border-white/20"
             }`}
           >
@@ -161,7 +161,7 @@ export default function JsPlaygroundLab() {
                 type="text"
                 value={paramValue}
                 onChange={(e) => setParamValue(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-100 focus:outline-none focus:border-violet-400"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-100 focus:outline-none focus:border-brand-primary"
               />
             </div>
 

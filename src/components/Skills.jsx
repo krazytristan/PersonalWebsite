@@ -365,7 +365,7 @@ export default function Skills() {
         {/* ================= 5. TECHNICAL EXPERTISE SPOTLIGHT ================= */}
         <div className="space-y-8 pt-6 border-t border-brand-border">
           <div>
-            <div className="text-xs font-mono tracking-[0.2em] uppercase text-violet-400 mb-2">
+            <div className="text-xs font-mono tracking-[0.2em] uppercase text-brand-primary mb-2">
               CAPABILITY SPOTLIGHT
             </div>
             <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-brand-text">
@@ -379,7 +379,7 @@ export default function Skills() {
                 key={item.num}
                 className="pt-4 border-t border-brand-border space-y-2"
               >
-                <div className="text-[11px] font-mono text-violet-400">{item.num}</div>
+                <div className="text-[11px] font-mono text-brand-primary">{item.num}</div>
                 <h4 className="text-lg font-bold text-brand-text">{item.title}</h4>
                 <p className="text-sm text-brand-muted leading-relaxed">{item.desc}</p>
               </div>
@@ -391,7 +391,7 @@ export default function Skills() {
         <div className="p-6 sm:p-8 rounded-3xl bg-brand-card border border-brand-border space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <div className="text-xs font-mono tracking-[0.2em] uppercase text-violet-400 mb-1.5 flex items-center gap-2">
+              <div className="text-xs font-mono tracking-[0.2em] uppercase text-brand-primary mb-1.5 flex items-center gap-2">
                 <Layers className="w-3.5 h-3.5" />
                 <span>TECHNOLOGY ECOSYSTEM</span>
               </div>
@@ -420,13 +420,13 @@ export default function Skills() {
                       }}
                       className={`px-4 py-3 rounded-xl border text-left transition flex items-center gap-3 ${
                         isSelected
-                          ? "bg-violet-600/20 border-violet-400 text-white shadow-[0_0_20px_rgba(139,92,246,0.25)]"
+                          ? "bg-brand-primary/20 border-brand-primary text-white shadow-[0_0_20px_rgba(139,92,246,0.25)]"
                           : "bg-brand-subtle border-brand-border text-zinc-300 hover:border-white/25"
                       }`}
                     >
                       <Icon
                         className={`w-4 h-4 shrink-0 ${
-                          isSelected ? "text-violet-400" : "text-brand-muted"
+                          isSelected ? "text-brand-primary" : "text-brand-muted"
                         }`}
                       />
                       <div>
@@ -448,7 +448,7 @@ export default function Skills() {
 
             {/* Selected Layer Details */}
             <div className="lg:col-span-5 p-5 rounded-2xl bg-brand-bg border border-brand-border space-y-2.5">
-              <div className="text-xs font-mono uppercase text-violet-400">
+              <div className="text-xs font-mono uppercase text-brand-primary">
                 {selectedEcoNode.label}
               </div>
               <div className="text-xs font-mono text-zinc-300">
@@ -482,7 +482,7 @@ export default function Skills() {
                 />
               </div>
               <div>
-                <div className="text-[11px] font-mono uppercase tracking-wider text-violet-400">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-brand-primary">
                   {selectedSkill.category}
                 </div>
                 <h3 className="text-xl font-bold text-brand-text">
@@ -512,17 +512,17 @@ export default function Skills() {
                       key={proj.id}
                       to={`/projects/${proj.slug || proj.id}`}
                       onClick={() => setSelectedSkill(null)}
-                      className="flex items-center justify-between gap-3 p-3 rounded-xl glass-panel border border-brand-border hover:border-violet-400/50 transition group"
+                      className="flex items-center justify-between gap-3 p-3 rounded-xl glass-panel border border-brand-border hover:border-brand-primary/50 transition group"
                     >
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-brand-text truncate group-hover:text-violet-400 transition">
+                        <div className="text-xs font-bold text-brand-text truncate group-hover:text-brand-primary transition">
                           {proj.title}
                         </div>
                         <div className="text-[10px] font-mono text-brand-muted">
                           {proj.category} • {proj.year}
                         </div>
                       </div>
-                      <ArrowUpRight className="w-4 h-4 text-brand-muted group-hover:text-violet-400 shrink-0" />
+                      <ArrowUpRight className="w-4 h-4 text-brand-muted group-hover:text-brand-primary shrink-0" />
                     </Link>
                   ))}
                 </div>

@@ -3,105 +3,134 @@
 @tailwind utilities;
 
 /* =====================================================
-   UNIFIED DESIGN SYSTEM TOKENS
-   Midnight Navy #090B14, Charcoal #101422, Soft Off-White #F6F7FB,
-   Electric Violet #7567F8, Soft Blue #66A6FF, Cyan #63D5E8
+   MONOCHROME DESIGN SYSTEM TOKENS
+   Pure Black #090909, Deep Black #111111, Charcoal #171717,
+   Dark Gray #292929, Silver #A3A3A3, Off White #F5F5F5, White #FFFFFF
    ===================================================== */
 :root {
-  --brand-primary: #7567F8;
-  --brand-primary-rgb: 117, 103, 248;
-  --brand-primary-hover: #6254E8;
-  --brand-secondary: #8B7CFF;
-  --brand-accent: #66A6FF;
-  --brand-accent-rgb: 102, 166, 255;
-  --brand-cyan: #63D5E8;
-  --brand-cyan-rgb: 99, 213, 232;
+  --brand-primary: #171717;
+  --brand-primary-rgb: 23, 23, 23;
+  --brand-primary-hover: #292929;
+  --brand-on-primary: #FFFFFF;
+  --brand-secondary: #666666;
+  --brand-accent: #666666;
+  --brand-accent-rgb: 102, 102, 102;
+  --brand-cyan: #A3A3A3;
+  --brand-cyan-rgb: 163, 163, 163;
 
-  /* Surface & Base (Clean Off-White Light Mode) */
-  --brand-bg: #F6F7FB;
-  --brand-bg-rgb: 246, 247, 251;
+  /* Surface & Base (Off-White Light Mode) */
+  --brand-bg: #F5F5F5;
+  --brand-bg-rgb: 245, 245, 245;
   --brand-surface: #FFFFFF;
   --brand-surface-rgb: 255, 255, 255;
-  --brand-card: #FFFFFF;
-  --brand-card-hover: #EEF0F8;
+  --brand-card: #FAFAFA;
+  --brand-card-hover: #EAEAEA;
 
   /* Text & Typography (Light Mode) */
-  --brand-text: #171A2B;
-  --brand-text-secondary: #596176;
-  --brand-muted: #858DA1;
+  --brand-text: #171717;
+  --brand-text-secondary: #555555;
+  --brand-muted: #858585;
 
   /* Borders & Dividers */
-  --brand-border: rgba(24, 30, 55, 0.10);
-  --brand-border-glow: rgba(117, 103, 248, 0.35);
-  --brand-subtle: rgba(24, 30, 55, 0.04);
+  --brand-border: rgba(0, 0, 0, 0.10);
+  --brand-border-glow: rgba(23, 23, 23, 0.28);
+  --brand-subtle: rgba(0, 0, 0, 0.04);
   --brand-inverse: #FFFFFF;
 
-  /* Status Colors */
+  /* Status Colors (Restrained semantic indicators) */
   --status-success: #10B981;
   --status-warning: #F59E0B;
   --status-error: #EF4444;
 
   /* Glassmorphism & Specular Lighting (Light Mode) */
   --specular-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-subtle-bg: rgba(255, 255, 255, 0.54);
-  --glass-elevated-bg: rgba(255, 255, 255, 0.90);
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-subtle-bg: rgba(255, 255, 255, 0.60);
+  --glass-elevated-bg: rgba(255, 255, 255, 0.92);
 
   color-scheme: light;
 }
 
-/* Indigo-Cyan Accent Variant */
+/* Monochrome Slate Variant */
 :root[data-persona="indigo"] {
-  --brand-primary: #6366F1;
-  --brand-primary-rgb: 99, 102, 241;
-  --brand-primary-hover: #4F46E5;
-  --brand-secondary: #818CF8;
-  --brand-accent: #63D5E8;
-  --brand-accent-rgb: 99, 213, 232;
-  --brand-border-glow: rgba(99, 102, 241, 0.4);
+  --brand-primary: #292929;
+  --brand-primary-rgb: 41, 41, 41;
+  --brand-primary-hover: #171717;
+  --brand-on-primary: #FFFFFF;
+  --brand-secondary: #666666;
+  --brand-accent: #858585;
+  --brand-accent-rgb: 133, 133, 133;
+  --brand-border-glow: rgba(41, 41, 41, 0.35);
 }
 
-/* Academic & Institutional Leadership (AMACC Lipa): Deep Crimson + Soft Blue */
+/* Editorial High-Contrast Variant */
 :root[data-persona="academic"] {
-  --brand-primary: #991B1B;
-  --brand-primary-rgb: 153, 27, 27;
-  --brand-primary-hover: #DC2626;
-  --brand-secondary: #B91C1C;
-  --brand-accent: #66A6FF;
-  --brand-accent-rgb: 102, 166, 255;
-  --brand-border-glow: rgba(153, 27, 27, 0.45);
+  --brand-primary: #090909;
+  --brand-primary-rgb: 9, 9, 9;
+  --brand-primary-hover: #292929;
+  --brand-on-primary: #FFFFFF;
+  --brand-secondary: #555555;
+  --brand-accent: #737373;
+  --brand-accent-rgb: 115, 115, 115;
+  --brand-border-glow: rgba(9, 9, 9, 0.35);
 }
 
 :root[data-theme="dark"],
 html.dark,
 body.dark,
 [data-theme="dark"] {
-  /* Surface & Base (Midnight Navy #090B14 + Secondary #101422 + Elevated #171C2E) */
-  --brand-bg: #090B14;
-  --brand-bg-rgb: 9, 11, 20;
-  --brand-surface: #101422;
-  --brand-surface-rgb: 16, 20, 34;
-  --brand-card: #171C2E;
-  --brand-card-hover: #1E243B;
+  --brand-primary: #FFFFFF;
+  --brand-primary-rgb: 255, 255, 255;
+  --brand-primary-hover: #D4D4D4;
+  --brand-on-primary: #090909;
+  --brand-secondary: #B3B3B3;
+  --brand-accent: #A3A3A3;
+  --brand-accent-rgb: 163, 163, 163;
+  --brand-cyan: #D4D4D4;
+  --brand-cyan-rgb: 212, 212, 212;
+
+  /* Surface & Base (Pure Black #090909 + Deep Black #111111 + Charcoal #171717 + Card #1E1E1E) */
+  --brand-bg: #090909;
+  --brand-bg-rgb: 9, 9, 9;
+  --brand-surface: #111111;
+  --brand-surface-rgb: 17, 17, 17;
+  --brand-card: #1E1E1E;
+  --brand-card-hover: #292929;
 
   /* Text & Typography (Dark Mode) */
-  --brand-text: #F5F6FC;
-  --brand-text-secondary: #A5ADC2;
-  --brand-muted: #737D96;
+  --brand-text: #FFFFFF;
+  --brand-text-secondary: #B3B3B3;
+  --brand-muted: #858585;
 
   /* Borders & Dividers */
-  --brand-border: rgba(255, 255, 255, 0.10);
-  --brand-border-glow: rgba(var(--brand-primary-rgb), 0.45);
+  --brand-border: rgba(255, 255, 255, 0.12);
+  --brand-border-glow: rgba(255, 255, 255, 0.32);
   --brand-subtle: rgba(255, 255, 255, 0.055);
-  --brand-inverse: #090B14;
+  --brand-inverse: #090909;
 
   /* Glassmorphism & Specular Lighting (Dark Mode) */
-  --specular-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
-  --glass-bg: rgba(23, 28, 46, 0.72);
+  --specular-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.10);
+  --glass-bg: rgba(23, 23, 23, 0.76);
   --glass-subtle-bg: rgba(255, 255, 255, 0.055);
-  --glass-elevated-bg: rgba(23, 28, 46, 0.88);
+  --glass-elevated-bg: rgba(23, 23, 23, 0.90);
 
   color-scheme: dark;
+}
+
+:root[data-theme="dark"][data-persona="indigo"],
+html.dark[data-persona="indigo"] {
+  --brand-primary: #E5E5E5;
+  --brand-primary-rgb: 229, 229, 229;
+  --brand-on-primary: #090909;
+  --brand-accent: #A3A3A3;
+}
+
+:root[data-theme="dark"][data-persona="academic"],
+html.dark[data-persona="academic"] {
+  --brand-primary: #F5F5F5;
+  --brand-primary-rgb: 245, 245, 245;
+  --brand-on-primary: #090909;
+  --brand-accent: #858585;
 }
 
 /* =====================================================

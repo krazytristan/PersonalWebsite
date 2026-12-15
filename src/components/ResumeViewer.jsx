@@ -102,7 +102,7 @@ export default function ResumeViewer({
 
         <button
           onClick={download}
-          className="px-4 py-2 rounded-lg bg-brand-primary text-white font-semibold hover:opacity-90 transition"
+          className="px-4 py-2 rounded-lg bg-brand-primary text-brand-onPrimary font-semibold hover:opacity-90 transition"
         >
           Download
         </button>

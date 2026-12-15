@@ -405,7 +405,7 @@ export default function Achievements() {
                         aria-label={`Toggle details for ${item.title}`}
                         className={`absolute left-4 md:left-1/2 -translate-x-1/2 top-6 w-8 h-8 rounded-full border flex items-center justify-center z-10 transition-all ${
                           item.featured || isExpanded
-                            ? "bg-brand-primary border-brand-primary text-white shadow-[0_0_20px_rgba(var(--brand-primary-rgb),0.55)] scale-105"
+                            ? "bg-brand-primary border-brand-primary text-brand-onPrimary shadow-[0_0_20px_rgba(var(--brand-primary-rgb),0.55)] scale-105"
                             : "bg-brand-card border-brand-border text-brand-muted hover:border-brand-primary hover:text-brand-primary"
                         }`}
                       >
@@ -448,7 +448,7 @@ export default function Achievements() {
                             {item.title}
                           </h3>
                           <div className="mt-1 flex items-center gap-1.5 text-xs font-mono text-brand-muted">
-                            <Building2 className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+                            <Building2 className="w-3.5 h-3.5 text-brand-primary shrink-0" />
                             <span>{item.organization}</span>
                           </div>
 
@@ -466,7 +466,7 @@ export default function Achievements() {
                                 setExpandedId(isExpanded ? null : item.id);
                               }}
                               aria-expanded={isExpanded}
-                              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-violet-400 hover:text-white transition"
+                              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-brand-primary hover:text-white transition"
                             >
                               <span>{isExpanded ? "Hide Details" : "Expand Details"}</span>
                               <ChevronDown
@@ -483,7 +483,7 @@ export default function Achievements() {
                                   sounds.playPop();
                                   setSelectedCertificate(item);
                                 }}
-                                className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 hover:text-violet-300 transition"
+                                className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 hover:text-brand-primary transition"
                               >
                                 <FileCheck className="w-3.5 h-3.5 text-emerald-400" />
                                 <span>Credential</span>
@@ -515,7 +515,7 @@ export default function Achievements() {
                                           key={i}
                                           className="text-xs text-brand-muted flex items-start gap-2"
                                         >
-                                          <span className="w-1.5 h-1.5 rounded-full bg-violet-400 mt-1.5 shrink-0" />
+                                          <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-1.5 shrink-0" />
                                           <span>{h}</span>
                                         </li>
                                       ))}
@@ -573,7 +573,7 @@ export default function Achievements() {
         {selectedCertificate?.certificate && (
           <div className="space-y-4">
             <div className="pr-8">
-              <div className="text-xs font-mono uppercase tracking-wider text-violet-400">
+              <div className="text-xs font-mono uppercase tracking-wider text-brand-primary">
                 Verified Credential
               </div>
               <h3 className="text-xl font-bold text-brand-text">

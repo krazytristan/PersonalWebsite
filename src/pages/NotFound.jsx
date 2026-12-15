@@ -69,7 +69,7 @@ export default function NotFound() {
             <div className="pt-4 flex flex-col sm:flex-row justify-center gap-3">
               <Link
                 to="/"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-xs shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 transition"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-brand-onPrimary font-semibold text-xs shadow-md shadow-brand-primary/30 hover:shadow-brand-primary/50 transition"
               >
                 <Home className="w-4 h-4" />
                 <span>Return Home</span>

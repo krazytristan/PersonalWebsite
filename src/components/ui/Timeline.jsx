@@ -73,7 +73,7 @@ export default function Timeline() {
             className="relative group"
           >
             {/* Glowing Timeline Marker with Icon */}
-            <div className="absolute -left-[28px] sm:-left-[36px] top-1.5 w-6 h-6 rounded-full bg-brand-card border-2 border-brand-primary flex items-center justify-center text-brand-primary shadow-md shadow-brand-primary/30 group-hover:scale-110 group-hover:bg-brand-primary group-hover:text-white transition-all z-10">
+            <div className="absolute -left-[28px] sm:-left-[36px] top-1.5 w-6 h-6 rounded-full bg-brand-card border-2 border-brand-primary flex items-center justify-center text-brand-primary shadow-md shadow-brand-primary/30 group-hover:scale-110 group-hover:bg-brand-primary group-hover:text-brand-onPrimary transition-all z-10">
               <Icon className="w-3 h-3" />
             </div>
 

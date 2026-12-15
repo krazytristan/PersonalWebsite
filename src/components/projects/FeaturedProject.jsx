@@ -92,7 +92,7 @@ export default function FeaturedProject({
               sounds.playPop();
               onOpenModal?.(project);
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-text text-brand-bg hover:bg-brand-primary hover:text-white text-xs font-mono font-bold uppercase tracking-wider transition-colors group/btn"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-text text-brand-bg hover:bg-brand-primary hover:text-brand-onPrimary text-xs font-mono font-bold uppercase tracking-wider transition-colors group/btn"
           >
             <span>View Project</span>
             <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />

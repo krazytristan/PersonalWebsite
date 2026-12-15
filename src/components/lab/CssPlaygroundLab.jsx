@@ -42,7 +42,7 @@ export default function CssPlaygroundLab() {
             type="text"
             value={state.label}
             onChange={(e) => setState({ ...state, label: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-100 focus:outline-none focus:border-violet-400"
+            className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-100 focus:outline-none focus:border-brand-primary"
           />
         </div>
 
@@ -85,7 +85,7 @@ export default function CssPlaygroundLab() {
           <div>
             <div className="flex justify-between text-xs font-mono mb-1">
               <span className="text-zinc-400">Border Radius</span>
-              <span className="text-violet-400 tabular-nums">{state.radius}px</span>
+              <span className="text-brand-primary tabular-nums">{state.radius}px</span>
             </div>
             <input
               type="range"
@@ -100,7 +100,7 @@ export default function CssPlaygroundLab() {
           <div>
             <div className="flex justify-between text-xs font-mono mb-1">
               <span className="text-zinc-400">Font Size</span>
-              <span className="text-violet-400 tabular-nums">{state.fontSize}px</span>
+              <span className="text-brand-primary tabular-nums">{state.fontSize}px</span>
             </div>
             <input
               type="range"
@@ -115,7 +115,7 @@ export default function CssPlaygroundLab() {
           <div>
             <div className="flex justify-between text-xs font-mono mb-1">
               <span className="text-zinc-400">Shadow Blur</span>
-              <span className="text-violet-400 tabular-nums">{state.shadowBlur}px</span>
+              <span className="text-brand-primary tabular-nums">{state.shadowBlur}px</span>
             </div>
             <input
               type="range"
@@ -134,7 +134,7 @@ export default function CssPlaygroundLab() {
             <select
               value={state.fontWeight}
               onChange={(e) => setState({ ...state, fontWeight: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-200 focus:outline-none focus:border-violet-400"
+              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-200 focus:outline-none focus:border-brand-primary"
             >
               <option value="400">400 — Regular</option>
               <option value="500">500 — Medium</option>
@@ -149,7 +149,7 @@ export default function CssPlaygroundLab() {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-mono font-semibold transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primary text-brand-onPrimary text-xs font-mono font-semibold transition"
           >
             {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? "Copied CSS!" : "Copy CSS"}</span>
@@ -187,7 +187,7 @@ export default function CssPlaygroundLab() {
           <div className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-2">
             Generated CSS Output
           </div>
-          <pre className="text-xs font-mono text-violet-300 overflow-x-auto leading-relaxed">
+          <pre className="text-xs font-mono text-brand-primary overflow-x-auto leading-relaxed">
             {generatedCss}
           </pre>
         </div>

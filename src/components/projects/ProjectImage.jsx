@@ -121,8 +121,8 @@ export default function ProjectImage({
               className="w-full h-full object-cover object-center group-hover/img:scale-[1.04] transition-transform duration-700"
             />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-violet-950/60 via-zinc-900 to-blue-950/50 p-6 text-center">
-              <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-violet-400">
+            <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[var(--brand-primary)]/60 via-zinc-900 to-[var(--brand-accent)]/50 p-6 text-center">
+              <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-brand-primary">
                 <Layers className="w-6 h-6" />
               </div>
               <div className="text-xs font-mono text-zinc-300">{alt}</div>
@@ -147,7 +147,7 @@ export default function ProjectImage({
           {/* Floating Parallax Number Badge */}
           <motion.div
             style={enable3D ? { x: badgeX, y: badgeY } : undefined}
-            className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[10px] font-mono text-violet-300 tracking-wider uppercase pointer-events-none"
+            className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[10px] font-mono text-brand-primary tracking-wider uppercase pointer-events-none"
           >
             {numberLabel} — CASE STUDY
           </motion.div>
