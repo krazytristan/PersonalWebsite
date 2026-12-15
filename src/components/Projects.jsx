@@ -9,7 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { getStoredProjects } from "../data/projects";
-import { ImageReveal } from "./MotionPrimitives";
+import { ImageReveal, TiltCard, SpotlightCard } from "./MotionPrimitives";
 import { ContentLoader, BentoProjectSkeletonGrid } from "./motion/ShimmerSkeletons";
 import { sounds } from "../utils/audio";
 
@@ -218,15 +218,17 @@ export default function Projects({ onOpen }) {
                 </div>
               )}
 
-              {/* 8. LEAD FEATURED PROJECT HERO CARD */}
+              {/* 8. LEAD FEATURED PROJECT HERO CARD (3D TILT + SPOTLIGHT) */}
               {leadProject && (
-                <article
-                  onClick={() => {
-                    sounds.playPop();
-                    onOpen?.(leadProject);
-                  }}
-                  className="group cursor-pointer grid lg:grid-cols-12 gap-8 lg:gap-12 items-center p-5 sm:p-8 rounded-3xl bg-brand-card border border-brand-border hover:border-violet-400/40 transition-colors"
-                >
+                <TiltCard maxTilt={3.5}>
+                  <SpotlightCard
+                    as="article"
+                    onClick={() => {
+                      sounds.playPop();
+                      onOpen?.(leadProject);
+                    }}
+                    className="group cursor-pointer grid lg:grid-cols-12 gap-8 lg:gap-12 items-center p-5 sm:p-8 rounded-3xl bg-brand-card border border-brand-border hover:border-violet-400/50 transition-colors"
+                  >
                   <div className="lg:col-span-7 rounded-2xl overflow-hidden bg-brand-surface border border-brand-border shadow-xl">
                     {/* Browser Window Mockup Header */}
                     <div className="px-4 py-2.5 bg-brand-card border-b border-brand-border flex items-center justify-between gap-2">
@@ -321,7 +323,8 @@ export default function Projects({ onOpen }) {
                       )}
                     </div>
                   </div>
-                </article>
+                  </SpotlightCard>
+                </TiltCard>
               )}
 
               {/* 2. ALTERNATING ASYMMETRIC EDITORIAL ROWS */}

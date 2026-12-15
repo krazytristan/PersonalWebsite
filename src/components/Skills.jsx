@@ -128,6 +128,7 @@ export default function Skills() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isHydrating, setIsHydrating] = useState(true);
   const [selectedSkill, setSelectedSkill] = useState(null);
+  const [hoveredSkill, setHoveredSkill] = useState(null);
   const [activeEcoNode, setActiveEcoNode] = useState("backend");
   const [projectsList, setProjectsList] = useState(() => getStoredProjects());
 
@@ -280,52 +281,76 @@ export default function Skills() {
           >
             <motion.div
               layout
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+              onMouseLeave={() => setHoveredSkill(null)}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 perspective-[1000px]"
             >
               <AnimatePresence>
-                {filteredSkills.map((skill, idx) => (
-                  <motion.button
-                    layout
-                    type="button"
-                    key={skill.name}
-                    initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={reduceMotion ? undefined : { opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.25, delay: Math.min(idx * 0.02, 0.2) }}
-                    onClick={() => {
-                      sounds.playPop();
-                      setSelectedSkill(skill);
-                    }}
-                    className="group text-left p-5 rounded-2xl bg-brand-card border border-brand-border hover:border-violet-400/50 hover:bg-brand-subtle transition-all flex flex-col justify-between gap-4"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-brand-border p-2 flex items-center justify-center group-hover:scale-110 group-hover:border-violet-400/40 transition-transform">
-                          <img
-                            src={skill.icon}
-                            alt={skill.name}
-                            className="w-full h-full object-contain"
-                            loading="lazy"
-                          />
-                        </div>
-                        <ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-violet-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                      </div>
+                {filteredSkills.map((skill, idx) => {
+                  const isHovered = hoveredSkill?.name === skill.name;
+                  const isRelated =
+                    hoveredSkill &&
+                    !isHovered &&
+                    hoveredSkill.category === skill.category;
 
-                      <div>
-                        <h3 className="font-bold text-base text-brand-text group-hover:text-violet-300 transition-colors">
-                          {skill.name}
-                        </h3>
-                        <div className="text-[10px] font-mono uppercase tracking-wider text-brand-muted mt-0.5">
-                          {skill.category}
+                  return (
+                    <motion.button
+                      layout
+                      type="button"
+                      key={skill.name}
+                      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduceMotion ? undefined : { opacity: 0, scale: 0.95 }}
+                      whileHover={
+                        reduceMotion ? undefined : { y: -5, rotateX: 4, rotateY: -3 }
+                      }
+                      transition={{ duration: 0.25, delay: Math.min(idx * 0.02, 0.2) }}
+                      onMouseEnter={() => setHoveredSkill(skill)}
+                      onClick={() => {
+                        sounds.playPop();
+                        setSelectedSkill(skill);
+                      }}
+                      className={`group text-left p-5 rounded-2xl border transition-all flex flex-col justify-between gap-4 ${
+                        isHovered
+                          ? "bg-brand-subtle border-violet-400/70 shadow-lg shadow-violet-500/15"
+                          : isRelated
+                          ? "bg-brand-card border-violet-400/35 ring-1 ring-violet-400/20"
+                          : "bg-brand-card border-brand-border hover:border-violet-400/50 hover:bg-brand-subtle"
+                      }`}
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-brand-border p-2 flex items-center justify-center group-hover:scale-110 group-hover:border-violet-400/40 transition-transform">
+                            <img
+                              src={skill.icon}
+                              alt={skill.name}
+                              className="w-full h-full object-contain"
+                              loading="lazy"
+                            />
+                          </div>
+                          <ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-violet-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                         </div>
-                      </div>
 
-                      <p className="text-xs text-brand-muted leading-relaxed line-clamp-2">
-                        {skill.desc}
-                      </p>
-                    </div>
-                  </motion.button>
-                ))}
+                        <div>
+                          <h3 className="font-bold text-base text-brand-text group-hover:text-violet-400 transition-colors">
+                            {skill.name}
+                          </h3>
+                          <div className="text-[10px] font-mono uppercase tracking-wider text-brand-muted mt-0.5 flex items-center justify-between">
+                            <span>{skill.category}</span>
+                            {isRelated && (
+                              <span className="text-[9px] text-violet-400 font-semibold">
+                                RELATED
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        <p className="text-xs text-brand-muted leading-relaxed line-clamp-2">
+                          {skill.desc}
+                        </p>
+                      </div>
+                    </motion.button>
+                  );
+                })}
               </AnimatePresence>
             </motion.div>
 

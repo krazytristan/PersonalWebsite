@@ -4,7 +4,7 @@ import { ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaFacebookF } from "react-icons/fa";
 import { sounds } from "../utils/audio";
 import { MagneticButton } from "./MotionPrimitives";
-import HeroArchitecturalOrb from "./motion/HeroArchitecturalOrb";
+import Portrait3DCard from "./motion/Portrait3DCard";
 
 const HERO_PLAYED_KEY = "tjc_hero_entrance_played";
 
@@ -223,9 +223,9 @@ export default function Hero({ onResume }) {
             </motion.div>
           </div>
 
-          {/* RIGHT COLUMN: Futuristic 3D Visual Centerpiece */}
-          <div className="lg:col-span-5 flex items-center justify-center pt-2 lg:pt-0">
-            <HeroArchitecturalOrb />
+          {/* RIGHT COLUMN: Interactive 3D Layered Portrait Centerpiece */}
+          <div className="lg:col-span-5 flex items-center justify-center pt-4 lg:pt-0">
+            <Portrait3DCard />
           </div>
         </div>
       </div>
