@@ -5,7 +5,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ArrowUpRight, Download, Mail, MapPin, MessageSquare } from "lucide-react";
+import { ArrowUpRight, Download, Mail, MessageSquare } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaFacebookF } from "react-icons/fa";
 import { sounds } from "../utils/audio";
 import { MagneticButton } from "./MotionPrimitives";
@@ -57,8 +57,8 @@ export default function Hero({ onResume }) {
   }, []);
 
   const { scrollY } = useScroll();
-  const bgParallaxY = useTransform(scrollY, [0, 600], [0, 50]);
-  const portraitParallaxY = useTransform(scrollY, [0, 600], [0, -20]);
+  const portraitParallaxY = useTransform(scrollY, [0, 600], [0, -28]);
+  const textParallaxY = useTransform(scrollY, [0, 600], [0, 22]);
 
   const animateEntrance = shouldAnimateEntrance && !reduceMotion;
 
@@ -74,106 +74,102 @@ export default function Hero({ onResume }) {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col justify-between pt-24 sm:pt-28 pb-6 sm:pb-8 overflow-hidden bg-transparent text-brand-text transition-colors"
+      className="relative min-h-screen flex flex-col justify-between pt-20 sm:pt-24 pb-6 sm:pb-8 overflow-hidden bg-transparent text-brand-text transition-colors"
     >
-      {/* Fine Technical Blueprint Grid */}
-      <div className="absolute inset-0 bg-grid-pattern mask-radial pointer-events-none opacity-40" />
-
-      {/* Subtle Radial Lighting */}
-      <motion.div
-        style={reduceMotion ? undefined : { y: bgParallaxY }}
-        initial={animateEntrance ? { opacity: 0 } : false}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.9, ease: "easeOut" }}
-        className="absolute inset-0 pointer-events-none overflow-hidden"
+      {/* Editorial Studio Radial Backdrop (Charcoal Vignette in Dark / Soft Silver in Light) */}
+      <div
         aria-hidden="true"
-      >
-        <div
-          className="absolute top-[14%] left-1/2 -translate-x-1/2 w-[560px] h-[560px] rounded-full blur-[165px]"
-          style={{ background: "rgba(var(--brand-primary-rgb), 0.09)" }}
-        />
-      </motion.div>
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 44%, rgba(var(--brand-primary-rgb), 0.12) 0%, rgba(var(--brand-accent-rgb), 0.05) 36%, transparent 72%)",
+        }}
+      />
 
-      <div className="noise-overlay" />
+      {/* Subtle Film Grain Texture */}
+      <div className="noise-overlay opacity-[0.045]" />
 
-      {/* ================= THREE-AREA EDITORIAL HERO ================= */}
-      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 w-full my-auto py-4 flex flex-col items-center text-center">
-        {/* 1. TOP AREA: Availability Label & Animated Hairline */}
-        <motion.div
-          initial={animateEntrance ? { opacity: 0, y: 10 } : false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-center gap-3 mb-4"
-        >
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-subtle text-[11px] font-mono tracking-[0.16em] uppercase text-brand-secondaryText">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span>Available for Systems &amp; Academic Collaboration</span>
-          </div>
+      {/* ================= EDITORIAL CENTERPIECE ================= */}
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 w-full flex-1 flex flex-col items-center justify-center">
+        <div className="relative w-full flex flex-col items-center justify-center">
+          {/* Layer 1: Centered Background-Removed Monochrome Portrait */}
+          <motion.div
+            style={reduceMotion ? undefined : { y: portraitParallaxY }}
+            className="w-full flex items-center justify-center"
+          >
+            <Portrait3DCard entranceDelay={animateEntrance ? 0.12 : 0} />
+          </motion.div>
 
-          <div className="w-16 h-px bg-gradient-to-r from-transparent via-[var(--brand-border)] to-transparent" />
-        </motion.div>
+          {/* Layer 2: Oversized Display Wordmark Overlapping Portrait Center */}
+          <motion.div
+            style={reduceMotion ? undefined : { y: textParallaxY }}
+            initial={animateEntrance ? { opacity: 0, y: 18 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.7,
+              delay: 0.25,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="pointer-events-none relative -mt-28 sm:-mt-36 lg:-mt-44 z-20 text-center select-none"
+          >
+            <div className="relative inline-block">
+              <h1
+                aria-label="Tristan Jorge Cuartero"
+                className="text-[clamp(3.25rem,11.5vw,9.75rem)] font-black leading-[0.84] tracking-[-0.045em] uppercase text-brand-text drop-shadow-[0_14px_34px_rgba(0,0,0,0.45)]"
+              >
+                TRISTAN
+                <span className="text-brand-text">,</span>
+              </h1>
 
-        {/* 2. CENTER AREA: Centered Floating Portrait + Name + Positioning + Intro */}
-        <motion.div
-          style={reduceMotion ? undefined : { y: portraitParallaxY }}
-          className="w-full"
-        >
-          <Portrait3DCard entranceDelay={animateEntrance ? 0.16 : 0} />
-        </motion.div>
+              {/* Editorial Script/Serif Signature Tucked Below Right */}
+              <motion.span
+                initial={animateEntrance ? { opacity: 0, x: -10 } : false}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.65, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
+                className="block sm:absolute sm:right-6 md:right-10 sm:-bottom-6 md:-bottom-8 text-[clamp(1.75rem,4vw,3.35rem)] italic font-semibold tracking-normal text-brand-text/90 drop-shadow-[0_6px_18px_rgba(0,0,0,0.5)]"
+              >
+                Jorge Cuartero
+              </motion.span>
+            </div>
+          </motion.div>
 
-        <div className="mt-4 sm:mt-5 space-y-3 max-w-3xl">
+          {/* Layer 3: Centered Role Caption (Matches Reference) */}
           <motion.div
             initial={animateEntrance ? { opacity: 0, y: 10 } : false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[11px] sm:text-xs font-mono tracking-[0.2em] uppercase text-brand-muted"
+            transition={{ duration: 0.5, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 sm:mt-12 text-center space-y-1"
           >
-            IT EDUCATOR · SOFTWARE DEVELOPER · TECHNOLOGY PROFESSIONAL
+            <div className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.22em] uppercase text-brand-text">
+              IT EDUCATOR
+            </div>
+            <div className="text-[11px] sm:text-xs font-mono tracking-[0.22em] uppercase text-brand-secondaryText">
+              &amp; SOFTWARE DEVELOPER
+            </div>
           </motion.div>
-
-          <motion.h1
-            initial={animateEntrance ? { opacity: 0, y: 14 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[clamp(2.1rem,5.2vw,4.3rem)] font-black leading-[0.96] tracking-[-0.04em] uppercase text-brand-text"
-          >
-            Tristan Jorge{" "}
-            <span className="font-light text-brand-secondaryText">Cuartero</span>
-          </motion.h1>
-
-          <motion.p
-            initial={animateEntrance ? { opacity: 0, y: 12 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.44, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto max-w-xl text-sm sm:text-base text-brand-secondaryText leading-relaxed"
-          >
-            Building digital experiences and practical technology solutions through software development, education, and innovation.
-          </motion.p>
         </div>
 
-        {/* 3. BOTTOM AREA: CTAs & Social Links */}
+        {/* Layer 4: Clean Bottom Action Cluster */}
         <motion.div
           initial={animateEntrance ? { opacity: 0, y: 12 } : false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 flex flex-wrap items-center justify-center gap-3.5"
+          transition={{ duration: 0.5, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-7 flex flex-wrap items-center justify-center gap-3"
         >
           <MagneticButton
             href="#projects"
             onClick={() => sounds.playClick()}
-            className="btn-mono-primary inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full font-mono font-bold text-xs tracking-[0.14em] uppercase shadow-lg group"
+            className="btn-mono-primary inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-mono font-bold text-[11px] tracking-[0.14em] uppercase shadow-lg group"
           >
             <span>Explore My Work</span>
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </MagneticButton>
 
           <MagneticButton
             href="#contact"
             onClick={() => sounds.playClick()}
-            className="btn-mono-outline inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full glass-subtle font-mono font-semibold text-xs tracking-[0.14em] uppercase group"
+            className="btn-mono-outline inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full glass-subtle font-mono font-semibold text-[11px] tracking-[0.14em] uppercase group"
           >
             <MessageSquare className="w-3.5 h-3.5 text-brand-primary" />
             <span>Get In Touch</span>
@@ -182,24 +178,22 @@ export default function Hero({ onResume }) {
           <button
             type="button"
             onClick={handleResume}
-            className="btn-mono-ghost inline-flex items-center gap-1.5 px-4 py-3 rounded-full text-xs font-mono font-semibold"
+            className="btn-mono-ghost inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] font-mono font-semibold"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Resume</span>
           </button>
         </motion.div>
+      </div>
 
-        <motion.div
-          initial={animateEntrance ? { opacity: 0, y: 10 } : false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.64 }}
-          className="mt-5 flex items-center justify-center gap-2.5"
-        >
+      {/* ================= MINIMAL BOTTOM BAR ================= */}
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full flex items-center justify-between gap-4 pt-4 border-t border-brand-border">
+        <div className="flex items-center gap-2">
           {SOCIAL_LINKS.map((item) => {
             const Icon = item.icon;
             const isMail = item.href.startsWith("mailto:");
             return (
-              <motion.a
+              <a
                 key={item.label}
                 href={item.href}
                 target={isMail ? undefined : "_blank"}
@@ -207,27 +201,18 @@ export default function Hero({ onResume }) {
                 aria-label={item.label}
                 title={item.label}
                 onClick={() => sounds.playClick()}
-                whileHover={reduceMotion ? undefined : { y: -3, scale: 1.06 }}
-                className="w-9 h-9 rounded-full glass-subtle hover:border-brand-primary/60 text-brand-muted hover:text-brand-text flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full glass-subtle hover:border-brand-primary/60 text-brand-muted hover:text-brand-text flex items-center justify-center transition-colors"
               >
                 <Icon className="w-3.5 h-3.5" />
-              </motion.a>
+              </a>
             );
           })}
-        </motion.div>
-      </div>
-
-      {/* ================= MINIMAL METADATA & SCROLL BAR ================= */}
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full flex items-end justify-between gap-4 pt-5 border-t border-brand-border">
-        <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-mono tracking-[0.16em] uppercase text-brand-muted">
-          <MapPin className="w-3.5 h-3.5 text-brand-primary shrink-0" />
-          <span>Lipa City, Batangas, PH • Systems &amp; Academic Engineering</span>
         </div>
 
         <a
           href="#about"
           aria-label="Scroll to About section"
-          className="hidden sm:inline-flex items-center gap-3 text-[10px] font-mono tracking-[0.24em] uppercase text-brand-muted hover:text-brand-text transition group"
+          className="inline-flex items-center gap-3 text-[10px] font-mono tracking-[0.24em] uppercase text-brand-muted hover:text-brand-text transition group"
         >
           <span>Scroll</span>
           <span className="relative w-12 h-px bg-brand-border overflow-hidden">

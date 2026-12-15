@@ -8,29 +8,28 @@ import {
 } from "framer-motion";
 
 /**
- * Centered Floating 3D Cutout Portrait:
- * - Uses genuine transparent PNG (/images/portrait-cutout.png) with no rectangular frame
- * - Restrained editorial presentation: faint geometric rings, soft radial silver light,
- *   ground shadow, gentle vertical float, and smooth pointer-responsive 3D perspective
+ * Editorial Monochrome Studio Portrait:
+ * - Centered background-removed cutout (/images/portrait-cutout.png)
+ * - High-contrast monochrome editorial grading with soft bottom fade
+ * - Subtle pointer-responsive 3D perspective & gentle floating motion
  * - Disables cursor tracking on touch devices and respects prefers-reduced-motion
  */
-export default function Portrait3DCard({ entranceDelay = 0.18 }) {
+export default function Portrait3DCard({ entranceDelay = 0.12 }) {
   const reduceMotion = useReducedMotion();
   const stageRef = useRef(null);
   const [isCoarse, setIsCoarse] = useState(false);
   const [imgError, setImgError] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const springX = useSpring(mouseX, { stiffness: 110, damping: 22 });
-  const springY = useSpring(mouseY, { stiffness: 110, damping: 22 });
+  const springX = useSpring(mouseX, { stiffness: 95, damping: 24 });
+  const springY = useSpring(mouseY, { stiffness: 95, damping: 24 });
 
-  const rotateX = useTransform(springY, [-0.5, 0.5], [6, -6]);
-  const rotateY = useTransform(springX, [-0.5, 0.5], [-7, 7]);
-  const bgShiftX = useTransform(springX, [-0.5, 0.5], [14, -14]);
-  const bgShiftY = useTransform(springY, [-0.5, 0.5], [12, -12]);
+  const rotateX = useTransform(springY, [-0.5, 0.5], [4, -4]);
+  const rotateY = useTransform(springX, [-0.5, 0.5], [-5, 5]);
+  const parallaxX = useTransform(springX, [-0.5, 0.5], [-10, 10]);
+  const parallaxY = useTransform(springY, [-0.5, 0.5], [-8, 8]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -51,107 +50,58 @@ export default function Portrait3DCard({ entranceDelay = 0.18 }) {
   const handleMouseLeave = () => {
     mouseX.set(0);
     mouseY.set(0);
-    setIsHovered(false);
   };
 
   return (
     <div
       ref={stageRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => enable3D && setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full max-w-[520px] mx-auto flex items-center justify-center select-none perspective-[1300px]"
+      className="relative w-full flex items-center justify-center select-none perspective-[1400px]"
     >
-      {/* Subtle Monochrome Radial Lighting */}
       <motion.div
-        style={enable3D ? { x: bgShiftX, y: bgShiftY } : undefined}
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.92 }}
-        animate={{ opacity: isHovered ? 0.8 : 0.55, scale: 1 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="pointer-events-none absolute inset-6 rounded-full blur-[70px] -z-20"
-        aria-hidden="true"
-      >
-        <div
-          className="w-full h-full rounded-full"
-          style={{
-            background:
-              "radial-gradient(circle at 50% 42%, rgba(var(--brand-primary-rgb), 0.2), rgba(var(--brand-accent-rgb), 0.1) 52%, transparent 76%)",
-          }}
-        />
-      </motion.div>
-
-      {/* Faint Geometric Rings */}
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.9, delay: entranceDelay * 0.5 }}
-        style={enable3D ? { x: bgShiftX, y: bgShiftY } : undefined}
-        className="pointer-events-none absolute inset-0 flex items-center justify-center -z-10"
-        aria-hidden="true"
-      >
-        <motion.svg
-          viewBox="0 0 460 460"
-          animate={reduceMotion ? undefined : { rotate: 360 }}
-          transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
-          className="w-[280px] h-[280px] sm:w-[370px] sm:h-[370px] lg:w-[430px] lg:h-[430px] opacity-30"
-        >
-          <circle
-            cx="230"
-            cy="230"
-            r="214"
-            fill="none"
-            stroke="var(--brand-primary)"
-            strokeOpacity="0.22"
-            strokeWidth="0.9"
-            strokeDasharray="4 10"
-          />
-          <circle
-            cx="230"
-            cy="230"
-            r="176"
-            fill="none"
-            stroke="var(--brand-accent)"
-            strokeOpacity="0.28"
-            strokeWidth="0.9"
-          />
-        </motion.svg>
-      </motion.div>
-
-      {/* Centered Floating Cutout Portrait */}
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.96 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{
-          duration: 0.75,
+          duration: 0.85,
           delay: entranceDelay,
           ease: [0.22, 1, 0.36, 1],
         }}
         style={
           enable3D
-            ? { rotateX, rotateY, transformStyle: "preserve-3d" }
+            ? {
+                rotateX,
+                rotateY,
+                x: parallaxX,
+                y: parallaxY,
+                transformStyle: "preserve-3d",
+              }
             : undefined
         }
         className="relative flex items-center justify-center"
       >
         <motion.div
-          animate={reduceMotion ? undefined : { y: [-5, 5, -5] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="relative flex items-center justify-center"
+          animate={reduceMotion ? undefined : { y: [-4, 4, -4] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          className="relative flex items-end justify-center"
         >
           {!imgError ? (
             <img
               src="/images/portrait-cutout.png"
-              alt="Tristan Jorge Cuartero — IT Educator, Software Developer & Technology Professional"
+              alt="Tristan Jorge Cuartero — IT Educator & Software Developer"
               onError={() => setImgError(true)}
-              className="relative z-10 w-auto h-[290px] sm:h-[360px] lg:h-[420px] object-contain object-top transition-all duration-500"
+              className="w-auto h-[52vh] min-h-[340px] max-h-[640px] object-contain object-top grayscale contrast-[1.12] brightness-[0.94] dark:brightness-[0.9]"
               style={{
-                filter: isHovered
-                  ? "drop-shadow(0 22px 32px rgba(0,0,0,0.42)) drop-shadow(0 0 16px rgba(var(--brand-primary-rgb),0.22))"
-                  : "drop-shadow(0 18px 26px rgba(0,0,0,0.34)) drop-shadow(0 0 8px rgba(var(--brand-primary-rgb),0.12))",
+                maskImage:
+                  "linear-gradient(to bottom, black 72%, rgba(0,0,0,0.65) 88%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, black 72%, rgba(0,0,0,0.65) 88%, transparent 100%)",
+                filter:
+                  "grayscale(100%) contrast(1.14) drop-shadow(0 28px 44px rgba(0,0,0,0.48))",
               }}
             />
           ) : (
-            <div className="w-56 h-72 rounded-3xl glass-elevated flex flex-col items-center justify-center text-brand-muted p-6 text-center">
+            <div className="w-60 h-80 rounded-3xl glass-elevated flex flex-col items-center justify-center text-brand-muted p-6 text-center">
               <div className="w-16 h-16 rounded-2xl glass-subtle flex items-center justify-center text-brand-primary font-mono font-bold text-xl mb-3">
                 TJC
               </div>
@@ -160,12 +110,6 @@ export default function Portrait3DCard({ entranceDelay = 0.18 }) {
               </span>
             </div>
           )}
-
-          {/* Soft Ground Shadow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-3 left-1/2 -translate-x-1/2 w-40 sm:w-52 h-4 rounded-full bg-black/30 dark:bg-white/10 blur-xl -z-10"
-          />
         </motion.div>
       </motion.div>
     </div>
