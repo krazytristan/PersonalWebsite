@@ -19,6 +19,7 @@ import {
   FileText,
 } from "lucide-react";
 import { sounds } from "../utils/audio";
+import ThemeToggle from "./ui/ThemeToggle";
 
 const NAV_LINKS = [
   { id: "home", label: "Home" },
@@ -290,19 +291,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
             </button>
 
             {/* Theme Toggle */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-              className="w-8 h-8 rounded-lg border border-brand-border bg-brand-subtle hover:border-white/20 flex items-center justify-center text-brand-muted hover:text-zinc-100 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
-            >
-              {theme === "dark" ? (
-                <Sun className="w-3.5 h-3.5 text-amber-400" />
-              ) : (
-                <Moon className="w-3.5 h-3.5 text-indigo-400" />
-              )}
-            </button>
+            <ThemeToggle />
 
             {/* Admin Console Link */}
             <Link

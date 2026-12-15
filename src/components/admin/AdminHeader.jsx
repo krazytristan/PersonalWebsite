@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { ADMIN_TAB_META } from "./adminNavConfig";
 import { PUBLIC_PORTFOLIO_URL } from "../../config/siteConfig";
+import ThemeToggle from "../ui/ThemeToggle";
 
 /**
  * Sticky Context & Action Header for Admin CMS
@@ -133,20 +134,8 @@ export default function AdminHeader({
           <ArrowUpRight className="w-3.5 h-3.5 text-emerald-500" />
         </a>
 
-        {/* Theme Toggle */}
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          aria-label={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-          title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-          className="p-2 rounded-lg border border-brand-border bg-brand-card text-brand-muted hover:text-brand-text transition"
-        >
-          {theme === "dark" ? (
-            <Sun className="w-4 h-4 text-amber-400" />
-          ) : (
-            <Moon className="w-4 h-4 text-indigo-500" />
-          )}
-        </button>
+        {/* Centralized 3-Way Theme Toggle (Light / Dark / System) */}
+        <ThemeToggle />
 
         {/* Admin Profile Dropdown */}
         <div className="relative" ref={profileRef}>

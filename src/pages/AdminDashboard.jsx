@@ -98,6 +98,7 @@ import { buildAdminNavSections, ADMIN_TAB_META } from "../components/admin/admin
 import AdminSidebar from "../components/admin/AdminSidebar";
 import AdminHeader from "../components/admin/AdminHeader";
 import { PUBLIC_PORTFOLIO_URL } from "../config/siteConfig";
+import ThemeToggle from "../components/ui/ThemeToggle";
 
 const DEFAULT_ADMIN_PASS = "tristan2025";
 
@@ -1088,128 +1089,152 @@ export default function AdminDashboard() {
   /* ================= RENDER: LOGIN GATEWAY ================= */
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-brand-bg text-brand-text grid place-items-center px-4 py-12 relative overflow-hidden">
+      <div className="min-h-screen bg-brand-bg text-brand-text flex items-center justify-center px-4 py-10 relative overflow-hidden">
         <SEO
           title="Admin Authentication Gateway — Tristan Jorge Cuartero"
           description="Enterprise ERP and portfolio administrative control center authentication."
         />
 
-        {/* High-tech Ambient Atmospheric Glows */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-primary/10 rounded-full blur-[150px] pointer-events-none" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-brand-accent/10 rounded-full blur-[130px] pointer-events-none" />
+        {/* Ambient Atmospheric Glows */}
+        <div className="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] bg-brand-primary/12 rounded-full blur-[150px] pointer-events-none" />
+        <div className="absolute bottom-1/4 right-1/4 w-[420px] h-[420px] bg-brand-accent/10 rounded-full blur-[130px] pointer-events-none" />
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 12 }}
+          initial={{ opacity: 0, scale: 0.97, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-          className="relative z-10 max-w-md w-full p-8 sm:p-10 rounded-3xl glass-card border border-brand-border shadow-2xl text-center"
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 rounded-3xl glass-elevated overflow-hidden"
         >
-          {/* Header Icon with Neon Ring */}
-          <div className="relative w-16 h-16 mx-auto mb-6">
-            <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-[var(--brand-primary)] to-[var(--brand-accent)] blur-md opacity-40 animate-pulse" />
-            <div className="relative w-full h-full rounded-2xl bg-brand-surface border border-brand-border flex items-center justify-center text-brand-primary shadow-inner">
-              <Shield className="w-8 h-8" />
+          {/* Left Panel: Dual-Identity Brand & System Telemetry */}
+          <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-brand-border bg-brand-subtle/40 relative">
+            <div>
+              <div className="flex items-center justify-between gap-3 mb-8">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-widest uppercase bg-brand-primary/10 text-brand-primary border border-brand-primary/20">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-primary animate-ping" />
+                  <span>Console // v4.0</span>
+                </div>
+                <ThemeToggle />
+              </div>
+
+              <div className="relative w-14 h-14 mb-6">
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-[var(--brand-primary)] to-[var(--brand-accent)] blur-md opacity-40" />
+                <div className="relative w-full h-full rounded-2xl bg-brand-surface border border-brand-border flex items-center justify-center text-brand-primary shadow-inner">
+                  <Shield className="w-7 h-7" />
+                </div>
+              </div>
+
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-text mb-3 tracking-tight">
+                Portfolio &amp; ERP Control Center
+              </h1>
+              <p className="text-xs sm:text-sm text-brand-muted leading-relaxed mb-8">
+                Unified command console for <strong className="text-brand-text">Tristan Jorge Cuartero</strong> — managing NEXGEN Technology IT Solutions operations and academic portfolio content.
+              </p>
+
+              <div className="space-y-3 text-xs font-mono">
+                <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl glass-subtle">
+                  <span className="text-brand-muted">ENVIRONMENT</span>
+                  <span className="text-emerald-500 font-semibold">Batangas Node SLA</span>
+                </div>
+                <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl glass-subtle">
+                  <span className="text-brand-muted">MODULES</span>
+                  <span className="text-brand-text font-semibold">CMS + ERP + Finance</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-brand-border flex items-center justify-between text-xs font-mono text-brand-muted">
+              <a
+                href={PUBLIC_PORTFOLIO_URL}
+                className="inline-flex items-center gap-1.5 hover:text-brand-primary transition"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Back to Portfolio</span>
+              </a>
+              <span className="text-[10px] uppercase tracking-widest opacity-70">Encrypted Session</span>
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-widest uppercase bg-brand-primary/10 text-brand-primary border border-brand-primary/20 mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-primary animate-ping" />
-            <span>Enterprise Console // v4.0 ERP</span>
-          </div>
+          {/* Right Panel: Authentication Form */}
+          <div className="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
+            <div className="mb-6">
+              <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-brand-primary mb-1.5">
+                Identity Verification
+              </p>
+              <h2 className="text-xl sm:text-2xl font-bold text-brand-text tracking-tight">
+                Administrator Sign In
+              </h2>
+              <p className="text-xs sm:text-sm text-brand-muted mt-1">
+                Enter your administrative keycode to unlock the dashboard.
+              </p>
+            </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-text mb-2 tracking-tight">
-            Administrator Gateway
-          </h1>
-          <p className="text-xs sm:text-sm text-brand-muted mb-8 leading-relaxed">
-            Enter administrative credentials to access Company Management (Quotations, Project Tracker, Finance) & Portfolio CMS.
-          </p>
-
-          <form onSubmit={handleLogin} className="space-y-4 text-left">
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-mono uppercase tracking-wider text-brand-muted">
-                  Administrative Keycode
-                </label>
-                <span className="text-[10px] font-mono text-brand-muted/70">
-                  Batangas Node SLA
-                </span>
+            <form onSubmit={handleLogin} className="space-y-5 text-left">
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="text-xs font-mono uppercase tracking-wider text-brand-muted">
+                    Administrative Keycode
+                  </label>
+                  <span className="text-[10px] font-mono text-brand-muted/70">
+                    Local Vault Auth
+                  </span>
+                </div>
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    value={passwordInput}
+                    onChange={(e) => setPasswordInput(e.target.value)}
+                    placeholder="Enter admin passcode..."
+                    required
+                    autoFocus
+                    className="w-full pl-4 pr-11 py-3.5 rounded-xl glass-subtle text-sm text-brand-text placeholder-brand-muted focus:outline-none focus:border-brand-primary/70 transition font-mono tracking-wider"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-text transition p-1"
+                    aria-label="Toggle password visibility"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
               </div>
-              <div className="relative">
-                <input
-                  type={showPassword ? "text" : "password"}
-                  value={passwordInput}
-                  onChange={(e) => setPasswordInput(e.target.value)}
-                  placeholder="Enter admin passcode..."
-                  required
-                  autoFocus
-                  className="w-full pl-4 pr-11 py-3.5 rounded-xl glass-panel border border-brand-border text-sm text-brand-text placeholder-brand-muted focus:outline-none focus:border-brand-primary/70 transition font-mono tracking-wider"
-                />
+
+              {authError && (
+                <motion.div
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-medium flex items-center gap-2.5"
+                >
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{authError}</span>
+                </motion.div>
+              )}
+
+              <button
+                type="submit"
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 hover:scale-[1.01] active:scale-[0.99] transition flex items-center justify-center gap-2"
+              >
+                <Unlock className="w-4 h-4" />
+                <span>Authenticate &amp; Enter Console</span>
+              </button>
+
+              <div className="pt-2 text-center">
                 <button
                   type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-text transition p-1"
-                  aria-label="Toggle password visibility"
+                  onClick={() => {
+                    sounds.playPop();
+                    setRecoveryModalOpen(true);
+                    setRecoveryMessage("");
+                    setRecoveryError("");
+                    setRetrievedPasscode("");
+                  }}
+                  className="text-xs font-semibold text-brand-muted hover:text-brand-primary transition inline-flex items-center gap-1.5"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  <Key className="w-3.5 h-3.5" />
+                  <span>Forgot or accidentally changed passcode? Retrieve or Reset</span>
                 </button>
               </div>
-            </div>
-
-            {authError && (
-              <motion.div
-                initial={{ opacity: 0, y: -4 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-medium flex items-center gap-2.5"
-              >
-                <AlertCircle className="w-4 h-4 shrink-0" />
-                <span>{authError}</span>
-              </motion.div>
-            )}
-
-            <button
-              type="submit"
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] text-white font-semibold text-sm shadow-lg shadow-brand-primary/30 hover:shadow-brand-primary/50 hover:scale-[1.01] active:scale-[0.99] transition flex items-center justify-center gap-2"
-            >
-              <Unlock className="w-4 h-4" />
-              <span>Authenticate & Enter Console</span>
-            </button>
-
-            <div className="pt-1 text-center">
-              <button
-                type="button"
-                onClick={() => {
-                  sounds.playPop();
-                  setRecoveryModalOpen(true);
-                  setRecoveryMessage("");
-                  setRecoveryError("");
-                  setRetrievedPasscode("");
-                }}
-                className="text-xs font-semibold text-brand-muted hover:text-brand-primary transition inline-flex items-center gap-1.5"
-              >
-                <Key className="w-3.5 h-3.5" />
-                <span>Forgot or accidentally changed passcode? Retrieve or Reset</span>
-              </button>
-            </div>
-          </form>
-
-          <div className="mt-8 pt-6 border-t border-brand-border flex items-center justify-between text-xs font-mono text-brand-muted">
-            <a
-              href={PUBLIC_PORTFOLIO_URL}
-              className="inline-flex items-center gap-1.5 hover:text-brand-primary transition"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Portfolio</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-brand-border hover:border-brand-primary transition text-brand-text"
-            >
-              {theme === "dark" ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-indigo-500" />}
-              <span>{theme === "dark" ? "Light" : "Dark"}</span>
-            </button>
+            </form>
           </div>
         </motion.div>
 
@@ -3013,6 +3038,63 @@ export default function AdminDashboard() {
                     Save New Keycode
                   </button>
                 </form>
+              </div>
+
+              {/* Website Appearance & Theme Settings */}
+              <div className="p-6 rounded-3xl glass-card border border-brand-border space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <h3 className="text-sm font-bold text-brand-text">
+                      Website Appearance &amp; Theme System
+                    </h3>
+                    <p className="text-xs text-brand-muted mt-0.5">
+                      Synchronized globally across the public portfolio and Admin CMS.
+                    </p>
+                  </div>
+                  <ThemeToggle variant="segmented" />
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-brand-border">
+                  <div className="space-y-2">
+                    <div className="text-xs font-mono uppercase tracking-wider text-brand-muted">
+                      Identity Accent
+                    </div>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          window.__persona?.set("engineering");
+                          sounds.playClick();
+                          addActivityLog("APPEARANCE", "Switched accent to Engineering (Violet/Blue)");
+                        }}
+                        className="flex-1 py-2 px-3 rounded-xl glass-panel border border-brand-border hover:border-brand-primary text-xs font-mono text-brand-text transition"
+                      >
+                        Engineering
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          window.__persona?.set("academic");
+                          sounds.playClick();
+                          addActivityLog("APPEARANCE", "Switched accent to Academic (Crimson/Blue)");
+                        }}
+                        className="flex-1 py-2 px-3 rounded-xl glass-panel border border-brand-border hover:border-brand-primary text-xs font-mono text-brand-text transition"
+                      >
+                        Academic
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="text-xs font-mono uppercase tracking-wider text-brand-muted">
+                      Live Surface Preview
+                    </div>
+                    <div className="p-3 rounded-xl glass-elevated flex items-center justify-between text-xs">
+                      <span className="font-semibold text-brand-text">Glass Level 3</span>
+                      <span className="font-mono text-brand-primary">Active Token</span>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {/* Backup & Export */}
