@@ -17,7 +17,6 @@ import {
   FileText,
 } from "lucide-react";
 import { sounds } from "../utils/audio";
-import ThemeToggle from "./ui/ThemeToggle";
 
 const NAV_LINKS = [
   { id: "home", label: "Home" },
@@ -272,9 +271,6 @@ export default function Navbar({ onResume, onOpenPalette, entranceReady = true }
               <Command className="w-3.5 h-3.5 text-brand-primary" />
               <span className="hidden xl:inline">Ctrl+K</span>
             </button>
-
-            {/* 3-Way Theme Toggle */}
-            <ThemeToggle />
 
             {/* Resume Modal Trigger */}
             <button
