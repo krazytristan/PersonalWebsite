@@ -105,6 +105,26 @@ export default function Contact() {
     return () => window.clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    const handlePrefill = (e) => {
+      const detail = e?.detail || {};
+      setStatus("idle");
+      setErrors({});
+      setForm((prev) => ({
+        ...prev,
+        subject: detail.subject || prev.subject,
+        inquiryType:
+          detail.inquiryType && INQUIRY_TYPES.includes(detail.inquiryType)
+            ? detail.inquiryType
+            : prev.inquiryType,
+        message: detail.message || prev.message,
+      }));
+    };
+    window.addEventListener("portfolio-contact-prefill", handlePrefill);
+    return () =>
+      window.removeEventListener("portfolio-contact-prefill", handlePrefill);
+  }, []);
+
   const copyEmail = () => {
     navigator.clipboard.writeText(emailAddress);
     sounds.playSuccess();

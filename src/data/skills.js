@@ -145,7 +145,7 @@ export const skills = [
     name: "ESP32 & Arduino",
     category: "IoT & Hardware",
     level: "Advanced",
-    icon: "https://img.icons8.com/color/48/internet-of-things.png",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg",
     desc: "Microcontroller firmware in C++, GPIO pin handling, Wi-Fi networking & sleep modes.",
   },
   {

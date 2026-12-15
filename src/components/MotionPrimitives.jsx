@@ -109,8 +109,8 @@ export function StaggerContainer({
 export function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(var(--brand-primary-rgb), 0.16)",
-  borderSpotlightColor = "rgba(var(--brand-primary-rgb), 0.5)",
+  spotlightColor = "rgba(var(--brand-primary-rgb), 0.09)",
+  borderSpotlightColor = "rgba(var(--brand-primary-rgb), 0.36)",
   onClick,
   as = "div",
   ...props
@@ -121,15 +121,19 @@ export function SpotlightCard({
   const mouseY = useMotionValue(-1000);
   const [isHovered, setIsHovered] = useState(false);
 
+  const isCoarsePointer = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(pointer: coarse)").matches;
+
   const handleMouseMove = (e) => {
-    if (reduceMotion || !cardRef.current) return;
+    if (reduceMotion || isCoarsePointer() || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     mouseX.set(e.clientX - rect.left);
     mouseY.set(e.clientY - rect.top);
   };
 
-  const spotlightBg = useMotionTemplate`radial-gradient(420px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`;
-  const borderBg = useMotionTemplate`radial-gradient(280px circle at ${mouseX}px ${mouseY}px, ${borderSpotlightColor}, transparent 75%)`;
+  const spotlightBg = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 74%)`;
+  const borderBg = useMotionTemplate`radial-gradient(240px circle at ${mouseX}px ${mouseY}px, ${borderSpotlightColor}, transparent 74%)`;
 
   const Component = motion[as] || motion.div;
 
@@ -137,23 +141,25 @@ export function SpotlightCard({
     <Component
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
+      onMouseEnter={() => {
+        if (!isCoarsePointer()) setIsHovered(true);
+      }}
       onMouseLeave={() => {
         setIsHovered(false);
         mouseX.set(-1000);
         mouseY.set(-1000);
       }}
       onClick={onClick}
-      className={`relative overflow-hidden rounded-3xl glass-card border border-brand-border backdrop-blur-xl transition-colors duration-300 ${className}`}
+      className={`relative overflow-hidden rounded-3xl glass-card border border-brand-border transition-[border-color,background-color,box-shadow,transform] duration-300 ${className}`}
       {...props}
     >
-      {/* Inner top-edge 1px specular highlight */}
+      {/* Subtle 1px silver specular top edge */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent z-10"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent z-10"
         aria-hidden
       />
 
-      {/* Mouse-tracking radial spotlight on surface */}
+      {/* Mouse-tracking soft silver radial sheen */}
       {!reduceMotion && (
         <motion.div
           className="pointer-events-none absolute -inset-px rounded-[inherit] transition-opacity duration-300 z-0"
@@ -165,7 +171,7 @@ export function SpotlightCard({
         />
       )}
 
-      {/* Mouse-tracking radial border glow */}
+      {/* Controlled silver border illumination */}
       {!reduceMotion && (
         <motion.div
           className="pointer-events-none absolute inset-0 rounded-[inherit] p-[1px] transition-opacity duration-300 z-0"
@@ -259,23 +265,29 @@ export function MagneticButton({
 export function TiltCard({
   children,
   className = "",
-  maxTilt = 7,
+  wrapperClassName = "",
+  maxTilt = 6,
+  hoverElevation = true,
 }) {
   const reduceMotion = useReducedMotion();
   const tx = useMotionValue(0);
   const ty = useMotionValue(0);
 
-  const rotateX = useSpring(useTransform(ty, [-150, 150], [maxTilt, -maxTilt]), {
-    stiffness: 160,
-    damping: 22,
+  const rotateX = useSpring(useTransform(ty, [-180, 180], [maxTilt, -maxTilt]), {
+    stiffness: 170,
+    damping: 24,
   });
-  const rotateY = useSpring(useTransform(tx, [-150, 150], [-maxTilt, maxTilt]), {
-    stiffness: 160,
-    damping: 22,
+  const rotateY = useSpring(useTransform(tx, [-180, 180], [-maxTilt, maxTilt]), {
+    stiffness: 170,
+    damping: 24,
   });
 
+  const isCoarsePointer = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(pointer: coarse)").matches;
+
   const handleMouseMove = (e) => {
-    if (reduceMotion) return;
+    if (reduceMotion || isCoarsePointer()) return;
     const rect = e.currentTarget.getBoundingClientRect();
     tx.set(e.clientX - rect.left - rect.width / 2);
     ty.set(e.clientY - rect.top - rect.height / 2);
@@ -286,10 +298,19 @@ export function TiltCard({
     ty.set(0);
   };
 
+  const hasFullHeight = className.includes("h-full");
+
   return (
-    <div className="perspective-[1200px]">
+    <div
+      className={`perspective-[1200px] ${hasFullHeight ? "h-full" : ""} ${wrapperClassName}`}
+    >
       <motion.div
-        style={reduceMotion ? undefined : { rotateX, rotateY }}
+        style={reduceMotion ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
+        whileHover={
+          !reduceMotion && hoverElevation
+            ? { y: -3, transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] } }
+            : undefined
+        }
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         className={className}
