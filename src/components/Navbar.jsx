@@ -9,8 +9,6 @@ import {
   useSpring,
 } from "framer-motion";
 import {
-  Sun,
-  Moon,
   Menu,
   X,
   Command,
@@ -33,7 +31,7 @@ const NAV_LINKS = [
   { id: "contact", label: "Contact" },
 ];
 
-const NAVBAR_OFFSET_PX = 80;
+const NAVBAR_OFFSET_PX = 84;
 
 export default function Navbar({ onResume, onOpenPalette }) {
   const navigate = useNavigate();
@@ -44,7 +42,6 @@ export default function Navbar({ onResume, onOpenPalette }) {
   const [hoveredId, setHoveredId] = useState(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [theme, setTheme] = useState("dark");
 
   const closeBtnRef = useRef(null);
   const toggleBtnRef = useRef(null);
@@ -72,26 +69,6 @@ export default function Navbar({ onResume, onOpenPalette }) {
       };
     }
   }, [open]);
-
-  /* ================= THEME STATE ================= */
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.__theme) {
-      setTheme(window.__theme.getResolved());
-    }
-    const onThemeChange = (e) => {
-      setTheme(e.detail?.resolved || window.__theme?.getResolved());
-    };
-    window.addEventListener("themechange", onThemeChange);
-    return () => window.removeEventListener("themechange", onThemeChange);
-  }, []);
-
-  const toggleTheme = () => {
-    if (typeof window !== "undefined" && window.__theme) {
-      window.__theme.toggle();
-      setTheme(window.__theme.getResolved());
-      sounds.playPop();
-    }
-  };
 
   /* ================= ACTIVE SECTION OBSERVER ================= */
   useEffect(() => {
@@ -190,7 +167,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
 
   return (
     <>
-      {/* Scroll Progress Indicator */}
+      {/* Top Scroll Progress Hairline */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] z-[999]"
         style={{ scaleX }}
@@ -198,125 +175,139 @@ export default function Navbar({ onResume, onOpenPalette }) {
       />
 
       <motion.header
-        initial={reduceMotion ? false : { y: -16, opacity: 0 }}
+        initial={reduceMotion ? false : { y: -14, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-brand-surface/85 dark:bg-brand-bg/80 backdrop-blur-xl border-b border-brand-border py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
-            : "bg-transparent border-b border-transparent py-4"
+        className={`fixed inset-x-0 top-0 z-50 px-3 sm:px-6 transition-all duration-300 ${
+          scrolled ? "pt-2 sm:pt-2.5" : "pt-3 sm:pt-4"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          {/* LEFT: Typographic Brand Identity */}
+        <div
+          className={`max-w-7xl mx-auto rounded-2xl transition-all duration-300 flex items-center justify-between gap-3 px-3.5 sm:px-5 ${
+            scrolled
+              ? "py-2 bg-white/[0.86] dark:bg-[#111111]/[0.82] backdrop-blur-xl border border-black/10 dark:border-white/[0.12] shadow-[0_12px_32px_rgba(0,0,0,0.12)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.55)]"
+              : "py-2.5 bg-white/[0.68] dark:bg-[#111111]/[0.64] backdrop-blur-md border border-black/[0.08] dark:border-white/[0.08] shadow-[0_6px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
+          }`}
+        >
+          {/* LEFT: Monogram & Editorial Brand Identity */}
           <a
             href="/#home"
             onClick={(e) => {
               e.preventDefault();
               go("home");
             }}
-            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-lg px-1 py-0.5 shrink-0"
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-xl pr-1.5 shrink-0"
           >
-            <span className="font-mono font-black text-base sm:text-lg tracking-tight text-brand-text group-hover:text-brand-primary transition-colors">
-              TJC<span className="text-brand-primary">.</span>
+            <span className="w-8 h-8 rounded-lg bg-brand-primary text-brand-onPrimary font-mono font-black text-xs tracking-tighter flex items-center justify-center group-hover:scale-105 transition-transform duration-200 shadow-sm">
+              TC
             </span>
-            <span className="hidden xl:inline-block text-[11px] font-mono tracking-[0.18em] uppercase text-brand-muted border-l border-brand-border pl-2.5">
-              Tristan Cuartero
+            <span className="flex flex-col leading-none">
+              <span className="text-[11px] font-mono font-bold tracking-[0.16em] uppercase text-brand-text group-hover:text-brand-secondaryText transition-colors">
+                Tristan Cuartero
+              </span>
+              <span className="text-[9px] font-mono tracking-[0.2em] uppercase text-brand-muted mt-0.5">
+                Portfolio 2026
+              </span>
             </span>
           </a>
 
-          {/* CENTER: Desktop Navigation Links */}
+          {/* CENTER: Refined Editorial Navigation Links */}
           <nav
             aria-label="Primary Navigation"
             onMouseLeave={() => setHoveredId(null)}
             className="hidden lg:flex items-center gap-0.5 xl:gap-1"
           >
-            {NAV_LINKS.map(({ id, label }) => {
+            {NAV_LINKS.map(({ id, label }, idx) => {
               const isActive = active === id;
               const isHovered = hoveredId === id;
               return (
-                <button
+                <motion.button
                   key={id}
                   type="button"
+                  initial={reduceMotion ? false : { opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: idx * 0.025 }}
                   onClick={() => go(id)}
                   onMouseEnter={() => setHoveredId(id)}
                   className={`relative px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs font-mono tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-md whitespace-nowrap ${
                     isActive
                       ? "text-brand-text font-semibold"
-                      : "text-brand-muted hover:text-brand-text"
+                      : "text-brand-secondaryText hover:text-brand-text"
                   }`}
                 >
                   <span className="relative z-10">{label}</span>
 
-                  {/* Subtle Hover Highlight */}
+                  {/* Subtle Hover Underline */}
                   {isHovered && !isActive && (
                     <motion.span
-                      layoutId="navbar-hover-bg"
+                      layoutId="navbar-hover-line"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-md bg-white/[0.05] -z-10"
+                      className="absolute left-2 right-2 bottom-0.5 h-[1px] bg-brand-muted/60"
                     />
                   )}
 
-                  {/* Animated Active Underline */}
+                  {/* Active Underline Indicator */}
                   {isActive && (
                     <motion.span
                       layoutId="navbar-active-underline"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute left-2.5 right-2.5 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)]"
+                      className="absolute left-2 right-2 bottom-0.5 h-[2px] rounded-full bg-brand-primary"
                     />
                   )}
-                </button>
+                </motion.button>
               );
             })}
           </nav>
 
-          {/* RIGHT: Availability, Utilities & "Let's Talk" CTA */}
-          <div className="flex items-center gap-2 shrink-0">
-            {/* Subtle Availability Indicator */}
-            <span
-              className="hidden 2xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full glass-subtle text-[10px] font-mono uppercase tracking-wider text-brand-text"
-              title="Available for IT Systems & Academic Consulting"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Available</span>
-            </span>
-
+          {/* RIGHT: Compact Utilities & CTA */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Command Palette Shortcut */}
             <button
               type="button"
               onClick={handleOpenPalette}
               aria-label="Open Command Palette"
               title="Command Palette (Ctrl+K)"
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg glass-subtle hover:border-brand-primary/40 text-[11px] font-mono text-brand-muted hover:text-brand-text transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg glass-subtle hover:border-brand-primary/50 text-[11px] font-mono text-brand-secondaryText hover:text-brand-text transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               <Command className="w-3.5 h-3.5 text-brand-primary" />
-              <span className="hidden xl:inline">⌘K</span>
+              <span className="hidden xl:inline">Ctrl+K</span>
             </button>
 
-            {/* Theme Toggle */}
+            {/* 3-Way Theme Toggle */}
             <ThemeToggle />
+
+            {/* Resume Modal Trigger */}
+            <button
+              type="button"
+              onClick={handleResume}
+              aria-label="Open Resume"
+              title="View Resume"
+              className="hidden sm:flex w-8 h-8 rounded-lg glass-subtle hover:border-brand-primary/50 items-center justify-center text-brand-secondaryText hover:text-brand-text transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+            >
+              <FileText className="w-3.5 h-3.5" />
+            </button>
 
             {/* Admin Console Link */}
             <Link
               to="/admin"
               aria-label="Admin Console"
               title="Admin Console"
-              className="hidden sm:flex w-8 h-8 rounded-lg border border-brand-border bg-brand-subtle hover:border-brand-primary/40 items-center justify-center text-brand-muted hover:text-brand-primary transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              className="hidden md:flex w-8 h-8 rounded-lg glass-subtle hover:border-brand-primary/50 items-center justify-center text-brand-secondaryText hover:text-brand-text transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               <Lock className="w-3.5 h-3.5" />
             </Link>
 
-            {/* Download Resume CTA */}
+            {/* Primary CTA: Let's Talk */}
             <button
               type="button"
-              onClick={handleResume}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-text text-brand-bg hover:bg-brand-primary hover:text-brand-onPrimary font-mono font-bold text-[11px] uppercase tracking-wider transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              onClick={() => go("contact")}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full btn-mono-primary font-mono font-bold text-[10px] xl:text-[11px] uppercase tracking-[0.12em] group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Resume</span>
+              <span>Let&apos;s Talk</span>
+              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </button>
 
-            {/* Mobile Menu Button (< lg) */}
+            {/* Mobile Menu Trigger (< lg) */}
             <button
               ref={toggleBtnRef}
               type="button"
@@ -327,7 +318,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
               aria-label={open ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={open}
               aria-controls="mobile-navigation-drawer"
-              className="lg:hidden w-9 h-9 rounded-lg border border-brand-border bg-brand-subtle flex items-center justify-center text-brand-text hover:border-brand-primary transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              className="lg:hidden w-9 h-9 rounded-lg glass-subtle flex items-center justify-center text-brand-text hover:border-brand-primary transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -351,9 +342,20 @@ export default function Navbar({ onResume, onOpenPalette }) {
           >
             {/* Mobile Drawer Top Bar */}
             <div className="flex items-center justify-between pb-4 border-b border-brand-border">
-              <span className="font-mono font-black text-lg text-brand-text">
-                TJC<span className="text-brand-primary">.</span>
-              </span>
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 rounded-lg bg-brand-primary text-brand-onPrimary font-mono font-black text-xs flex items-center justify-center">
+                  TC
+                </span>
+                <div className="flex flex-col leading-none">
+                  <span className="text-xs font-mono font-bold tracking-[0.14em] uppercase text-brand-text">
+                    Tristan Cuartero
+                  </span>
+                  <span className="text-[9px] font-mono tracking-[0.18em] uppercase text-brand-muted mt-0.5">
+                    Portfolio 2026
+                  </span>
+                </div>
+              </div>
+
               <button
                 ref={closeBtnRef}
                 type="button"
@@ -363,14 +365,14 @@ export default function Navbar({ onResume, onOpenPalette }) {
                   toggleBtnRef.current?.focus();
                 }}
                 aria-label="Close navigation menu"
-                className="w-9 h-9 rounded-lg border border-brand-border bg-white/[0.04] flex items-center justify-center text-brand-text hover:border-brand-primary transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                className="w-9 h-9 rounded-lg glass-subtle flex items-center justify-center text-brand-text hover:border-brand-primary transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Mobile Navigation Links */}
-            <nav className="py-6 space-y-1.5" aria-label="Mobile Links">
+            <nav className="py-5 space-y-1.5" aria-label="Mobile Links">
               {NAV_LINKS.map(({ id, label }, idx) => {
                 const isActive = active === id;
                 return (
@@ -379,16 +381,16 @@ export default function Navbar({ onResume, onOpenPalette }) {
                     type="button"
                     initial={reduceMotion ? false : { opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.24, delay: idx * 0.035 }}
+                    transition={{ duration: 0.24, delay: idx * 0.03 }}
                     onClick={() => go(id)}
                     className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition border focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
                       isActive
-                        ? "bg-brand-primary/20 border-brand-primary/50 text-white font-semibold"
-                        : "border-transparent text-brand-secondaryText hover:bg-white/[0.04] hover:text-brand-text"
+                        ? "bg-brand-primary/12 border-brand-primary/40 text-brand-text font-semibold"
+                        : "border-transparent text-brand-secondaryText hover:bg-brand-subtle hover:text-brand-text"
                     }`}
                   >
                     <span className="flex items-center gap-3">
-                      <span className="text-[11px] font-mono text-brand-primary">
+                      <span className="text-[11px] font-mono text-brand-muted">
                         0{idx + 1}
                       </span>
                       <span>{label}</span>
@@ -407,7 +409,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                 <button
                   type="button"
                   onClick={() => go("contact")}
-                  className="inline-flex items-center justify-center gap-1.5 py-3 rounded-xl bg-[#F5F4F0] text-[#070709] font-mono font-bold text-xs uppercase tracking-wider"
+                  className="btn-mono-primary inline-flex items-center justify-center gap-1.5 py-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider"
                 >
                   <span>Let&apos;s Talk</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -418,7 +420,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                     setOpen(false);
                     handleResume();
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 py-3 rounded-xl border border-brand-border bg-white/[0.04] text-brand-text font-mono text-xs"
+                  className="inline-flex items-center justify-center gap-1.5 py-3 rounded-xl glass-subtle text-brand-text font-mono text-xs hover:border-brand-primary/50 transition"
                 >
                   <FileText className="w-3.5 h-3.5 text-brand-primary" />
                   <span>Resume</span>
