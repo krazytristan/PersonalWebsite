@@ -90,10 +90,8 @@ export default function Hero({ onResume }) {
       {/* Subtle Film Grain Texture */}
       <div className="noise-overlay opacity-[0.045]" />
 
-      {/* ================= LAYER 0.5: 3D TECH ICONS CAROUSEL BEHIND PORTRAIT ================= */}
-      <div className="absolute inset-x-0 top-12 bottom-16 z-[5] pointer-events-none">
-        <TechOrbit3DCarousel />
-      </div>
+      {/* ================= LAYER 0.5 / 1.5: 3D TECH ICONS CAROUSEL (BEHIND & IN FRONT OF PORTRAIT) ================= */}
+      <TechOrbit3DCarousel />
 
       {/* ================= LAYER 1: FULL-HEIGHT CENTERED PORTRAIT ================= */}
       <motion.div
