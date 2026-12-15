@@ -85,7 +85,7 @@ export default function ArchitectureExplorerLab() {
               type="button"
               onClick={() => setZoom((z) => Math.max(0.8, +(z - 0.1).toFixed(2)))}
               aria-label="Zoom out diagram"
-              className="p-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-zinc-300 hover:text-white transition"
+              className="p-1.5 rounded-lg glass-subtle text-brand-muted hover:text-brand-text transition"
             >
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
@@ -96,7 +96,7 @@ export default function ArchitectureExplorerLab() {
               type="button"
               onClick={() => setZoom((z) => Math.min(1.2, +(z + 0.1).toFixed(2)))}
               aria-label="Zoom in diagram"
-              className="p-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-zinc-300 hover:text-white transition"
+              className="p-1.5 rounded-lg glass-subtle text-brand-muted hover:text-brand-text transition"
             >
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
@@ -104,7 +104,7 @@ export default function ArchitectureExplorerLab() {
               type="button"
               onClick={() => setZoom(1)}
               aria-label="Reset zoom"
-              className="p-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-zinc-300 hover:text-white transition"
+              className="p-1.5 rounded-lg glass-subtle text-brand-muted hover:text-brand-text transition"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
@@ -175,7 +175,7 @@ export default function ArchitectureExplorerLab() {
                     <Icon className="w-3.5 h-3.5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[11px] font-bold text-zinc-100 truncate">
+                    <div className="text-[11px] font-bold text-brand-text truncate">
                       {node.label}
                     </div>
                     <div className="text-[9px] font-mono text-zinc-400 truncate">
@@ -201,11 +201,11 @@ export default function ArchitectureExplorerLab() {
         </div>
 
         <div>
-          <h4 className="text-lg font-bold text-zinc-100">{selected.label}</h4>
+          <h4 className="text-lg font-bold text-brand-text">{selected.label}</h4>
           <div className="text-xs font-mono text-zinc-400 mt-0.5">{selected.sub}</div>
         </div>
 
-        <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+        <p className="text-xs sm:text-sm text-brand-secondaryText leading-relaxed">
           {selected.desc}
         </p>
 
@@ -222,7 +222,7 @@ export default function ArchitectureExplorerLab() {
                     key={targetId}
                     type="button"
                     onClick={() => handleSelect(targetId)}
-                    className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 hover:border-brand-primary text-[11px] font-mono text-zinc-200 transition"
+                    className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 hover:border-brand-primary text-[11px] font-mono text-brand-text transition"
                   >
                     → {targetNode?.label}
                   </button>

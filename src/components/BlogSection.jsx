@@ -229,7 +229,7 @@ export default function BlogSection() {
                     setSelectedTag("All Articles");
                     setSearchQuery("");
                   }}
-                  className="px-4 py-2 rounded-full border border-white/15 hover:border-brand-primary text-xs font-mono text-zinc-200 transition"
+                  className="px-4 py-2 rounded-full border border-white/15 hover:border-brand-primary text-xs font-mono text-brand-text transition"
                 >
                   Reset Filters
                 </button>
@@ -322,7 +322,7 @@ export default function BlogSection() {
                               <div className="w-full h-full bg-gradient-to-br from-[var(--brand-primary)]/30 to-zinc-900" />
                             )}
                             <div className="absolute top-3.5 left-3.5">
-                              <span className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] font-mono text-zinc-200 uppercase">
+                              <span className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] font-mono text-brand-text uppercase">
                                 {post.tags?.[0] || "Article"}
                               </span>
                             </div>
@@ -352,7 +352,7 @@ export default function BlogSection() {
                               </p>
                             </div>
 
-                            <div className="pt-4 border-t border-brand-border flex items-center justify-between text-xs font-mono font-semibold text-brand-primary group-hover:text-white transition">
+                            <div className="pt-4 border-t border-brand-border flex items-center justify-between text-xs font-mono font-semibold text-brand-primary group-hover:text-brand-text transition">
                               <span>Read Article</span>
                               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                             </div>

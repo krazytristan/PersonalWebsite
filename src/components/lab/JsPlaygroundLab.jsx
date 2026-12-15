@@ -132,7 +132,7 @@ export default function JsPlaygroundLab() {
             className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition ${
               selectedId === s.id
                 ? "bg-brand-primary text-brand-onPrimary border-brand-primary"
-                : "bg-white/[0.03] border-white/[0.08] text-zinc-300 hover:border-white/20"
+                : "bg-white/[0.03] border-white/[0.08] text-brand-secondaryText hover:border-white/20"
             }`}
           >
             {s.title}
@@ -147,7 +147,7 @@ export default function JsPlaygroundLab() {
             <div className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-2">
               Isolated Safe Demonstration
             </div>
-            <pre className="text-xs font-mono text-zinc-200 overflow-x-auto leading-relaxed">
+            <pre className="text-xs font-mono text-brand-text overflow-x-auto leading-relaxed">
               {current.code}
             </pre>
           </div>
@@ -161,7 +161,7 @@ export default function JsPlaygroundLab() {
                 type="text"
                 value={paramValue}
                 onChange={(e) => setParamValue(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-100 focus:outline-none focus:border-brand-primary"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-brand-text focus:outline-none focus:border-brand-primary"
               />
             </div>
 
@@ -177,7 +177,7 @@ export default function JsPlaygroundLab() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-white/[0.1] hover:border-white/25 text-zinc-300 text-xs font-mono transition"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-white/[0.1] hover:border-white/25 text-brand-secondaryText text-xs font-mono transition"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset</span>
@@ -192,7 +192,7 @@ export default function JsPlaygroundLab() {
             <Terminal className="w-3.5 h-3.5" />
             <span>Console Output</span>
           </div>
-          <div className="font-mono text-xs space-y-2 text-zinc-300">
+          <div className="font-mono text-xs space-y-2 text-brand-secondaryText">
             {outputLines.map((line, i) => (
               <div key={i} className="leading-relaxed">
                 <span className="text-zinc-600 mr-2">&gt;</span>

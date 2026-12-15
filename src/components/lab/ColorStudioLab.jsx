@@ -118,7 +118,7 @@ export default function ColorStudioLab() {
                 type="text"
                 value={primaryHex}
                 onChange={(e) => setPrimaryHex(e.target.value.toUpperCase())}
-                className="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-100 focus:outline-none focus:border-brand-primary"
+                className="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-brand-text focus:outline-none focus:border-brand-primary"
               />
             </div>
           </div>
@@ -139,7 +139,7 @@ export default function ColorStudioLab() {
                 type="text"
                 value={secondaryHex}
                 onChange={(e) => setSecondaryHex(e.target.value.toUpperCase())}
-                className="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-100 focus:outline-none focus:border-brand-primary"
+                className="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-brand-text focus:outline-none focus:border-brand-primary"
               />
             </div>
           </div>
@@ -178,14 +178,14 @@ export default function ColorStudioLab() {
                 <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 w-16 shrink-0">
                   {row.label}
                 </span>
-                <span className="text-xs font-mono text-zinc-200 truncate">
+                <span className="text-xs font-mono text-brand-text truncate">
                   {row.value}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => handleCopy(row.label, row.value)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-[11px] font-mono text-zinc-300 transition shrink-0"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-[11px] font-mono text-brand-secondaryText transition shrink-0"
               >
                 {copiedKey === row.label ? (
                   <>
@@ -215,7 +215,7 @@ export default function ColorStudioLab() {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.1] hover:border-white/25 text-zinc-300 text-xs font-mono transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.1] hover:border-white/25 text-brand-secondaryText text-xs font-mono transition"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset</span>

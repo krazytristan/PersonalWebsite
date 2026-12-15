@@ -281,7 +281,7 @@ export default function Contact() {
                 <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-brand-bg border border-brand-border">
                   <a
                     href={`mailto:${emailAddress}`}
-                    className="flex items-center gap-2.5 text-xs sm:text-sm font-mono text-zinc-200 hover:text-brand-primary transition truncate"
+                    className="flex items-center gap-2.5 text-xs sm:text-sm font-mono text-brand-text hover:text-brand-primary transition truncate"
                   >
                     <Mail className="w-4 h-4 text-brand-primary shrink-0" />
                     <span className="truncate">{emailAddress}</span>
@@ -290,7 +290,7 @@ export default function Contact() {
                     type="button"
                     onClick={copyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-brand-border text-[11px] font-mono text-zinc-200 transition shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-brand-border text-[11px] font-mono text-brand-text transition shrink-0"
                   >
                     {copied ? (
                       <>
@@ -313,7 +313,7 @@ export default function Contact() {
                     <MapPin className="w-3 h-3 text-brand-primary" />
                     <span>Location</span>
                   </div>
-                  <div className="text-zinc-200 font-medium">
+                  <div className="text-brand-text font-medium">
                     Batangas, Philippines
                   </div>
                 </div>
@@ -323,7 +323,7 @@ export default function Contact() {
                     <Clock className="w-3 h-3 text-brand-accent" />
                     <span>Local Time</span>
                   </div>
-                  <div className="text-zinc-200 font-mono">
+                  <div className="text-brand-text font-mono">
                     {localTime || "GMT+8"} (PHT)
                   </div>
                 </div>

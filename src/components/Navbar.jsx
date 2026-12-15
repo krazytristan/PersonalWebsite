@@ -327,7 +327,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
               aria-label={open ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={open}
               aria-controls="mobile-navigation-drawer"
-              className="lg:hidden w-9 h-9 rounded-lg border border-brand-border bg-brand-subtle flex items-center justify-center text-zinc-100 hover:border-brand-primary transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              className="lg:hidden w-9 h-9 rounded-lg border border-brand-border bg-brand-subtle flex items-center justify-center text-brand-text hover:border-brand-primary transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -363,7 +363,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                   toggleBtnRef.current?.focus();
                 }}
                 aria-label="Close navigation menu"
-                className="w-9 h-9 rounded-lg border border-brand-border bg-white/[0.04] flex items-center justify-center text-zinc-100 hover:border-brand-primary transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                className="w-9 h-9 rounded-lg border border-brand-border bg-white/[0.04] flex items-center justify-center text-brand-text hover:border-brand-primary transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -384,7 +384,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                     className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition border focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
                       isActive
                         ? "bg-brand-primary/20 border-brand-primary/50 text-white font-semibold"
-                        : "border-transparent text-zinc-300 hover:bg-white/[0.04] hover:text-white"
+                        : "border-transparent text-brand-secondaryText hover:bg-white/[0.04] hover:text-brand-text"
                     }`}
                   >
                     <span className="flex items-center gap-3">
@@ -418,7 +418,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                     setOpen(false);
                     handleResume();
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 py-3 rounded-xl border border-brand-border bg-white/[0.04] text-zinc-200 font-mono text-xs"
+                  className="inline-flex items-center justify-center gap-1.5 py-3 rounded-xl border border-brand-border bg-white/[0.04] text-brand-text font-mono text-xs"
                 >
                   <FileText className="w-3.5 h-3.5 text-brand-primary" />
                   <span>Resume</span>
@@ -432,7 +432,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                     setOpen(false);
                     handleOpenPalette();
                   }}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-brand-border text-xs font-mono text-brand-muted hover:text-white"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl glass-subtle text-xs font-mono text-brand-text hover:border-brand-primary/50 transition"
                 >
                   <Command className="w-3.5 h-3.5 text-brand-primary" />
                   <span>Search ⌘K</span>
@@ -440,7 +440,7 @@ export default function Navbar({ onResume, onOpenPalette }) {
                 <Link
                   to="/admin"
                   onClick={() => setOpen(false)}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-brand-border text-xs font-mono text-brand-muted hover:text-white"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl glass-subtle text-xs font-mono text-brand-text hover:border-brand-primary/50 transition"
                 >
                   <Lock className="w-3.5 h-3.5 text-brand-primary" />
                   <span>Admin</span>

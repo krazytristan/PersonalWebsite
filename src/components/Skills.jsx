@@ -421,7 +421,7 @@ export default function Skills() {
                       className={`px-4 py-3 rounded-xl border text-left transition flex items-center gap-3 ${
                         isSelected
                           ? "bg-brand-primary/20 border-brand-primary text-white shadow-[0_0_20px_rgba(139,92,246,0.25)]"
-                          : "bg-brand-subtle border-brand-border text-zinc-300 hover:border-white/25"
+                          : "bg-brand-subtle border-brand-border text-brand-secondaryText hover:border-white/25"
                       }`}
                     >
                       <Icon
@@ -451,7 +451,7 @@ export default function Skills() {
               <div className="text-xs font-mono uppercase text-brand-primary">
                 {selectedEcoNode.label}
               </div>
-              <div className="text-xs font-mono text-zinc-300">
+              <div className="text-xs font-mono text-brand-secondaryText">
                 {selectedEcoNode.tools}
               </div>
               <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">

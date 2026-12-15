@@ -117,7 +117,7 @@ export default function InteractiveTerminalLab() {
             key={cmd}
             type="button"
             onClick={() => runCommand(cmd)}
-            className="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-brand-primary/20 border border-white/[0.08] hover:border-brand-primary/50 text-xs font-mono text-zinc-300 hover:text-brand-onPrimary transition"
+            className="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-brand-primary/20 border border-white/[0.08] hover:border-brand-primary/50 text-xs font-mono text-brand-secondaryText hover:text-brand-onPrimary transition"
           >
             {cmd}
           </button>
@@ -151,7 +151,7 @@ export default function InteractiveTerminalLab() {
           {entries.map((entry) => (
             <div key={entry.id} className="space-y-1">
               {entry.cmd && (
-                <div className="flex items-center gap-2 text-zinc-200">
+                <div className="flex items-center gap-2 text-brand-text">
                   <span className="text-brand-primary">tristan@lab:~$</span>
                   <span>{entry.cmd}</span>
                 </div>
@@ -184,7 +184,7 @@ export default function InteractiveTerminalLab() {
             onKeyDown={handleKeyDown}
             placeholder="Type a command (e.g. help, about, projects)..."
             aria-label="Simulated terminal command input"
-            className="flex-1 bg-transparent text-xs font-mono text-zinc-100 placeholder-zinc-600 focus:outline-none"
+            className="flex-1 bg-transparent text-xs font-mono text-brand-text placeholder-zinc-600 focus:outline-none"
           />
           <button
             type="submit"

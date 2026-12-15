@@ -90,7 +90,7 @@ export default function TypingTestLab() {
         </div>
         <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.08]">
           <div className="text-[10px] font-mono uppercase text-zinc-500">Timer</div>
-          <div className="text-xl sm:text-2xl font-bold font-mono text-zinc-200 tabular-nums">
+          <div className="text-xl sm:text-2xl font-bold font-mono text-brand-text tabular-nums">
             {elapsedSec}s
           </div>
         </div>
@@ -121,7 +121,7 @@ export default function TypingTestLab() {
         onChange={handleChange}
         disabled={finished}
         placeholder="Start typing the prompt above to begin the timer..."
-        className="w-full p-4 rounded-xl bg-zinc-900/90 border border-white/10 text-sm font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-brand-primary disabled:opacity-60"
+        className="w-full p-4 rounded-xl bg-zinc-900/90 border border-white/10 text-sm font-mono text-brand-text placeholder-zinc-500 focus:outline-none focus:border-brand-primary disabled:opacity-60"
       />
 
       {finished && (
@@ -148,7 +148,7 @@ export default function TypingTestLab() {
         <button
           type="button"
           onClick={nextChallenge}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.1] hover:border-white/25 text-zinc-300 text-xs font-mono transition"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.1] hover:border-white/25 text-brand-secondaryText text-xs font-mono transition"
         >
           <Shuffle className="w-3.5 h-3.5" />
           <span>New Challenge</span>

@@ -42,7 +42,7 @@ export default function CssPlaygroundLab() {
             type="text"
             value={state.label}
             onChange={(e) => setState({ ...state, label: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-100 focus:outline-none focus:border-brand-primary"
+            className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-brand-text focus:outline-none focus:border-brand-primary"
           />
         </div>
 
@@ -59,7 +59,7 @@ export default function CssPlaygroundLab() {
                 aria-label="Surface background color"
                 className="w-8 h-8 rounded bg-transparent cursor-pointer"
               />
-              <span className="text-xs font-mono text-zinc-300">{state.bgColor}</span>
+              <span className="text-xs font-mono text-brand-secondaryText">{state.bgColor}</span>
             </div>
           </div>
 
@@ -75,7 +75,7 @@ export default function CssPlaygroundLab() {
                 aria-label="Surface text color"
                 className="w-8 h-8 rounded bg-transparent cursor-pointer"
               />
-              <span className="text-xs font-mono text-zinc-300">{state.textColor}</span>
+              <span className="text-xs font-mono text-brand-secondaryText">{state.textColor}</span>
             </div>
           </div>
         </div>
@@ -134,7 +134,7 @@ export default function CssPlaygroundLab() {
             <select
               value={state.fontWeight}
               onChange={(e) => setState({ ...state, fontWeight: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-200 focus:outline-none focus:border-brand-primary"
+              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-brand-text focus:outline-none focus:border-brand-primary"
             >
               <option value="400">400 — Regular</option>
               <option value="500">500 — Medium</option>
@@ -157,7 +157,7 @@ export default function CssPlaygroundLab() {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.1] hover:border-white/25 text-zinc-300 text-xs font-mono transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.1] hover:border-white/25 text-brand-secondaryText text-xs font-mono transition"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset</span>

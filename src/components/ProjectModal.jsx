@@ -108,7 +108,7 @@ export default function ProjectModal({ project, onClose, onSelectProject }) {
                     href={githubLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-white/15 text-zinc-100 hover:border-white/30 text-xs font-semibold transition"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-white/15 text-brand-text hover:border-white/30 text-xs font-semibold transition"
                   >
                     <Code2 className="w-3.5 h-3.5" />
                     <span>GitHub</span>
