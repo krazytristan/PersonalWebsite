@@ -1,8 +1,11 @@
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef, isValidElement } from "react";
 import { Link } from "react-router-dom";
 import {
   motion,
   AnimatePresence,
+  useMotionValue,
+  useSpring,
+  useTransform,
   useReducedMotion,
 } from "framer-motion";
 import {
@@ -12,12 +15,26 @@ import {
   Search,
   X,
   ArrowUpDown,
-  ChevronDown,
-  Sparkles,
+  BookOpen,
+  User,
 } from "lucide-react";
 import { getStoredPosts } from "../data/posts";
 import SectionWatermark from "./motion/SectionWatermark";
 import { sounds } from "../utils/audio";
+
+const DARK_MONO_VARS = {
+  "--brand-primary": "#FFFFFF",
+  "--brand-primary-rgb": "255, 255, 255",
+  "--brand-accent": "#A3A3A3",
+  "--brand-accent-rgb": "163, 163, 163",
+  "--brand-bg": "#090909",
+  "--brand-bg-rgb": "9, 9, 9",
+  "--brand-surface": "#111111",
+  "--brand-card": "#1E1E1E",
+  "--brand-text": "#FFFFFF",
+  "--brand-border": "rgba(255, 255, 255, 0.12)",
+  "--brand-subtle": "#171717",
+};
 
 function formatPostDate(dateStr) {
   if (!dateStr) return "";
@@ -28,289 +45,242 @@ function formatPostDate(dateStr) {
   });
 }
 
+function extractReactText(node) {
+  if (!node) return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(extractReactText).join(" ");
+  if (isValidElement(node) && node.props?.children) {
+    return extractReactText(node.props.children);
+  }
+  return "";
+}
+
+function getPostBodySearchText(post) {
+  if (!post) return "";
+  if (post.contentString) return post.contentString;
+  return extractReactText(post.content);
+}
+
 /**
- * Interactive Half-Preview -> Expand-on-Hover Blog Card:
- * - Default state renders a sleek compact half-view: cropped cover peek, index, metadata, headline, and soft-masked preview edge
- * - Placing cursor over the card (or focusing/tapping toggle on touch) expands cover height, full excerpt, topic tags, and action CTA smoothly
+ * Interactive 3D Cover Container for Featured Journal Feature:
+ * Preserves original photography colors while giving subtle monochrome studio depth.
  */
-function ExpandableBlogCard({
-  post,
-  index,
-  isFeatured,
-  isExpanded,
-  hasAnyExpanded,
-  canHover,
-  reduceMotion,
-  onHoverStart,
-  onHoverEnd,
-  onToggleExpand,
-}) {
-  const spotRef = useRef(null);
+function FeaturedArticleMedia({ src, alt, category }) {
+  const reduceMotion = useReducedMotion();
+  const frameRef = useRef(null);
+  const sheenRef = useRef(null);
+  const [isCoarse, setIsCoarse] = useState(false);
+
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 140, damping: 24 });
+  const sy = useSpring(my, { stiffness: 140, damping: 24 });
+
+  const rotateX = useTransform(sy, [-0.5, 0.5], [4.5, -4.5]);
+  const rotateY = useTransform(sx, [-0.5, 0.5], [-5.5, 5.5]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    setIsCoarse(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
+
+  const enable3D = !reduceMotion && !isCoarse;
 
   const handleMouseMove = (e) => {
-    if (reduceMotion || !canHover || !spotRef.current) return;
-    const rect = spotRef.current.getBoundingClientRect();
-    spotRef.current.style.setProperty("--bx", `${Math.round(e.clientX - rect.left)}px`);
-    spotRef.current.style.setProperty("--by", `${Math.round(e.clientY - rect.top)}px`);
+    if (!enable3D || !frameRef.current) return;
+    const rect = frameRef.current.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    mx.set((e.clientX - rect.left) / rect.width - 0.5);
+    my.set((e.clientY - rect.top) / rect.height - 0.5);
+    if (sheenRef.current) {
+      sheenRef.current.style.setProperty("--jx", `${Math.round(e.clientX - rect.left)}px`);
+      sheenRef.current.style.setProperty("--jy", `${Math.round(e.clientY - rect.top)}px`);
+      sheenRef.current.style.opacity = "1";
+    }
   };
 
-  const readTime = post.readTime || post.readingTimeText;
-  const primaryCategory = post.category || post.tags?.[0] || "Engineering";
-  const isDimmed = canHover && hasAnyExpanded && !isExpanded;
+  const handleMouseLeave = () => {
+    mx.set(0);
+    my.set(0);
+    if (sheenRef.current) sheenRef.current.style.opacity = "0";
+  };
 
   return (
-    <motion.div
-      initial={reduceMotion ? false : { opacity: 0.15, y: 18, scale: 0.98 }}
+    <div
+      ref={frameRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="perspective-[1200px] w-full"
+    >
+      <motion.div
+        style={
+          enable3D
+            ? { rotateX, rotateY, transformStyle: "preserve-3d" }
+            : undefined
+        }
+        className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#171717] border border-white/[0.12] shadow-[0_28px_72px_-24px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] group-hover:border-white/30 transition-colors duration-300 will-change-transform"
+      >
+        {src ? (
+          <img
+            src={src}
+            alt={alt}
+            loading="eager"
+            className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-700 ease-out"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#252525] to-[#111111] text-[#858585]">
+            <BookOpen className="w-10 h-10" />
+          </div>
+        )}
+
+        {enable3D && (
+          <div
+            ref={sheenRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
+            style={{
+              background:
+                "radial-gradient(360px circle at var(--jx, 50%) var(--jy, 50%), rgba(212, 212, 212, 0.14), transparent 70%)",
+            }}
+          />
+        )}
+
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090909]/80 via-[#090909]/15 to-transparent" />
+
+        <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
+          <span className="px-3 py-1 rounded-full bg-[#090909]/85 backdrop-blur-md border border-white/[0.16] text-[10px] font-mono uppercase tracking-[0.2em] text-white">
+            01 // Featured Story
+          </span>
+          {category && (
+            <span className="px-3 py-1 rounded-full bg-[#1E1E1E]/90 backdrop-blur-md border border-white/[0.12] text-[10px] font-mono uppercase tracking-[0.16em] text-[#D4D4D4]">
+              {category}
+            </span>
+          )}
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Editorial Journal Story Card for Latest Stories Grid.
+ */
+function JournalStoryCard({ post, index, spanClass = "", wide = false, reduceMotion }) {
+  const slug = post.slug || post.id;
+  const category = post.category || post.tags?.[0] || "Engineering";
+  const readTime = post.readTime || post.readingTimeText;
+  const issueNum = String(index + 2).padStart(2, "0");
+
+  return (
+    <motion.article
+      layout
+      initial={reduceMotion ? false : { opacity: 0.15, y: 20, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: false, amount: 0.06 }}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.24) }}
-      onMouseEnter={() => {
-        if (canHover) onHoverStart(post.id);
+      whileHover={reduceMotion ? undefined : { y: -4 }}
+      transition={{
+        duration: 0.45,
+        delay: Math.min(index * 0.06, 0.24),
+        ease: [0.22, 1, 0.36, 1],
       }}
-      onMouseLeave={() => {
-        if (canHover) onHoverEnd(post.id);
-      }}
-      onMouseMove={handleMouseMove}
-      onFocus={() => {
-        if (canHover) onHoverStart(post.id);
-      }}
-      onBlur={(e) => {
-        if (canHover && !e.currentTarget.contains(e.relatedTarget)) {
-          onHoverEnd(post.id);
-        }
-      }}
-      className={`group relative rounded-2xl border overflow-hidden transition-[border-color,box-shadow,opacity,background-color] duration-300 ${
-        isExpanded
-          ? "bg-brand-card border-brand-primary/45 shadow-[0_24px_64px_rgba(0,0,0,0.22)] dark:shadow-[0_26px_70px_rgba(0,0,0,0.62)] opacity-100"
-          : isDimmed
-            ? "bg-brand-card/70 border-brand-border opacity-75"
-            : "bg-brand-card border-brand-border hover:border-brand-primary/35 opacity-100"
-      }`}
+      className={`h-full ${spanClass}`}
     >
-      {/* Top Animated Hairline Accent Bar */}
-      <motion.div
-        aria-hidden="true"
-        initial={false}
-        animate={{ scaleX: isExpanded ? 1 : 0, opacity: isExpanded ? 1 : 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] z-20 origin-left bg-gradient-to-r from-[var(--brand-primary)] via-[var(--brand-accent)] to-transparent"
-      />
-
-      {/* Subtle Cursor Radial Highlight */}
-      {!reduceMotion && canHover && (
-        <div
-          ref={spotRef}
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 z-10 transition-opacity duration-300 ${
-            isExpanded ? "opacity-100" : "opacity-0"
-          }`}
-          style={{
-            background:
-              "radial-gradient(320px circle at var(--bx, -999px) var(--by, -999px), rgba(var(--brand-primary-rgb), 0.09), transparent 72%)",
-          }}
-        />
-      )}
-
       <Link
-        to={`/blog/${post.slug || post.id}`}
+        to={`/blog/${slug}`}
         onClick={() => sounds.playClick()}
-        className="relative z-10 block focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-2xl"
+        className={`group h-full rounded-3xl bg-[#1E1E1E] border border-white/[0.12] hover:border-white/30 overflow-hidden transition-[border-color,box-shadow] duration-300 shadow-[0_20px_54px_-24px_rgba(0,0,0,0.85)] ${
+          wide
+            ? "grid md:grid-cols-12 items-stretch"
+            : "flex flex-col justify-between"
+        }`}
       >
-        {/* Expandable Top Cover Peek (Half Height -> Expanded Frame) */}
-        <motion.div
-          initial={false}
-          animate={
-            reduceMotion
-              ? undefined
-              : { height: isExpanded ? 204 : 124 }
-          }
-          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full h-[124px] overflow-hidden bg-zinc-900 border-b border-brand-border"
+        {/* Cover Frame */}
+        <div
+          className={`relative overflow-hidden bg-[#111111] ${
+            wide
+              ? "md:col-span-6 aspect-[16/10] md:aspect-auto md:min-h-[270px] border-b md:border-b-0 md:border-r border-white/[0.10]"
+              : "aspect-[16/10] border-b border-white/[0.10]"
+          }`}
         >
           {post.cover ? (
             <img
               src={post.cover}
               alt={post.title}
               loading="lazy"
-              className={`w-full h-full object-cover transition-all duration-700 ${
-                isExpanded
-                  ? "scale-[1.04] grayscale-0 contrast-[1.04]"
-                  : "scale-100 grayscale-[45%] brightness-[0.88]"
-              }`}
+              className="w-full h-full object-cover object-center group-hover:scale-[1.045] transition-transform duration-700 ease-out"
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-[var(--brand-primary)]/30 to-zinc-900" />
+            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#252525] to-[#111111] text-[#858585]">
+              <BookOpen className="w-8 h-8" />
+            </div>
           )}
 
-          {/* Editorial Scrim */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
-          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090909]/75 via-transparent to-transparent" />
 
-          {/* Top Left Index & Category */}
-          <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] font-mono uppercase tracking-[0.16em] text-zinc-100">
-              <span className="text-zinc-400">
-                {String(index + 1).padStart(2, "0")}
+          <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
+            <span className="px-2.5 py-1 rounded-full bg-[#090909]/85 backdrop-blur-md border border-white/[0.16] text-[10px] font-mono uppercase tracking-[0.16em] text-[#D4D4D4]">
+              {issueNum} / {category}
+            </span>
+          </div>
+        </div>
+
+        {/* Content Body */}
+        <div
+          className={`${
+            wide ? "md:col-span-6 p-6 sm:p-7" : "p-5 sm:p-6 flex-1"
+          } flex flex-col justify-between space-y-5`}
+        >
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#858585]">
+              <span className="inline-flex items-center gap-1.5 text-[#A3A3A3]">
+                <Calendar className="w-3 h-3" />
+                {formatPostDate(post.date)}
               </span>
-              <span className="text-zinc-600">/</span>
-              <span>{primaryCategory}</span>
+              {readTime && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="w-3 h-3 text-[#A3A3A3]" />
+                  {readTime}
+                </span>
+              )}
             </div>
 
-            {isFeatured && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-zinc-950 text-[10px] font-mono font-bold uppercase tracking-[0.14em] shadow-sm">
-                <Sparkles className="w-2.5 h-2.5" />
-                <span>Featured</span>
-              </span>
-            )}
-          </div>
-        </motion.div>
+            <h4
+              className={`${
+                wide ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"
+              } font-extrabold tracking-[-0.02em] leading-snug text-white group-hover:text-[#D4D4D4] transition-colors`}
+            >
+              {post.title}
+            </h4>
 
-        {/* Compact Half Body -> Expanding Details */}
-        <div className="p-5 sm:p-6">
-          {/* Date & Read Time Row */}
-          <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-brand-muted mb-2.5">
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="w-3 h-3 text-brand-primary" />
-              {formatPostDate(post.date)}
+            <p className="text-sm text-[#B3B3B3] leading-relaxed line-clamp-3">
+              {post.excerpt}
+            </p>
+          </div>
+
+          <div className="pt-4 border-t border-white/[0.10] flex items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.14em] text-white group-hover:text-[#D4D4D4] transition-colors">
+              <span>Read Article</span>
+              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </span>
 
-            {readTime && (
-              <span className="inline-flex items-center gap-1">
-                <Clock className="w-3 h-3 text-brand-primary" />
-                {readTime}
+            {post.tags?.length > 1 && (
+              <span className="text-[10px] font-mono text-[#858585] truncate max-w-[140px]">
+                #{post.tags[1]}
               </span>
             )}
           </div>
-
-          {/* Headline */}
-          <h3
-            className={`text-lg sm:text-xl font-extrabold tracking-tight leading-snug transition-colors duration-200 ${
-              isExpanded
-                ? "text-brand-primary"
-                : "text-brand-text line-clamp-2"
-            }`}
-          >
-            {post.title}
-          </h3>
-
-          {/* Half-Faded Peek Teaser When Collapsed */}
-          {!isExpanded && (
-            <div className="relative mt-2.5 pt-2.5 border-t border-brand-border/60">
-              <p
-                className="text-xs sm:text-sm text-brand-muted leading-relaxed line-clamp-2 pr-2"
-                style={{
-                  maskImage:
-                    "linear-gradient(to bottom, black 25%, transparent 100%)",
-                  WebkitMaskImage:
-                    "linear-gradient(to bottom, black 25%, transparent 100%)",
-                }}
-              >
-                {post.excerpt}
-              </p>
-              <div className="mt-2.5 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.18em] text-brand-muted">
-                <span>
-                  {canHover ? "Hover to expand essay" : "Tap preview to expand"}
-                </span>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    sounds.playPop();
-                    onToggleExpand(post.id);
-                  }}
-                  aria-label={`Expand ${post.title}`}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full glass-subtle text-brand-text hover:border-brand-primary/40 transition"
-                >
-                  <span>Expand</span>
-                  <ChevronDown className="w-3 h-3" />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Smoothly Expanding Full Editorial Drawer on Cursor Place */}
-          <AnimatePresence initial={false}>
-            {isExpanded && (
-              <motion.div
-                key="expanded-body"
-                initial={
-                  reduceMotion ? false : { height: 0, opacity: 0 }
-                }
-                animate={{ height: "auto", opacity: 1 }}
-                exit={
-                  reduceMotion ? undefined : { height: 0, opacity: 0 }
-                }
-                transition={{
-                  height: { duration: 0.36, ease: [0.22, 1, 0.36, 1] },
-                  opacity: { duration: 0.26, ease: "easeOut" },
-                }}
-                className="overflow-hidden"
-              >
-                <div className="pt-3.5 space-y-4">
-                  <p className="text-sm text-brand-secondaryText leading-relaxed">
-                    {post.excerpt}
-                  </p>
-
-                  {post.tags?.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {post.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2.5 py-0.5 rounded-full bg-brand-subtle border border-brand-border text-[10px] font-mono text-brand-muted"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className="pt-3.5 border-t border-brand-border flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.14em] text-brand-text group-hover:text-brand-primary transition-colors">
-                      <span>Read Full Article</span>
-                      <ArrowUpRight className="w-4 h-4 translate-x-0 translate-y-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </span>
-
-                    {!canHover && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          sounds.playPop();
-                          onToggleExpand(post.id);
-                        }}
-                        aria-label={`Collapse ${post.title}`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full glass-subtle text-[10px] font-mono uppercase tracking-[0.14em] text-brand-muted hover:text-brand-text transition"
-                      >
-                        <span>Close</span>
-                        <ChevronDown className="w-3 h-3 rotate-180" />
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
       </Link>
-    </motion.div>
+    </motion.article>
   );
 }
 
-export default function BlogSection() {
+export default function BlogSection({ isArchivePage = false }) {
   const reduceMotion = useReducedMotion();
   const [posts, setPosts] = useState(() => getStoredPosts());
-  const [selectedTag, setSelectedTag] = useState("All Articles");
+  const [selectedCategory, setSelectedCategory] = useState("All Articles");
   const [searchQuery, setSearchQuery] = useState("");
-  const [sortOrder, setSortOrder] = useState("newest"); // "newest" | "oldest"
-  const [activePostId, setActivePostId] = useState(null);
-  const [canHover, setCanHover] = useState(() => {
-    if (typeof window === "undefined") return true;
-    return window.matchMedia("(pointer: fine)").matches;
-  });
+  const [sortOrder, setSortOrder] = useState("newest");
 
   useEffect(() => {
     const handleUpdate = () => setPosts(getStoredPosts());
@@ -318,46 +288,49 @@ export default function BlogSection() {
     return () => window.removeEventListener("posts-updated", handleUpdate);
   }, []);
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const mq = window.matchMedia("(pointer: fine)");
-    const sync = () => setCanHover(mq.matches);
-    sync();
-    mq.addEventListener?.("change", sync);
-    return () => mq.removeEventListener?.("change", sync);
-  }, []);
-
-  // Only show published articles publicly (hide draft / unpublished)
+  // Only show published articles publicly (hide drafts)
   const publishedPosts = useMemo(() => {
-    return posts.filter(
-      (p) => p.published !== false && p.status !== "draft"
-    );
+    return posts.filter((p) => p.published !== false && p.status !== "draft");
   }, [posts]);
 
-  // Compute unique categories/tags that actually have articles
-  const allCategories = useMemo(() => {
-    const set = new Set();
+  // Derive category filter pills & counts solely from actual published articles
+  const categories = useMemo(() => {
+    const counts = new Map();
     publishedPosts.forEach((p) => {
-      if (p.category) set.add(p.category);
-      p.tags?.forEach((t) => set.add(t));
+      const seen = new Set();
+      if (p.category) seen.add(p.category);
+      p.tags?.forEach((t) => seen.add(t));
+      seen.forEach((label) => {
+        counts.set(label, (counts.get(label) || 0) + 1);
+      });
     });
-    return ["All Articles", ...Array.from(set)];
+
+    return [
+      { label: "All Articles", count: publishedPosts.length },
+      ...Array.from(counts.entries()).map(([label, count]) => ({
+        label,
+        count,
+      })),
+    ];
   }, [publishedPosts]);
 
-  // Filter & Sort articles
+  // Search (title, excerpt, category, tags, content) + filter + sort
   const filteredPosts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = publishedPosts.filter((p) => {
       const matchCat =
-        selectedTag === "All Articles" ||
-        p.category === selectedTag ||
-        p.tags?.includes(selectedTag);
+        selectedCategory === "All Articles" ||
+        p.category === selectedCategory ||
+        p.tags?.includes(selectedCategory);
+
       const matchSearch =
         !q ||
         p.title?.toLowerCase().includes(q) ||
         p.excerpt?.toLowerCase().includes(q) ||
         p.category?.toLowerCase().includes(q) ||
-        p.tags?.some((t) => t.toLowerCase().includes(q));
+        p.tags?.some((t) => t.toLowerCase().includes(q)) ||
+        getPostBodySearchText(p).toLowerCase().includes(q);
+
       return matchCat && matchSearch;
     });
 
@@ -366,38 +339,53 @@ export default function BlogSection() {
       const db = new Date(b.date || 0).getTime();
       return sortOrder === "newest" ? db - da : da - db;
     });
-  }, [publishedPosts, selectedTag, searchQuery, sortOrder]);
+  }, [publishedPosts, selectedCategory, searchQuery, sortOrder]);
+
+  const featuredPost = filteredPosts[0] || null;
+  const remainingPosts = filteredPosts.slice(1);
+
+  const resetFilters = () => {
+    sounds.playClick();
+    setSelectedCategory("All Articles");
+    setSearchQuery("");
+  };
 
   return (
     <section
       id="blog"
-      className="relative py-24 sm:py-32 lg:py-36 bg-transparent text-brand-text overflow-hidden border-t border-brand-border"
+      data-theme="dark"
+      style={DARK_MONO_VARS}
+      className="dark relative py-24 sm:py-32 lg:py-36 bg-[#090909] text-white overflow-hidden border-t border-white/[0.12]"
     >
       <SectionWatermark
         index="07"
-        label="BLOG"
-        sublabel="FIELD NOTES & ESSAYS"
+        label="THE JOURNAL"
+        sublabel="THOUGHTS • INSIGHTS • DISPATCHES"
         direction="ltr"
       />
 
-      {/* Subtle Monochrome Atmospheric Glow */}
+      {/* Subtle Monochrome Editorial Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-28 right-[-10%] w-[520px] h-[520px] rounded-full blur-[160px]"
-        style={{ background: "rgba(var(--brand-primary-rgb), 0.08)" }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 50% at 85% 15%, rgba(255, 255, 255, 0.05) 0%, rgba(163, 163, 163, 0.02) 45%, transparent 75%)",
+        }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        {/* ================= SECTION INTRODUCTION ================= */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10 sm:mb-14">
-          <div className="max-w-3xl space-y-4">
+        {/* ================= 1. EDITORIAL JOURNAL HERO ================= */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 sm:mb-16">
+          <div className="max-w-3xl space-y-5">
             <motion.div
               initial={reduceMotion ? false : { opacity: 0.15, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.06 }}
-              className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
+              className="inline-flex items-center gap-3 text-xs font-mono tracking-[0.22em] uppercase text-[#D4D4D4]"
             >
-              07 / THOUGHTS &amp; INSIGHTS
+              <span className="w-8 h-px bg-[#A3A3A3]" />
+              <span>THOUGHTS · INSIGHTS · EXPERIENCES</span>
             </motion.div>
 
             <motion.h2
@@ -405,190 +393,345 @@ export default function BlogSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.06 }}
               transition={{ delay: 0.05 }}
-              className="text-[clamp(2.25rem,5.2vw,4.35rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
+              className="text-[clamp(2.5rem,6vw,4.9rem)] font-black tracking-[-0.04em] leading-[0.94] text-white"
             >
-              Ideas, Insights &amp;{" "}
-              <span className="gradient-brand editorial-cursive">
-                Perspectives.
-              </span>
+              The{" "}
+              <span className="editorial-cursive text-[#D4D4D4]">Journal.</span>
             </motion.h2>
 
             <motion.p
               initial={reduceMotion ? false : { opacity: 0.15, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.06 }}
-              transition={{ delay: 0.12 }}
-              className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl"
+              transition={{ delay: 0.1 }}
+              className="text-base sm:text-lg text-[#B3B3B3] leading-relaxed max-w-2xl"
             >
-              A collection of thoughts, lessons, technical explorations, and
-              experiences from my journey in technology, software engineering,
-              and{" "}
-              <span className="editorial-cursive text-brand-text">
-                education.
-              </span>
+              Ideas, experiences, and practical insights on software
+              development, technology, education, and building meaningful
+              digital{" "}
+              <span className="editorial-cursive text-white">experiences.</span>
             </motion.p>
           </div>
 
-          {/* Search & Sort Controls */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-            <div className="relative w-full sm:w-64">
-              <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search articles..."
-                aria-label="Search articles"
-                className="w-full pl-9 pr-8 py-2.5 rounded-full glass-subtle text-xs font-mono text-brand-text placeholder-brand-muted focus:outline-none focus:border-brand-primary transition"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  aria-label="Clear article search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-text"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
+          {/* Publication Meta + Search & Sort Controls */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0.15, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.06 }}
+            transition={{ delay: 0.12 }}
+            className="flex flex-col items-start lg:items-end gap-4 shrink-0"
+          >
+            <div className="flex items-center gap-4 text-xs font-mono text-[#858585]">
+              <span>
+                Published Issues:{" "}
+                <strong className="text-white tabular-nums">
+                  {String(publishedPosts.length).padStart(2, "0")}
+                </strong>
+              </span>
+              <span className="w-8 h-px bg-[#A3A3A3]/60 hidden sm:inline-block" />
+              <span className="hidden sm:inline text-[10px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+                Edition 2026
+              </span>
             </div>
 
-            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full glass-subtle text-xs font-mono text-brand-text">
-              <ArrowUpDown className="w-3.5 h-3.5 text-brand-primary shrink-0" />
-              <select
-                value={sortOrder}
-                onChange={(e) => setSortOrder(e.target.value)}
-                aria-label="Sort articles"
-                className="bg-transparent focus:outline-none cursor-pointer text-brand-text"
-              >
-                <option
-                  value="newest"
-                  className="bg-brand-surface text-brand-text"
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+              <div className="relative w-full sm:w-64">
+                <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#858585]" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search articles & topics..."
+                  aria-label="Search articles"
+                  className="w-full pl-9 pr-8 py-2.5 rounded-full bg-[#171717] border border-white/[0.12] text-xs font-mono text-white placeholder-[#858585] focus:outline-none focus:border-white/40 transition-colors"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear article search"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#858585] hover:text-white transition-colors"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <div className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-[#171717] border border-white/[0.12] text-xs font-mono text-white">
+                <ArrowUpDown className="w-3.5 h-3.5 text-[#A3A3A3] shrink-0" />
+                <select
+                  value={sortOrder}
+                  onChange={(e) => setSortOrder(e.target.value)}
+                  aria-label="Sort articles"
+                  className="bg-transparent focus:outline-none cursor-pointer text-white"
                 >
-                  Newest First
-                </option>
-                <option
-                  value="oldest"
-                  className="bg-brand-surface text-brand-text"
-                >
-                  Oldest First
-                </option>
-              </select>
+                  <option value="newest" className="bg-[#111111] text-white">
+                    Newest First
+                  </option>
+                  <option value="oldest" className="bg-[#111111] text-white">
+                    Oldest First
+                  </option>
+                </select>
+              </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* ================= CATEGORY FILTERS ================= */}
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-brand-border">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {allCategories.map((cat) => {
-              const isActive = selectedTag === cat;
+        {/* ================= 2. CATEGORY FILTERS ================= */}
+        <div className="mb-12 sm:mb-14 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.12]">
+          <div className="flex flex-wrap items-center gap-2">
+            {categories.map(({ label, count }) => {
+              const isActive = selectedCategory === label;
               return (
                 <button
-                  key={cat}
+                  key={label}
                   type="button"
                   onClick={() => {
                     sounds.playClick();
-                    setSelectedTag(cat);
-                    setActivePostId(null);
+                    setSelectedCategory(label);
                   }}
-                  className={`relative px-4 py-2 rounded-full text-xs font-mono whitespace-nowrap transition-colors shrink-0 ${
+                  className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs font-mono whitespace-nowrap transition-colors border focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
                     isActive
-                      ? "text-brand-text font-semibold"
-                      : "text-brand-muted hover:text-brand-text"
+                      ? "text-[#090909] font-bold border-transparent"
+                      : "text-[#B3B3B3] border-white/[0.10] bg-[#111111] hover:text-white hover:border-white/25"
                   }`}
                 >
                   {isActive && (
                     <motion.span
-                      layoutId="blogFilterPill"
+                      layoutId="journalFilterPill"
                       transition={{
                         type: "spring",
                         stiffness: 380,
-                        damping: 30,
+                        damping: 32,
                       }}
-                      className="absolute inset-0 rounded-full bg-brand-primary/15 border border-brand-primary/40 -z-0"
+                      className="absolute inset-0 rounded-full bg-white -z-0 shadow-md"
                     />
                   )}
-                  <span className="relative z-10">{cat}</span>
+                  <span className="relative z-10">{label}</span>
+                  <span
+                    className={`relative z-10 text-[10px] tabular-nums ${
+                      isActive ? "text-[#090909]/70" : "text-[#858585]"
+                    }`}
+                  >
+                    {count}
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          <span className="hidden sm:inline text-xs font-mono text-brand-muted tabular-nums shrink-0">
-            {filteredPosts.length}{" "}
-            {filteredPosts.length === 1 ? "article" : "articles"}
-          </span>
+          <div className="flex items-center gap-3 text-xs font-mono text-[#858585] tabular-nums">
+            <span>
+              Showing{" "}
+              <strong className="text-white">{filteredPosts.length}</strong> of{" "}
+              <strong className="text-[#D4D4D4]">
+                {publishedPosts.length}
+              </strong>{" "}
+              {publishedPosts.length === 1 ? "article" : "articles"}
+            </span>
+
+            {(selectedCategory !== "All Articles" || searchQuery) && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="px-3 py-1 rounded-full bg-[#171717] border border-white/[0.12] hover:border-white/35 text-[11px] text-[#D4D4D4] hover:text-white transition-colors"
+              >
+                Clear
+              </button>
+            )}
+          </div>
         </div>
 
-        {/* ================= INTERACTIVE EXPANDABLE ARTICLE DECK ================= */}
+        {/* ================= 3. JOURNAL SHOWCASE & STORIES GRID ================= */}
         <AnimatePresence mode="wait">
           <motion.div
-            key={selectedTag + searchQuery + sortOrder}
-            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            key={`${selectedCategory}::${searchQuery}::${sortOrder}`}
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.26 }}
+            transition={{ duration: 0.25 }}
+            className="space-y-16 sm:space-y-20"
           >
             {filteredPosts.length === 0 ? (
-              <div className="py-16 text-center rounded-2xl border border-brand-border bg-brand-subtle space-y-3">
-                <p className="text-sm font-mono text-brand-muted">
-                  No articles match your current search or category filter.
+              <div className="py-16 px-6 text-center rounded-3xl border border-white/[0.12] bg-[#111111] space-y-4">
+                <p className="text-sm font-mono text-[#B3B3B3]">
+                  No articles match{" "}
+                  {searchQuery ? (
+                    <span className="text-white">
+                      &ldquo;{searchQuery}&rdquo;
+                    </span>
+                  ) : (
+                    "the selected category"
+                  )}
+                  .
                 </p>
                 <button
                   type="button"
-                  onClick={() => {
-                    setSelectedTag("All Articles");
-                    setSearchQuery("");
-                  }}
-                  className="px-4 py-2 rounded-full border border-brand-border hover:border-brand-primary text-xs font-mono text-brand-text transition"
+                  onClick={resetFilters}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#090909] hover:bg-[#D4D4D4] text-xs font-mono font-bold uppercase tracking-[0.14em] transition-colors"
                 >
-                  Reset Filters
+                  Clear Filters
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-start">
-                {filteredPosts.map((post, idx) => (
-                  <ExpandableBlogCard
-                    key={post.id}
-                    post={post}
-                    index={idx}
-                    isFeatured={idx === 0 && selectedTag === "All Articles" && !searchQuery}
-                    isExpanded={activePostId === post.id}
-                    hasAnyExpanded={activePostId !== null}
-                    canHover={canHover}
-                    reduceMotion={reduceMotion}
-                    onHoverStart={(id) => setActivePostId(id)}
-                    onHoverEnd={(id) =>
-                      setActivePostId((prev) => (prev === id ? null : prev))
+              <>
+                {/* ---------- 01 — FEATURED ARTICLE ---------- */}
+                {featuredPost && (
+                  <motion.article
+                    initial={
+                      reduceMotion ? false : { opacity: 0.18, y: 20, scale: 0.99 }
                     }
-                    onToggleExpand={(id) =>
-                      setActivePostId((prev) => (prev === id ? null : id))
-                    }
-                  />
-                ))}
-              </div>
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: false, amount: 0.06 }}
+                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <Link
+                      to={`/blog/${featuredPost.slug || featuredPost.id}`}
+                      onClick={() => sounds.playClick()}
+                      className="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center p-5 sm:p-8 lg:p-10 rounded-3xl bg-[#111111] border border-white/[0.12] hover:border-white/30 shadow-[0_28px_80px_-32px_rgba(0,0,0,0.9)] transition-colors duration-300"
+                    >
+                      <div className="lg:col-span-7">
+                        <FeaturedArticleMedia
+                          src={featuredPost.cover}
+                          alt={featuredPost.title}
+                          category={
+                            featuredPost.category || featuredPost.tags?.[0]
+                          }
+                        />
+                      </div>
+
+                      <div className="lg:col-span-5 space-y-5">
+                        <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#858585]">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#252525] border border-white/[0.12] text-[#D4D4D4]">
+                            {featuredPost.category ||
+                              featuredPost.tags?.[0] ||
+                              "Engineering"}
+                          </span>
+                          {featuredPost.date && (
+                            <span className="inline-flex items-center gap-1.5 text-[#A3A3A3]">
+                              <Calendar className="w-3.5 h-3.5" />
+                              {formatPostDate(featuredPost.date)}
+                            </span>
+                          )}
+                          {(featuredPost.readTime ||
+                            featuredPost.readingTimeText) && (
+                            <span className="inline-flex items-center gap-1.5">
+                              <Clock className="w-3.5 h-3.5 text-[#A3A3A3]" />
+                              {featuredPost.readTime ||
+                                featuredPost.readingTimeText}
+                            </span>
+                          )}
+                        </div>
+
+                        <h3 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-black tracking-[-0.03em] leading-[1.08] text-white group-hover:text-[#D4D4D4] transition-colors">
+                          {featuredPost.title}
+                        </h3>
+
+                        <p className="text-sm sm:text-[15px] text-[#B3B3B3] leading-relaxed">
+                          {featuredPost.excerpt}
+                        </p>
+
+                        <div className="flex items-center gap-2.5 text-xs font-mono text-[#A3A3A3]">
+                          <User className="w-3.5 h-3.5 text-[#858585]" />
+                          <span>
+                            By{" "}
+                            <strong className="text-white font-semibold">
+                              {featuredPost.author || "Tristan Jorge Cuartero"}
+                            </strong>
+                          </span>
+                        </div>
+
+                        {featuredPost.tags?.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5">
+                            {featuredPost.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="px-2.5 py-0.5 rounded-full bg-[#171717] border border-white/[0.10] text-[10px] font-mono text-[#A3A3A3]"
+                              >
+                                #{tag}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
+                        <div className="pt-4 border-t border-white/[0.10] flex items-center justify-between gap-4">
+                          <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#090909] group-hover:bg-[#D4D4D4] text-xs font-mono font-bold uppercase tracking-[0.14em] transition-colors">
+                            <span>Read Article</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  </motion.article>
+                )}
+
+                {/* ---------- 02 — LATEST STORIES ---------- */}
+                {remainingPosts.length > 0 && (
+                  <div className="space-y-8 sm:space-y-10">
+                    <div className="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-white/[0.10]">
+                      <div className="space-y-2">
+                        <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#A3A3A3]">
+                          02 — Journal Collection
+                        </div>
+                        <h3 className="text-2xl sm:text-4xl font-black tracking-[-0.03em] text-white">
+                          Latest{" "}
+                          <span className="editorial-cursive text-[#D4D4D4]">
+                            Stories
+                          </span>
+                        </h3>
+                      </div>
+
+                      <span className="text-xs font-mono text-[#858585] tabular-nums">
+                        {String(remainingPosts.length).padStart(2, "0")}{" "}
+                        {remainingPosts.length === 1 ? "story" : "stories"}
+                      </span>
+                    </div>
+
+                    <div
+                      className={`grid gap-6 lg:gap-7 ${
+                        remainingPosts.length === 1
+                          ? "grid-cols-1"
+                          : remainingPosts.length === 2 ||
+                              remainingPosts.length === 4
+                            ? "grid-cols-1 md:grid-cols-2"
+                            : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+                      }`}
+                    >
+                      {remainingPosts.map((post, idx) => (
+                        <JournalStoryCard
+                          key={post.id}
+                          post={post}
+                          index={idx}
+                          wide={remainingPosts.length === 1}
+                          reduceMotion={reduceMotion}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </>
             )}
           </motion.div>
         </AnimatePresence>
 
-        {/* ================= EDITORIAL ARCHIVE BAR ================= */}
-        <div className="mt-10 pt-6 border-t border-brand-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-brand-muted">
-          <span>
-            {canHover
-              ? "Place your cursor over any entry to expand its full dossier."
-              : "Tap Expand to preview an article before opening."}
-          </span>
+        {/* ================= 4. JOURNAL FOOTER BAR ================= */}
+        {!isArchivePage && (
+          <div className="mt-14 pt-6 border-t border-white/[0.12] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-[#858585]">
+            <span>
+              Technical essays authored by Tristan Jorge Cuartero — IT Educator
+              &amp; Software Developer.
+            </span>
 
-          <Link
-            to="/blog"
-            onClick={() => sounds.playClick()}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-subtle text-brand-text hover:border-brand-primary/50 hover:text-brand-primary transition group shrink-0"
-          >
-            <span>Explore Full Archive</span>
-            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </Link>
-        </div>
+            <Link
+              to="/blog"
+              onClick={() => sounds.playClick()}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#171717] border border-white/[0.14] text-white hover:bg-[#252525] hover:border-white/35 transition-colors group shrink-0"
+            >
+              <span>Browse Full Journal Archive</span>
+              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );
