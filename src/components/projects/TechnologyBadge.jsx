@@ -56,15 +56,15 @@ export default function TechnologyBadge({
       whileHover={reduceMotion ? undefined : { y: -1.5 }}
       whileTap={reduceMotion ? undefined : { scale: 0.97 }}
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/60 ${
         selected
-          ? "bg-white text-[#090909] border-white font-semibold shadow-sm"
-          : "bg-[#171717] border-white/[0.12] text-[#D4D4D4] hover:bg-[#252525] hover:border-white/30 hover:text-white"
+          ? "bg-brand-primary text-brand-onPrimary border-brand-primary font-semibold shadow-sm"
+          : "glass-subtle text-brand-secondaryText hover:border-brand-primary/40 hover:text-brand-text"
       }`}
     >
       <Icon
         className={`w-3 h-3 shrink-0 ${
-          selected ? "text-[#090909]" : "text-[#A3A3A3]"
+          selected ? "text-brand-onPrimary" : "text-brand-muted"
         }`}
       />
       <span>{name}</span>

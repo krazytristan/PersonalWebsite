@@ -30,20 +30,6 @@ import { skills, skillCategories } from "../data/skills";
 import { getStoredProjects } from "../data/projects";
 import { sounds } from "../utils/audio";
 
-const DARK_MONO_VARS = {
-  "--brand-primary": "#FFFFFF",
-  "--brand-primary-rgb": "255, 255, 255",
-  "--brand-accent": "#A3A3A3",
-  "--brand-accent-rgb": "163, 163, 163",
-  "--brand-bg": "#090909",
-  "--brand-bg-rgb": "9, 9, 9",
-  "--brand-surface": "#111111",
-  "--brand-card": "#1E1E1E",
-  "--brand-text": "#FFFFFF",
-  "--brand-border": "rgba(255, 255, 255, 0.12)",
-  "--brand-subtle": "#171717",
-};
-
 const SERVICES = [
   {
     num: "01",
@@ -311,13 +297,9 @@ function ServiceCard({ service, idx, onInspect, reduceMotion }) {
     >
       <TiltCard maxTilt={isWide ? 4 : 5} className="h-full">
         <SpotlightCard
-          spotlightColor="rgba(255, 255, 255, 0.08)"
-          borderSpotlightColor="rgba(212, 212, 212, 0.38)"
           className={`group h-full rounded-3xl ${
-            isWide
-              ? "bg-[#171717] p-6 sm:p-8 lg:p-9"
-              : "bg-[#111111] p-6 sm:p-7"
-          } border border-white/[0.12] hover:border-white/30 transition-all`}
+            isWide ? "p-6 sm:p-8 lg:p-9" : "p-6 sm:p-7"
+          }`}
         >
           <div
             className={`h-full flex flex-col justify-between gap-6 ${
@@ -333,16 +315,16 @@ function ServiceCard({ service, idx, onInspect, reduceMotion }) {
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-xs font-mono font-bold tracking-[0.18em] text-[#D4D4D4] tabular-nums">
+                    <span className="text-xs font-mono font-bold tracking-[0.18em] text-brand-primary tabular-nums">
                       {service.num}
                     </span>
-                    <span className="w-4 h-px bg-white/25" />
-                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#858585]">
+                    <span className="w-4 h-px bg-brand-border" />
+                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-brand-muted">
                       {service.discipline}
                     </span>
                   </div>
 
-                  <div className="w-10 h-10 rounded-xl bg-[#1E1E1E] border border-white/[0.14] text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#090909] group-hover:scale-105 group-hover:-rotate-3 transition-all duration-300 shrink-0">
+                  <div className="w-10 h-10 rounded-xl glass-subtle text-brand-text flex items-center justify-center group-hover:bg-brand-primary group-hover:text-brand-onPrimary group-hover:scale-105 group-hover:-rotate-3 transition-all duration-300 shrink-0">
                     <Icon className="w-4 h-4" />
                   </div>
                 </div>
@@ -350,25 +332,25 @@ function ServiceCard({ service, idx, onInspect, reduceMotion }) {
                 <h3
                   className={`${
                     isWide ? "text-2xl sm:text-[1.75rem]" : "text-xl sm:text-2xl"
-                  } font-extrabold tracking-[-0.025em] leading-snug text-white group-hover:text-[#D4D4D4] transition-colors`}
+                  } font-extrabold tracking-[-0.025em] leading-snug text-brand-text group-hover:opacity-85 transition-opacity`}
                 >
                   {service.title}
                 </h3>
 
-                <p className="text-sm sm:text-[15px] text-[#B3B3B3] leading-relaxed">
+                <p className="text-sm sm:text-[15px] text-brand-secondaryText leading-relaxed">
                   {service.desc}
                 </p>
               </div>
 
               {/* Compact Capabilities on Narrow Cards; Full List on Wide */}
               {!isWide && (
-                <ul className="space-y-2 pt-2 border-t border-white/[0.08]">
+                <ul className="space-y-2 pt-2 border-t border-brand-border">
                   {service.capabilities.slice(0, 3).map((cap) => (
                     <li
                       key={cap}
-                      className="flex items-start gap-2 text-xs text-[#A3A3A3] leading-relaxed"
+                      className="flex items-start gap-2 text-xs text-brand-secondaryText leading-relaxed"
                     >
-                      <span className="mt-1.5 w-1 h-1 rounded-full bg-[#D4D4D4] shrink-0" />
+                      <span className="mt-1.5 w-1 h-1 rounded-full bg-brand-primary/75 shrink-0" />
                       <span>{cap}</span>
                     </li>
                   ))}
@@ -380,22 +362,22 @@ function ServiceCard({ service, idx, onInspect, reduceMotion }) {
             <div
               className={`${
                 isWide
-                  ? "lg:col-span-5 lg:pl-7 lg:border-l lg:border-white/[0.10]"
-                  : "pt-4 border-t border-white/[0.10]"
+                  ? "lg:col-span-5 lg:pl-7 lg:border-l lg:border-brand-border"
+                  : "pt-4 border-t border-brand-border"
               } flex flex-col justify-between gap-5`}
             >
               {isWide && (
                 <div className="space-y-3">
-                  <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#858585]">
+                  <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-brand-muted">
                     Key Capabilities &amp; Deliverables
                   </div>
                   <ul className="space-y-2">
                     {service.capabilities.map((cap) => (
                       <li
                         key={cap}
-                        className="flex items-start gap-2 text-xs sm:text-[13px] text-[#B3B3B3] leading-relaxed"
+                        className="flex items-start gap-2 text-xs sm:text-[13px] text-brand-secondaryText leading-relaxed"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#A3A3A3] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-brand-primary shrink-0 mt-0.5" />
                         <span>{cap}</span>
                       </li>
                     ))}
@@ -408,7 +390,7 @@ function ServiceCard({ service, idx, onInspect, reduceMotion }) {
                   {service.technologies.slice(0, isWide ? 5 : 4).map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-1 rounded-full bg-[#252525] border border-white/[0.10] text-[10px] font-mono text-[#D4D4D4]"
+                      className="px-2.5 py-1 rounded-full glass-subtle text-[10px] font-mono text-brand-secondaryText"
                     >
                       {tech}
                     </span>
@@ -422,7 +404,7 @@ function ServiceCard({ service, idx, onInspect, reduceMotion }) {
                       sounds.playClick();
                       onInspect(service);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white text-[#090909] hover:bg-[#D4D4D4] text-[11px] font-mono font-bold uppercase tracking-[0.12em] transition-colors"
+                    className="btn-mono-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11px] font-mono font-bold uppercase tracking-[0.12em]"
                   >
                     <span>Learn More</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -431,7 +413,7 @@ function ServiceCard({ service, idx, onInspect, reduceMotion }) {
                   <button
                     type="button"
                     onClick={() => navigateToContact(service)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#1E1E1E] border border-white/[0.14] hover:border-white/40 text-[11px] font-mono text-[#D4D4D4] hover:text-white transition-colors"
+                    className="btn-mono-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11px] font-mono"
                   >
                     <span>Discuss</span>
                     <ArrowRight className="w-3 h-3" />
@@ -457,19 +439,19 @@ function ProcessTimeline({ reduceMotion }) {
   const lineProgress = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <div ref={trackRef} className="mt-20 sm:mt-24 pt-16 border-t border-white/[0.12] space-y-10">
+    <div ref={trackRef} className="mt-20 sm:mt-24 pt-16 border-t border-brand-border space-y-10">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
         <div className="space-y-3 max-w-2xl">
-          <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.22em] text-[#A3A3A3]">
-            <span className="w-6 h-px bg-[#A3A3A3]" />
+          <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.22em] text-brand-muted">
+            <span className="w-6 h-px bg-brand-muted" />
             <span>WORKING PROCESS</span>
           </div>
-          <h3 className="text-[clamp(1.85rem,4vw,3rem)] font-black tracking-[-0.03em] leading-[1.02] text-white">
+          <h3 className="text-[clamp(1.85rem,4vw,3rem)] font-black tracking-[-0.03em] leading-[1.02] text-brand-text">
             From Concept to{" "}
-            <span className="editorial-cursive text-[#D4D4D4]">Creation.</span>
+            <span className="gradient-brand editorial-cursive">Creation.</span>
           </h3>
         </div>
-        <p className="text-xs sm:text-sm text-[#858585] font-mono max-w-md">
+        <p className="text-xs sm:text-sm text-brand-muted font-mono max-w-md">
           Consistent execution cycle refined across civic portals, campus telemetry systems, and IoT deployments.
         </p>
       </div>
@@ -479,14 +461,14 @@ function ProcessTimeline({ reduceMotion }) {
         {/* Static Base Rail */}
         <div
           aria-hidden="true"
-          className="absolute top-[27px] left-6 right-6 h-px bg-white/[0.12]"
+          className="absolute top-[27px] left-6 right-6 h-px bg-brand-border"
         />
-        {/* Scroll-Animated Silver Rail */}
+        {/* Scroll-Animated Rail */}
         {!reduceMotion && (
           <motion.div
             aria-hidden="true"
             style={{ scaleX: lineProgress, originX: 0 }}
-            className="absolute top-[27px] left-6 right-6 h-px bg-gradient-to-r from-white via-[#D4D4D4] to-[#A3A3A3]"
+            className="absolute top-[27px] left-6 right-6 h-px bg-gradient-to-r from-[var(--brand-primary)] via-[var(--brand-accent)] to-transparent"
           />
         )}
 
@@ -506,14 +488,14 @@ function ProcessTimeline({ reduceMotion }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.1 }}
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
-                className={`text-left group focus:outline-none`}
+                className="text-left group focus:outline-none"
               >
                 <div className="flex items-center gap-3 mb-5">
                   <div
                     className={`w-11 h-11 rounded-full border font-mono text-xs font-bold flex items-center justify-center transition-all duration-300 ${
                       isActive
-                        ? "bg-white text-[#090909] border-white scale-105"
-                        : "bg-[#111111] text-[#D4D4D4] border-white/[0.20] group-hover:border-white/50"
+                        ? "bg-brand-primary text-brand-onPrimary border-brand-primary scale-105"
+                        : "glass-subtle text-brand-secondaryText border-brand-border group-hover:border-brand-primary/50"
                     }`}
                   >
                     {stage.step}
@@ -523,14 +505,14 @@ function ProcessTimeline({ reduceMotion }) {
                 <div
                   className={`p-5 rounded-2xl border transition-all duration-300 h-full ${
                     isActive
-                      ? "bg-[#1E1E1E] border-white/30"
-                      : "bg-[#111111] border-white/[0.10] group-hover:border-white/25"
+                      ? "glass-elevated border-brand-primary/35"
+                      : "glass-card border-brand-border group-hover:border-brand-primary/25"
                   }`}
                 >
-                  <h4 className="text-sm font-bold text-white leading-snug mb-2">
+                  <h4 className="text-sm font-bold text-brand-text leading-snug mb-2">
                     {stage.title}
                   </h4>
-                  <p className="text-xs text-[#B3B3B3] leading-relaxed">
+                  <p className="text-xs text-brand-secondaryText leading-relaxed">
                     {stage.desc}
                   </p>
                 </div>
@@ -544,7 +526,7 @@ function ProcessTimeline({ reduceMotion }) {
       <div className="lg:hidden relative pl-7 space-y-4">
         <div
           aria-hidden="true"
-          className="absolute left-[11px] top-3 bottom-3 w-px bg-white/[0.16]"
+          className="absolute left-[11px] top-3 bottom-3 w-px bg-brand-border"
         />
         {WORKING_PROCESS.map((stage, idx) => (
           <motion.div
@@ -555,12 +537,12 @@ function ProcessTimeline({ reduceMotion }) {
             transition={{ duration: 0.35, delay: idx * 0.04 }}
             className="relative"
           >
-            <div className="absolute -left-[27px] top-4 w-6 h-6 rounded-full bg-[#171717] border border-white/35 text-[10px] font-mono font-bold text-white flex items-center justify-center z-10">
+            <div className="absolute -left-[27px] top-4 w-6 h-6 rounded-full bg-brand-card border border-brand-border text-[10px] font-mono font-bold text-brand-text flex items-center justify-center z-10">
               {stage.step}
             </div>
-            <div className="p-5 rounded-2xl bg-[#111111] border border-white/[0.12] space-y-1.5">
-              <h4 className="text-sm font-bold text-white">{stage.title}</h4>
-              <p className="text-xs sm:text-sm text-[#B3B3B3] leading-relaxed">
+            <div className="p-5 rounded-2xl glass-card space-y-1.5">
+              <h4 className="text-sm font-bold text-brand-text">{stage.title}</h4>
+              <p className="text-xs sm:text-sm text-brand-secondaryText leading-relaxed">
                 {stage.desc}
               </p>
             </div>
@@ -626,9 +608,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      data-theme="dark"
-      style={DARK_MONO_VARS}
-      className="dark relative py-24 sm:py-32 lg:py-36 bg-[#090909] text-white overflow-hidden border-t border-white/[0.12]"
+      className="relative py-24 sm:py-32 lg:py-36 bg-transparent text-brand-text overflow-hidden border-t border-brand-border"
     >
       <SectionWatermark
         index="05"
@@ -643,7 +623,7 @@ export default function Services() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[540px]"
         style={{
           background:
-            "radial-gradient(ellipse 68% 48% at 18% 12%, rgba(255, 255, 255, 0.055) 0%, rgba(163, 163, 163, 0.02) 48%, transparent 78%)",
+            "radial-gradient(ellipse 68% 48% at 18% 12%, rgba(var(--brand-primary-rgb), 0.055) 0%, rgba(var(--brand-accent-rgb), 0.02) 48%, transparent 78%)",
         }}
       />
 
@@ -655,9 +635,9 @@ export default function Services() {
               initial={reduceMotion ? false : { opacity: 0.15, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.06 }}
-              className="inline-flex items-center gap-3 text-xs font-mono tracking-[0.22em] uppercase text-[#D4D4D4]"
+              className="inline-flex items-center gap-3 text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
             >
-              <span className="w-8 h-px bg-[#A3A3A3]" />
+              <span className="w-8 h-px bg-brand-muted" />
               <span>WHAT I CAN DO</span>
             </motion.div>
 
@@ -666,10 +646,10 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.06 }}
               transition={{ delay: 0.05 }}
-              className="text-[clamp(2.35rem,5.4vw,4.5rem)] font-black tracking-[-0.04em] leading-[0.95] text-white"
+              className="text-[clamp(2.35rem,5.4vw,4.5rem)] font-black tracking-[-0.04em] leading-[0.95] text-brand-text"
             >
               Expertise. Ideas.{" "}
-              <span className="editorial-cursive text-[#D4D4D4]">
+              <span className="gradient-brand editorial-cursive">
                 Solutions.
               </span>
             </motion.h2>
@@ -679,11 +659,11 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.06 }}
               transition={{ delay: 0.1 }}
-              className="text-base sm:text-lg text-[#B3B3B3] leading-relaxed max-w-2xl"
+              className="text-base sm:text-lg text-brand-secondaryText leading-relaxed max-w-2xl"
             >
               Combining technology, creativity, and practical experience to
               deliver meaningful digital solutions and professional{" "}
-              <span className="editorial-cursive text-white">services.</span>
+              <span className="editorial-cursive text-brand-text">services.</span>
             </motion.p>
           </div>
 
@@ -694,18 +674,18 @@ export default function Services() {
             transition={{ delay: 0.14 }}
             className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-4 shrink-0"
           >
-            <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.18em] text-[#858585]">
+            <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.18em] text-brand-muted">
               <span>Service Disciplines</span>
-              <span className="text-sm font-bold text-white tabular-nums">
+              <span className="text-sm font-bold text-brand-text tabular-nums">
                 {serviceCountFormatted}
               </span>
-              <span className="w-10 h-px bg-white/25" />
+              <span className="w-10 h-px bg-brand-border" />
             </div>
 
             <button
               type="button"
               onClick={() => navigateToContact(null)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#171717] border border-white/[0.14] hover:border-white/40 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-white transition-colors"
+              className="btn-mono-secondary inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-semibold uppercase tracking-[0.14em]"
             >
               <span>Discuss a Project</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -713,8 +693,8 @@ export default function Services() {
           </motion.div>
         </div>
 
-        {/* Subtle Silver Editorial Divider */}
-        <div className="h-px w-full bg-gradient-to-r from-white/25 via-white/[0.10] to-transparent mb-10 sm:mb-12" />
+        {/* Subtle Editorial Divider */}
+        <div className="h-px w-full bg-gradient-to-r from-[var(--brand-border)] via-transparent to-transparent mb-10 sm:mb-12" />
 
         {/* ================= 2. ASYMMETRIC STUDIO SERVICES GRID ================= */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-6">
@@ -733,16 +713,16 @@ export default function Services() {
         <ProcessTimeline reduceMotion={reduceMotion} />
 
         {/* ================= 4. TECHNOLOGY & CAPABILITIES STRIP ================= */}
-        <div className="mt-20 sm:mt-24 p-6 sm:p-8 lg:p-10 rounded-3xl bg-[#111111] border border-white/[0.12] space-y-6">
+        <div className="mt-20 sm:mt-24 p-6 sm:p-8 lg:p-10 rounded-3xl glass-card space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.22em] text-[#A3A3A3]">
-                <Compass className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.22em] text-brand-muted">
+                <Compass className="w-3.5 h-3.5 text-brand-primary" />
                 <span>Technology &amp; Capabilities Matrix</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-brand-text">
                 Stacks Powering These{" "}
-                <span className="editorial-cursive text-[#D4D4D4]">
+                <span className="gradient-brand editorial-cursive">
                   Services
                 </span>
               </h3>
@@ -751,7 +731,7 @@ export default function Services() {
             <a
               href="#skills"
               onClick={() => sounds.playClick()}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1E1E1E] border border-white/[0.14] hover:border-white/40 text-xs font-mono font-semibold text-white transition-colors shrink-0 self-start md:self-auto"
+              className="btn-mono-secondary inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-semibold shrink-0 self-start md:self-auto"
             >
               <span>Explore Complete Skills</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -772,8 +752,8 @@ export default function Services() {
                   }}
                   className={`px-3.5 py-2 rounded-full text-xs font-mono transition-colors border ${
                     active
-                      ? "bg-white text-[#090909] border-white font-bold"
-                      : "bg-[#171717] text-[#B3B3B3] border-white/[0.10] hover:border-white/30 hover:text-white"
+                      ? "bg-brand-primary text-brand-onPrimary border-brand-primary font-bold"
+                      : "glass-subtle text-brand-secondaryText hover:border-brand-primary/40 hover:text-brand-text"
                   }`}
                 >
                   {group}
@@ -795,9 +775,9 @@ export default function Services() {
               {visibleCapabilities.map((item) => (
                 <div
                   key={item.name}
-                  className="group p-3.5 rounded-2xl bg-[#171717] border border-white/[0.10] hover:border-white/30 transition-colors flex items-center gap-3"
+                  className="group p-3.5 rounded-2xl glass-subtle hover:border-brand-primary/35 transition-colors flex items-center gap-3"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-[#090909] border border-white/[0.10] flex items-center justify-center shrink-0 p-1.5">
+                  <div className="w-9 h-9 rounded-xl bg-white/95 dark:bg-[#090909] border border-brand-border flex items-center justify-center shrink-0 p-1.5">
                     <TechGlyph
                       src={item.icon}
                       alt={item.name}
@@ -805,10 +785,10 @@ export default function Services() {
                     />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-bold text-white truncate">
+                    <div className="text-xs font-bold text-brand-text truncate">
                       {item.name}
                     </div>
-                    <div className="text-[10px] font-mono text-[#858585] truncate">
+                    <div className="text-[10px] font-mono text-brand-muted truncate">
                       {item.level}
                     </div>
                   </div>
@@ -821,14 +801,14 @@ export default function Services() {
         {/* ================= 5. CONNECTED PORTFOLIO PROJECTS ================= */}
         {relatedShowcaseProjects.length > 0 && (
           <div className="mt-20 sm:mt-24 space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.12] pb-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-brand-border pb-5">
               <div className="space-y-2">
-                <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#A3A3A3]">
+                <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-brand-muted">
                   SELECTED IMPLEMENTATIONS
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-brand-text">
                   Services Applied in{" "}
-                  <span className="editorial-cursive text-[#D4D4D4]">
+                  <span className="gradient-brand editorial-cursive">
                     Production
                   </span>
                 </h3>
@@ -837,7 +817,7 @@ export default function Services() {
               <a
                 href="#projects"
                 onClick={() => sounds.playClick()}
-                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#D4D4D4] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-brand-secondaryText hover:text-brand-text transition-colors"
               >
                 <span>All Portfolio Works</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -862,9 +842,9 @@ export default function Services() {
                     <Link
                       to={`/projects/${project.slug}`}
                       onClick={() => sounds.playClick()}
-                      className="group block h-full rounded-2xl bg-[#111111] border border-white/[0.12] hover:border-white/35 overflow-hidden transition-all"
+                      className="group block h-full rounded-2xl glass-card overflow-hidden transition-all"
                     >
-                      <div className="relative h-44 bg-[#090909] border-b border-white/[0.10] overflow-hidden">
+                      <div className="relative h-44 bg-[#090909] border-b border-brand-border overflow-hidden">
                         <img
                           src={project.image || project.fallbackImage || "/images/tech.jpg"}
                           alt={project.imageAlt || project.title}
@@ -878,22 +858,22 @@ export default function Services() {
 
                       <div className="p-5 flex flex-col justify-between gap-4">
                         <div className="space-y-2">
-                          <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#A3A3A3] truncate">
+                          <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-brand-muted truncate">
                             Service: {serviceLabel}
                           </div>
-                          <h4 className="text-base font-bold text-white group-hover:text-[#D4D4D4] transition-colors leading-snug">
+                          <h4 className="text-base font-bold text-brand-text group-hover:opacity-85 transition-opacity leading-snug">
                             {project.title}
                           </h4>
-                          <p className="text-xs text-[#858585] line-clamp-2 leading-relaxed">
+                          <p className="text-xs text-brand-secondaryText line-clamp-2 leading-relaxed">
                             {project.desc}
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-between text-xs font-mono pt-2 border-t border-white/[0.08]">
-                          <span className="text-[#D4D4D4] group-hover:text-white font-semibold">
+                        <div className="flex items-center justify-between text-xs font-mono pt-2 border-t border-brand-border">
+                          <span className="text-brand-secondaryText group-hover:text-brand-text font-semibold">
                             View Project
                           </span>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-[#A3A3A3] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                          <ArrowUpRight className="w-3.5 h-3.5 text-brand-muted group-hover:text-brand-text group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                         </div>
                       </div>
                     </Link>
@@ -910,29 +890,29 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.1 }}
           transition={{ duration: 0.45 }}
-          className="mt-20 sm:mt-24 p-8 sm:p-12 lg:p-14 rounded-3xl bg-[#111111] border border-white/[0.14] relative overflow-hidden"
+          className="mt-20 sm:mt-24 p-8 sm:p-12 lg:p-14 rounded-3xl glass-card relative overflow-hidden"
         >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 60% 70% at 90% 10%, rgba(255, 255, 255, 0.06), transparent 70%)",
+                "radial-gradient(ellipse 60% 70% at 90% 10%, rgba(var(--brand-primary-rgb), 0.06), transparent 70%)",
             }}
           />
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl space-y-3">
-              <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#A3A3A3]">
+              <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-brand-muted">
                 COLLABORATION &amp; ADVISORY
               </div>
-              <h3 className="text-[clamp(1.75rem,3.8vw,3rem)] font-black tracking-[-0.03em] leading-[1.06] text-white">
+              <h3 className="text-[clamp(1.75rem,3.8vw,3rem)] font-black tracking-[-0.03em] leading-[1.06] text-brand-text">
                 Have an Idea? Let&apos;s Build Something{" "}
-                <span className="editorial-cursive text-[#D4D4D4]">
+                <span className="gradient-brand editorial-cursive">
                   Meaningful.
                 </span>
               </h3>
-              <p className="text-sm sm:text-base text-[#B3B3B3] leading-relaxed">
+              <p className="text-sm sm:text-base text-brand-secondaryText leading-relaxed">
                 Have a project, collaboration, or opportunity in mind? Let&apos;s
                 discuss how technology can help bring your ideas to life.
               </p>
@@ -947,7 +927,7 @@ export default function Services() {
                     discipline: "Full-Stack / Systems Architecture",
                   })
                 }
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#090909] hover:bg-[#D4D4D4] text-xs font-mono font-bold uppercase tracking-[0.14em] transition-colors"
+                className="btn-mono-primary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-[0.14em]"
               >
                 <span>Start a Project</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -956,7 +936,7 @@ export default function Services() {
               <a
                 href="#contact"
                 onClick={() => sounds.playClick()}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#1E1E1E] border border-white/[0.16] hover:border-white/40 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-white transition-colors"
+                className="btn-mono-secondary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-mono font-semibold uppercase tracking-[0.14em]"
               >
                 <span>Get In Touch</span>
                 <ArrowRight className="w-3.5 h-3.5" />

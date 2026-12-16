@@ -229,8 +229,11 @@ export default function Contact() {
       {/* Subtle Atmospheric Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[720px] h-[380px] rounded-full blur-[160px]"
-        style={{ background: "rgba(var(--brand-primary-rgb), 0.08)" }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[440px]"
+        style={{
+          background:
+            "radial-gradient(ellipse 68% 58% at 50% 88%, rgba(var(--brand-primary-rgb), 0.065) 0%, rgba(var(--brand-accent-rgb), 0.02) 45%, transparent 76%)",
+        }}
       />
 
       {/* Copy Toast */}

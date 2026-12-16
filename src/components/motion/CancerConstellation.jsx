@@ -111,34 +111,38 @@ export default function CancerConstellation({
             transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
           />
 
-          {/* Astronomical Astrolabe Coordinate Rings */}
+          {/* Astronomical Astrolabe Coordinate Rings (translated groups ensure identical SVG rotation in Safari/Firefox/Chrome) */}
           <g className="text-brand-border dark:text-white/20">
-            <motion.circle
-              cx="176"
-              cy="132"
-              r={isAmbient ? 132 : 116}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="0.75"
-              strokeDasharray="3 7"
-              opacity={isAmbient ? 0.35 : 0.45}
-              animate={reduceMotion ? undefined : { rotate: 360 }}
-              transition={{ duration: 96, repeat: Infinity, ease: "linear" }}
-              style={{ transformOrigin: "176px 132px" }}
-            />
-            <motion.circle
-              cx="198"
-              cy="121"
-              r={isAmbient ? 24 : 18}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="0.7"
-              strokeDasharray="2 3"
-              opacity={isAmbient ? 0.45 : 0.55}
-              animate={reduceMotion ? undefined : { rotate: -360 }}
-              transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
-              style={{ transformOrigin: "198px 121px" }}
-            />
+            <g transform="translate(176 132)">
+              <motion.circle
+                cx="0"
+                cy="0"
+                r={isAmbient ? 132 : 116}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="0.75"
+                strokeDasharray="3 7"
+                opacity={isAmbient ? 0.35 : 0.45}
+                animate={reduceMotion ? undefined : { rotate: 360 }}
+                transition={{ duration: 96, repeat: Infinity, ease: "linear" }}
+                style={{ transformOrigin: "0px 0px" }}
+              />
+            </g>
+            <g transform="translate(198 121)">
+              <motion.circle
+                cx="0"
+                cy="0"
+                r={isAmbient ? 24 : 18}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="0.7"
+                strokeDasharray="2 3"
+                opacity={isAmbient ? 0.45 : 0.55}
+                animate={reduceMotion ? undefined : { rotate: -360 }}
+                transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+                style={{ transformOrigin: "0px 0px" }}
+              />
+            </g>
             {isAmbient && (
               <path
                 d="M 40 210 Q 170 72 302 98"
@@ -208,6 +212,7 @@ export default function CancerConstellation({
                 r={dot.r}
                 fill="currentColor"
                 className="text-brand-primary/80 dark:text-white/85"
+                style={{ transformBox: "fill-box", transformOrigin: "center" }}
                 animate={
                   reduceMotion
                     ? undefined
@@ -283,6 +288,7 @@ export default function CancerConstellation({
                   cy={star.y}
                   r={isSelected ? star.radius * 3.1 : star.radius * 2.25}
                   fill="currentColor"
+                  style={{ transformBox: "fill-box", transformOrigin: "center" }}
                   className={
                     isSelected
                       ? "text-brand-primary/30"
@@ -333,6 +339,7 @@ export default function CancerConstellation({
                   cy={star.y}
                   r={isSelected ? star.radius + 1.2 : star.radius}
                   fill="currentColor"
+                  style={{ transformBox: "fill-box", transformOrigin: "center" }}
                   className={
                     isSelected
                       ? "text-brand-primary"

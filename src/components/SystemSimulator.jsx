@@ -91,8 +91,11 @@ export default function SystemSimulator() {
       {/* Subtle Ambient Lab Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 w-[680px] h-[420px] rounded-full blur-[160px]"
-        style={{ background: "rgba(var(--brand-primary-rgb), 0.08)" }}
+        className="pointer-events-none absolute inset-x-0 top-1/4 h-[520px]"
+        style={{
+          background:
+            "radial-gradient(ellipse 62% 52% at 50% 45%, rgba(var(--brand-primary-rgb), 0.065) 0%, rgba(var(--brand-accent-rgb), 0.02) 46%, transparent 76%)",
+        }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">

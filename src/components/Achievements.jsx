@@ -384,8 +384,11 @@ export default function Achievements() {
       {/* Subtle Monochrome Atmospheric Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full blur-[170px]"
-        style={{ background: "rgba(var(--brand-primary-rgb), 0.08)" }}
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 58% 48% at 50% 42%, rgba(var(--brand-primary-rgb), 0.06) 0%, rgba(var(--brand-accent-rgb), 0.02) 45%, transparent 76%)",
+        }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 space-y-12 sm:space-y-16">

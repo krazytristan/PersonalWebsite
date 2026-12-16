@@ -27,6 +27,12 @@ function RouteFallback() {
 
 export default function App() {
   const location = useLocation();
+  const normalizedPath = location.pathname.replace(/\/+$/, "") || "/";
+  const isDarkShowcaseRoute =
+    normalizedPath.startsWith("/projects/") ||
+    normalizedPath.startsWith("/blog/") ||
+    normalizedPath.startsWith("/post/");
+
   // Keep AdminDashboard mounted across /admin/* tab switches so sidebar clicks never stall or remount
   const routeTransitionKey = location.pathname.startsWith("/admin")
     ? "/admin"
@@ -37,9 +43,15 @@ export default function App() {
       {/* Ensures correct scroll position on route change */}
       <ScrollReset />
 
-      <div className="relative min-h-screen bg-brand-bg text-brand-text selection:bg-brand-primary/20 selection:text-brand-primary">
+      <div
+        className={`relative min-h-screen selection:bg-brand-primary/20 selection:text-brand-primary ${
+          isDarkShowcaseRoute
+            ? "bg-[#090909] text-white"
+            : "bg-brand-bg text-brand-text"
+        }`}
+      >
         {/* Global 3D Architectural Lattice, Studio Glows & Cursor Spotlight across ALL pages */}
-        <AmbientBackdrop />
+        <AmbientBackdrop forceDark={isDarkShowcaseRoute} />
 
         <div className="relative z-10">
           <PageTransition

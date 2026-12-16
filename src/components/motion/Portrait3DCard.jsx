@@ -110,12 +110,12 @@ export default function Portrait3DCard({
         style={enable3D ? { x: haloShiftX, y: haloShiftY } : undefined}
         className="pointer-events-none absolute inset-x-0 top-[8%] sm:top-[10%] flex items-center justify-center"
       >
-        {/* Studio Backlight */}
+        {/* Studio Backlight (pure radial gradient for GPU-composited smoothness) */}
         <div
-          className="w-[300px] h-[300px] sm:w-[430px] sm:h-[430px] lg:w-[520px] lg:h-[520px] rounded-full blur-[90px] opacity-60 dark:opacity-55"
+          className="w-[340px] h-[340px] sm:w-[490px] sm:h-[490px] lg:w-[600px] lg:h-[600px] rounded-full opacity-75 dark:opacity-70"
           style={{
             background:
-              "radial-gradient(circle at 50% 42%, rgba(var(--brand-primary-rgb), 0.22) 0%, rgba(var(--brand-accent-rgb), 0.10) 44%, transparent 72%)",
+              "radial-gradient(circle at 50% 42%, rgba(var(--brand-primary-rgb), 0.16) 0%, rgba(var(--brand-accent-rgb), 0.075) 34%, rgba(var(--brand-primary-rgb), 0.02) 56%, transparent 74%)",
           }}
         />
 
@@ -165,10 +165,10 @@ export default function Portrait3DCard({
               times: [0, 0.14, 0.42, 1],
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="w-[340px] h-[340px] sm:w-[540px] sm:h-[540px] lg:w-[680px] lg:h-[680px] -translate-y-[8%] rounded-full blur-[55px]"
+            className="w-[380px] h-[380px] sm:w-[600px] sm:h-[600px] lg:w-[740px] lg:h-[740px] -translate-y-[8%] rounded-full"
             style={{
               background:
-                "radial-gradient(circle at 50% 45%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.24) 38%, transparent 72%)",
+                "radial-gradient(circle at 50% 45%, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.22) 30%, rgba(255,255,255,0.06) 54%, transparent 74%)",
             }}
           />
 

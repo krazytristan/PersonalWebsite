@@ -326,16 +326,14 @@ export default function About({ onResume }) {
         direction="ltr"
       />
 
-      {/* Subtle Atmospheric Studio Glows */}
+      {/* Subtle Atmospheric Studio Glows (radial gradients avoid heavy offscreen blur passes) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-24 right-[-10%] w-[520px] h-[520px] rounded-full blur-[160px]"
-        style={{ background: "rgba(var(--brand-primary-rgb), 0.1)" }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-40 left-[-12%] w-[460px] h-[460px] rounded-full blur-[160px]"
-        style={{ background: "rgba(var(--brand-accent-rgb), 0.08)" }}
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(circle 420px at 92% 16%, rgba(var(--brand-primary-rgb), 0.065) 0%, rgba(var(--brand-primary-rgb), 0.02) 45%, transparent 75%), radial-gradient(circle 400px at 6% 84%, rgba(var(--brand-accent-rgb), 0.055) 0%, rgba(var(--brand-accent-rgb), 0.015) 45%, transparent 75%)",
+        }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 space-y-16 sm:space-y-20">

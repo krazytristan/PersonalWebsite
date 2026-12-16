@@ -23,7 +23,7 @@ export default function ExperienceTimeline() {
   return (
     <section
       id="experience"
-      className="relative py-36 bg-brand-bg overflow-hidden"
+      className="relative py-36 bg-transparent overflow-hidden"
     >
       {/* ================= HEADER ================= */}
       <div className="text-center mb-24">

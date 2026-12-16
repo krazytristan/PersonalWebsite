@@ -1156,8 +1156,14 @@ export default function AdminDashboard() {
         />
 
         {/* Ambient Atmospheric Glows */}
-        <div className="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] bg-brand-primary/12 rounded-full blur-[150px] pointer-events-none" />
-        <div className="absolute bottom-1/4 right-1/4 w-[420px] h-[420px] bg-brand-accent/10 rounded-full blur-[130px] pointer-events-none" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(circle 360px at 32% 28%, rgba(var(--brand-primary-rgb), 0.08) 0%, transparent 72%), radial-gradient(circle 320px at 76% 74%, rgba(var(--brand-accent-rgb), 0.07) 0%, transparent 72%)",
+          }}
+        />
 
         <motion.div
           initial={{ opacity: 0, scale: 0.97, y: 12 }}

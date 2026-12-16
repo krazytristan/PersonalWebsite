@@ -153,6 +153,7 @@ body {
   color: var(--brand-text);
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
 }
 
@@ -210,6 +211,15 @@ html.app-ready {
 /* =====================================================
    REDUCED MOTION
    ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .ambient-gpu-layer {
+    animation: none !important;
+  }
+}
+
 html.reduced-motion {
   scroll-behavior: auto !important;
 }
@@ -285,29 +295,60 @@ html.dark .glass-elevated,
   box-shadow: var(--specular-highlight), 0 28px 70px -16px rgba(0, 0, 0, 0.80);
 }
 
+/* Fallback for browsers or reduced-transparency environments without backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel,
+  .glass-card,
+  .glass-subtle,
+  .glass-elevated {
+    background: var(--brand-card);
+  }
+}
+
 /* Smooth theme & persona transitions */
 body, header, nav, footer, section, .glass-card, .glass-panel {
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 /* =====================================================
-   BACKGROUND GRIDS & DOT MATRICES
+   BACKGROUND GRIDS, ARCHITECTURAL DRAFTING MATRIX & MASKS
    ===================================================== */
 .bg-grid-pattern {
   background-size: 36px 36px;
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(23, 23, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.04) 1px, transparent 1px);
 }
 
 html.dark .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.036) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.036) 1px, transparent 1px);
+}
+
+.bg-grid-architectural {
+  background-size: 144px 144px, 144px 144px, 144px 144px, 36px 36px, 36px 36px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  background-image:
+    radial-gradient(circle at 0.5px 0.5px, rgba(23, 23, 23, 0.14) 0px, rgba(23, 23, 23, 0.14) 1px, transparent 1.35px),
+    linear-gradient(to right, rgba(23, 23, 23, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(23, 23, 23, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.022) 1px, transparent 1px);
+}
+
+html.dark .bg-grid-architectural,
+[data-theme="dark"] .bg-grid-architectural {
+  background-image:
+    radial-gradient(circle at 0.5px 0.5px, rgba(255, 255, 255, 0.15) 0px, rgba(255, 255, 255, 0.15) 1px, transparent 1.35px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.048) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.048) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
 }
 
 .bg-dot-pattern {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(23, 23, 23, 0.12) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -316,20 +357,165 @@ html.dark .bg-dot-pattern {
 }
 
 .mask-radial {
-  mask-image: radial-gradient(ellipse at center, black 40%, transparent 82%);
   -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 82%);
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 82%);
+}
+
+.mask-architectural {
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 42%, black 24%, rgba(0, 0, 0, 0.5) 60%, transparent 94%);
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 42%, black 24%, rgba(0, 0, 0, 0.5) 60%, transparent 94%);
 }
 
 /* =====================================================
-   SUBTLE NOISE GRAIN
+   AMBIENT GPU COMPOSITOR BACKDROP & TILED NOISE GRAIN
    ===================================================== */
+.ambient-backdrop-stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100lvh;
+  contain: layout style paint;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+}
+
+@keyframes ambientDriftSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes ambientDriftReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-3%, -2%, 0) scale(0.95);
+    opacity: 0.98;
+  }
+}
+
+@keyframes ambientDriftCenter {
+  0%, 100% {
+    transform: translate3d(-6%, 0, 0) scale(0.96);
+    opacity: 0.45;
+  }
+  33% {
+    transform: translate3d(6%, -4%, 0) scale(1.06);
+    opacity: 0.82;
+  }
+  66% {
+    transform: translate3d(2%, 5%, 0) scale(1.02);
+    opacity: 0.65;
+  }
+}
+
+@keyframes ambientSweepVertical {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(0, 112vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ambientSweepHorizontal {
+  0% {
+    transform: translate3d(-15vw, 0, 0);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.5;
+  }
+  86% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(115vw, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ambientOrbitSpin {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(360deg);
+  }
+}
+
+.ambient-halo-primary {
+  animation: ambientDriftSlow 16s ease-in-out infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ambient-halo-secondary {
+  animation: ambientDriftReverse 20s ease-in-out infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ambient-halo-center {
+  animation: ambientDriftCenter 24s ease-in-out infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ambient-sweep-y {
+  animation: ambientSweepVertical 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-sweep-x {
+  animation: ambientSweepHorizontal 19s cubic-bezier(0.22, 1, 0.36, 1) 4s infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-orbit-cw {
+  animation: ambientOrbitSpin 72s linear infinite;
+  will-change: transform;
+}
+
+.ambient-orbit-ccw {
+  animation: ambientOrbitSpin 54s linear infinite reverse;
+  will-change: transform;
+}
+
 .noise-overlay {
   pointer-events: none;
   position: absolute;
   inset: 0;
   z-index: 1;
-  opacity: 0.02;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.018;
+  background-repeat: repeat;
+  background-size: 160px 160px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html.dark .noise-overlay,
+[data-theme="dark"] .noise-overlay {
+  opacity: 0.028;
 }
 
 /* =====================================================

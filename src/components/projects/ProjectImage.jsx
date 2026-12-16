@@ -120,19 +120,19 @@ export default function ProjectImage({
               }
             : undefined
         }
-        className="relative rounded-2xl overflow-hidden bg-[#111111] border border-white/[0.12] shadow-[0_28px_72px_-24px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] group/img transition-[border-color,box-shadow] duration-300 hover:border-white/30 hover:shadow-[0_34px_84px_-22px_rgba(0,0,0,0.95),0_0_40px_-14px_rgba(212,212,212,0.16)] will-change-transform"
+        className="relative rounded-2xl overflow-hidden glass-panel group/img transition-[border-color,box-shadow] duration-300 hover:border-brand-primary/35 will-change-transform"
       >
-        {/* Minimal Dark Monochrome Studio Header Bar */}
-        <div className="px-4 py-2.5 bg-[#171717] border-b border-white/[0.10] flex items-center justify-between gap-3">
+        {/* Minimal Monochrome Studio Header Bar */}
+        <div className="px-4 py-2.5 bg-brand-surface/80 border-b border-brand-border flex items-center justify-between gap-3">
           <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="w-2 h-2 rounded-full bg-white/30" />
-            <span className="w-2 h-2 rounded-full bg-white/20" />
-            <span className="w-2 h-2 rounded-full bg-white/10" />
+            <span className="w-2 h-2 rounded-full bg-brand-muted/50" />
+            <span className="w-2 h-2 rounded-full bg-brand-muted/35" />
+            <span className="w-2 h-2 rounded-full bg-brand-muted/20" />
           </div>
-          <span className="text-[10px] font-mono tracking-[0.16em] uppercase text-[#858585] truncate">
+          <span className="text-[10px] font-mono tracking-[0.16em] uppercase text-brand-muted truncate">
             {slug || "case-study"}
           </span>
-          <span className="text-[10px] font-mono font-bold tracking-[0.16em] text-[#D4D4D4] tabular-nums">
+          <span className="text-[10px] font-mono font-bold tracking-[0.16em] text-brand-text tabular-nums">
             {numberLabel}
           </span>
         </div>

@@ -36,13 +36,17 @@ import { sounds } from "../utils/audio";
 const DARK_MONO_VARS = {
   "--brand-primary": "#FFFFFF",
   "--brand-primary-rgb": "255, 255, 255",
+  "--brand-on-primary": "#090909",
   "--brand-accent": "#A3A3A3",
   "--brand-accent-rgb": "163, 163, 163",
+  "--brand-cyan": "#D4D4D4",
   "--brand-bg": "#090909",
   "--brand-bg-rgb": "9, 9, 9",
   "--brand-surface": "#111111",
   "--brand-card": "#1E1E1E",
   "--brand-text": "#FFFFFF",
+  "--brand-text-secondary": "#B3B3B3",
+  "--brand-muted": "#858585",
   "--brand-border": "rgba(255, 255, 255, 0.12)",
   "--brand-subtle": "#171717",
 };
@@ -478,7 +482,7 @@ export default function PostPage() {
     <div
       data-theme="dark"
       style={DARK_MONO_VARS}
-      className="dark relative min-h-screen bg-[#090909] text-white overflow-x-clip flex flex-col"
+      className="dark relative min-h-screen bg-transparent text-white overflow-x-clip flex flex-col"
     >
       <SEO
         title={`${title} — The Journal | Tristan Jorge Cuartero`}
@@ -660,7 +664,7 @@ export default function PostPage() {
           >
             {hasToc && (
               <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
-                <div className="p-5 sm:p-6 rounded-2xl bg-[#111111] border border-white/[0.12] space-y-4">
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#111111]/78 backdrop-blur-md border border-white/[0.12] space-y-4">
                   <div className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#D4D4D4] flex items-center gap-2">
                     <List className="w-3.5 h-3.5 text-[#A3A3A3]" />
                     <span>In This Article</span>
@@ -703,7 +707,7 @@ export default function PostPage() {
                 initial={reduceMotion ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.08, duration: 0.45 }}
-                className="p-6 sm:p-10 rounded-3xl bg-[#111111] border border-white/[0.12] text-white text-[15px] sm:text-[17px] leading-[1.82] [&_h2]:text-white [&_h2]:text-2xl [&_h2]:sm:text-3xl [&_h2]:font-black [&_h2]:tracking-tight [&_h2]:mt-8 [&_h3]:text-white [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-6 [&_h4]:text-white [&_h4]:text-lg [&_h4]:font-bold [&_h4]:mt-6 [&_p]:text-[#B3B3B3] [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-[#D4D4D4] [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:text-[#B3B3B3] [&_blockquote]:border-l-2 [&_blockquote]:border-white/40 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-[#D4D4D4] [&_pre]:rounded-2xl [&_pre]:bg-[#090909] [&_pre]:border [&_pre]:border-white/[0.12] [&_pre]:p-4 [&_pre]:overflow-x-auto [&_table]:w-full [&_table]:border-collapse [&_th]:border-b [&_th]:border-white/20 [&_th]:p-2 [&_th]:text-left [&_td]:border-b [&_td]:border-white/10 [&_td]:p-2"
+                className="p-6 sm:p-10 rounded-3xl bg-[#111111]/78 backdrop-blur-md border border-white/[0.12] text-white text-[15px] sm:text-[17px] leading-[1.82] [&_h2]:text-white [&_h2]:text-2xl [&_h2]:sm:text-3xl [&_h2]:font-black [&_h2]:tracking-tight [&_h2]:mt-8 [&_h3]:text-white [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-6 [&_h4]:text-white [&_h4]:text-lg [&_h4]:font-bold [&_h4]:mt-6 [&_p]:text-[#B3B3B3] [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-[#D4D4D4] [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:text-[#B3B3B3] [&_blockquote]:border-l-2 [&_blockquote]:border-white/40 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-[#D4D4D4] [&_pre]:rounded-2xl [&_pre]:bg-[#090909] [&_pre]:border [&_pre]:border-white/[0.12] [&_pre]:p-4 [&_pre]:overflow-x-auto [&_table]:w-full [&_table]:border-collapse [&_th]:border-b [&_th]:border-white/20 [&_th]:p-2 [&_th]:text-left [&_td]:border-b [&_td]:border-white/10 [&_td]:p-2"
               >
                 {post?.contentString ? (
                   <RichCmsContent text={post.contentString} />

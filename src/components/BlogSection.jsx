@@ -22,20 +22,6 @@ import { getStoredPosts } from "../data/posts";
 import SectionWatermark from "./motion/SectionWatermark";
 import { sounds } from "../utils/audio";
 
-const DARK_MONO_VARS = {
-  "--brand-primary": "#FFFFFF",
-  "--brand-primary-rgb": "255, 255, 255",
-  "--brand-accent": "#A3A3A3",
-  "--brand-accent-rgb": "163, 163, 163",
-  "--brand-bg": "#090909",
-  "--brand-bg-rgb": "9, 9, 9",
-  "--brand-surface": "#111111",
-  "--brand-card": "#1E1E1E",
-  "--brand-text": "#FFFFFF",
-  "--brand-border": "rgba(255, 255, 255, 0.12)",
-  "--brand-subtle": "#171717",
-};
-
 function formatPostDate(dateStr) {
   if (!dateStr) return "";
   return new Date(dateStr).toLocaleDateString(undefined, {
@@ -118,7 +104,7 @@ function FeaturedArticleMedia({ src, alt, category }) {
             ? { rotateX, rotateY, transformStyle: "preserve-3d" }
             : undefined
         }
-        className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#171717] border border-white/[0.12] shadow-[0_28px_72px_-24px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] group-hover:border-white/30 transition-colors duration-300 will-change-transform"
+        className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-brand-surface border border-brand-border shadow-card group-hover:border-brand-primary/35 transition-colors duration-300 will-change-transform"
       >
         {src ? (
           <img
@@ -188,7 +174,7 @@ function JournalStoryCard({ post, index, spanClass = "", wide = false, reduceMot
       <Link
         to={`/blog/${slug}`}
         onClick={() => sounds.playClick()}
-        className={`group h-full rounded-3xl bg-[#1E1E1E] border border-white/[0.12] hover:border-white/30 overflow-hidden transition-[border-color,box-shadow] duration-300 shadow-[0_20px_54px_-24px_rgba(0,0,0,0.85)] ${
+        className={`group h-full rounded-3xl glass-card overflow-hidden ${
           wide
             ? "grid md:grid-cols-12 items-stretch"
             : "flex flex-col justify-between"
@@ -196,10 +182,10 @@ function JournalStoryCard({ post, index, spanClass = "", wide = false, reduceMot
       >
         {/* Cover Frame */}
         <div
-          className={`relative overflow-hidden bg-[#111111] ${
+          className={`relative overflow-hidden bg-brand-surface ${
             wide
-              ? "md:col-span-6 aspect-[16/10] md:aspect-auto md:min-h-[270px] border-b md:border-b-0 md:border-r border-white/[0.10]"
-              : "aspect-[16/10] border-b border-white/[0.10]"
+              ? "md:col-span-6 aspect-[16/10] md:aspect-auto md:min-h-[270px] border-b md:border-b-0 md:border-r border-brand-border"
+              : "aspect-[16/10] border-b border-brand-border"
           }`}
         >
           {post.cover ? (
@@ -231,14 +217,14 @@ function JournalStoryCard({ post, index, spanClass = "", wide = false, reduceMot
           } flex flex-col justify-between space-y-5`}
         >
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#858585]">
-              <span className="inline-flex items-center gap-1.5 text-[#A3A3A3]">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-brand-muted">
+              <span className="inline-flex items-center gap-1.5 text-brand-secondaryText">
                 <Calendar className="w-3 h-3" />
                 {formatPostDate(post.date)}
               </span>
               {readTime && (
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="w-3 h-3 text-[#A3A3A3]" />
+                  <Clock className="w-3 h-3 text-brand-muted" />
                   {readTime}
                 </span>
               )}
@@ -247,24 +233,24 @@ function JournalStoryCard({ post, index, spanClass = "", wide = false, reduceMot
             <h4
               className={`${
                 wide ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"
-              } font-extrabold tracking-[-0.02em] leading-snug text-white group-hover:text-[#D4D4D4] transition-colors`}
+              } font-extrabold tracking-[-0.02em] leading-snug text-brand-text group-hover:opacity-85 transition-opacity`}
             >
               {post.title}
             </h4>
 
-            <p className="text-sm text-[#B3B3B3] leading-relaxed line-clamp-3">
+            <p className="text-sm text-brand-secondaryText leading-relaxed line-clamp-3">
               {post.excerpt}
             </p>
           </div>
 
-          <div className="pt-4 border-t border-white/[0.10] flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.14em] text-white group-hover:text-[#D4D4D4] transition-colors">
+          <div className="pt-4 border-t border-brand-border flex items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.14em] text-brand-text group-hover:opacity-80 transition-opacity">
               <span>Read Article</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </span>
 
             {post.tags?.length > 1 && (
-              <span className="text-[10px] font-mono text-[#858585] truncate max-w-[140px]">
+              <span className="text-[10px] font-mono text-brand-muted truncate max-w-[140px]">
                 #{post.tags[1]}
               </span>
             )}
@@ -353,9 +339,7 @@ export default function BlogSection({ isArchivePage = false }) {
   return (
     <section
       id="blog"
-      data-theme="dark"
-      style={DARK_MONO_VARS}
-      className="dark relative py-24 sm:py-32 lg:py-36 bg-[#090909] text-white overflow-hidden border-t border-white/[0.12]"
+      className="relative py-24 sm:py-32 lg:py-36 bg-transparent text-brand-text overflow-hidden border-t border-brand-border"
     >
       <SectionWatermark
         index="07"
@@ -370,7 +354,7 @@ export default function BlogSection({ isArchivePage = false }) {
         className="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
         style={{
           background:
-            "radial-gradient(ellipse 65% 50% at 85% 15%, rgba(255, 255, 255, 0.05) 0%, rgba(163, 163, 163, 0.02) 45%, transparent 75%)",
+            "radial-gradient(ellipse 65% 50% at 85% 15%, rgba(var(--brand-primary-rgb), 0.05) 0%, rgba(var(--brand-accent-rgb), 0.02) 45%, transparent 75%)",
         }}
       />
 
@@ -382,9 +366,9 @@ export default function BlogSection({ isArchivePage = false }) {
               initial={reduceMotion ? false : { opacity: 0.15, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.06 }}
-              className="inline-flex items-center gap-3 text-xs font-mono tracking-[0.22em] uppercase text-[#D4D4D4]"
+              className="inline-flex items-center gap-3 text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
             >
-              <span className="w-8 h-px bg-[#A3A3A3]" />
+              <span className="w-8 h-px bg-brand-muted" />
               <span>THOUGHTS · INSIGHTS · EXPERIENCES</span>
             </motion.div>
 
@@ -393,10 +377,10 @@ export default function BlogSection({ isArchivePage = false }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.06 }}
               transition={{ delay: 0.05 }}
-              className="text-[clamp(2.5rem,6vw,4.9rem)] font-black tracking-[-0.04em] leading-[0.94] text-white"
+              className="text-[clamp(2.5rem,6vw,4.9rem)] font-black tracking-[-0.04em] leading-[0.94] text-brand-text"
             >
               The{" "}
-              <span className="editorial-cursive text-[#D4D4D4]">Journal.</span>
+              <span className="gradient-brand editorial-cursive">Journal.</span>
             </motion.h2>
 
             <motion.p
@@ -404,12 +388,12 @@ export default function BlogSection({ isArchivePage = false }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.06 }}
               transition={{ delay: 0.1 }}
-              className="text-base sm:text-lg text-[#B3B3B3] leading-relaxed max-w-2xl"
+              className="text-base sm:text-lg text-brand-secondaryText leading-relaxed max-w-2xl"
             >
               Ideas, experiences, and practical insights on software
               development, technology, education, and building meaningful
               digital{" "}
-              <span className="editorial-cursive text-white">experiences.</span>
+              <span className="editorial-cursive text-brand-text">experiences.</span>
             </motion.p>
           </div>
 
@@ -421,54 +405,54 @@ export default function BlogSection({ isArchivePage = false }) {
             transition={{ delay: 0.12 }}
             className="flex flex-col items-start lg:items-end gap-4 shrink-0"
           >
-            <div className="flex items-center gap-4 text-xs font-mono text-[#858585]">
+            <div className="flex items-center gap-4 text-xs font-mono text-brand-muted">
               <span>
                 Published Issues:{" "}
-                <strong className="text-white tabular-nums">
+                <strong className="text-brand-text tabular-nums">
                   {String(publishedPosts.length).padStart(2, "0")}
                 </strong>
               </span>
-              <span className="w-8 h-px bg-[#A3A3A3]/60 hidden sm:inline-block" />
-              <span className="hidden sm:inline text-[10px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+              <span className="w-8 h-px bg-brand-border hidden sm:inline-block" />
+              <span className="hidden sm:inline text-[10px] uppercase tracking-[0.2em] text-brand-muted">
                 Edition 2026
               </span>
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
               <div className="relative w-full sm:w-64">
-                <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#858585]" />
+                <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search articles & topics..."
                   aria-label="Search articles"
-                  className="w-full pl-9 pr-8 py-2.5 rounded-full bg-[#171717] border border-white/[0.12] text-xs font-mono text-white placeholder-[#858585] focus:outline-none focus:border-white/40 transition-colors"
+                  className="w-full pl-9 pr-8 py-2.5 rounded-full glass-subtle text-xs font-mono text-brand-text placeholder-brand-muted focus:outline-none focus:border-brand-primary/50 transition-colors"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
                     aria-label="Clear article search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#858585] hover:text-white transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-text transition-colors"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
                 )}
               </div>
 
-              <div className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-[#171717] border border-white/[0.12] text-xs font-mono text-white">
-                <ArrowUpDown className="w-3.5 h-3.5 text-[#A3A3A3] shrink-0" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full glass-subtle text-xs font-mono text-brand-text">
+                <ArrowUpDown className="w-3.5 h-3.5 text-brand-muted shrink-0" />
                 <select
                   value={sortOrder}
                   onChange={(e) => setSortOrder(e.target.value)}
                   aria-label="Sort articles"
-                  className="bg-transparent focus:outline-none cursor-pointer text-white"
+                  className="bg-transparent focus:outline-none cursor-pointer text-brand-text"
                 >
-                  <option value="newest" className="bg-[#111111] text-white">
+                  <option value="newest" className="bg-brand-surface text-brand-text">
                     Newest First
                   </option>
-                  <option value="oldest" className="bg-[#111111] text-white">
+                  <option value="oldest" className="bg-brand-surface text-brand-text">
                     Oldest First
                   </option>
                 </select>
@@ -478,7 +462,7 @@ export default function BlogSection({ isArchivePage = false }) {
         </div>
 
         {/* ================= 2. CATEGORY FILTERS ================= */}
-        <div className="mb-12 sm:mb-14 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.12]">
+        <div className="mb-12 sm:mb-14 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-brand-border">
           <div className="flex flex-wrap items-center gap-2">
             {categories.map(({ label, count }) => {
               const isActive = selectedCategory === label;
@@ -490,10 +474,10 @@ export default function BlogSection({ isArchivePage = false }) {
                     sounds.playClick();
                     setSelectedCategory(label);
                   }}
-                  className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs font-mono whitespace-nowrap transition-colors border focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
+                  className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs font-mono whitespace-nowrap transition-colors border focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/60 ${
                     isActive
-                      ? "text-[#090909] font-bold border-transparent"
-                      : "text-[#B3B3B3] border-white/[0.10] bg-[#111111] hover:text-white hover:border-white/25"
+                      ? "text-brand-onPrimary font-bold border-transparent"
+                      : "text-brand-secondaryText glass-subtle hover:text-brand-text hover:border-brand-primary/35"
                   }`}
                 >
                   {isActive && (
@@ -504,13 +488,13 @@ export default function BlogSection({ isArchivePage = false }) {
                         stiffness: 380,
                         damping: 32,
                       }}
-                      className="absolute inset-0 rounded-full bg-white -z-0 shadow-md"
+                      className="absolute inset-0 rounded-full bg-brand-primary -z-0 shadow-md"
                     />
                   )}
                   <span className="relative z-10">{label}</span>
                   <span
                     className={`relative z-10 text-[10px] tabular-nums ${
-                      isActive ? "text-[#090909]/70" : "text-[#858585]"
+                      isActive ? "opacity-75" : "text-brand-muted"
                     }`}
                   >
                     {count}
@@ -520,11 +504,11 @@ export default function BlogSection({ isArchivePage = false }) {
             })}
           </div>
 
-          <div className="flex items-center gap-3 text-xs font-mono text-[#858585] tabular-nums">
+          <div className="flex items-center gap-3 text-xs font-mono text-brand-muted tabular-nums">
             <span>
               Showing{" "}
-              <strong className="text-white">{filteredPosts.length}</strong> of{" "}
-              <strong className="text-[#D4D4D4]">
+              <strong className="text-brand-text">{filteredPosts.length}</strong> of{" "}
+              <strong className="text-brand-secondaryText">
                 {publishedPosts.length}
               </strong>{" "}
               {publishedPosts.length === 1 ? "article" : "articles"}
@@ -534,7 +518,7 @@ export default function BlogSection({ isArchivePage = false }) {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="px-3 py-1 rounded-full bg-[#171717] border border-white/[0.12] hover:border-white/35 text-[11px] text-[#D4D4D4] hover:text-white transition-colors"
+                className="px-3 py-1 rounded-full glass-subtle hover:border-brand-primary/40 text-[11px] text-brand-secondaryText hover:text-brand-text transition-colors"
               >
                 Clear
               </button>
@@ -553,11 +537,11 @@ export default function BlogSection({ isArchivePage = false }) {
             className="space-y-16 sm:space-y-20"
           >
             {filteredPosts.length === 0 ? (
-              <div className="py-16 px-6 text-center rounded-3xl border border-white/[0.12] bg-[#111111] space-y-4">
-                <p className="text-sm font-mono text-[#B3B3B3]">
+              <div className="py-16 px-6 text-center rounded-3xl glass-card space-y-4">
+                <p className="text-sm font-mono text-brand-secondaryText">
                   No articles match{" "}
                   {searchQuery ? (
-                    <span className="text-white">
+                    <span className="text-brand-text">
                       &ldquo;{searchQuery}&rdquo;
                     </span>
                   ) : (
@@ -568,7 +552,7 @@ export default function BlogSection({ isArchivePage = false }) {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#090909] hover:bg-[#D4D4D4] text-xs font-mono font-bold uppercase tracking-[0.14em] transition-colors"
+                  className="btn-mono-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-[0.14em]"
                 >
                   Clear Filters
                 </button>
@@ -588,7 +572,7 @@ export default function BlogSection({ isArchivePage = false }) {
                     <Link
                       to={`/blog/${featuredPost.slug || featuredPost.id}`}
                       onClick={() => sounds.playClick()}
-                      className="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center p-5 sm:p-8 lg:p-10 rounded-3xl bg-[#111111] border border-white/[0.12] hover:border-white/30 shadow-[0_28px_80px_-32px_rgba(0,0,0,0.9)] transition-colors duration-300"
+                      className="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center p-5 sm:p-8 lg:p-10 rounded-3xl glass-card"
                     >
                       <div className="lg:col-span-7">
                         <FeaturedArticleMedia
@@ -601,14 +585,14 @@ export default function BlogSection({ isArchivePage = false }) {
                       </div>
 
                       <div className="lg:col-span-5 space-y-5">
-                        <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#858585]">
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#252525] border border-white/[0.12] text-[#D4D4D4]">
+                        <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-brand-muted">
+                          <span className="px-2.5 py-0.5 rounded-full glass-subtle text-brand-secondaryText">
                             {featuredPost.category ||
                               featuredPost.tags?.[0] ||
                               "Engineering"}
                           </span>
                           {featuredPost.date && (
-                            <span className="inline-flex items-center gap-1.5 text-[#A3A3A3]">
+                            <span className="inline-flex items-center gap-1.5 text-brand-secondaryText">
                               <Calendar className="w-3.5 h-3.5" />
                               {formatPostDate(featuredPost.date)}
                             </span>
@@ -616,26 +600,26 @@ export default function BlogSection({ isArchivePage = false }) {
                           {(featuredPost.readTime ||
                             featuredPost.readingTimeText) && (
                             <span className="inline-flex items-center gap-1.5">
-                              <Clock className="w-3.5 h-3.5 text-[#A3A3A3]" />
+                              <Clock className="w-3.5 h-3.5 text-brand-muted" />
                               {featuredPost.readTime ||
                                 featuredPost.readingTimeText}
                             </span>
                           )}
                         </div>
 
-                        <h3 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-black tracking-[-0.03em] leading-[1.08] text-white group-hover:text-[#D4D4D4] transition-colors">
+                        <h3 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-black tracking-[-0.03em] leading-[1.08] text-brand-text group-hover:opacity-85 transition-opacity">
                           {featuredPost.title}
                         </h3>
 
-                        <p className="text-sm sm:text-[15px] text-[#B3B3B3] leading-relaxed">
+                        <p className="text-sm sm:text-[15px] text-brand-secondaryText leading-relaxed">
                           {featuredPost.excerpt}
                         </p>
 
-                        <div className="flex items-center gap-2.5 text-xs font-mono text-[#A3A3A3]">
-                          <User className="w-3.5 h-3.5 text-[#858585]" />
+                        <div className="flex items-center gap-2.5 text-xs font-mono text-brand-secondaryText">
+                          <User className="w-3.5 h-3.5 text-brand-muted" />
                           <span>
                             By{" "}
-                            <strong className="text-white font-semibold">
+                            <strong className="text-brand-text font-semibold">
                               {featuredPost.author || "Tristan Jorge Cuartero"}
                             </strong>
                           </span>
@@ -646,7 +630,7 @@ export default function BlogSection({ isArchivePage = false }) {
                             {featuredPost.tags.map((tag) => (
                               <span
                                 key={tag}
-                                className="px-2.5 py-0.5 rounded-full bg-[#171717] border border-white/[0.10] text-[10px] font-mono text-[#A3A3A3]"
+                                className="px-2.5 py-0.5 rounded-full glass-subtle text-[10px] font-mono text-brand-muted"
                               >
                                 #{tag}
                               </span>
@@ -654,8 +638,8 @@ export default function BlogSection({ isArchivePage = false }) {
                           </div>
                         )}
 
-                        <div className="pt-4 border-t border-white/[0.10] flex items-center justify-between gap-4">
-                          <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#090909] group-hover:bg-[#D4D4D4] text-xs font-mono font-bold uppercase tracking-[0.14em] transition-colors">
+                        <div className="pt-4 border-t border-brand-border flex items-center justify-between gap-4">
+                          <span className="btn-mono-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-[0.14em]">
                             <span>Read Article</span>
                             <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                           </span>
@@ -668,20 +652,20 @@ export default function BlogSection({ isArchivePage = false }) {
                 {/* ---------- 02 — LATEST STORIES ---------- */}
                 {remainingPosts.length > 0 && (
                   <div className="space-y-8 sm:space-y-10">
-                    <div className="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-white/[0.10]">
+                    <div className="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-brand-border">
                       <div className="space-y-2">
-                        <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#A3A3A3]">
+                        <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-brand-muted">
                           02 — Journal Collection
                         </div>
-                        <h3 className="text-2xl sm:text-4xl font-black tracking-[-0.03em] text-white">
+                        <h3 className="text-2xl sm:text-4xl font-black tracking-[-0.03em] text-brand-text">
                           Latest{" "}
-                          <span className="editorial-cursive text-[#D4D4D4]">
+                          <span className="gradient-brand editorial-cursive">
                             Stories
                           </span>
                         </h3>
                       </div>
 
-                      <span className="text-xs font-mono text-[#858585] tabular-nums">
+                      <span className="text-xs font-mono text-brand-muted tabular-nums">
                         {String(remainingPosts.length).padStart(2, "0")}{" "}
                         {remainingPosts.length === 1 ? "story" : "stories"}
                       </span>
@@ -716,7 +700,7 @@ export default function BlogSection({ isArchivePage = false }) {
 
         {/* ================= 4. JOURNAL FOOTER BAR ================= */}
         {!isArchivePage && (
-          <div className="mt-14 pt-6 border-t border-white/[0.12] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-[#858585]">
+          <div className="mt-14 pt-6 border-t border-brand-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-brand-muted">
             <span>
               Technical essays authored by Tristan Jorge Cuartero — IT Educator
               &amp; Software Developer.
@@ -725,7 +709,7 @@ export default function BlogSection({ isArchivePage = false }) {
             <Link
               to="/blog"
               onClick={() => sounds.playClick()}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#171717] border border-white/[0.14] text-white hover:bg-[#252525] hover:border-white/35 transition-colors group shrink-0"
+              className="btn-mono-secondary inline-flex items-center gap-2 px-5 py-2.5 rounded-full transition-colors group shrink-0"
             >
               <span>Browse Full Journal Archive</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

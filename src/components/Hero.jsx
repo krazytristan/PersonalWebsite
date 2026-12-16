@@ -156,15 +156,7 @@ export default function Hero({
       id="home"
       className="relative min-h-[100svh] lg:h-[100svh] lg:min-h-[660px] lg:max-h-[1060px] flex flex-col justify-between pt-20 sm:pt-24 pb-4 sm:pb-6 overflow-hidden bg-transparent text-brand-text transition-colors"
     >
-      {/* ================= LAYER 0: ARCHITECTURAL BACKDROP & LIGHTING ================= */}
-      <motion.div
-        aria-hidden="true"
-        initial={reduceMotion ? false : { opacity: 0 }}
-        animate={showContent ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: 0.9, ease: "easeOut" }}
-        className="pointer-events-none absolute inset-0 bg-grid-pattern mask-radial opacity-25 dark:opacity-35"
-      />
-
+      {/* ================= LAYER 0: FOCUSED HERO KEY LIGHT ================= */}
       <motion.div
         aria-hidden="true"
         initial={reduceMotion ? false : { opacity: 0, scale: 0.92 }}
@@ -175,12 +167,9 @@ export default function Hero({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 38%, rgba(var(--brand-primary-rgb), 0.14) 0%, rgba(var(--brand-accent-rgb), 0.06) 38%, transparent 72%)",
+            "radial-gradient(circle at 50% 38%, rgba(var(--brand-primary-rgb), 0.12) 0%, rgba(var(--brand-accent-rgb), 0.05) 38%, transparent 72%)",
         }}
       />
-
-      {/* Subtle Film Grain Texture */}
-      <div className="noise-overlay opacity-[0.04]" />
 
       {/* ================= LAYER 0.25: KINETIC EDITORIAL WATERMARK ================= */}
       <div

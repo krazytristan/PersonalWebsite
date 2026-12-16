@@ -36,13 +36,17 @@ import { sounds } from "../utils/audio";
 const DARK_MONO_VARS = {
   "--brand-primary": "#FFFFFF",
   "--brand-primary-rgb": "255, 255, 255",
+  "--brand-on-primary": "#090909",
   "--brand-accent": "#A3A3A3",
   "--brand-accent-rgb": "163, 163, 163",
+  "--brand-cyan": "#D4D4D4",
   "--brand-bg": "#090909",
   "--brand-bg-rgb": "9, 9, 9",
   "--brand-surface": "#111111",
   "--brand-card": "#1E1E1E",
   "--brand-text": "#FFFFFF",
+  "--brand-text-secondary": "#B3B3B3",
+  "--brand-muted": "#858585",
   "--brand-border": "rgba(255, 255, 255, 0.12)",
   "--brand-subtle": "#171717",
 };
@@ -130,7 +134,7 @@ export default function ProjectDetailPage() {
     <div
       data-theme="dark"
       style={DARK_MONO_VARS}
-      className="dark relative min-h-screen bg-[#090909] text-white overflow-x-clip flex flex-col"
+      className="dark relative min-h-screen bg-transparent text-white overflow-x-clip flex flex-col"
     >
       <SEO
         title={`${project.title} — Case Study | Tristan Jorge Cuartero`}
@@ -245,7 +249,7 @@ export default function ProjectDetailPage() {
           </motion.header>
 
           {/* Hero Showcase Frame & Interactive Multi-Image Gallery */}
-          <div className="mb-14 rounded-3xl overflow-hidden bg-[#111111] border border-white/[0.12] shadow-[0_30px_90px_-30px_rgba(0,0,0,0.9)]">
+          <div className="mb-14 rounded-3xl overflow-hidden bg-[#111111]/80 backdrop-blur-md border border-white/[0.12] shadow-[0_30px_90px_-30px_rgba(0,0,0,0.9)]">
             {/* Monochrome Top Studio Rail */}
             <div className="px-4 sm:px-6 py-3 bg-[#171717] border-b border-white/[0.10] flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -356,7 +360,7 @@ export default function ProjectDetailPage() {
           {/* Split Case Study Content: Sticky TOC (Left 4) + Technical Narrative (Right 8) */}
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
-              <div className="p-6 rounded-2xl bg-[#111111] border border-white/[0.12] space-y-5">
+              <div className="p-6 rounded-2xl bg-[#111111]/78 backdrop-blur-md border border-white/[0.12] space-y-5">
                 <div className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#D4D4D4] flex items-center gap-2">
                   <Layers className="w-3.5 h-3.5 text-[#A3A3A3]" />
                   <span>Case Study Index</span>

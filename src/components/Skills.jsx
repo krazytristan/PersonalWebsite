@@ -274,8 +274,11 @@ function Skill3DSpecimenStage({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full blur-[95px]"
-          style={{ background: "rgba(var(--brand-primary-rgb), 0.14)" }}
+          className="pointer-events-none absolute inset-x-0 top-0 h-72"
+          style={{
+            background:
+              "radial-gradient(circle 220px at 50% 10%, rgba(var(--brand-primary-rgb), 0.095) 0%, rgba(var(--brand-primary-rgb), 0.03) 45%, transparent 78%)",
+          }}
         />
 
         {/* Top Bar: Specimen Index + Navigation */}
@@ -608,8 +611,11 @@ export default function Skills() {
       {/* Subtle Monochrome Studio Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-40 right-[-10%] w-[460px] h-[460px] rounded-full blur-[160px]"
-        style={{ background: "rgba(var(--brand-primary-rgb), 0.09)" }}
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(circle 420px at 94% 24%, rgba(var(--brand-primary-rgb), 0.06) 0%, rgba(var(--brand-primary-rgb), 0.02) 45%, transparent 75%)",
+        }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 space-y-16 sm:space-y-20">

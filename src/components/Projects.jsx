@@ -15,20 +15,6 @@ import SectionWatermark from "./motion/SectionWatermark";
 
 const FEATURED_VARIANTS = ["image-left", "image-right", "panoramic"];
 
-const DARK_MONO_VARS = {
-  "--brand-primary": "#FFFFFF",
-  "--brand-primary-rgb": "255, 255, 255",
-  "--brand-accent": "#A3A3A3",
-  "--brand-accent-rgb": "163, 163, 163",
-  "--brand-bg": "#090909",
-  "--brand-bg-rgb": "9, 9, 9",
-  "--brand-surface": "#111111",
-  "--brand-card": "#1E1E1E",
-  "--brand-text": "#FFFFFF",
-  "--brand-border": "rgba(255, 255, 255, 0.12)",
-  "--brand-subtle": "#171717",
-};
-
 /**
  * Computes responsive asymmetric column spans on the 3-column desktop grid
  * so rows stay balanced across any number of gallery items without orphan gaps.
@@ -149,9 +135,7 @@ export default function Projects({ onOpen }) {
   return (
     <section
       id="projects"
-      data-theme="dark"
-      style={DARK_MONO_VARS}
-      className="dark relative py-24 sm:py-32 lg:py-36 bg-[#090909] text-white overflow-hidden border-t border-white/[0.12]"
+      className="relative py-24 sm:py-32 lg:py-36 bg-transparent text-brand-text overflow-hidden border-t border-brand-border"
     >
       <SectionWatermark
         index="03"
@@ -166,7 +150,7 @@ export default function Projects({ onOpen }) {
         className="pointer-events-none absolute inset-x-0 top-0 h-[560px]"
         style={{
           background:
-            "radial-gradient(ellipse 65% 50% at 15% 15%, rgba(255, 255, 255, 0.055) 0%, rgba(163, 163, 163, 0.02) 45%, transparent 75%)",
+            "radial-gradient(ellipse 65% 50% at 15% 15%, rgba(var(--brand-primary-rgb), 0.055) 0%, rgba(var(--brand-accent-rgb), 0.02) 45%, transparent 75%)",
         }}
       />
 
@@ -179,9 +163,9 @@ export default function Projects({ onOpen }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.06 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-3 text-xs font-mono tracking-[0.24em] uppercase text-[#D4D4D4]"
+              className="inline-flex items-center gap-3 text-xs font-mono tracking-[0.24em] uppercase text-brand-primary"
             >
-              <span className="w-8 h-px bg-[#A3A3A3]" />
+              <span className="w-8 h-px bg-brand-muted" />
               <span>SELECTED WORKS / 2026</span>
             </motion.div>
 
@@ -190,10 +174,10 @@ export default function Projects({ onOpen }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.06 }}
               transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[clamp(2.5rem,6vw,4.9rem)] font-black tracking-[-0.04em] leading-[0.94] text-white"
+              className="text-[clamp(2.5rem,6vw,4.9rem)] font-black tracking-[-0.04em] leading-[0.94] text-brand-text"
             >
               Building Digital{" "}
-              <span className="editorial-cursive text-[#D4D4D4]">
+              <span className="gradient-brand editorial-cursive">
                 Experiences.
               </span>
             </motion.h2>
@@ -203,12 +187,12 @@ export default function Projects({ onOpen }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.06 }}
               transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="text-base sm:text-lg text-[#B3B3B3] leading-relaxed max-w-2xl"
+              className="text-base sm:text-lg text-brand-secondaryText leading-relaxed max-w-2xl"
             >
               A collection of software systems, digital products, web
               applications, and technology solutions designed to solve
               real-world{" "}
-              <span className="editorial-cursive text-white">problems.</span>
+              <span className="editorial-cursive text-brand-text">problems.</span>
             </motion.p>
           </div>
 
@@ -220,35 +204,35 @@ export default function Projects({ onOpen }) {
             transition={{ duration: 0.5, delay: 0.15 }}
             className="flex flex-col items-start lg:items-end gap-4 shrink-0"
           >
-            <div className="flex items-center gap-4 text-xs font-mono text-[#858585]">
+            <div className="flex items-center gap-4 text-xs font-mono text-brand-muted">
               <span>
                 Total Systems:{" "}
-                <strong className="text-white tabular-nums">
+                <strong className="text-brand-text tabular-nums">
                   {String(projectList.length).padStart(2, "0")}
                 </strong>
               </span>
-              <span className="w-8 h-px bg-[#A3A3A3]/60 hidden sm:inline-block" />
-              <span className="hidden sm:inline text-[10px] uppercase tracking-[0.22em] text-[#A3A3A3]">
+              <span className="w-8 h-px bg-brand-border hidden sm:inline-block" />
+              <span className="hidden sm:inline text-[10px] uppercase tracking-[0.22em] text-brand-muted">
                 Studio Index
               </span>
             </div>
 
             <div className="relative w-full sm:w-72">
-              <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#858585]" />
+              <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search title, stack, keyword..."
                 aria-label="Search projects"
-                className="w-full pl-9 pr-9 py-2.5 rounded-full bg-[#171717] border border-white/[0.12] text-xs font-mono text-white placeholder-[#858585] focus:outline-none focus:border-white/40 transition-colors"
+                className="w-full pl-9 pr-9 py-2.5 rounded-full glass-subtle text-xs font-mono text-brand-text placeholder-brand-muted focus:outline-none focus:border-brand-primary/50 transition-colors"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear project search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#858585] hover:text-white transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-text transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -258,7 +242,7 @@ export default function Projects({ onOpen }) {
         </div>
 
         {/* ================= 2. INTERACTIVE FILTER STRIP ================= */}
-        <div className="mb-14 sm:mb-18 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.12]">
+        <div className="mb-14 sm:mb-18 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-brand-border">
           <div className="flex flex-wrap items-center gap-2">
             {categories.map(({ label, count }) => {
               const isSelected = selectedCategory === label;
@@ -270,10 +254,10 @@ export default function Projects({ onOpen }) {
                     sounds.playClick();
                     setSelectedCategory(label);
                   }}
-                  className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono whitespace-nowrap transition-colors shrink-0 border focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
+                  className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono whitespace-nowrap transition-colors shrink-0 border focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/60 ${
                     isSelected
-                      ? "text-[#090909] font-bold border-transparent"
-                      : "text-[#B3B3B3] border-white/[0.10] bg-[#111111] hover:text-white hover:border-white/25"
+                      ? "text-brand-onPrimary font-bold border-transparent"
+                      : "text-brand-secondaryText glass-subtle hover:text-brand-text hover:border-brand-primary/35"
                   }`}
                 >
                   {isSelected && (
@@ -284,13 +268,13 @@ export default function Projects({ onOpen }) {
                         stiffness: 380,
                         damping: 32,
                       }}
-                      className="absolute inset-0 rounded-full bg-white -z-0 shadow-md"
+                      className="absolute inset-0 rounded-full bg-brand-primary -z-0 shadow-md"
                     />
                   )}
                   <span className="relative z-10">{label}</span>
                   <span
                     className={`relative z-10 text-[10px] tabular-nums ${
-                      isSelected ? "text-[#090909]/70" : "text-[#858585]"
+                      isSelected ? "opacity-75" : "text-brand-muted"
                     }`}
                   >
                     {count}
@@ -300,12 +284,12 @@ export default function Projects({ onOpen }) {
             })}
           </div>
 
-          <div className="flex items-center gap-3 text-xs font-mono text-[#858585] tabular-nums">
+          <div className="flex items-center gap-3 text-xs font-mono text-brand-muted tabular-nums">
             <span>
               Showing{" "}
-              <strong className="text-white">{filteredProjects.length}</strong>{" "}
+              <strong className="text-brand-text">{filteredProjects.length}</strong>{" "}
               of{" "}
-              <strong className="text-[#D4D4D4]">{projectList.length}</strong>{" "}
+              <strong className="text-brand-secondaryText">{projectList.length}</strong>{" "}
               {projectList.length === 1 ? "project" : "projects"}
             </span>
 
@@ -313,7 +297,7 @@ export default function Projects({ onOpen }) {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="px-3 py-1 rounded-full bg-[#171717] border border-white/[0.12] hover:border-white/35 text-[11px] text-[#D4D4D4] hover:text-white transition-colors"
+                className="px-3 py-1 rounded-full glass-subtle hover:border-brand-primary/40 text-[11px] text-brand-secondaryText hover:text-brand-text transition-colors"
               >
                 Clear
               </button>
@@ -336,11 +320,11 @@ export default function Projects({ onOpen }) {
               className="space-y-16 sm:space-y-24"
             >
               {filteredProjects.length === 0 ? (
-                <div className="py-16 px-6 text-center rounded-3xl border border-white/[0.12] bg-[#111111] space-y-4">
-                  <p className="text-sm font-mono text-[#B3B3B3]">
+                <div className="py-16 px-6 text-center rounded-3xl glass-card space-y-4">
+                  <p className="text-sm font-mono text-brand-secondaryText">
                     No projects match{" "}
                     {searchQuery ? (
-                      <span className="text-white">
+                      <span className="text-brand-text">
                         &ldquo;{searchQuery}&rdquo;
                       </span>
                     ) : (
@@ -351,7 +335,7 @@ export default function Projects({ onOpen }) {
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#090909] hover:bg-[#D4D4D4] text-xs font-mono font-bold uppercase tracking-[0.14em] transition-colors"
+                    className="btn-mono-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-[0.14em]"
                   >
                     Clear Filters
                   </button>
@@ -362,11 +346,11 @@ export default function Projects({ onOpen }) {
                   {featuredProjects.length > 0 && (
                     <div className="space-y-10 sm:space-y-12">
                       <div className="flex flex-wrap items-center justify-between gap-4">
-                        <div className="inline-flex items-center gap-3 text-xs font-mono uppercase tracking-[0.22em] text-[#D4D4D4]">
-                          <Layers className="w-3.5 h-3.5 text-[#A3A3A3]" />
+                        <div className="inline-flex items-center gap-3 text-xs font-mono uppercase tracking-[0.22em] text-brand-secondaryText">
+                          <Layers className="w-3.5 h-3.5 text-brand-primary" />
                           <span>01 — Featured Case Studies</span>
                         </div>
-                        <span className="text-[11px] font-mono text-[#858585]">
+                        <span className="text-[11px] font-mono text-brand-muted">
                           {String(featuredProjects.length).padStart(2, "0")}{" "}
                           Flagship Deployments
                         </span>
@@ -393,15 +377,15 @@ export default function Projects({ onOpen }) {
                   {/* ---------- 02 — COMPLETE PROJECT GALLERY ---------- */}
                   {galleryProjects.length > 0 && (
                     <div className="space-y-8 sm:space-y-10 pt-4">
-                      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/[0.10]">
+                      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-brand-border">
                         <div className="space-y-2">
-                          <div className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.22em] text-[#A3A3A3]">
-                            <Grid3X3 className="w-3.5 h-3.5" />
+                          <div className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.22em] text-brand-muted">
+                            <Grid3X3 className="w-3.5 h-3.5 text-brand-primary" />
                             <span>02 — Complete Project Collection</span>
                           </div>
-                          <h3 className="text-2xl sm:text-4xl font-black tracking-[-0.03em] text-white">
+                          <h3 className="text-2xl sm:text-4xl font-black tracking-[-0.03em] text-brand-text">
                             More Things I&apos;ve{" "}
-                            <span className="editorial-cursive text-[#D4D4D4]">
+                            <span className="gradient-brand editorial-cursive">
                               Built.
                             </span>
                           </h3>
@@ -414,7 +398,7 @@ export default function Projects({ onOpen }) {
                               sounds.playClick();
                               setShowFullGallery((v) => !v);
                             }}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#171717] border border-white/[0.14] hover:border-white/35 text-xs font-mono text-[#D4D4D4] hover:text-white transition-colors w-fit shrink-0"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-subtle hover:border-brand-primary/40 text-xs font-mono text-brand-secondaryText hover:text-brand-text transition-colors w-fit shrink-0"
                           >
                             <span>
                               {showFullGallery
@@ -465,28 +449,28 @@ export default function Projects({ onOpen }) {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: false, amount: 0.06 }}
           transition={{ duration: 0.5 }}
-          className="mt-20 sm:mt-24 relative p-8 sm:p-12 rounded-3xl bg-[#111111] border border-white/[0.12] overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-8"
+          className="mt-20 sm:mt-24 relative p-8 sm:p-12 rounded-3xl glass-card overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-8"
         >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-16 -bottom-16 w-72 h-72 rounded-full"
             style={{
               background:
-                "radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%)",
+                "radial-gradient(circle, rgba(var(--brand-primary-rgb), 0.08) 0%, transparent 70%)",
             }}
           />
 
           <div className="relative z-10 max-w-2xl space-y-2.5">
-            <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#858585]">
+            <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-brand-muted">
               Engineering Collaboration
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-text">
               Have an idea? Let&apos;s engineer something{" "}
-              <span className="editorial-cursive text-[#D4D4D4]">
+              <span className="gradient-brand editorial-cursive">
                 meaningful.
               </span>
             </h3>
-            <p className="text-sm sm:text-base text-[#B3B3B3]">
+            <p className="text-sm sm:text-base text-brand-secondaryText">
               Interested in working together or discussing system architecture?
               Let&apos;s connect.
             </p>
@@ -496,7 +480,7 @@ export default function Projects({ onOpen }) {
             <MagneticButton
               href="#contact"
               onClick={() => sounds.playClick()}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#090909] hover:bg-[#D4D4D4] font-mono font-bold text-xs uppercase tracking-[0.14em] transition-colors shadow-lg"
+              className="btn-mono-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-mono font-bold text-xs uppercase tracking-[0.14em] shadow-lg"
             >
               <span>Contact Me</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -507,7 +491,7 @@ export default function Projects({ onOpen }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => sounds.playClick()}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/[0.14] bg-[#171717] hover:bg-[#252525] hover:border-white/35 text-xs font-mono font-semibold text-white transition-colors"
+              className="btn-mono-secondary inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-mono font-semibold"
             >
               <FaGithub className="w-4 h-4" />
               <span>GitHub</span>

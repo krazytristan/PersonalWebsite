@@ -85,13 +85,16 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative z-10 bg-brand-bg/90 backdrop-blur-sm text-brand-text border-t border-brand-border overflow-hidden">
+    <footer className="relative z-10 bg-transparent text-brand-text border-t border-brand-border overflow-hidden">
       {/* Subtle Top Specular Line & Atmospheric Glow */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--brand-primary)]/40 to-transparent" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[280px] rounded-full blur-[150px]"
-        style={{ background: "rgba(var(--brand-primary-rgb), 0.08)" }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-72"
+        style={{
+          background:
+            "radial-gradient(ellipse 60% 62% at 50% 0%, rgba(var(--brand-primary-rgb), 0.065) 0%, rgba(var(--brand-accent-rgb), 0.02) 46%, transparent 76%)",
+        }}
       />
 
       <motion.div
