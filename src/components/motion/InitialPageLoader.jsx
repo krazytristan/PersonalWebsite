@@ -7,10 +7,10 @@ import {
   PRAESEPE_CLUSTER,
 } from "../../data/cancerConstellation";
 
-const STEP_TO_MY_MS = 1080;
-const STEP_PORTFOLIO_MS = 2340;
-const STEP_CANCER_MS = 3850;
-const ENTRANCE_HOLD_MS = 5950;
+const STEP_TO_MY_MS = 1150;
+const STEP_PORTFOLIO_MS = 3050;
+const STEP_CANCER_MS = 4750;
+const ENTRANCE_HOLD_MS = 6850;
 const HANDOFF_DELAY_MS = 160;
 
 const SMOOTH_EASE = [0.16, 1, 0.3, 1];
@@ -302,20 +302,20 @@ export default function InitialPageLoader({ onComplete }) {
                 {step === "welcome" && (
                   <motion.div
                     key="step-welcome"
-                    initial={{ opacity: 0 }}
+                    initial={{ opacity: 1 }}
                     animate={{ opacity: 1 }}
                     exit={{
                       opacity: 0,
+                      y: -16,
                       scale: 0.96,
-                      transition: { duration: 0.34, ease: EXIT_EASE },
+                      transition: { duration: 0.24, ease: EXIT_EASE },
                     }}
                     className="relative flex flex-col items-center will-change-transform"
                   >
                     <motion.div
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8, transition: { duration: 0.22 } }}
-                      transition={{ duration: 0.45, ease: SMOOTH_EASE }}
+                      transition={{ duration: 0.4, ease: SMOOTH_EASE }}
                       className="mb-3 sm:mb-4 text-[10px] sm:text-[11px] font-mono tracking-[0.28em] uppercase text-brand-muted"
                     >
                       01 // Arrival
@@ -330,9 +330,9 @@ export default function InitialPageLoader({ onComplete }) {
                           <motion.span
                             key={`w-${char}-${idx}`}
                             initial={{
-                              y: "115%",
+                              y: "110%",
                               x: (idx - 3) * 7,
-                              opacity: 0,
+                              opacity: 0.2,
                               rotateX: 28,
                               scale: 0.88,
                             }}
@@ -343,19 +343,9 @@ export default function InitialPageLoader({ onComplete }) {
                               rotateX: 0,
                               scale: 1,
                               transition: {
-                                duration: 0.52,
-                                delay: 0.04 + idx * 0.038,
+                                duration: 0.46,
+                                delay: 0.03 + idx * 0.034,
                                 ease: SMOOTH_EASE,
-                              },
-                            }}
-                            exit={{
-                              y: "-95%",
-                              opacity: 0,
-                              scale: 0.92,
-                              transition: {
-                                duration: 0.24,
-                                delay: idx * 0.015,
-                                ease: EXIT_EASE,
                               },
                             }}
                             className="inline-block text-[clamp(2.35rem,9.5vw,7.25rem)] font-black uppercase leading-[0.9] text-brand-text will-change-transform"
@@ -371,8 +361,8 @@ export default function InitialPageLoader({ onComplete }) {
                         initial={{ x: "-130%", opacity: 0 }}
                         animate={{ x: "180%", opacity: [0, 0.9, 0] }}
                         transition={{
-                          duration: 0.62,
-                          delay: 0.36,
+                          duration: 0.58,
+                          delay: 0.34,
                           ease: CINEMATIC_EASE,
                         }}
                         className="pointer-events-none absolute inset-y-0 left-0 w-1/3 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/40 dark:via-white/25 to-transparent will-change-transform"
@@ -387,15 +377,10 @@ export default function InitialPageLoader({ onComplete }) {
                         scaleX: 1,
                         opacity: 0.55,
                         transition: {
-                          duration: 0.5,
-                          delay: 0.25,
+                          duration: 0.45,
+                          delay: 0.22,
                           ease: SMOOTH_EASE,
                         },
-                      }}
-                      exit={{
-                        scaleX: 0,
-                        opacity: 0,
-                        transition: { duration: 0.24, ease: EXIT_EASE },
                       }}
                       className="mt-4 h-px w-36 sm:w-48 origin-center bg-gradient-to-r from-transparent via-[var(--brand-primary)] to-transparent"
                     />
@@ -406,42 +391,56 @@ export default function InitialPageLoader({ onComplete }) {
                 {step === "to-my" && (
                   <motion.div
                     key="step-to-my"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
+                    initial={{ opacity: 0.9, y: 8 }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.22, ease: SMOOTH_EASE },
+                    }}
                     exit={{
                       opacity: 0,
+                      y: -14,
                       scale: 0.96,
-                      transition: { duration: 0.34, ease: EXIT_EASE },
+                      transition: { duration: 0.24, ease: EXIT_EASE },
                     }}
                     className="relative flex flex-col items-center w-full will-change-transform"
                   >
                     {/* Soft Transition Aperture Pulse on Arrival */}
                     <motion.div
                       aria-hidden="true"
-                      initial={{ opacity: 0, scale: 0.5 }}
+                      initial={{ opacity: 0, scale: 0.55 }}
                       animate={{
-                        opacity: [0, 0.38, 0],
-                        scale: [0.5, 1.15, 1.35],
+                        opacity: [0, 0.42, 0],
+                        scale: [0.55, 1.15, 1.38],
                       }}
                       transition={{
-                        duration: 0.8,
+                        duration: 0.85,
                         times: [0, 0.35, 1],
                         ease: CINEMATIC_EASE,
                       }}
-                      className="pointer-events-none absolute inset-0 m-auto w-48 h-48 sm:w-64 sm:h-64 rounded-full border border-[var(--brand-primary)]/35 will-change-transform"
+                      className="pointer-events-none absolute inset-0 m-auto w-52 h-52 sm:w-68 sm:h-68 rounded-full border border-[var(--brand-primary)]/40 will-change-transform"
+                    />
+
+                    {/* Subtle Luminance Backdrop for Sharp Editorial Contrast */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 m-auto w-72 sm:w-96 h-28 rounded-full opacity-80"
+                      style={{
+                        background:
+                          "radial-gradient(ellipse at 50% 50%, rgba(var(--brand-primary-rgb), 0.14) 0%, transparent 72%)",
+                      }}
                     />
 
                     <motion.div
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0.2, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
-                      transition={{ duration: 0.4, ease: SMOOTH_EASE }}
-                      className="mb-3 text-[10px] sm:text-[11px] font-mono tracking-[0.28em] uppercase text-brand-muted"
+                      transition={{ duration: 0.32, ease: SMOOTH_EASE }}
+                      className="relative z-10 mb-3 text-[10px] sm:text-[11px] font-mono tracking-[0.28em] uppercase text-brand-secondaryText"
                     >
                       02 // Invitation
                     </motion.div>
 
-                    <div className="flex items-center justify-center gap-4 sm:gap-7 w-full max-w-lg">
+                    <div className="relative z-10 flex items-center justify-center gap-4 sm:gap-7 w-full max-w-xl">
                       {/* Left Expanding Hairline + Anchor Node */}
                       <div className="flex-1 flex items-center justify-end">
                         <motion.span
@@ -449,32 +448,22 @@ export default function InitialPageLoader({ onComplete }) {
                           animate={{
                             scaleX: 1,
                             opacity: 1,
-                            transition: { duration: 0.48, ease: SMOOTH_EASE },
+                            transition: { duration: 0.42, ease: SMOOTH_EASE },
                           }}
-                          exit={{
-                            scaleX: 0,
-                            opacity: 0,
-                            transition: { duration: 0.26, ease: EXIT_EASE },
-                          }}
-                          className="h-px w-full origin-right bg-gradient-to-l from-[var(--brand-primary)]/50 via-[var(--brand-border)] to-transparent"
+                          className="h-px w-full origin-right bg-gradient-to-l from-[var(--brand-primary)]/60 via-[var(--brand-border)] to-transparent"
                         />
                         <motion.span
                           initial={{ scale: 0, opacity: 0 }}
                           animate={{
                             scale: [0, 1.35, 1],
-                            opacity: [0, 1, 0.8],
+                            opacity: [0, 1, 0.85],
                             transition: {
-                              duration: 0.4,
-                              delay: 0.14,
+                              duration: 0.36,
+                              delay: 0.08,
                               ease: SMOOTH_EASE,
                             },
                           }}
-                          exit={{
-                            scale: 0,
-                            opacity: 0,
-                            transition: { duration: 0.2 },
-                          }}
-                          className="w-1.5 h-1.5 rounded-full bg-brand-primary/80 shrink-0 ml-1.5"
+                          className="w-1.5 h-1.5 rounded-full bg-brand-primary shrink-0 ml-1.5"
                         />
                       </div>
 
@@ -484,26 +473,20 @@ export default function InitialPageLoader({ onComplete }) {
                           style={{
                             fontFamily: '"Cormorant Garamond", Georgia, serif',
                           }}
-                          className="flex items-baseline gap-3 sm:gap-4 overflow-hidden px-3 py-1 italic font-semibold text-[clamp(2.35rem,6.8vw,4.75rem)] leading-[1.08] tracking-[0.02em] text-brand-secondaryText"
+                          className="flex items-baseline gap-3.5 sm:gap-5 overflow-hidden px-4 py-1.5 italic font-semibold text-[clamp(2.65rem,7.2vw,5.15rem)] leading-[1.08] tracking-[0.02em] text-brand-text drop-shadow-[0_6px_22px_rgba(var(--brand-primary-rgb),0.18)]"
                         >
                           <motion.span
-                            initial={{ y: "110%", x: -12, opacity: 0, scale: 0.9 }}
+                            initial={{ y: "105%", x: -10, opacity: 0.25, scale: 0.92 }}
                             animate={{
                               y: "0%",
                               x: 0,
                               opacity: 1,
                               scale: 1,
                               transition: {
-                                duration: 0.46,
-                                delay: 0.06,
+                                duration: 0.38,
+                                delay: 0.02,
                                 ease: SMOOTH_EASE,
                               },
-                            }}
-                            exit={{
-                              y: "-95%",
-                              x: 6,
-                              opacity: 0,
-                              transition: { duration: 0.24, ease: EXIT_EASE },
                             }}
                             className="inline-block will-change-transform"
                           >
@@ -511,29 +494,19 @@ export default function InitialPageLoader({ onComplete }) {
                           </motion.span>
 
                           <motion.span
-                            initial={{ y: "110%", x: -10, opacity: 0, scale: 0.9 }}
+                            initial={{ y: "105%", x: -8, opacity: 0.25, scale: 0.92 }}
                             animate={{
                               y: "0%",
                               x: 0,
                               opacity: 1,
                               scale: 1,
                               transition: {
-                                duration: 0.48,
-                                delay: 0.18,
+                                duration: 0.4,
+                                delay: 0.1,
                                 ease: SMOOTH_EASE,
                               },
                             }}
-                            exit={{
-                              y: "-95%",
-                              x: 8,
-                              opacity: 0,
-                              transition: {
-                                duration: 0.24,
-                                delay: 0.05,
-                                ease: EXIT_EASE,
-                              },
-                            }}
-                            className="inline-block text-brand-text will-change-transform"
+                            className="inline-block text-brand-primary will-change-transform"
                           >
                             my
                           </motion.span>
@@ -545,19 +518,14 @@ export default function InitialPageLoader({ onComplete }) {
                           initial={{ scaleX: 0, opacity: 0 }}
                           animate={{
                             scaleX: 1,
-                            opacity: 0.65,
+                            opacity: 0.75,
                             transition: {
-                              duration: 0.48,
-                              delay: 0.24,
+                              duration: 0.44,
+                              delay: 0.16,
                               ease: SMOOTH_EASE,
                             },
                           }}
-                          exit={{
-                            scaleX: 0,
-                            opacity: 0,
-                            transition: { duration: 0.22, ease: EXIT_EASE },
-                          }}
-                          className="mt-1 h-px w-full origin-left bg-gradient-to-r from-transparent via-[var(--brand-primary)]/70 to-transparent"
+                          className="mt-1 h-px w-full origin-left bg-gradient-to-r from-transparent via-[var(--brand-primary)]/80 to-transparent"
                         />
                       </div>
 
@@ -567,33 +535,23 @@ export default function InitialPageLoader({ onComplete }) {
                           initial={{ scale: 0, opacity: 0 }}
                           animate={{
                             scale: [0, 1.35, 1],
-                            opacity: [0, 1, 0.8],
+                            opacity: [0, 1, 0.85],
                             transition: {
-                              duration: 0.4,
-                              delay: 0.14,
+                              duration: 0.36,
+                              delay: 0.08,
                               ease: SMOOTH_EASE,
                             },
                           }}
-                          exit={{
-                            scale: 0,
-                            opacity: 0,
-                            transition: { duration: 0.2 },
-                          }}
-                          className="w-1.5 h-1.5 rounded-full bg-brand-primary/80 shrink-0 mr-1.5"
+                          className="w-1.5 h-1.5 rounded-full bg-brand-primary shrink-0 mr-1.5"
                         />
                         <motion.span
                           initial={{ scaleX: 0, opacity: 0 }}
                           animate={{
                             scaleX: 1,
                             opacity: 1,
-                            transition: { duration: 0.48, ease: SMOOTH_EASE },
+                            transition: { duration: 0.42, ease: SMOOTH_EASE },
                           }}
-                          exit={{
-                            scaleX: 0,
-                            opacity: 0,
-                            transition: { duration: 0.26, ease: EXIT_EASE },
-                          }}
-                          className="h-px w-full origin-left bg-gradient-to-r from-[var(--brand-primary)]/50 via-[var(--brand-border)] to-transparent"
+                          className="h-px w-full origin-left bg-gradient-to-r from-[var(--brand-primary)]/60 via-[var(--brand-border)] to-transparent"
                         />
                       </div>
                     </div>
@@ -604,13 +562,17 @@ export default function InitialPageLoader({ onComplete }) {
                 {step === "portfolio" && (
                   <motion.div
                     key="step-portfolio"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
+                    initial={{ opacity: 0.9, y: 10 }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.2, ease: SMOOTH_EASE },
+                    }}
                     exit={{
                       opacity: 0,
                       scale: 0.94,
                       y: -14,
-                      transition: { duration: 0.34, ease: EXIT_EASE },
+                      transition: { duration: 0.24, ease: EXIT_EASE },
                     }}
                     className="relative flex flex-col items-center will-change-transform"
                   >
@@ -646,10 +608,9 @@ export default function InitialPageLoader({ onComplete }) {
                     />
 
                     <motion.div
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0.2, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
-                      transition={{ duration: 0.42, delay: 0.04, ease: SMOOTH_EASE }}
+                      transition={{ duration: 0.38, delay: 0.03, ease: SMOOTH_EASE }}
                       className="mb-3 sm:mb-4 text-[10px] sm:text-[11px] font-mono tracking-[0.28em] uppercase text-brand-muted"
                     >
                       03 // Showcase
@@ -667,7 +628,7 @@ export default function InitialPageLoader({ onComplete }) {
                             initial={{
                               y: "120%",
                               x: (idx - 4) * 8,
-                              opacity: 0,
+                              opacity: 0.2,
                               scale: 0.85,
                               rotateX: -24,
                             }}
@@ -678,19 +639,9 @@ export default function InitialPageLoader({ onComplete }) {
                               scale: 1,
                               rotateX: 0,
                               transition: {
-                                duration: 0.56,
-                                delay: 0.06 + idx * 0.034,
+                                duration: 0.48,
+                                delay: 0.04 + idx * 0.03,
                                 ease: SMOOTH_EASE,
-                              },
-                            }}
-                            exit={{
-                              y: "-95%",
-                              opacity: 0,
-                              scale: 0.92,
-                              transition: {
-                                duration: 0.24,
-                                delay: idx * 0.012,
-                                ease: EXIT_EASE,
                               },
                             }}
                             className="inline-block text-[clamp(1.95rem,8.5vw,6.75rem)] font-black uppercase leading-[0.92] text-brand-text will-change-transform"
@@ -706,8 +657,8 @@ export default function InitialPageLoader({ onComplete }) {
                         initial={{ x: "-130%", opacity: 0 }}
                         animate={{ x: "190%", opacity: [0, 0.95, 0] }}
                         transition={{
-                          duration: 0.68,
-                          delay: 0.48,
+                          duration: 0.65,
+                          delay: 0.42,
                           ease: CINEMATIC_EASE,
                         }}
                         className="pointer-events-none absolute inset-y-0 left-0 w-1/3 skew-x-[-22deg] bg-gradient-to-r from-transparent via-white/45 dark:via-white/30 to-transparent will-change-transform"
@@ -719,10 +670,9 @@ export default function InitialPageLoader({ onComplete }) {
                       <motion.div
                         initial={{ scaleX: 0, opacity: 0 }}
                         animate={{ scaleX: 1, opacity: 0.68 }}
-                        exit={{ scaleX: 0, opacity: 0, transition: { duration: 0.22 } }}
                         transition={{
-                          duration: 0.54,
-                          delay: 0.34,
+                          duration: 0.48,
+                          delay: 0.3,
                           ease: SMOOTH_EASE,
                         }}
                         className="h-full w-full origin-center bg-gradient-to-r from-transparent via-[var(--brand-primary)] to-transparent"
@@ -731,8 +681,8 @@ export default function InitialPageLoader({ onComplete }) {
                         initial={{ x: "-100%", opacity: 0 }}
                         animate={{ x: "230%", opacity: [0, 1, 0] }}
                         transition={{
-                          duration: 0.62,
-                          delay: 0.58,
+                          duration: 0.6,
+                          delay: 0.52,
                           ease: CINEMATIC_EASE,
                         }}
                         className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white to-transparent"
@@ -741,10 +691,9 @@ export default function InitialPageLoader({ onComplete }) {
 
                     {/* Subtitle Settling Under PORTFOLIO */}
                     <motion.div
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 0.2, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6, transition: { duration: 0.2 } }}
-                      transition={{ duration: 0.45, delay: 0.48, ease: SMOOTH_EASE }}
+                      transition={{ duration: 0.4, delay: 0.42, ease: SMOOTH_EASE }}
                       className="mt-3 text-[10px] sm:text-[11px] font-mono tracking-[0.26em] uppercase text-brand-muted"
                     >
                       Systems Architecture · Full-Stack Engineering
