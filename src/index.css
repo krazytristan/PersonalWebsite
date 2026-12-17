@@ -693,3 +693,21 @@ kbd {
 .animate-orbit3d-counter {
   animation: orbit3dCounter 36s linear infinite;
 }
+
+/* =====================================================
+   CROSS-BROWSER 3D SPATIAL STAGE UTILITIES
+   ===================================================== */
+.perspective-stage {
+  perspective: 1400px;
+  -webkit-perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}

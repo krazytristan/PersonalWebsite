@@ -26,6 +26,9 @@ import {
   ChevronRight,
   Maximize2,
   Sparkles,
+  Box,
+  LayoutGrid,
+  Orbit,
 } from "lucide-react";
 import { skills, skillCategories } from "../data/skills";
 import { getStoredProjects } from "../data/projects";
@@ -33,6 +36,7 @@ import { ContentLoader, SkillGridSkeleton } from "./motion/ShimmerSkeletons";
 import { SpotlightCard, TiltCard } from "./MotionPrimitives";
 import Modal from "./ui/Modal";
 import SectionWatermark from "./motion/SectionWatermark";
+import Skills3DSphereStage from "./motion/Skills3DSphereStage";
 import { sounds } from "../utils/audio";
 
 const LEVEL_CONFIG = {
@@ -48,6 +52,12 @@ const LEVEL_FILTERS = [
   "Advanced",
   "Proficient",
   "Working Knowledge",
+];
+
+const VIEW_MODES = [
+  { id: "split", label: "3D Observatory", icon: Box },
+  { id: "sphere", label: "3D Sphere", icon: Orbit },
+  { id: "matrix", label: "3D Matrix", icon: LayoutGrid },
 ];
 
 const EXPERTISE_SPOTLIGHT = [
@@ -209,9 +219,9 @@ function ProficiencyBars({ level }) {
 }
 
 /**
- * Interactive 3D Spatial Specimen Stage:
- * Pointer-tilted 3D card with floating Z-axis icon core, orbital calibration rings,
- * animated proficiency telemetry bar, and live linked production systems.
+ * 3D Holographic Specimen Vault:
+ * True preserve-3d tilted showcase featuring multi-plane orbital gyroscope rings,
+ * Z-elevated levitating technology icon core, animated proficiency bar, and linked builds.
  */
 function Skill3DSpecimenStage({
   skill,
@@ -228,8 +238,8 @@ function Skill3DSpecimenStage({
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 130, damping: 22 });
   const sy = useSpring(my, { stiffness: 130, damping: 22 });
-  const rotateX = useTransform(sy, [-0.5, 0.5], [7, -7]);
-  const rotateY = useTransform(sx, [-0.5, 0.5], [-9, 9]);
+  const rotateX = useTransform(sy, [-0.5, 0.5], [8, -8]);
+  const rotateY = useTransform(sx, [-0.5, 0.5], [-10, 10]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -257,36 +267,40 @@ function Skill3DSpecimenStage({
     <div
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      className="h-full perspective-[1400px]"
+      className="h-full perspective-stage"
     >
       <motion.div
         style={
           enable3D
-            ? { rotateX, rotateY, transformStyle: "preserve-3d" }
+            ? { rotateX, rotateY }
             : undefined
         }
-        className="relative h-full rounded-3xl glass-elevated border border-brand-border overflow-hidden p-5 sm:p-7 flex flex-col justify-between gap-6"
+        className="preserve-3d relative h-full rounded-3xl glass-elevated border border-brand-border p-5 sm:p-6 flex flex-col justify-between gap-5"
       >
         {/* Subtle Specular Spotlight & Architectural Grid Inside Stage */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-25"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-72"
-          style={{
-            background:
-              "radial-gradient(circle 220px at 50% 10%, rgba(var(--brand-primary-rgb), 0.095) 0%, rgba(var(--brand-primary-rgb), 0.03) 45%, transparent 78%)",
-          }}
-        />
+          className="pointer-events-none absolute inset-0 rounded-3xl overflow-hidden"
+        >
+          <div className="absolute inset-0 bg-grid-pattern opacity-25" />
+          <div
+            className="absolute inset-x-0 top-0 h-72"
+            style={{
+              background:
+                "radial-gradient(circle 220px at 50% 14%, rgba(var(--brand-primary-rgb), 0.11) 0%, rgba(var(--brand-primary-rgb), 0.03) 45%, transparent 78%)",
+            }}
+          />
+        </div>
 
-        {/* Top Bar: Specimen Index + Navigation */}
-        <div className="relative z-10 flex items-center justify-between gap-3">
+        {/* Top Bar: Specimen Index + Navigation (raised in Z) */}
+        <div
+          style={enable3D ? { transform: "translateZ(20px)" } : undefined}
+          className="relative z-10 flex items-center justify-between gap-3"
+        >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-subtle text-[10px] font-mono uppercase tracking-[0.18em] text-brand-primary">
             <Sparkles className="w-3 h-3" />
             <span>
-              3D Specimen {String(skillIndex + 1).padStart(2, "0")} /{" "}
+              3D Vault {String(skillIndex + 1).padStart(2, "0")} /{" "}
               {String(totalVisible).padStart(2, "0")}
             </span>
           </div>
@@ -320,49 +334,72 @@ function Skill3DSpecimenStage({
           </div>
         </div>
 
-        {/* Center 3D Orbital Emblem + Active Tech Transition */}
+        {/* Center 3D Multi-Plane Gyroscope Emblem + Active Tech Transition */}
         <AnimatePresence mode="wait">
           <motion.div
             key={skill.name}
             initial={
               reduceMotion
                 ? false
-                : { opacity: 0, y: 12, rotateX: -10, scale: 0.96 }
+                : { opacity: 0, y: 12, rotateX: -12, scale: 0.96 }
             }
             animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
             exit={
               reduceMotion
                 ? undefined
-                : { opacity: 0, y: -10, rotateX: 10, scale: 0.96 }
+                : { opacity: 0, y: -10, rotateX: 12, scale: 0.96 }
             }
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex-1 flex flex-col justify-between gap-6"
+            className="preserve-3d relative z-10 flex-1 flex flex-col justify-between gap-5"
           >
-            {/* 3D Floating Emblem Core */}
-            <div className="relative py-4 flex items-center justify-center">
+            {/* 3D Floating Gyroscopic Emblem Core */}
+            <div className="preserve-3d relative h-44 sm:h-48 flex items-center justify-center">
+              {/* Tilted 3D Orbital Plane 1 */}
+              <div
+                style={{ transform: "rotateX(68deg) rotateY(18deg)" }}
+                className="preserve-3d absolute w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center pointer-events-none"
+              >
+                <motion.div
+                  animate={reduceMotion ? undefined : { rotateZ: 360 }}
+                  transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
+                  className="w-full h-full rounded-full border border-brand-primary/40"
+                >
+                  <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-brand-primary shadow-[0_0_10px_rgba(var(--brand-primary-rgb),0.7)]" />
+                </motion.div>
+              </div>
+
+              {/* Tilted 3D Orbital Plane 2 */}
+              <div
+                style={{ transform: "rotateX(70deg) rotateY(-28deg)" }}
+                className="preserve-3d absolute w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center pointer-events-none"
+              >
+                <motion.div
+                  animate={reduceMotion ? undefined : { rotateZ: -360 }}
+                  transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+                  className="w-full h-full rounded-full border border-dashed border-brand-border"
+                >
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-brand-muted" />
+                </motion.div>
+              </div>
+
+              {/* Outer Equatorial Calibration Ring */}
               <motion.div
                 animate={reduceMotion ? undefined : { rotate: 360 }}
-                transition={{ duration: 32, repeat: Infinity, ease: "linear" }}
-                className="w-36 h-36 sm:w-44 sm:h-44 rounded-full border border-brand-border/60 flex items-center justify-center"
-              >
-                <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-brand-primary/70" />
-              </motion.div>
-
-              <motion.div
-                animate={reduceMotion ? undefined : { rotate: -360 }}
-                transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-                className="absolute w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-dashed border-brand-border/70"
+                transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
+                style={enable3D ? { transform: "translateZ(14px)" } : undefined}
+                className="w-32 h-32 sm:w-36 sm:h-36 rounded-full border border-brand-border/60 flex items-center justify-center"
               />
 
+              {/* Levitating Z-Depth Core Emblem */}
               <motion.div
-                animate={reduceMotion ? undefined : { y: [-3, 3, -3] }}
+                animate={reduceMotion ? undefined : { y: [-4, 4, -4] }}
                 transition={{
-                  duration: 4.5,
+                  duration: 4.2,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                style={enable3D ? { transform: "translateZ(36px)" } : undefined}
-                className="absolute w-[4.5rem] h-[4.5rem] sm:w-20 sm:h-20 p-3.5 rounded-2xl bg-white/95 dark:bg-white/95 border border-black/10 dark:border-white/25 shadow-[0_18px_38px_rgba(0,0,0,0.28)] flex items-center justify-center"
+                style={enable3D ? { transform: "translateZ(48px)" } : undefined}
+                className="backface-hidden absolute w-[4.75rem] h-[4.75rem] sm:w-20 sm:h-20 p-3.5 rounded-2xl bg-white/95 dark:bg-white/95 border border-black/10 dark:border-white/30 shadow-[0_22px_45px_rgba(0,0,0,0.32)] flex items-center justify-center"
               >
                 <img
                   src={skill.icon}
@@ -372,8 +409,11 @@ function Skill3DSpecimenStage({
               </motion.div>
             </div>
 
-            {/* Active Tech Details */}
-            <div className="space-y-4">
+            {/* Active Tech Details (elevated on Z plane) */}
+            <div
+              style={enable3D ? { transform: "translateZ(24px)" } : undefined}
+              className="space-y-4"
+            >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-brand-primary">
@@ -432,7 +472,7 @@ function Skill3DSpecimenStage({
                         onClick={() => sounds.playClick()}
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full glass-subtle hover:border-brand-primary/60 text-[11px] font-mono text-brand-text transition"
                       >
-                        <span className="truncate max-w-[150px]">
+                        <span className="truncate max-w-[140px]">
                           {proj.shortTitle || proj.title}
                         </span>
                         <ArrowUpRight className="w-3 h-3 text-brand-primary shrink-0" />
@@ -453,8 +493,147 @@ function Skill3DSpecimenStage({
   );
 }
 
+/**
+ * Depth-Layered 3D Skill Card:
+ * Responds to fine-pointer movement with smooth spring rotateX/rotateY tilt and
+ * inner preserve-3d Z-depth elevation on icon badge, title, and metadata strip.
+ */
+function Skill3DCard({
+  skill,
+  idx,
+  isInspected,
+  isRelated,
+  linkedCount,
+  onHover,
+  onSelect,
+  reduceMotion,
+}) {
+  const [isCoarse, setIsCoarse] = useState(false);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 200, damping: 24 });
+  const sy = useSpring(my, { stiffness: 200, damping: 24 });
+  const rotateX = useTransform(sy, [-0.5, 0.5], [9, -9]);
+  const rotateY = useTransform(sx, [-0.5, 0.5], [-11, 11]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    setIsCoarse(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
+
+  const enable3D = !reduceMotion && !isCoarse;
+
+  const handleMove = (e) => {
+    if (!enable3D) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - rect.left) / rect.width - 0.5);
+    my.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
+
+  return (
+    <motion.div
+      layout={!reduceMotion}
+      initial={
+        reduceMotion
+          ? false
+          : { opacity: 0, rotateX: -14, y: 16, scale: 0.95 }
+      }
+      animate={{ opacity: 1, rotateX: 0, y: 0, scale: 1 }}
+      exit={reduceMotion ? undefined : { opacity: 0, scale: 0.94 }}
+      transition={{
+        duration: 0.3,
+        delay: Math.min(idx * 0.015, 0.16),
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="perspective-stage h-full"
+    >
+      <motion.button
+        type="button"
+        onMouseMove={handleMove}
+        onMouseEnter={() => onHover?.(skill)}
+        onMouseLeave={handleLeave}
+        onClick={() => onSelect?.(skill)}
+        style={enable3D ? { rotateX, rotateY } : undefined}
+        whileHover={reduceMotion ? undefined : { y: -4 }}
+        whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+        className={`preserve-3d group w-full h-full text-left p-4 rounded-2xl glass-card transition-[border-color,box-shadow] duration-200 flex flex-col justify-between gap-3.5 ${
+          isInspected
+            ? "border-brand-primary ring-1 ring-brand-primary/35 shadow-lg"
+            : isRelated
+            ? "border-brand-primary/35"
+            : "hover:border-brand-primary/50"
+        }`}
+      >
+        <div className="preserve-3d space-y-3 w-full">
+          <div className="preserve-3d flex items-center justify-between gap-2">
+            <div
+              style={enable3D ? { transform: "translateZ(26px)" } : undefined}
+              className="backface-hidden w-10 h-10 rounded-xl bg-white/95 dark:bg-white/90 border border-black/10 dark:border-white/20 p-2 flex items-center justify-center group-hover:scale-110 transition-transform shadow-md"
+            >
+              <img
+                src={skill.icon}
+                alt={skill.name}
+                className="w-full h-full object-contain"
+                loading="lazy"
+              />
+            </div>
+
+            <div
+              style={enable3D ? { transform: "translateZ(18px)" } : undefined}
+              className="flex items-center gap-2"
+            >
+              <ProficiencyBars level={skill.level} />
+              <ArrowUpRight className="w-3.5 h-3.5 text-brand-muted group-hover:text-brand-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+            </div>
+          </div>
+
+          <div style={enable3D ? { transform: "translateZ(16px)" } : undefined}>
+            <h3 className="font-bold text-sm sm:text-base text-brand-text group-hover:text-brand-primary transition-colors truncate">
+              {skill.name}
+            </h3>
+            <div className="text-[10px] font-mono uppercase tracking-wider text-brand-muted mt-0.5 flex items-center justify-between gap-1.5">
+              <span className="truncate">{skill.category}</span>
+              {isInspected ? (
+                <span className="text-[9px] text-brand-primary font-bold shrink-0">
+                  ACTIVE
+                </span>
+              ) : (
+                isRelated && (
+                  <span className="text-[9px] text-brand-muted font-semibold shrink-0">
+                    RELATED
+                  </span>
+                )
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div
+          style={enable3D ? { transform: "translateZ(12px)" } : undefined}
+          className="pt-2.5 border-t border-brand-border/70 w-full flex items-center justify-between gap-2 text-[10px] font-mono"
+        >
+          <span className="px-2 py-0.5 rounded-md glass-subtle text-brand-text font-semibold">
+            {skill.level}
+          </span>
+          <span className="text-brand-muted tabular-nums">
+            {linkedCount > 0
+              ? `${linkedCount} ${linkedCount === 1 ? "System" : "Systems"}`
+              : "Core"}
+          </span>
+        </div>
+      </motion.button>
+    </motion.div>
+  );
+}
+
 export default function Skills() {
   const reduceMotion = useReducedMotion();
+  const [viewMode, setViewMode] = useState("split");
   const [selectedCat, setSelectedCat] = useState("All");
   const [selectedLevel, setSelectedLevel] = useState("All Levels");
   const [searchQuery, setSearchQuery] = useState("");
@@ -535,14 +714,19 @@ export default function Skills() {
     });
   }, [selectedCat, selectedLevel, searchQuery]);
 
-  // Keep stage synchronized to visible filtered list cleanly
+  // Pinned selection drives 3D Sphere camera focus smoothly without jittering on card hover
+  const pinnedSkill = useMemo(() => {
+    const pinned = filteredSkills.find((s) => s.name === inspectedSkillName);
+    return pinned || filteredSkills[0] || skills[0];
+  }, [filteredSkills, inspectedSkillName]);
+
+  // Specimen Inspector updates instantaneously on matrix card hover or pinned selection
   const activeStageSkill = useMemo(() => {
     if (hoveredSkill && filteredSkills.some((s) => s.name === hoveredSkill.name)) {
       return hoveredSkill;
     }
-    const pinned = filteredSkills.find((s) => s.name === inspectedSkillName);
-    return pinned || filteredSkills[0] || skills[0];
-  }, [hoveredSkill, filteredSkills, inspectedSkillName]);
+    return pinnedSkill;
+  }, [hoveredSkill, filteredSkills, pinnedSkill]);
 
   const activeStageIndex = useMemo(() => {
     const idx = filteredSkills.findIndex(
@@ -596,6 +780,14 @@ export default function Skills() {
     }
   };
 
+  const handleSelectMatrixCard = (skill) => {
+    sounds.playPop();
+    setInspectedSkillName(skill.name);
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      setModalSkill(skill);
+    }
+  };
+
   return (
     <section
       id="skills"
@@ -604,7 +796,7 @@ export default function Skills() {
       <SectionWatermark
         index="04"
         label="SKILLS"
-        sublabel="ENGINEERING STACK"
+        sublabel="3D ENGINEERING STACK"
         direction="rtl"
       />
 
@@ -619,7 +811,7 @@ export default function Skills() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 space-y-16 sm:space-y-20">
-        {/* ================= 1. SECTION INTRODUCTION & TELEMETRY STRIP ================= */}
+        {/* ================= 1. SECTION INTRODUCTION & 3D TELEMETRY STRIP ================= */}
         <div className="space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl space-y-4">
@@ -629,7 +821,7 @@ export default function Skills() {
                 viewport={{ once: false, amount: 0.06 }}
                 className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
               >
-                04 / EXPERTISE &amp; TECHNOLOGIES
+                04 / 3D SPATIAL TECH OBSERVATORY
               </motion.div>
 
               <motion.h2
@@ -650,9 +842,9 @@ export default function Skills() {
                 transition={{ delay: 0.12 }}
                 className="text-base sm:text-lg text-brand-secondaryText leading-relaxed max-w-2xl"
               >
-                Technology is my medium. Problem-solving is my approach. Explore
-                my interactive 3D stack workbench, engineering layers, and
-                production{" "}
+                Technology is my medium. Problem-solving is my approach. Orbit
+                the interactive 3D stack sphere, inspect holographic specimens,
+                and explore production{" "}
                 <span className="editorial-cursive text-brand-text">
                   proficiencies.
                 </span>
@@ -682,12 +874,14 @@ export default function Skills() {
             </div>
           </div>
 
-          {/* Stack Summary Strip */}
+          {/* 3D Depth-Tilted Stack Summary Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             {stackSummary.map((item, idx) => (
               <motion.div
                 key={item.label}
-                initial={reduceMotion ? false : { opacity: 0.15, y: 14, scale: 0.97 }}
+                initial={
+                  reduceMotion ? false : { opacity: 0.15, y: 14, scale: 0.97 }
+                }
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: false, amount: 0.06 }}
                 transition={{
@@ -695,29 +889,45 @@ export default function Skills() {
                   delay: idx * 0.04,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="p-4 sm:p-5 rounded-2xl glass-card flex flex-col justify-between gap-1.5"
               >
-                <div className="text-2xl sm:text-3xl font-black tracking-tight text-brand-text tabular-nums">
-                  {item.value}
-                </div>
-                <div>
-                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-brand-primary">
-                    {item.label}
+                <TiltCard maxTilt={5} className="h-full">
+                  <div className="preserve-3d p-4 sm:p-5 rounded-2xl glass-card flex flex-col justify-between gap-1.5 h-full">
+                    <div
+                      style={
+                        reduceMotion
+                          ? undefined
+                          : { transform: "translateZ(20px)" }
+                      }
+                      className="text-2xl sm:text-3xl font-black tracking-tight text-brand-text tabular-nums"
+                    >
+                      {item.value}
+                    </div>
+                    <div
+                      style={
+                        reduceMotion
+                          ? undefined
+                          : { transform: "translateZ(12px)" }
+                      }
+                    >
+                      <div className="text-xs font-mono font-bold uppercase tracking-wider text-brand-primary">
+                        {item.label}
+                      </div>
+                      <div className="text-[11px] text-brand-muted mt-0.5">
+                        {item.detail}
+                      </div>
+                    </div>
                   </div>
-                  <div className="text-[11px] text-brand-muted mt-0.5">
-                    {item.detail}
-                  </div>
-                </div>
+                </TiltCard>
               </motion.div>
             ))}
           </div>
         </div>
 
-        {/* ================= 2. 3D SPATIAL WORKBENCH & FILTERABLE MATRIX ================= */}
+        {/* ================= 2. 3D OBSERVATORY & SPATIAL MATRIX ================= */}
         <div className="space-y-6">
-          {/* Dual Filter Controls */}
+          {/* Controls Strip: Category Pills + Proficiency Filter + 3D View Switcher */}
           <div className="space-y-3.5 pb-5 border-b border-brand-border">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-1.5 max-w-full">
                 {skillCategories.map((cat) => {
                   const isActive = selectedCat === cat;
@@ -757,6 +967,82 @@ export default function Skills() {
                 })}
               </div>
 
+              {/* 3D View Mode Switcher */}
+              <div
+                role="group"
+                aria-label="Select 3D skills view mode"
+                className="inline-flex items-center p-1 rounded-full glass-subtle border border-brand-border gap-1 self-start xl:self-auto shrink-0"
+              >
+                {VIEW_MODES.map((mode) => {
+                  const Icon = mode.icon;
+                  const active = viewMode === mode.id;
+                  return (
+                    <button
+                      key={mode.id}
+                      type="button"
+                      onClick={() => {
+                        sounds.playPop();
+                        setViewMode(mode.id);
+                      }}
+                      aria-pressed={active}
+                      className={`relative px-3 py-1.5 rounded-full text-[11px] font-mono inline-flex items-center gap-1.5 transition-colors ${
+                        active
+                          ? "text-brand-onPrimary font-bold"
+                          : "text-brand-muted hover:text-brand-text"
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="skillsViewModePill"
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 30,
+                          }}
+                          className="absolute inset-0 rounded-full bg-brand-primary -z-0"
+                        />
+                      )}
+                      <Icon className="relative z-10 w-3.5 h-3.5" />
+                      <span className="relative z-10">{mode.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Proficiency Filter + Count Row */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div
+                role="group"
+                aria-label="Filter by proficiency level"
+                className="flex flex-wrap items-center gap-1.5"
+              >
+                <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-brand-muted mr-1">
+                  Proficiency:
+                </span>
+                {LEVEL_FILTERS.map((level) => {
+                  const active = selectedLevel === level;
+                  return (
+                    <button
+                      key={level}
+                      type="button"
+                      onClick={() => {
+                        sounds.playClick();
+                        setSelectedLevel(level);
+                      }}
+                      aria-pressed={active}
+                      className={`px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider transition ${
+                        active
+                          ? "btn-mono-primary font-bold"
+                          : "glass-subtle text-brand-secondaryText hover:text-brand-text hover:border-brand-primary/40"
+                      }`}
+                    >
+                      {level}
+                    </button>
+                  );
+                })}
+              </div>
+
               <div className="flex items-center gap-3 text-xs font-mono text-brand-muted tabular-nums shrink-0">
                 <span>
                   Showing{" "}
@@ -777,207 +1063,196 @@ export default function Skills() {
                 )}
               </div>
             </div>
+          </div>
 
-            {/* Proficiency Level Pills */}
-            <div
-              role="group"
-              aria-label="Filter by proficiency level"
-              className="flex flex-wrap items-center gap-1.5"
-            >
-              <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-brand-muted mr-1">
-                Proficiency:
-              </span>
-              {LEVEL_FILTERS.map((level) => {
-                const active = selectedLevel === level;
-                return (
-                  <button
-                    key={level}
-                    type="button"
-                    onClick={() => {
-                      sounds.playClick();
-                      setSelectedLevel(level);
+          {/* VIEW 1 & VIEW 2: 3D OBSERVATORY STAGE (SPHERE + SPECIMEN VAULT) */}
+          {viewMode !== "matrix" && (
+            <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+              <div
+                className={
+                  viewMode === "sphere" ? "lg:col-span-12" : "lg:col-span-7"
+                }
+              >
+                <Skills3DSphereStage
+                  allSkills={skills}
+                  filteredSkills={filteredSkills}
+                  activeSkill={pinnedSkill}
+                  compact={viewMode === "split"}
+                  onSelectSkill={(s) => {
+                    setHoveredSkill(null);
+                    setInspectedSkillName(s.name);
+                  }}
+                  onInspectModal={(s) => {
+                    sounds.playPop();
+                    setModalSkill(s);
+                  }}
+                  onPrev={() => stepStageSkill(-1)}
+                  onNext={() => stepStageSkill(1)}
+                />
+              </div>
+
+              {viewMode === "split" && (
+                <div className="lg:col-span-5">
+                  <Skill3DSpecimenStage
+                    skill={activeStageSkill}
+                    skillIndex={activeStageIndex}
+                    totalVisible={filteredSkills.length || skills.length}
+                    relatedProjects={stageRelatedProjects}
+                    onPrev={() => stepStageSkill(-1)}
+                    onNext={() => stepStageSkill(1)}
+                    onOpenModal={(s) => {
+                      sounds.playPop();
+                      setModalSkill(s);
                     }}
-                    aria-pressed={active}
-                    className={`px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider transition ${
-                      active
-                        ? "btn-mono-primary font-bold"
-                        : "glass-subtle text-brand-secondaryText hover:text-brand-text hover:border-brand-primary/40"
+                    reduceMotion={reduceMotion}
+                  />
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Full Sphere Active Readout Bar when in "3D Sphere" Full Mode */}
+          {viewMode === "sphere" && activeStageSkill && (
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="p-5 sm:p-6 rounded-2xl glass-card flex flex-col md:flex-row md:items-center justify-between gap-4"
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="w-12 h-12 rounded-2xl bg-white/95 border border-black/10 p-2.5 flex items-center justify-center shrink-0 shadow-md">
+                  <img
+                    src={activeStageSkill.icon}
+                    alt={activeStageSkill.name}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-brand-primary">
+                    <span>{activeStageSkill.category}</span>
+                    <span>•</span>
+                    <span className="text-brand-text font-bold">
+                      {activeStageSkill.level}
+                    </span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-black text-brand-text truncate">
+                    {activeStageSkill.name}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-brand-secondaryText line-clamp-2">
+                    {activeStageSkill.desc}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sounds.playPop();
+                  setModalSkill(activeStageSkill);
+                }}
+                className="btn-mono-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider shrink-0 self-start md:self-center"
+              >
+                <span>Open Full Dossier</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </motion.div>
+          )}
+
+          {/* VIEW 1 (Below) & VIEW 3 ("3D Matrix"): DEPTH-LAYERED 3D SKILL MATRIX */}
+          {viewMode !== "sphere" && (
+            <div
+              className={
+                viewMode === "matrix"
+                  ? "grid lg:grid-cols-12 gap-6 items-start"
+                  : ""
+              }
+            >
+              {viewMode === "matrix" && (
+                <div className="lg:col-span-5 lg:sticky lg:top-24">
+                  <Skill3DSpecimenStage
+                    skill={activeStageSkill}
+                    skillIndex={activeStageIndex}
+                    totalVisible={filteredSkills.length || skills.length}
+                    relatedProjects={stageRelatedProjects}
+                    onPrev={() => stepStageSkill(-1)}
+                    onNext={() => stepStageSkill(1)}
+                    onOpenModal={(s) => {
+                      sounds.playPop();
+                      setModalSkill(s);
+                    }}
+                    reduceMotion={reduceMotion}
+                  />
+                </div>
+              )}
+
+              <div className={viewMode === "matrix" ? "lg:col-span-7" : ""}>
+                <ContentLoader
+                  isLoading={isHydrating}
+                  skeleton={<SkillGridSkeleton count={6} />}
+                >
+                  <motion.div
+                    layout={!reduceMotion}
+                    onMouseLeave={() => setHoveredSkill(null)}
+                    className={`grid gap-3.5 ${
+                      viewMode === "matrix"
+                        ? "grid-cols-1 sm:grid-cols-2 xl:grid-cols-3"
+                        : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
                     }`}
                   >
-                    {level}
-                  </button>
-                );
-              })}
+                    <AnimatePresence mode="popLayout">
+                      {filteredSkills.map((skill, idx) => {
+                        const isInspected =
+                          activeStageSkill?.name === skill.name;
+                        const isRelated =
+                          activeStageSkill &&
+                          !isInspected &&
+                          activeStageSkill.category === skill.category;
+                        const linkedCount = projectCountBySkill[skill.name] || 0;
+
+                        return (
+                          <Skill3DCard
+                            key={skill.name}
+                            skill={skill}
+                            idx={idx}
+                            isInspected={isInspected}
+                            isRelated={isRelated}
+                            linkedCount={linkedCount}
+                            onHover={setHoveredSkill}
+                            onSelect={handleSelectMatrixCard}
+                            reduceMotion={reduceMotion}
+                          />
+                        );
+                      })}
+                    </AnimatePresence>
+                  </motion.div>
+
+                  {filteredSkills.length === 0 && (
+                    <div className="text-center py-12 rounded-2xl border border-brand-border bg-brand-subtle space-y-3">
+                      <p className="text-sm font-mono text-brand-muted">
+                        No technologies match your active filters.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={resetFilters}
+                        className="btn-mono-outline inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span>Reset Filters</span>
+                      </button>
+                    </div>
+                  )}
+                </ContentLoader>
+              </div>
             </div>
-          </div>
-
-          {/* Responsive 12-Col Workbench: 3D Specimen Stage (Left) + 3D Skill Deck (Right) */}
-          <div className="grid lg:grid-cols-12 gap-6 items-start">
-            {/* LEFT: Sticky 3D Interactive Specimen Stage */}
-            <div className="lg:col-span-5 lg:sticky lg:top-24">
-              <Skill3DSpecimenStage
-                skill={activeStageSkill}
-                skillIndex={activeStageIndex}
-                totalVisible={filteredSkills.length || skills.length}
-                relatedProjects={stageRelatedProjects}
-                onPrev={() => stepStageSkill(-1)}
-                onNext={() => stepStageSkill(1)}
-                onOpenModal={(s) => {
-                  sounds.playPop();
-                  setModalSkill(s);
-                }}
-                reduceMotion={reduceMotion}
-              />
-            </div>
-
-            {/* RIGHT: 3D Perspective Skill Matrix */}
-            <div className="lg:col-span-7">
-              <ContentLoader
-                isLoading={isHydrating}
-                skeleton={<SkillGridSkeleton count={6} />}
-              >
-                <motion.div
-                  layout={!reduceMotion}
-                  onMouseLeave={() => setHoveredSkill(null)}
-                  className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5 perspective-[1100px]"
-                >
-                  <AnimatePresence mode="popLayout">
-                    {filteredSkills.map((skill, idx) => {
-                      const isInspected = activeStageSkill?.name === skill.name;
-                      const isRelated =
-                        activeStageSkill &&
-                        !isInspected &&
-                        activeStageSkill.category === skill.category;
-                      const linkedCount = projectCountBySkill[skill.name] || 0;
-
-                      return (
-                        <motion.button
-                          layout={!reduceMotion}
-                          type="button"
-                          key={skill.name}
-                          initial={
-                            reduceMotion
-                              ? false
-                              : { opacity: 0, rotateX: -12, y: 14, scale: 0.96 }
-                          }
-                          animate={{ opacity: 1, rotateX: 0, y: 0, scale: 1 }}
-                          exit={
-                            reduceMotion
-                              ? undefined
-                              : { opacity: 0, scale: 0.94 }
-                          }
-                          whileHover={
-                            reduceMotion
-                              ? undefined
-                              : { y: -4, rotateX: 5, rotateY: -4, scale: 1.015 }
-                          }
-                          transition={{
-                            duration: 0.28,
-                            delay: Math.min(idx * 0.015, 0.16),
-                            ease: [0.22, 1, 0.36, 1],
-                          }}
-                          onMouseEnter={() => setHoveredSkill(skill)}
-                          onClick={() => {
-                            sounds.playPop();
-                            setInspectedSkillName(skill.name);
-                            if (
-                              typeof window !== "undefined" &&
-                              window.innerWidth < 1024
-                            ) {
-                              setModalSkill(skill);
-                            }
-                          }}
-                          className={`group text-left p-4 rounded-2xl glass-card transition-all flex flex-col justify-between gap-3.5 ${
-                            isInspected
-                              ? "border-brand-primary ring-1 ring-brand-primary/35 shadow-lg"
-                              : isRelated
-                              ? "border-brand-primary/35"
-                              : "hover:border-brand-primary/50"
-                          }`}
-                        >
-                          <div className="space-y-3 w-full">
-                            <div className="flex items-center justify-between gap-2">
-                              <div className="w-10 h-10 rounded-xl bg-white/95 dark:bg-white/90 border border-black/10 dark:border-white/20 p-2 flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm">
-                                <img
-                                  src={skill.icon}
-                                  alt={skill.name}
-                                  className="w-full h-full object-contain"
-                                  loading="lazy"
-                                />
-                              </div>
-
-                              <div className="flex items-center gap-2">
-                                <ProficiencyBars level={skill.level} />
-                                <ArrowUpRight className="w-3.5 h-3.5 text-brand-muted group-hover:text-brand-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                              </div>
-                            </div>
-
-                            <div>
-                              <h3 className="font-bold text-sm sm:text-base text-brand-text group-hover:text-brand-primary transition-colors truncate">
-                                {skill.name}
-                              </h3>
-                              <div className="text-[10px] font-mono uppercase tracking-wider text-brand-muted mt-0.5 flex items-center justify-between gap-1.5">
-                                <span className="truncate">{skill.category}</span>
-                                {isInspected ? (
-                                  <span className="text-[9px] text-brand-primary font-bold shrink-0">
-                                    ACTIVE
-                                  </span>
-                                ) : (
-                                  isRelated && (
-                                    <span className="text-[9px] text-brand-muted font-semibold shrink-0">
-                                      RELATED
-                                    </span>
-                                  )
-                                )}
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="pt-2.5 border-t border-brand-border/70 w-full flex items-center justify-between gap-2 text-[10px] font-mono">
-                            <span className="px-2 py-0.5 rounded-md glass-subtle text-brand-text font-semibold">
-                              {skill.level}
-                            </span>
-                            <span className="text-brand-muted tabular-nums">
-                              {linkedCount > 0
-                                ? `${linkedCount} ${
-                                    linkedCount === 1 ? "System" : "Systems"
-                                  }`
-                                : "Core"}
-                            </span>
-                          </div>
-                        </motion.button>
-                      );
-                    })}
-                  </AnimatePresence>
-                </motion.div>
-
-                {filteredSkills.length === 0 && (
-                  <div className="text-center py-12 rounded-2xl border border-brand-border bg-brand-subtle space-y-3">
-                    <p className="text-sm font-mono text-brand-muted">
-                      No technologies match your active filters.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={resetFilters}
-                      className="btn-mono-outline inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      <span>Reset Filters</span>
-                    </button>
-                  </div>
-                )}
-              </ContentLoader>
-            </div>
-          </div>
+          )}
         </div>
 
-        {/* ================= 3. INTERACTIVE 5-LAYER ARCHITECTURE PIPELINE ================= */}
+        {/* ================= 3. 3D SPATIAL ARCHITECTURE PIPELINE ================= */}
         <div className="p-5 sm:p-8 rounded-3xl glass-card space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div className="text-xs font-mono tracking-[0.2em] uppercase text-brand-primary mb-1.5 flex items-center gap-2">
                 <Layers className="w-3.5 h-3.5" />
-                <span>TECHNOLOGY ECOSYSTEM</span>
+                <span>3D TECHNOLOGY ECOSYSTEM</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-brand-text">
                 How Layers Connect in{" "}
@@ -985,12 +1260,12 @@ export default function Skills() {
               </h3>
             </div>
             <span className="text-[11px] font-mono text-brand-muted">
-              Select any architectural layer to inspect tools &amp; live systems
+              Select any 3D layer to elevate &amp; inspect live systems
             </span>
           </div>
 
-          {/* Pipeline Rail + Animated Signal Pulse */}
-          <div className="relative">
+          {/* 3D Perspective Pipeline Rail + Interactive Z-Elevated Layer Cards */}
+          <div className="relative perspective-stage py-2">
             <div
               aria-hidden="true"
               className="hidden lg:block absolute top-1/2 left-6 right-6 h-px bg-brand-border -translate-y-1/2 overflow-hidden"
@@ -1008,12 +1283,12 @@ export default function Skills() {
               )}
             </div>
 
-            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-              {ECOSYSTEM_NODES.map((node) => {
+            <div className="preserve-3d relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {ECOSYSTEM_NODES.map((node, idx) => {
                 const Icon = node.icon;
                 const isSelected = activeEcoNode === node.id;
                 return (
-                  <button
+                  <motion.button
                     key={node.id}
                     type="button"
                     onClick={() => {
@@ -1021,13 +1296,31 @@ export default function Skills() {
                       setActiveEcoNode(node.id);
                     }}
                     aria-pressed={isSelected}
-                    className={`p-3.5 rounded-2xl border text-left transition-all flex items-center gap-3 ${
+                    animate={
+                      reduceMotion
+                        ? undefined
+                        : isSelected
+                        ? { y: -6, rotateX: 4, rotateY: 0, scale: 1.03 }
+                        : { y: 0, rotateX: 6, rotateY: (idx - 2) * -2.2, scale: 1 }
+                    }
+                    whileHover={
+                      reduceMotion
+                        ? undefined
+                        : { y: -6, rotateX: 0, rotateY: 0, scale: 1.03 }
+                    }
+                    transition={{ type: "spring", stiffness: 260, damping: 24 }}
+                    className={`preserve-3d p-3.5 rounded-2xl border text-left transition-colors flex items-center gap-3 ${
                       isSelected
-                        ? "btn-mono-primary border-transparent shadow-lg"
+                        ? "btn-mono-primary border-transparent shadow-xl"
                         : "glass-subtle text-brand-secondaryText hover:text-brand-text hover:border-brand-primary/50"
                     }`}
                   >
                     <div
+                      style={
+                        reduceMotion
+                          ? undefined
+                          : { transform: "translateZ(18px)" }
+                      }
                       className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                         isSelected
                           ? "bg-white/15 text-brand-onPrimary"
@@ -1036,7 +1329,14 @@ export default function Skills() {
                     >
                       <Icon className="w-4 h-4" />
                     </div>
-                    <div className="min-w-0">
+                    <div
+                      style={
+                        reduceMotion
+                          ? undefined
+                          : { transform: "translateZ(12px)" }
+                      }
+                      className="min-w-0"
+                    >
                       <div
                         className={`text-[10px] font-mono uppercase tracking-widest ${
                           isSelected
@@ -1056,7 +1356,7 @@ export default function Skills() {
                         {node.label}
                       </div>
                     </div>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
@@ -1086,7 +1386,7 @@ export default function Skills() {
                     }}
                     className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-brand-primary hover:underline"
                   >
-                    <span>Filter Matrix to Layer</span>
+                    <span>Isolate Layer in 3D</span>
                     <ArrowUpRight className="w-3 h-3" />
                   </button>
                 </div>
@@ -1117,7 +1417,7 @@ export default function Skills() {
           </AnimatePresence>
         </div>
 
-        {/* ================= 4. TECHNICAL EXPERTISE SPOTLIGHT ================= */}
+        {/* ================= 4. 3D ENGINEERING DISCIPLINE CARDS ================= */}
         <div className="space-y-8 pt-6 border-t border-brand-border">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -1140,7 +1440,9 @@ export default function Skills() {
               return (
                 <motion.div
                   key={item.num}
-                  initial={reduceMotion ? false : { opacity: 0.15, y: 18, scale: 0.98 }}
+                  initial={
+                    reduceMotion ? false : { opacity: 0.15, y: 18, scale: 0.98 }
+                  }
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: false, amount: 0.06 }}
                   transition={{
@@ -1149,10 +1451,17 @@ export default function Skills() {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-                  <TiltCard maxTilt={5} className="h-full">
-                    <SpotlightCard className="h-full p-6 rounded-2xl glass-card space-y-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
+                  <TiltCard maxTilt={7} className="h-full">
+                    <SpotlightCard className="preserve-3d h-full p-6 rounded-2xl glass-card space-y-4">
+                      <div className="preserve-3d flex items-center justify-between gap-2">
+                        <div
+                          style={
+                            reduceMotion
+                              ? undefined
+                              : { transform: "translateZ(16px)" }
+                          }
+                          className="flex items-center gap-2"
+                        >
                           <span className="text-xs font-mono font-bold text-brand-primary">
                             {item.num}
                           </span>
@@ -1160,16 +1469,37 @@ export default function Skills() {
                             / {item.domain}
                           </span>
                         </div>
-                        <div className="w-9 h-9 rounded-xl bg-brand-subtle border border-brand-border text-brand-primary flex items-center justify-center">
+                        <div
+                          style={
+                            reduceMotion
+                              ? undefined
+                              : { transform: "translateZ(26px)" }
+                          }
+                          className="w-9 h-9 rounded-xl bg-brand-subtle border border-brand-border text-brand-primary flex items-center justify-center shadow-sm"
+                        >
                           <Icon className="w-4 h-4" />
                         </div>
                       </div>
 
-                      <h4 className="text-lg font-bold text-brand-text">
+                      <h4
+                        style={
+                          reduceMotion
+                            ? undefined
+                            : { transform: "translateZ(18px)" }
+                        }
+                        className="text-lg font-bold text-brand-text"
+                      >
                         {item.title}
                       </h4>
 
-                      <p className="text-sm text-brand-secondaryText leading-relaxed">
+                      <p
+                        style={
+                          reduceMotion
+                            ? undefined
+                            : { transform: "translateZ(10px)" }
+                        }
+                        className="text-sm text-brand-secondaryText leading-relaxed"
+                      >
                         {item.desc}
                       </p>
                     </SpotlightCard>
