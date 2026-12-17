@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
+  useMotionValue,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from "framer-motion";
 import {
@@ -13,8 +15,11 @@ import {
   Mail,
   MapPin,
   MessageSquare,
+  Pause,
+  Play,
 } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaFacebookF } from "react-icons/fa";
+import { getStoredProjects } from "../data/projects";
 import { sounds } from "../utils/audio";
 import { MagneticButton } from "./MotionPrimitives";
 import Portrait3DCard, { HERO_PORTRAITS } from "./motion/Portrait3DCard";
@@ -75,8 +80,49 @@ export default function Hero({
   const [manilaTime, setManilaTime] = useState(() => formatManilaTime());
   const [portraitIndex, setPortraitIndex] = useState(0);
   const [flashNonce, setFlashNonce] = useState(0);
-  const [portraitPaused, setPortraitPaused] = useState(false);
+  const [portraitHovered, setPortraitHovered] = useState(false);
+  const [portraitPinned, setPortraitPinned] = useState(false);
+  const [deployedCount, setDeployedCount] = useState(
+    () => getStoredProjects().length
+  );
+  const [isCoarse, setIsCoarse] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(pointer: coarse)").matches
+      : false
+  );
+
   const portraitMountedRef = useRef(false);
+  const pointerRef = useRef({ x: 0, y: 0 });
+
+  const heroMouseX = useMotionValue(0);
+  const heroMouseY = useMotionValue(0);
+  const smoothHeroX = useSpring(heroMouseX, { stiffness: 110, damping: 24 });
+  const smoothHeroY = useSpring(heroMouseY, { stiffness: 110, damping: 24 });
+
+  // Counter-parallax on foreground headline relative to Portrait3DCard
+  const fgShiftX = useTransform(smoothHeroX, [-0.5, 0.5], [7, -7]);
+  const fgShiftY = useTransform(smoothHeroY, [-0.5, 0.5], [5, -5]);
+  const fgRotateX = useTransform(smoothHeroY, [-0.5, 0.5], [-1.8, 1.8]);
+  const fgRotateY = useTransform(smoothHeroX, [-0.5, 0.5], [2.2, -2.2]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(pointer: coarse)");
+    const update = () => setIsCoarse(mq.matches);
+    update();
+    if (mq.addEventListener) {
+      mq.addEventListener("change", update);
+      return () => mq.removeEventListener("change", update);
+    }
+    mq.addListener(update);
+    return () => mq.removeListener(update);
+  }, []);
+
+  useEffect(() => {
+    const syncProjects = () => setDeployedCount(getStoredProjects().length);
+    window.addEventListener("projects-updated", syncProjects);
+    return () => window.removeEventListener("projects-updated", syncProjects);
+  }, []);
 
   useEffect(() => {
     if (!portraitMountedRef.current) {
@@ -87,12 +133,12 @@ export default function Hero({
   }, [portraitIndex]);
 
   useEffect(() => {
-    if (reduceMotion || portraitPaused || !introReady) return;
+    if (reduceMotion || portraitHovered || portraitPinned || !introReady) return;
     const cycleTimer = window.setInterval(() => {
       setPortraitIndex((prev) => (prev + 1) % HERO_PORTRAITS.length);
     }, PORTRAIT_CYCLE_MS);
     return () => window.clearInterval(cycleTimer);
-  }, [reduceMotion, portraitPaused, introReady]);
+  }, [reduceMotion, portraitHovered, portraitPinned, introReady]);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -117,6 +163,30 @@ export default function Hero({
   const watermarkBottomX = useTransform(scrollY, [0, 700], [0, -26]);
 
   const showContent = introReady || reduceMotion;
+  const enable3D = !reduceMotion && !isCoarse;
+  const activePortrait =
+    HERO_PORTRAITS[portraitIndex % HERO_PORTRAITS.length] || HERO_PORTRAITS[0];
+
+  const handleHeroPointerMove = (e) => {
+    if (!enable3D) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = Math.min(0.5, Math.max(-0.5, (e.clientX - rect.left) / rect.width - 0.5));
+    const ny = Math.min(0.5, Math.max(-0.5, (e.clientY - rect.top) / rect.height - 0.5));
+    heroMouseX.set(nx);
+    heroMouseY.set(ny);
+    pointerRef.current = { x: nx, y: ny };
+  };
+
+  const handleHeroPointerLeave = () => {
+    heroMouseX.set(0);
+    heroMouseY.set(0);
+    pointerRef.current = { x: 0, y: 0 };
+  };
+
+  const handleNextPortrait = () => {
+    sounds.playClick();
+    setPortraitIndex((prev) => (prev + 1) % HERO_PORTRAITS.length);
+  };
 
   const handleResume = () => {
     sounds.playClick();
@@ -154,6 +224,8 @@ export default function Hero({
   return (
     <section
       id="home"
+      onPointerMove={handleHeroPointerMove}
+      onPointerLeave={handleHeroPointerLeave}
       className="relative min-h-[100svh] lg:h-[100svh] lg:min-h-[660px] lg:max-h-[1060px] flex flex-col justify-between pt-20 sm:pt-24 pb-4 sm:pb-6 overflow-hidden bg-transparent text-brand-text transition-colors"
     >
       {/* ================= LAYER 0: FOCUSED HERO KEY LIGHT ================= */}
@@ -299,8 +371,11 @@ export default function Hero({
         })}
       </div>
 
-      {/* ================= LAYER 0.5 / 1.5: 3D TECH ORBIT CAROUSEL ================= */}
-      <TechOrbit3DCarousel entranceReady={showContent} />
+      {/* ================= LAYER 0.5 / 1.5: CURSOR-REACTIVE 3D TECH ORBIT ================= */}
+      <TechOrbit3DCarousel
+        entranceReady={showContent}
+        pointerRef={pointerRef}
+      />
 
       {/* ================= LAYER 1: FULL-HEIGHT CENTERED 3D PORTRAIT ================= */}
       <motion.div
@@ -309,24 +384,27 @@ export default function Hero({
             ? undefined
             : { y: portraitParallaxY, scale: portraitParallaxScale }
         }
-        className="absolute inset-x-0 top-10 sm:top-12 bottom-0 z-10 flex items-end justify-center pointer-events-auto"
+        className="absolute inset-x-0 top-10 sm:top-12 bottom-0 z-10 flex items-end justify-center pointer-events-none"
       >
         <Portrait3DCard
           entranceReady={showContent}
           entranceDelay={0.08}
           activeIndex={portraitIndex}
           flashNonce={flashNonce}
-          onHoverChange={setPortraitPaused}
+          onHoverChange={setPortraitHovered}
+          onSelectNext={handleNextPortrait}
+          pointerX={heroMouseX}
+          pointerY={heroMouseY}
         />
       </motion.div>
 
-      {/* ================= LAYER 1.8: THEME-AWARE EDITORIAL CONTRAST SCRIM ================= */}
+      {/* ================= LAYER 1.8: LIGHTER TRANSPARENT EDITORIAL SCRIM ================= */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] z-[16]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] z-[16]"
         style={{
           background:
-            "linear-gradient(to top, rgba(var(--brand-bg-rgb), 0.96) 0%, rgba(var(--brand-bg-rgb), 0.84) 30%, rgba(var(--brand-bg-rgb), 0.40) 58%, transparent 100%)",
+            "radial-gradient(ellipse 68% 58% at 50% 68%, rgba(var(--brand-bg-rgb), 0.78) 0%, rgba(var(--brand-bg-rgb), 0.42) 56%, transparent 100%), linear-gradient(to top, rgba(var(--brand-bg-rgb), 0.72) 0%, rgba(var(--brand-bg-rgb), 0.34) 38%, rgba(var(--brand-bg-rgb), 0.10) 68%, transparent 100%)",
         }}
       />
 
@@ -362,48 +440,108 @@ export default function Hero({
         </div>
       </motion.div>
 
-      {/* ================= WIDE-SCREEN EDITORIAL PERIMETER RAILS ================= */}
+      {/* ================= WIDE-SCREEN PERSONA-SYNCED HUD PERIMETER RAILS ================= */}
       <motion.div
-        aria-hidden="true"
         initial={reduceMotion ? false : { opacity: 0, x: -16 }}
         animate={showContent ? { opacity: 1, x: 0 } : { opacity: 0, x: -16 }}
         transition={{ duration: 0.55, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden xl:flex flex-col gap-3 pointer-events-none absolute left-10 top-[44%] -translate-y-1/2 z-20 pl-3 border-l border-brand-border"
+        className="hidden xl:flex flex-col gap-2.5 pointer-events-auto absolute left-10 top-[44%] -translate-y-1/2 z-20 pl-3.5 border-l border-brand-border"
       >
-        <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-brand-muted">
-          00 // PORTFOLIO
-        </span>
-        <div className="space-y-1 text-[10px] font-mono tracking-[0.16em] uppercase text-brand-secondaryText">
-          <div>IT Instructor — AMACC Lipa</div>
-          <div className="text-brand-muted">5+ Deployed Systems</div>
+        <AnimatePresence mode="wait">
+          <motion.span
+            key={activePortrait.eyebrow}
+            initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.25 }}
+            className="text-[10px] font-mono tracking-[0.22em] uppercase text-brand-primary font-semibold"
+          >
+            {activePortrait.eyebrow}
+          </motion.span>
+        </AnimatePresence>
+        <div className="space-y-1 text-[10px] font-mono tracking-[0.16em] uppercase">
+          <a
+            href="#about"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("about");
+            }}
+            className="block text-brand-secondaryText hover:text-brand-text transition-colors"
+          >
+            IT Instructor — AMACC Lipa
+          </a>
+          <a
+            href="#projects"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("projects");
+            }}
+            className="block text-brand-muted hover:text-brand-primary transition-colors tabular-nums"
+          >
+            {deployedCount} Deployed Systems ↗
+          </a>
         </div>
       </motion.div>
 
       <motion.div
-        aria-hidden="true"
         initial={reduceMotion ? false : { opacity: 0, x: 16 }}
         animate={showContent ? { opacity: 1, x: 0 } : { opacity: 0, x: 16 }}
         transition={{ duration: 0.55, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden xl:flex flex-col items-end gap-3 pointer-events-none absolute right-10 top-[44%] -translate-y-1/2 z-20 pr-3 border-r border-brand-border text-right"
+        className="hidden xl:flex flex-col items-end gap-2.5 pointer-events-auto absolute right-10 top-[44%] -translate-y-1/2 z-20 pr-3.5 border-r border-brand-border text-right"
       >
         <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-brand-muted">
           BSCS • BSU ALANGILAN
         </span>
-        <div className="space-y-1 text-[10px] font-mono tracking-[0.16em] uppercase text-brand-secondaryText">
-          <div>Systems Architecture</div>
-          <div className="text-brand-muted">Full-Stack &amp; IoT</div>
-        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activePortrait.focusNote}
+            initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.25 }}
+            className="space-y-1 text-[10px] font-mono tracking-[0.16em] uppercase"
+          >
+            <div className="text-brand-secondaryText">
+              {activePortrait.focusNote}
+            </div>
+            <a
+              href="#skills"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("skills");
+              }}
+              className="block text-brand-muted hover:text-brand-primary transition-colors"
+            >
+              13.94° N, 121.16° E • 3D Stack ↗
+            </a>
+          </motion.div>
+        </AnimatePresence>
       </motion.div>
 
-      {/* ================= LAYER 2: FOREGROUND OVERLAPPING TYPOGRAPHY, CTAs & BAR ================= */}
+      {/* ================= LAYER 2: FOREGROUND 3D TYPOGRAPHY, CTAs & CONTROLS ================= */}
       <div className="relative z-20 w-full flex flex-col items-center pointer-events-none">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 w-full flex flex-col items-center text-center">
-          {/* Oversized Editorial Wordmark + Signature */}
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 w-full flex flex-col items-center text-center perspective-stage">
+          {/* Oversized Editorial Wordmark + Signature with Harmonized Counter-Parallax */}
           <motion.div
-            style={reduceMotion ? undefined : { y: textParallaxY }}
-            className="relative text-center select-none"
+            style={
+              reduceMotion
+                ? undefined
+                : enable3D
+                ? {
+                    y: textParallaxY,
+                    x: fgShiftX,
+                    rotateX: fgRotateX,
+                    rotateY: fgRotateY,
+                    transformStyle: "preserve-3d",
+                  }
+                : { y: textParallaxY }
+            }
+            className="relative text-center select-none preserve-3d"
           >
-            <div className="relative inline-flex flex-col items-center sm:items-end">
+            <motion.div
+              style={enable3D ? { y: fgShiftY } : undefined}
+              className="relative inline-flex flex-col items-center sm:items-end preserve-3d"
+            >
               <motion.h1
                 aria-label="Tristan Jorge Cuartero"
                 initial={
@@ -421,6 +559,7 @@ export default function Hero({
                   delay: 0.16,
                   ease: [0.16, 1, 0.3, 1],
                 }}
+                style={enable3D ? { transform: "translateZ(26px)" } : undefined}
                 className="text-[clamp(3.1rem,11.2vw,9.5rem)] font-black leading-[0.9] tracking-[-0.045em] uppercase text-brand-text drop-shadow-[0_6px_20px_rgba(255,255,255,0.55)] dark:drop-shadow-[0_12px_30px_rgba(0,0,0,0.65)]"
               >
                 TRISTAN
@@ -444,23 +583,41 @@ export default function Hero({
                   delay: 0.32,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
+                style={{
+                  fontFamily: '"Cormorant Garamond", Georgia, serif',
+                  ...(enable3D ? { transform: "translateZ(36px)" } : {}),
+                }}
                 className="block mt-1 sm:mt-1.5 sm:pr-5 md:pr-8 text-[clamp(1.65rem,3.8vw,3.15rem)] italic font-semibold leading-none tracking-normal text-brand-text/95 drop-shadow-[0_4px_14px_rgba(255,255,255,0.6)] dark:drop-shadow-[0_6px_18px_rgba(0,0,0,0.75)]"
               >
                 Jorge Cuartero
               </motion.span>
-            </div>
+            </motion.div>
           </motion.div>
 
-          {/* Centered Role & Dynamic Specialization Caption */}
+          {/* Centered Persona-Synced Role & Dynamic Specialization Caption */}
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={showContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
             transition={{ duration: 0.5, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
             className="mt-4 sm:mt-5 text-center space-y-1.5"
           >
-            <div className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.22em] uppercase text-brand-text">
-              IT EDUCATOR &amp; SOFTWARE DEVELOPER
+            <div className="inline-flex flex-wrap items-center justify-center gap-2">
+              <span className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.22em] uppercase text-brand-text">
+                IT EDUCATOR &amp; SOFTWARE DEVELOPER
+              </span>
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={activePortrait.id}
+                  initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.25 }}
+                  className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full glass-subtle text-[10px] font-mono tracking-wider uppercase text-brand-primary"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
+                  <span>{activePortrait.roleTag}</span>
+                </motion.span>
+              </AnimatePresence>
             </div>
 
             <div className="h-5 overflow-hidden flex items-center justify-center">
@@ -513,7 +670,7 @@ export default function Hero({
             <button
               type="button"
               onClick={handleResume}
-              className="btn-mono-ghost inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] font-mono font-semibold border border-transparent hover:border-brand-border"
+              className="btn-mono-ghost inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] font-mono font-semibold border border-transparent hover:border-brand-border cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Resume</span>
@@ -549,11 +706,11 @@ export default function Hero({
             })}
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Compact Dual-Portrait Frame Switcher */}
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {/* Upgraded Persona-Labeled Portrait Frame Switcher + Auto-Cycle Toggle */}
             <div
               role="group"
-              aria-label="Switch Hero studio portrait"
+              aria-label="Switch Hero studio portrait frame"
               className="inline-flex items-center gap-1 p-1 rounded-full glass-subtle"
             >
               {HERO_PORTRAITS.map((item, idx) => {
@@ -568,23 +725,52 @@ export default function Hero({
                     }}
                     aria-pressed={isSelected}
                     title={`Frame ${item.shortCode}: ${item.label}`}
-                    className={`relative px-2 py-0.5 rounded-full text-[9px] font-mono tracking-wider uppercase transition-all ${
+                    className={`relative px-2 sm:px-2.5 py-0.5 rounded-full text-[9px] font-mono tracking-wider uppercase transition-all cursor-pointer ${
                       isSelected
                         ? "btn-mono-primary font-bold"
                         : "text-brand-muted hover:text-brand-text"
                     }`}
                   >
-                    {item.shortCode}
+                    <span>{item.shortCode}</span>
+                    <span className="hidden sm:inline"> • {item.shortLabel}</span>
                   </button>
                 );
               })}
+
+              {!reduceMotion && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sounds.playPop();
+                    setPortraitPinned((p) => !p);
+                  }}
+                  aria-pressed={portraitPinned}
+                  title={
+                    portraitPinned
+                      ? "Resume auto-cycling portrait frames"
+                      : "Pause portrait auto-cycle"
+                  }
+                  aria-label={
+                    portraitPinned
+                      ? "Resume auto-cycling portrait frames"
+                      : "Pause portrait auto-cycle"
+                  }
+                  className="w-5 h-5 rounded-full flex items-center justify-center text-brand-muted hover:text-brand-text hover:bg-brand-subtle transition cursor-pointer ml-0.5"
+                >
+                  {portraitPinned ? (
+                    <Play className="w-2.5 h-2.5" />
+                  ) : (
+                    <Pause className="w-2.5 h-2.5" />
+                  )}
+                </button>
+              )}
             </div>
 
             <button
               type="button"
               onClick={handleOpenPalette}
               aria-label="Open Command Palette"
-              className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full glass-subtle hover:border-brand-primary/50 text-[10px] font-mono tracking-[0.16em] uppercase text-brand-muted hover:text-brand-text transition-colors"
+              className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full glass-subtle hover:border-brand-primary/50 text-[10px] font-mono tracking-[0.16em] uppercase text-brand-muted hover:text-brand-text transition-colors cursor-pointer"
             >
               <Command className="w-3 h-3 text-brand-primary" />
               <span>Quick Jump</span>

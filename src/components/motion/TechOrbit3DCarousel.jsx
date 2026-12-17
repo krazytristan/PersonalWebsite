@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { skills } from "../../data/skills";
 import { sounds } from "../../utils/audio";
@@ -27,17 +27,24 @@ const CAROUSEL_ICONS = CAROUSEL_TECH_NAMES.map((name) =>
  * Renders nodes without a wrapper stacking context so:
  * - Back-half icons (zIndex: 5) recede softly behind the Hero portrait (z-10)
  * - Front-half icons (zIndex: 15) sweep crisply in front of the portrait (z-10)
- * - Hovering a front-plane icon smoothly slows orbit speed, displays its label,
- *   and allows jumping directly to the Skills architecture section.
+ * - Responds to normalized Hero pointer inclination, pauses automatically when offscreen/hidden,
+ *   and allows jumping directly to the 3D Skills section.
  */
-export default function TechOrbit3DCarousel({ entranceReady = true }) {
+export default function TechOrbit3DCarousel({
+  entranceReady = true,
+  pointerRef,
+}) {
   const reduceMotion = useReducedMotion();
+  const containerRef = useRef(null);
   const itemRefs = useRef([]);
   const trackRef = useRef(null);
   const innerTrackRef = useRef(null);
   const hoveredIdxRef = useRef(null);
   const speedFactorRef = useRef(1);
   const revealRef = useRef(reduceMotion ? 1 : 0);
+  const smoothPointerRef = useRef({ x: 0, y: 0 });
+  const isVisibleRef = useRef(true);
+  const [hoveredNode, setHoveredNode] = useState(null);
 
   useEffect(() => {
     if (reduceMotion) {
@@ -50,6 +57,7 @@ export default function TechOrbit3DCarousel({ entranceReady = true }) {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
+    const isCoarse = window.matchMedia("(pointer: coarse)").matches;
     let rafId = null;
     let angleOffset = 0.25;
     const count = CAROUSEL_ICONS.length;
@@ -62,17 +70,25 @@ export default function TechOrbit3DCarousel({ entranceReady = true }) {
     };
 
     const updatePositions = () => {
-      const { rx, ry } = getRadii();
+      const { rx, ry: baseRy } = getRadii();
+      const sp = smoothPointerRef.current;
+      const ry = baseRy * (1 + sp.y * 0.26);
+      const tiltRad = -0.11 + sp.x * 0.085;
+      const tiltDeg = ((tiltRad * 180) / Math.PI).toFixed(2);
+      const shiftPxX = (sp.x * 12).toFixed(1);
+      const shiftPxY = (sp.y * 8).toFixed(1);
+
       if (trackRef.current) {
         trackRef.current.style.width = `${rx * 2}px`;
         trackRef.current.style.height = `${ry * 2}px`;
+        trackRef.current.style.transform = `translate(calc(-50% + ${shiftPxX}px), calc(-50% + ${shiftPxY}px)) rotate(${tiltDeg}deg)`;
       }
       if (innerTrackRef.current) {
         innerTrackRef.current.style.width = `${rx * 1.72}px`;
         innerTrackRef.current.style.height = `${ry * 1.65}px`;
+        innerTrackRef.current.style.transform = `translate(calc(-50% + ${shiftPxX}px), calc(-50% + ${shiftPxY}px)) rotate(${tiltDeg}deg)`;
       }
 
-      const tiltRad = -0.11; // subtle editorial diagonal orbit tilt (~ -6.3deg)
       const cosT = Math.cos(tiltRad);
       const sinT = Math.sin(tiltRad);
 
@@ -83,20 +99,21 @@ export default function TechOrbit3DCarousel({ entranceReady = true }) {
         const theta = angleOffset + (i / count) * Math.PI * 2;
         const rawX = Math.sin(theta) * rx;
         const rawY = Math.cos(theta) * ry;
-        const depth = Math.cos(theta); // -1 (far back) .. +1 (near front)
+        const depth = Math.cos(theta);
 
-        const x = rawX * cosT - rawY * sinT;
-        const y = rawX * sinT + rawY * cosT;
+        const x = rawX * cosT - rawY * sinT + sp.x * 12;
+        const y = rawX * sinT + rawY * cosT + sp.y * 8;
 
         const isFrontPlane = depth >= 0.05;
         if (!isFrontPlane && hoveredIdxRef.current === i) {
           hoveredIdxRef.current = null;
+          setHoveredNode(null);
         }
 
         const isHovered = hoveredIdxRef.current === i;
         const reveal = entranceReady || reduceMotion ? revealRef.current : 0;
         const baseScale = (0.68 + (depth + 1) * 0.22) * (0.72 + reveal * 0.28);
-        const scale = isHovered ? baseScale * 1.14 : baseScale;
+        const scale = isHovered ? baseScale * 1.16 : baseScale;
         const opacity = (isHovered ? 1 : 0.28 + (depth + 1) * 0.35) * reveal;
         const blurPx = depth < -0.25 ? Math.min(1.6, (-0.25 - depth) * 2.1) : 0;
 
@@ -108,27 +125,67 @@ export default function TechOrbit3DCarousel({ entranceReady = true }) {
       }
     };
 
-    updatePositions();
-    window.addEventListener("resize", updatePositions);
-
-    if (!reduceMotion) {
+    const startLoop = () => {
+      if (reduceMotion || rafId !== null) return;
       const tick = () => {
+        if (!isVisibleRef.current || document.hidden) {
+          rafId = null;
+          return;
+        }
+        const targetPtr =
+          !isCoarse && pointerRef?.current ? pointerRef.current : { x: 0, y: 0 };
+        smoothPointerRef.current.x +=
+          (targetPtr.x - smoothPointerRef.current.x) * 0.06;
+        smoothPointerRef.current.y +=
+          (targetPtr.y - smoothPointerRef.current.y) * 0.06;
+
         const targetReveal = entranceReady ? 1 : 0;
         revealRef.current += (targetReveal - revealRef.current) * 0.07;
         const targetSpeed = hoveredIdxRef.current !== null ? 0.14 : 1;
         speedFactorRef.current += (targetSpeed - speedFactorRef.current) * 0.08;
         angleOffset += 0.0038 * speedFactorRef.current;
+
         updatePositions();
         rafId = window.requestAnimationFrame(tick);
       };
       rafId = window.requestAnimationFrame(tick);
+    };
+
+    updatePositions();
+    window.addEventListener("resize", updatePositions);
+
+    const observer =
+      typeof IntersectionObserver !== "undefined" && containerRef.current
+        ? new IntersectionObserver(
+            (entries) => {
+              const visible = Boolean(entries[0]?.isIntersecting);
+              isVisibleRef.current = visible;
+              if (visible && !document.hidden) startLoop();
+            },
+            { threshold: 0.02 }
+          )
+        : null;
+
+    if (observer && containerRef.current) {
+      observer.observe(containerRef.current);
     }
+
+    const handleVisibility = () => {
+      if (!document.hidden && isVisibleRef.current) {
+        startLoop();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
+    if (!reduceMotion) startLoop();
 
     return () => {
       window.removeEventListener("resize", updatePositions);
-      if (rafId) window.cancelAnimationFrame(rafId);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      observer?.disconnect();
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, [reduceMotion, entranceReady]);
+  }, [reduceMotion, entranceReady, pointerRef]);
 
   const handleSelectTech = () => {
     sounds.playClick();
@@ -147,6 +204,7 @@ export default function TechOrbit3DCarousel({ entranceReady = true }) {
 
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
       className="pointer-events-none absolute inset-x-0 top-12 bottom-16 overflow-hidden select-none"
     >
@@ -157,7 +215,11 @@ export default function TechOrbit3DCarousel({ entranceReady = true }) {
           zIndex: 4,
           transform: "translate(-50%, -50%) rotate(-6.3deg)",
         }}
-        className="absolute left-1/2 top-[48%] sm:top-[43%] rounded-full border border-brand-border/60 opacity-45"
+        className={`absolute left-1/2 top-[48%] sm:top-[43%] rounded-full border transition-colors duration-300 ${
+          hoveredNode !== null
+            ? "border-brand-primary/50 opacity-75"
+            : "border-brand-border/60 opacity-45"
+        }`}
       />
 
       {/* Secondary Inner Dashed Calibration Track */}
@@ -181,10 +243,12 @@ export default function TechOrbit3DCarousel({ entranceReady = true }) {
           }}
           onMouseEnter={() => {
             hoveredIdxRef.current = idx;
+            setHoveredNode(idx);
           }}
           onMouseLeave={() => {
             if (hoveredIdxRef.current === idx) {
               hoveredIdxRef.current = null;
+              setHoveredNode(null);
             }
           }}
           onClick={handleSelectTech}
@@ -199,9 +263,9 @@ export default function TechOrbit3DCarousel({ entranceReady = true }) {
             className="w-full h-full object-contain grayscale contrast-125 dark:brightness-110 group-hover/node:grayscale-0 transition-all duration-300"
           />
 
-          {/* Subtle Hover Label Pill */}
-          <span className="pointer-events-none opacity-0 translate-y-1 group-hover/node:opacity-100 group-hover/node:translate-y-0 transition-all duration-200 absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-brand-primary text-brand-onPrimary text-[9px] font-mono font-semibold tracking-wider uppercase whitespace-nowrap shadow-md">
-            {tech.name.replace(" (ES6+)", "").replace(" / CSS3", "")}
+          {/* Enriched Floating Hover Label Pill */}
+          <span className="pointer-events-none opacity-0 translate-y-1 group-hover/node:opacity-100 group-hover/node:translate-y-0 transition-all duration-200 absolute -top-8 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-md bg-brand-primary text-brand-onPrimary text-[9px] font-mono font-semibold tracking-wider uppercase whitespace-nowrap shadow-md">
+            {tech.name.replace(" (ES6+)", "").replace(" / CSS3", "")} • {tech.level}
           </span>
         </button>
       ))}
