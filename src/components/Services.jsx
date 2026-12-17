@@ -390,7 +390,7 @@ function ServiceCard({ service, idx, onInspect, reduceMotion }) {
                   {service.technologies.slice(0, isWide ? 5 : 4).map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-1 rounded-full glass-subtle text-[10px] font-mono text-brand-secondaryText"
+                      className="px-2.5 py-1 rounded-full glass-subtle hover:border-brand-primary/40 hover:-translate-y-0.5 text-[10px] font-mono text-brand-secondaryText transition-all"
                     >
                       {tech}
                     </span>
@@ -491,14 +491,23 @@ function ProcessTimeline({ reduceMotion }) {
                 className="text-left group focus:outline-none"
               >
                 <div className="flex items-center gap-3 mb-5">
-                  <div
-                    className={`w-11 h-11 rounded-full border font-mono text-xs font-bold flex items-center justify-center transition-all duration-300 ${
-                      isActive
-                        ? "bg-brand-primary text-brand-onPrimary border-brand-primary scale-105"
-                        : "glass-subtle text-brand-secondaryText border-brand-border group-hover:border-brand-primary/50"
-                    }`}
-                  >
-                    {stage.step}
+                  <div className="relative">
+                    {isActive && !reduceMotion && (
+                      <motion.span
+                        layoutId="service-step-ring"
+                        transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                        className="absolute -inset-1.5 rounded-full border border-brand-primary/50"
+                      />
+                    )}
+                    <div
+                      className={`relative w-11 h-11 rounded-full border font-mono text-xs font-bold flex items-center justify-center transition-all duration-300 ${
+                        isActive
+                          ? "bg-brand-primary text-brand-onPrimary border-brand-primary scale-105"
+                          : "glass-subtle text-brand-secondaryText border-brand-border group-hover:border-brand-primary/50"
+                      }`}
+                    >
+                      {stage.step}
+                    </div>
                   </div>
                 </div>
 

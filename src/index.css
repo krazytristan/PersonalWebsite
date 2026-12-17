@@ -215,7 +215,9 @@ html.app-ready {
   html {
     scroll-behavior: auto !important;
   }
-  .ambient-gpu-layer {
+  .ambient-gpu-layer,
+  .animate-sheen-sweep,
+  .animate-float-subtle {
     animation: none !important;
   }
 }
@@ -710,4 +712,37 @@ kbd {
 .backface-hidden {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+}
+
+/* =====================================================
+   KINETIC STUDIO SUBTLE SHEEN & AMBIENT FLOAT
+   ===================================================== */
+@keyframes floatSubtle {
+  0%,
+  100% {
+    transform: translate3d(0, -3px, 0);
+  }
+  50% {
+    transform: translate3d(0, 3px, 0);
+  }
+}
+
+.ambient-float-subtle {
+  animation: floatSubtle 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-18deg);
+  }
+  55%,
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-18deg);
+  }
+}
+
+.animate-sheen-sweep {
+  animation: sheenSweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
 }

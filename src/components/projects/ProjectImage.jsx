@@ -2,6 +2,7 @@ import { useRef, useState, useEffect } from "react";
 import {
   motion,
   useMotionValue,
+  useScroll,
   useSpring,
   useTransform,
   useReducedMotion,
@@ -53,6 +54,12 @@ export default function ProjectImage({
   }, []);
 
   const enable3D = !reduceMotion && !isCoarse;
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"],
+  });
+  const scrollParallaxY = useTransform(scrollYProgress, [0, 1], [-12, 12]);
 
   const handleMouseMove = (e) => {
     if (!enable3D || !containerRef.current) return;
@@ -137,15 +144,16 @@ export default function ProjectImage({
           </span>
         </div>
 
-        {/* Screenshot Stage — preserves original colors cleanly */}
+        {/* Screenshot Stage — preserves original colors cleanly with scroll parallax */}
         <div className={`relative ${aspectClass} overflow-hidden bg-[#090909]`}>
           {!imgFailed && activeSrc ? (
-            <img
+            <motion.img
               src={activeSrc}
               alt={alt}
               loading={priority ? "eager" : "lazy"}
               onError={handleImgError}
-              className="w-full h-full object-cover object-center group-hover/img:scale-[1.035] transition-transform duration-700 ease-out"
+              style={reduceMotion ? undefined : { y: scrollParallaxY, scale: 1.07 }}
+              className="w-full h-full object-cover object-center group-hover/img:scale-[1.09] transition-transform duration-700 ease-out will-change-transform"
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#1E1E1E] via-[#111111] to-[#090909] p-6 text-center">

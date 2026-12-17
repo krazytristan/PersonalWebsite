@@ -8,7 +8,7 @@ import {
   FaInstagram,
   FaTiktok,
 } from "react-icons/fa";
-import { MagneticButton } from "./MotionPrimitives";
+import { KineticRule, MagneticButton } from "./MotionPrimitives";
 import { sounds } from "../utils/audio";
 
 const EXPLORE_LINKS = [
@@ -128,6 +128,7 @@ export default function Footer() {
 
           <div className="shrink-0">
             <MagneticButton
+              sheen
               onClick={() => handleSectionNav("contact")}
               className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-cyan)] text-brand-onPrimary font-mono font-bold text-xs uppercase tracking-[0.14em] transition-all shadow-lg shadow-brand-primary/20 hover:opacity-95 group"
             >
@@ -140,7 +141,13 @@ export default function Footer() {
         {/* ================= 2 & 3. BRAND + NAVIGATION COLUMNS ================= */}
         <div className="py-14 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 border-b border-brand-border">
           {/* Personal Brand Column */}
-          <div className="lg:col-span-4 space-y-5">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0.2, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.08 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-4 space-y-5"
+          >
             <div>
               <div className="font-mono font-black text-2xl tracking-tight text-brand-text">
                 TJC<span className="text-brand-primary">.</span>
@@ -170,12 +177,19 @@ export default function Footer() {
                 <span>Batangas, Philippines</span>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* EXPLORE Column */}
-          <div className="lg:col-span-3 space-y-4">
-            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-brand-muted font-semibold">
-              Explore
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0.2, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.08 }}
+            transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-3 space-y-4"
+          >
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-brand-muted font-semibold flex items-center gap-2">
+              <KineticRule className="w-4 bg-brand-muted" />
+              <span>Explore</span>
             </div>
             <ul className="grid grid-cols-2 lg:grid-cols-1 gap-y-2.5 gap-x-4 text-xs sm:text-sm">
               {EXPLORE_LINKS.map((item) => (
@@ -190,12 +204,19 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* CONNECT Column */}
-          <div className="lg:col-span-2 space-y-4">
-            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-brand-muted font-semibold">
-              Connect
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0.2, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.08 }}
+            transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-2 space-y-4"
+          >
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-brand-muted font-semibold flex items-center gap-2">
+              <KineticRule className="w-4 bg-brand-muted" />
+              <span>Connect</span>
             </div>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               {SOCIAL_LINKS.map((s) => (
@@ -213,13 +234,20 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* RESOURCES & SOCIAL ICONS Column */}
-          <div className="lg:col-span-3 space-y-5">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0.2, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.08 }}
+            transition={{ duration: 0.45, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-3 space-y-5"
+          >
             <div className="space-y-4">
-              <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-brand-muted font-semibold">
-                Resources
+              <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-brand-muted font-semibold flex items-center gap-2">
+                <KineticRule className="w-4 bg-brand-muted" />
+                <span>Resources</span>
               </div>
               <ul className="space-y-2.5 text-xs sm:text-sm">
                 <li>
@@ -260,7 +288,7 @@ export default function Footer() {
               {SOCIAL_LINKS.map((s) => {
                 const Icon = s.icon;
                 return (
-                  <a
+                  <motion.a
                     key={s.label}
                     href={s.href}
                     target="_blank"
@@ -268,14 +296,17 @@ export default function Footer() {
                     aria-label={s.label}
                     title={s.label}
                     onClick={() => sounds.playClick()}
-                    className="w-9 h-9 rounded-xl glass-subtle hover:border-brand-primary/50 hover:text-brand-primary flex items-center justify-center text-brand-muted hover:-translate-y-0.5 transition-all"
+                    whileHover={reduceMotion ? undefined : { y: -2.5, scale: 1.07 }}
+                    whileTap={reduceMotion ? undefined : { scale: 0.94 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                    className="w-9 h-9 rounded-xl glass-subtle hover:border-brand-primary/50 hover:text-brand-primary flex items-center justify-center text-brand-muted transition-colors"
                   >
                     <Icon className="w-3.5 h-3.5" />
-                  </a>
+                  </motion.a>
                 );
               })}
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* ================= 5 & 6. COPYRIGHT + BACK TO TOP ================= */}
@@ -284,15 +315,18 @@ export default function Footer() {
             © {new Date().getFullYear()} Tristan Jorge Cuartero. All rights reserved.
           </div>
 
-          <button
+          <motion.button
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-subtle hover:border-brand-primary/60 text-brand-text transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+            whileHover={reduceMotion ? undefined : { y: -2, scale: 1.03 }}
+            whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 380, damping: 24 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-subtle hover:border-brand-primary/60 text-brand-text transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary cursor-pointer"
           >
             <span>Back to Top</span>
             <ArrowUp className="w-3.5 h-3.5 text-brand-primary group-hover:-translate-y-0.5 transition-transform" />
-          </button>
+          </motion.button>
         </div>
       </motion.div>
     </footer>

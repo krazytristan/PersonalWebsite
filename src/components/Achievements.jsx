@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import Modal from "./ui/Modal";
 import CertificateViewer from "./ui/CertificateViewer";
-import { SpotlightCard, TiltCard } from "./MotionPrimitives";
+import { KineticRule, SpotlightCard, TiltCard } from "./MotionPrimitives";
 import SectionWatermark from "./motion/SectionWatermark";
 import { sounds } from "../utils/audio";
 
@@ -400,9 +400,10 @@ export default function Achievements() {
                 initial={reduceMotion ? false : { opacity: 0.15, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.06 }}
-                className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
+                className="inline-flex items-center gap-3 text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
               >
-                06 / MILESTONES &amp; CREDENTIALS
+                <KineticRule className="w-8 bg-brand-muted" />
+                <span>06 / MILESTONES &amp; CREDENTIALS</span>
               </motion.div>
 
               <motion.h2
@@ -646,21 +647,30 @@ export default function Achievements() {
                         className="relative pl-11 md:pl-0 md:grid md:grid-cols-2 md:gap-14 items-start"
                       >
                         {/* Center / Left Timeline Node Marker */}
-                        <button
+                        <motion.button
                           type="button"
                           onClick={() => {
                             sounds.playClick();
                             setExpandedId(isExpanded ? null : item.id);
                           }}
+                          whileHover={reduceMotion ? undefined : { scale: 1.12 }}
+                          whileTap={reduceMotion ? undefined : { scale: 0.94 }}
+                          transition={{ type: "spring", stiffness: 380, damping: 22 }}
                           aria-label={`Toggle details for ${item.title}`}
-                          className={`absolute left-4 md:left-1/2 -translate-x-1/2 top-6 w-9 h-9 rounded-full border flex items-center justify-center z-10 transition-all ${
+                          className={`absolute left-4 md:left-1/2 -translate-x-1/2 top-6 w-9 h-9 rounded-full border flex items-center justify-center z-10 transition-colors cursor-pointer ${
                             item.featured || isExpanded
-                              ? "bg-brand-primary border-brand-primary text-brand-onPrimary shadow-[0_0_24px_rgba(var(--brand-primary-rgb),0.45)] scale-105"
+                              ? "bg-brand-primary border-brand-primary text-brand-onPrimary shadow-[0_0_24px_rgba(var(--brand-primary-rgb),0.45)]"
                               : "bg-brand-card border-brand-border text-brand-muted hover:border-brand-primary hover:text-brand-primary"
                           }`}
                         >
-                          <Icon className="w-4 h-4" />
-                        </button>
+                          {(item.current || item.featured) && !reduceMotion && (
+                            <span
+                              aria-hidden="true"
+                              className="animate-ping absolute inset-0 rounded-full bg-brand-primary/30 pointer-events-none"
+                            />
+                          )}
+                          <Icon className="relative z-10 w-4 h-4" />
+                        </motion.button>
 
                         {/* Opposite Desktop Chronology Anchor (fills opposing side cleanly!) */}
                         <div
@@ -765,13 +775,17 @@ export default function Achievements() {
                                 Array.isArray(item.skills) &&
                                 item.skills.length > 0 && (
                                   <div className="mt-3.5 flex flex-wrap gap-1.5">
-                                    {item.skills.slice(0, 3).map((sk) => (
-                                      <span
+                                    {item.skills.slice(0, 3).map((sk, sIdx) => (
+                                      <motion.span
                                         key={sk}
+                                        initial={reduceMotion ? false : { opacity: 0.25, y: 6 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        viewport={{ once: false, amount: 0.1 }}
+                                        transition={{ duration: 0.3, delay: sIdx * 0.04 }}
                                         className="px-2 py-0.5 rounded-md glass-subtle text-[10px] font-mono text-brand-muted"
                                       >
                                         {sk}
-                                      </span>
+                                      </motion.span>
                                     ))}
                                     {extraSkillCount > 0 && (
                                       <span className="px-2 py-0.5 rounded-md glass-subtle text-[10px] font-mono text-brand-primary">

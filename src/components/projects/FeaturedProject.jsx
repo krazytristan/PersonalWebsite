@@ -154,13 +154,17 @@ export default function FeaturedProject({
         {highlights.length > 0 && (
           <ul className="space-y-1.5 pt-1">
             {highlights.map((item, i) => (
-              <li
+              <motion.li
                 key={i}
+                initial={reduceMotion ? false : { opacity: 0.25, x: -8 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.1 }}
+                transition={{ duration: 0.35, delay: 0.08 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 className="flex items-start gap-2.5 text-xs text-brand-secondaryText leading-relaxed"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-primary/70 mt-1.5 shrink-0" />
                 <span>{item}</span>
-              </li>
+              </motion.li>
             ))}
           </ul>
         )}
@@ -170,10 +174,15 @@ export default function FeaturedProject({
       <div className={isPanoramic ? "lg:col-span-5 space-y-5" : "space-y-5"}>
         {metricEntries.length > 0 && (
           <div className="flex flex-wrap gap-2.5">
-            {metricEntries.map(([key, val]) => (
-              <div
+            {metricEntries.map(([key, val], mIdx) => (
+              <motion.div
                 key={key}
-                className="flex-1 min-w-[148px] px-3.5 py-2.5 rounded-xl glass-subtle"
+                initial={reduceMotion ? false : { opacity: 0.25, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.1 }}
+                transition={{ duration: 0.35, delay: 0.06 + mIdx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={reduceMotion ? undefined : { y: -2 }}
+                className="flex-1 min-w-[148px] px-3.5 py-2.5 rounded-xl glass-subtle transition-transform"
               >
                 <div className="text-xs sm:text-[13px] font-extrabold font-mono text-brand-text">
                   {val}
@@ -181,7 +190,7 @@ export default function FeaturedProject({
                 <div className="text-[10px] font-mono uppercase tracking-wider text-brand-muted mt-0.5">
                   {key}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         )}

@@ -9,7 +9,7 @@ import {
 } from "./motion/ShimmerSkeletons";
 import FeaturedProject from "./projects/FeaturedProject";
 import ProjectCard from "./projects/ProjectCard";
-import { MagneticButton } from "./MotionPrimitives";
+import { KineticRule, MagneticButton } from "./MotionPrimitives";
 import { sounds } from "../utils/audio";
 import SectionWatermark from "./motion/SectionWatermark";
 
@@ -165,7 +165,7 @@ export default function Projects({ onOpen }) {
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-3 text-xs font-mono tracking-[0.24em] uppercase text-brand-primary"
             >
-              <span className="w-8 h-px bg-brand-muted" />
+              <KineticRule className="w-8 bg-brand-muted" />
               <span>SELECTED WORKS / 2026</span>
             </motion.div>
 
@@ -479,6 +479,7 @@ export default function Projects({ onOpen }) {
           <div className="relative z-10 flex flex-wrap items-center gap-3.5 shrink-0">
             <MagneticButton
               href="#contact"
+              sheen
               onClick={() => sounds.playClick()}
               className="btn-mono-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-mono font-bold text-xs uppercase tracking-[0.14em] shadow-lg"
             >

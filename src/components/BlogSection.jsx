@@ -19,6 +19,7 @@ import {
   User,
 } from "lucide-react";
 import { getStoredPosts } from "../data/posts";
+import { KineticRule, TiltCard } from "./MotionPrimitives";
 import SectionWatermark from "./motion/SectionWatermark";
 import { sounds } from "../utils/audio";
 
@@ -171,15 +172,16 @@ function JournalStoryCard({ post, index, spanClass = "", wide = false, reduceMot
       }}
       className={`h-full ${spanClass}`}
     >
-      <Link
-        to={`/blog/${slug}`}
-        onClick={() => sounds.playClick()}
-        className={`group h-full rounded-3xl glass-card overflow-hidden ${
-          wide
-            ? "grid md:grid-cols-12 items-stretch"
-            : "flex flex-col justify-between"
-        }`}
-      >
+      <TiltCard maxTilt={4} className="h-full">
+        <Link
+          to={`/blog/${slug}`}
+          onClick={() => sounds.playClick()}
+          className={`group h-full rounded-3xl glass-card overflow-hidden ${
+            wide
+              ? "grid md:grid-cols-12 items-stretch"
+              : "flex flex-col justify-between"
+          }`}
+        >
         {/* Cover Frame */}
         <div
           className={`relative overflow-hidden bg-brand-surface ${
@@ -256,7 +258,8 @@ function JournalStoryCard({ post, index, spanClass = "", wide = false, reduceMot
             )}
           </div>
         </div>
-      </Link>
+        </Link>
+      </TiltCard>
     </motion.article>
   );
 }
@@ -368,7 +371,7 @@ export default function BlogSection({ isArchivePage = false }) {
               viewport={{ once: false, amount: 0.06 }}
               className="inline-flex items-center gap-3 text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
             >
-              <span className="w-8 h-px bg-brand-muted" />
+              <KineticRule className="w-8 bg-brand-muted" />
               <span>THOUGHTS · INSIGHTS · EXPERIENCES</span>
             </motion.div>
 

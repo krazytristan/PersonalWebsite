@@ -159,6 +159,8 @@ export default function Hero({
   const portraitParallaxY = useTransform(scrollY, [0, 600], [0, -34]);
   const portraitParallaxScale = useTransform(scrollY, [0, 700], [1, 0.96]);
   const textParallaxY = useTransform(scrollY, [0, 600], [0, 18]);
+  const statusParallaxY = useTransform(scrollY, [0, 320], [0, -14]);
+  const statusOpacity = useTransform(scrollY, [0, 260], [1, 0.25]);
   const watermarkTopX = useTransform(scrollY, [0, 700], [0, 26]);
   const watermarkBottomX = useTransform(scrollY, [0, 700], [0, -26]);
 
@@ -413,6 +415,7 @@ export default function Hero({
         initial={reduceMotion ? false : { opacity: 0, y: -12 }}
         animate={showContent ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
         transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+        style={reduceMotion ? undefined : { y: statusParallaxY, opacity: statusOpacity }}
         className="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full flex items-center justify-center md:justify-between gap-3 pointer-events-none"
       >
         <a
@@ -445,41 +448,47 @@ export default function Hero({
         initial={reduceMotion ? false : { opacity: 0, x: -16 }}
         animate={showContent ? { opacity: 1, x: 0 } : { opacity: 0, x: -16 }}
         transition={{ duration: 0.55, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden xl:flex flex-col gap-2.5 pointer-events-auto absolute left-10 top-[44%] -translate-y-1/2 z-20 pl-3.5 border-l border-brand-border"
+        className="hidden xl:flex pointer-events-auto absolute left-10 top-[44%] -translate-y-1/2 z-20"
       >
-        <AnimatePresence mode="wait">
-          <motion.span
-            key={activePortrait.eyebrow}
-            initial={reduceMotion ? false : { opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
-            transition={{ duration: 0.25 }}
-            className="text-[10px] font-mono tracking-[0.22em] uppercase text-brand-primary font-semibold"
-          >
-            {activePortrait.eyebrow}
-          </motion.span>
-        </AnimatePresence>
-        <div className="space-y-1 text-[10px] font-mono tracking-[0.16em] uppercase">
-          <a
-            href="#about"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection("about");
-            }}
-            className="block text-brand-secondaryText hover:text-brand-text transition-colors"
-          >
-            IT Instructor — AMACC Lipa
-          </a>
-          <a
-            href="#projects"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection("projects");
-            }}
-            className="block text-brand-muted hover:text-brand-primary transition-colors tabular-nums"
-          >
-            {deployedCount} Deployed Systems ↗
-          </a>
+        <div
+          className={`flex flex-col gap-2.5 pl-3.5 border-l border-brand-border ${
+            !reduceMotion && showContent ? "ambient-float-subtle" : ""
+          }`}
+        >
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={activePortrait.eyebrow}
+              initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
+              transition={{ duration: 0.25 }}
+              className="text-[10px] font-mono tracking-[0.22em] uppercase text-brand-primary font-semibold"
+            >
+              {activePortrait.eyebrow}
+            </motion.span>
+          </AnimatePresence>
+          <div className="space-y-1 text-[10px] font-mono tracking-[0.16em] uppercase">
+            <a
+              href="#about"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("about");
+              }}
+              className="block text-brand-secondaryText hover:text-brand-text transition-colors"
+            >
+              IT Instructor — AMACC Lipa
+            </a>
+            <a
+              href="#projects"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("projects");
+              }}
+              className="block text-brand-muted hover:text-brand-primary transition-colors tabular-nums"
+            >
+              {deployedCount} Deployed Systems ↗
+            </a>
+          </div>
         </div>
       </motion.div>
 
@@ -487,35 +496,42 @@ export default function Hero({
         initial={reduceMotion ? false : { opacity: 0, x: 16 }}
         animate={showContent ? { opacity: 1, x: 0 } : { opacity: 0, x: 16 }}
         transition={{ duration: 0.55, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden xl:flex flex-col items-end gap-2.5 pointer-events-auto absolute right-10 top-[44%] -translate-y-1/2 z-20 pr-3.5 border-r border-brand-border text-right"
+        className="hidden xl:flex pointer-events-auto absolute right-10 top-[44%] -translate-y-1/2 z-20 text-right"
       >
-        <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-brand-muted">
-          BSCS • BSU ALANGILAN
-        </span>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activePortrait.focusNote}
-            initial={reduceMotion ? false : { opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
-            transition={{ duration: 0.25 }}
-            className="space-y-1 text-[10px] font-mono tracking-[0.16em] uppercase"
-          >
-            <div className="text-brand-secondaryText">
-              {activePortrait.focusNote}
-            </div>
-            <a
-              href="#skills"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection("skills");
-              }}
-              className="block text-brand-muted hover:text-brand-primary transition-colors"
+        <div
+          style={reduceMotion ? undefined : { animationDelay: "1.6s" }}
+          className={`flex flex-col items-end gap-2.5 pr-3.5 border-r border-brand-border ${
+            !reduceMotion && showContent ? "ambient-float-subtle" : ""
+          }`}
+        >
+          <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-brand-muted">
+            BSCS • BSU ALANGILAN
+          </span>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activePortrait.focusNote}
+              initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
+              transition={{ duration: 0.25 }}
+              className="space-y-1 text-[10px] font-mono tracking-[0.16em] uppercase"
             >
-              13.94° N, 121.16° E • 3D Stack ↗
-            </a>
-          </motion.div>
-        </AnimatePresence>
+              <div className="text-brand-secondaryText">
+                {activePortrait.focusNote}
+              </div>
+              <a
+                href="#skills"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("skills");
+                }}
+                className="block text-brand-muted hover:text-brand-primary transition-colors"
+              >
+                13.94° N, 121.16° E • 3D Stack ↗
+              </a>
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </motion.div>
 
       {/* ================= LAYER 2: FOREGROUND 3D TYPOGRAPHY, CTAs & CONTROLS ================= */}
@@ -645,6 +661,7 @@ export default function Hero({
           >
             <MagneticButton
               href="#projects"
+              sheen
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection("projects");

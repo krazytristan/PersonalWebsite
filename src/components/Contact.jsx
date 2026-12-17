@@ -21,7 +21,7 @@ import {
   FaTiktok,
 } from "react-icons/fa";
 import { sounds } from "../utils/audio";
-import { MagneticButton } from "./MotionPrimitives";
+import { KineticRule, MagneticButton, TiltCard } from "./MotionPrimitives";
 import SectionWatermark from "./motion/SectionWatermark";
 
 /* ================= EMAILJS PUBLIC CLIENT CONFIG ================= */
@@ -259,9 +259,10 @@ export default function Contact() {
             initial={reduceMotion ? false : { opacity: 0.15, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.06 }}
-            className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
+            className="inline-flex items-center gap-3 text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
           >
-            08 / LET&apos;S CONNECT
+            <KineticRule className="w-8 bg-brand-muted" />
+            <span>08 / LET&apos;S CONNECT</span>
           </motion.div>
 
           <motion.h2
@@ -300,67 +301,69 @@ export default function Contact() {
             className="lg:col-span-5 space-y-8"
           >
             {/* Availability & Location Card */}
-            <div className="p-6 rounded-2xl bg-brand-card border border-brand-border space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-mono text-emerald-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Open for Systems &amp; Academic Collaboration</span>
-              </div>
-
-              <div className="space-y-3">
-                <div className="text-[11px] font-mono uppercase tracking-widest text-brand-muted">
-                  Direct Email
+            <TiltCard maxTilt={4}>
+              <div className="p-6 rounded-2xl bg-brand-card border border-brand-border space-y-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-mono text-emerald-400">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>Open for Systems &amp; Academic Collaboration</span>
                 </div>
-                <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-brand-bg border border-brand-border">
-                  <a
-                    href={`mailto:${emailAddress}`}
-                    className="flex items-center gap-2.5 text-xs sm:text-sm font-mono text-brand-text hover:text-brand-primary transition truncate"
-                  >
-                    <Mail className="w-4 h-4 text-brand-primary shrink-0" />
-                    <span className="truncate">{emailAddress}</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={copyEmail}
-                    aria-label="Copy email address"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-brand-border text-[11px] font-mono text-brand-text transition shrink-0"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
-                        <span className="text-emerald-400">Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
 
-              <div className="pt-4 border-t border-brand-border grid grid-cols-2 gap-4 text-xs">
-                <div className="space-y-1">
-                  <div className="text-[10px] font-mono uppercase text-brand-muted flex items-center gap-1.5">
-                    <MapPin className="w-3 h-3 text-brand-primary" />
-                    <span>Location</span>
+                <div className="space-y-3">
+                  <div className="text-[11px] font-mono uppercase tracking-widest text-brand-muted">
+                    Direct Email
                   </div>
-                  <div className="text-brand-text font-medium">
-                    Batangas, Philippines
+                  <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-brand-bg border border-brand-border">
+                    <a
+                      href={`mailto:${emailAddress}`}
+                      className="flex items-center gap-2.5 text-xs sm:text-sm font-mono text-brand-text hover:text-brand-primary transition truncate"
+                    >
+                      <Mail className="w-4 h-4 text-brand-primary shrink-0" />
+                      <span className="truncate">{emailAddress}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={copyEmail}
+                      aria-label="Copy email address"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-brand-border text-[11px] font-mono text-brand-text transition shrink-0 cursor-pointer"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          <span className="text-emerald-400">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 </div>
 
-                <div className="space-y-1">
-                  <div className="text-[10px] font-mono uppercase text-brand-muted flex items-center gap-1.5">
-                    <Clock className="w-3 h-3 text-brand-accent" />
-                    <span>Local Time</span>
+                <div className="pt-4 border-t border-brand-border grid grid-cols-2 gap-4 text-xs">
+                  <div className="space-y-1">
+                    <div className="text-[10px] font-mono uppercase text-brand-muted flex items-center gap-1.5">
+                      <MapPin className="w-3 h-3 text-brand-primary" />
+                      <span>Location</span>
+                    </div>
+                    <div className="text-brand-text font-medium">
+                      Batangas, Philippines
+                    </div>
                   </div>
-                  <div className="text-brand-text font-mono">
-                    {localTime || "GMT+8"} (PHT)
+
+                  <div className="space-y-1">
+                    <div className="text-[10px] font-mono uppercase text-brand-muted flex items-center gap-1.5">
+                      <Clock className="w-3 h-3 text-brand-accent" />
+                      <span>Local Time</span>
+                    </div>
+                    <div className="text-brand-text font-mono">
+                      {localTime || "GMT+8"} (PHT)
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            </TiltCard>
 
             {/* Social & Professional Profiles */}
             <div className="space-y-3">
@@ -368,16 +371,21 @@ export default function Contact() {
                 Social &amp; Professional Profiles
               </div>
               <div className="divide-y divide-white/[0.06] border-y border-brand-border">
-                {SOCIAL_PROFILES.map((item) => {
+                {SOCIAL_PROFILES.map((item, sIdx) => {
                   const Icon = item.icon;
                   return (
-                    <a
+                    <motion.a
                       key={item.name}
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => sounds.playClick()}
-                      className="group py-3.5 flex items-center justify-between gap-4 hover:px-2 transition-all"
+                      initial={reduceMotion ? false : { opacity: 0.25, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: false, amount: 0.08 }}
+                      transition={{ duration: 0.32, delay: sIdx * 0.05 }}
+                      whileHover={reduceMotion ? undefined : { x: 4 }}
+                      className="group py-3.5 flex items-center justify-between gap-4 transition-colors"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <Icon className="w-4 h-4 text-brand-muted group-hover:text-brand-primary transition-colors shrink-0" />
@@ -389,7 +397,7 @@ export default function Contact() {
                         </span>
                       </div>
                       <ArrowUpRight className="w-4 h-4 text-brand-muted group-hover:text-brand-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
-                    </a>
+                    </motion.a>
                   );
                 })}
               </div>
@@ -514,7 +522,7 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="space-y-4">
                     <div>
                       <label
                         htmlFor="contact-subject"
@@ -541,26 +549,51 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="contact-inquiry-type"
-                        className="block text-[11px] font-mono uppercase tracking-wider text-brand-muted mb-1.5"
+                      <span
+                        id="contact-inquiry-label"
+                        className="block text-[11px] font-mono uppercase tracking-wider text-brand-muted mb-2"
                       >
                         Inquiry Type
-                      </label>
-                      <select
-                        id="contact-inquiry-type"
-                        value={form.inquiryType}
-                        onChange={(e) =>
-                          handleFieldChange("inquiryType", e.target.value)
-                        }
-                        className="w-full px-4 py-3 rounded-xl glass-subtle text-sm text-brand-text focus:outline-none focus:border-brand-primary transition"
+                      </span>
+                      <div
+                        role="radiogroup"
+                        aria-labelledby="contact-inquiry-label"
+                        className="flex flex-wrap gap-2"
                       >
-                        {INQUIRY_TYPES.map((type) => (
-                          <option key={type} value={type}>
-                            {type}
-                          </option>
-                        ))}
-                      </select>
+                        {INQUIRY_TYPES.map((type) => {
+                          const isSelected = form.inquiryType === type;
+                          return (
+                            <button
+                              key={type}
+                              type="button"
+                              role="radio"
+                              aria-checked={isSelected}
+                              onClick={() => {
+                                sounds.playClick();
+                                handleFieldChange("inquiryType", type);
+                              }}
+                              className={`relative px-3.5 py-1.5 rounded-full text-[11px] font-mono border transition-colors cursor-pointer ${
+                                isSelected
+                                  ? "text-brand-onPrimary font-bold border-transparent"
+                                  : "glass-subtle text-brand-secondaryText hover:text-brand-text border-brand-border hover:border-brand-primary/40"
+                              }`}
+                            >
+                              {isSelected && (
+                                <motion.span
+                                  layoutId="contact-inquiry-pill"
+                                  transition={{
+                                    type: "spring",
+                                    stiffness: 380,
+                                    damping: 30,
+                                  }}
+                                  className="absolute inset-0 rounded-full bg-brand-primary -z-0"
+                                />
+                              )}
+                              <span className="relative z-10">{type}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
 
@@ -592,6 +625,7 @@ export default function Contact() {
                   <div className="pt-2">
                     <MagneticButton
                       type="submit"
+                      sheen
                       disabled={status === "sending"}
                       className="btn-mono-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full font-mono font-bold text-xs uppercase tracking-[0.14em] shadow-lg"
                     >

@@ -9,6 +9,7 @@ import {
   Code2,
 } from "lucide-react";
 import { sounds } from "../utils/audio";
+import { KineticRule } from "./MotionPrimitives";
 import ColorStudioLab from "./lab/ColorStudioLab";
 import CssPlaygroundLab from "./lab/CssPlaygroundLab";
 import TypingTestLab from "./lab/TypingTestLab";
@@ -102,31 +103,57 @@ export default function SystemSimulator() {
         {/* ================= SECTION INTRODUCTION ================= */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div className="max-w-3xl space-y-4">
-            <div className="text-xs font-mono tracking-[0.22em] uppercase text-brand-primary">
-              02 / INTERACTIVE LAB
-            </div>
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0.15, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.08 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex items-center gap-3 text-xs font-mono tracking-[0.22em] uppercase text-brand-primary"
+            >
+              <KineticRule className="w-8 bg-brand-muted" />
+              <span>02 / INTERACTIVE LAB</span>
+            </motion.div>
 
-            <h2 className="text-[clamp(2.25rem,5vw,4.25rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text">
+            <motion.h2
+              initial={reduceMotion ? false : { opacity: 0.15, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.08 }}
+              transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="text-[clamp(2.25rem,5vw,4.25rem)] font-black tracking-[-0.035em] leading-[0.98] text-brand-text"
+            >
               Curiosity Meets{" "}
               <span className="gradient-brand editorial-cursive">
                 Creation.
               </span>
-            </h2>
+            </motion.h2>
 
-            <p className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl">
+            <motion.p
+              initial={reduceMotion ? false : { opacity: 0.15, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.08 }}
+              transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl"
+            >
               A space where ideas become experiments. Explore interactive experiences, discover how things work, and experience technology beyond the{" "}
               <span className="editorial-cursive text-brand-text">screen.</span>
-            </p>
+            </motion.p>
           </div>
 
           {/* Animated Status Indicator */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-subtle text-xs font-mono tracking-widest uppercase text-brand-text w-fit shrink-0">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0.15, y: 12, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.08 }}
+            transition={{ duration: 0.45, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={reduceMotion ? undefined : { y: -2 }}
+            className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-subtle text-xs font-mono tracking-widest uppercase text-brand-text w-fit shrink-0"
+          >
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
             </span>
             <span>DIGITAL LAB — ONLINE</span>
-          </div>
+          </motion.div>
         </div>
 
         {/* ================= CENTRAL SANDBOX WORKSPACE ================= */}
@@ -135,8 +162,12 @@ export default function SystemSimulator() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: false, amount: 0.06 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-3xl glass-card shadow-2xl overflow-hidden"
+          className="relative rounded-3xl glass-card shadow-2xl overflow-hidden"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--brand-primary)]/40 to-transparent z-10"
+          />
           {/* Top Lab Toolbar */}
           <div className="px-5 py-3.5 bg-brand-surface border-b border-brand-border flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs font-mono text-brand-muted">
@@ -160,13 +191,19 @@ export default function SystemSimulator() {
                 aria-label="Digital Lab Experiments"
                 className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-col gap-1.5 w-full"
               >
-                {EXPERIMENTS.map((exp) => {
+                {EXPERIMENTS.map((exp, idx) => {
                   const Icon = exp.icon;
                   const isActive = activeId === exp.id;
                   return (
-                    <button
+                    <motion.button
                       key={exp.id}
                       type="button"
+                      initial={reduceMotion ? false : { opacity: 0.25, x: -8 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: false, amount: 0.1 }}
+                      transition={{ duration: 0.32, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                      whileHover={reduceMotion ? undefined : { x: 2 }}
+                      whileTap={reduceMotion ? undefined : { scale: 0.98 }}
                       onClick={() => {
                         sounds.playClick();
                         setActiveId(exp.id);
@@ -195,7 +232,7 @@ export default function SystemSimulator() {
                           {exp.code}
                         </div>
                       </div>
-                    </button>
+                    </motion.button>
                   );
                 })}
               </nav>

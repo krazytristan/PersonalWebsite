@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -7,6 +7,57 @@ import {
   useMotionTemplate,
   useReducedMotion,
 } from "framer-motion";
+
+/**
+ * Shared reactive check for coarse touch pointers so desktop 3D tilt/spotlight
+ * effects disable automatically on touchscreens without stale mount state.
+ */
+function useCoarsePointer() {
+  const [isCoarse, setIsCoarse] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(pointer: coarse)").matches
+      : false
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(pointer: coarse)");
+    const update = () => setIsCoarse(mq.matches);
+    update();
+    if (mq.addEventListener) {
+      mq.addEventListener("change", update);
+      return () => mq.removeEventListener("change", update);
+    }
+    mq.addListener(update);
+    return () => mq.removeListener(mq);
+  }, []);
+
+  return isCoarse;
+}
+
+/**
+ * <KineticRule>
+ * Smooth scroll-triggered expanding horizon divider rule.
+ */
+export function KineticRule({ className = "", delay = 0 }) {
+  const reduceMotion = useReducedMotion();
+
+  if (reduceMotion) {
+    return <span aria-hidden="true" className={`inline-block h-px ${className}`} />;
+  }
+
+  return (
+    <motion.span
+      aria-hidden="true"
+      initial={{ scaleX: 0, opacity: 0.2 }}
+      whileInView={{ scaleX: 1, opacity: 1 }}
+      viewport={{ once: false, amount: 0.1 }}
+      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      style={{ originX: 0 }}
+      className={`inline-block h-px will-change-transform ${className}`}
+    />
+  );
+}
 
 /**
  * <PageTransition>
@@ -35,8 +86,7 @@ export function PageTransition({ children, className = "" }) {
 
 /**
  * <ScrollReveal>
- * Masked upward entrance (opacity: 0, y: 28 -> 1, 0) with custom cubic-bezier [0.22, 1, 0.36, 1]
- * and viewport={{ once: true, margin: "-60px" }}.
+ * Masked upward entrance (opacity: 0.15, y: 28 -> 1, 0) with custom cubic-bezier [0.22, 1, 0.36, 1].
  */
 export function ScrollReveal({
   children,
@@ -116,17 +166,14 @@ export function SpotlightCard({
   ...props
 }) {
   const reduceMotion = useReducedMotion();
+  const isCoarse = useCoarsePointer();
   const cardRef = useRef(null);
   const mouseX = useMotionValue(-1000);
   const mouseY = useMotionValue(-1000);
   const [isHovered, setIsHovered] = useState(false);
 
-  const isCoarsePointer = () =>
-    typeof window !== "undefined" &&
-    window.matchMedia("(pointer: coarse)").matches;
-
   const handleMouseMove = (e) => {
-    if (reduceMotion || isCoarsePointer() || !cardRef.current) return;
+    if (reduceMotion || isCoarse || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     mouseX.set(e.clientX - rect.left);
     mouseY.set(e.clientY - rect.top);
@@ -142,7 +189,7 @@ export function SpotlightCard({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => {
-        if (!isCoarsePointer()) setIsHovered(true);
+        if (!isCoarse) setIsHovered(true);
       }}
       onMouseLeave={() => {
         setIsHovered(false);
@@ -160,7 +207,7 @@ export function SpotlightCard({
       />
 
       {/* Mouse-tracking soft silver radial sheen */}
-      {!reduceMotion && (
+      {!reduceMotion && !isCoarse && (
         <motion.div
           className="pointer-events-none absolute -inset-px rounded-[inherit] transition-opacity duration-300 z-0"
           style={{
@@ -172,7 +219,7 @@ export function SpotlightCard({
       )}
 
       {/* Controlled silver border illumination */}
-      {!reduceMotion && (
+      {!reduceMotion && !isCoarse && (
         <motion.div
           className="pointer-events-none absolute inset-0 rounded-[inherit] p-[1px] transition-opacity duration-300 z-0"
           style={{
@@ -196,7 +243,8 @@ export const CardSpotlight = SpotlightCard;
 
 /**
  * <MagneticButton>
- * Cursor-attraction pull physics and crisp spring press feedback (stiffness: 420, damping: 24).
+ * Cursor-attraction pull physics, crisp spring press feedback (stiffness: 420, damping: 24),
+ * and optional subtle specular glint sweep for primary CTAs.
  */
 export function MagneticButton({
   children,
@@ -206,9 +254,11 @@ export function MagneticButton({
   strength = 0.28,
   type = "button",
   disabled = false,
+  sheen = false,
   ...props
 }) {
   const reduceMotion = useReducedMotion();
+  const isCoarse = useCoarsePointer();
   const ref = useRef(null);
 
   const x = useMotionValue(0);
@@ -217,7 +267,7 @@ export function MagneticButton({
   const springY = useSpring(y, { stiffness: 420, damping: 24 });
 
   const handleMouseMove = (e) => {
-    if (reduceMotion || disabled || !ref.current) return;
+    if (reduceMotion || isCoarse || disabled || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
@@ -230,6 +280,20 @@ export function MagneticButton({
     y.set(0);
   };
 
+  const content = (
+    <>
+      {sheen && !reduceMotion && !disabled && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[inherit] overflow-hidden"
+        >
+          <span className="animate-sheen-sweep absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+        </span>
+      )}
+      {children}
+    </>
+  );
+
   const motionProps = {
     ref,
     onMouseMove: handleMouseMove,
@@ -238,7 +302,7 @@ export function MagneticButton({
     whileHover: reduceMotion || disabled ? undefined : { scale: 1.025 },
     whileTap: reduceMotion || disabled ? undefined : { scale: 0.96 },
     transition: { type: "spring", stiffness: 420, damping: 24 },
-    className,
+    className: `${sheen ? "relative " : ""}${className}`,
     onClick,
     ...props,
   };
@@ -246,21 +310,21 @@ export function MagneticButton({
   if (href) {
     return (
       <motion.a href={href} {...motionProps}>
-        {children}
+        {content}
       </motion.a>
     );
   }
 
   return (
     <motion.button type={type} disabled={disabled} {...motionProps}>
-      {children}
+      {content}
     </motion.button>
   );
 }
 
 /**
  * <TiltCard>
- * Smooth 3D rotateX/rotateY spring tilt on pointer move.
+ * Smooth 3D rotateX/rotateY spring tilt on desktop pointer move.
  */
 export function TiltCard({
   children,
@@ -270,6 +334,7 @@ export function TiltCard({
   hoverElevation = true,
 }) {
   const reduceMotion = useReducedMotion();
+  const isCoarse = useCoarsePointer();
   const tx = useMotionValue(0);
   const ty = useMotionValue(0);
 
@@ -282,12 +347,10 @@ export function TiltCard({
     damping: 24,
   });
 
-  const isCoarsePointer = () =>
-    typeof window !== "undefined" &&
-    window.matchMedia("(pointer: coarse)").matches;
+  const enable3D = !reduceMotion && !isCoarse;
 
   const handleMouseMove = (e) => {
-    if (reduceMotion || isCoarsePointer()) return;
+    if (!enable3D) return;
     const rect = e.currentTarget.getBoundingClientRect();
     tx.set(e.clientX - rect.left - rect.width / 2);
     ty.set(e.clientY - rect.top - rect.height / 2);
@@ -305,7 +368,7 @@ export function TiltCard({
       className={`perspective-[1200px] ${hasFullHeight ? "h-full" : ""} ${wrapperClassName}`}
     >
       <motion.div
-        style={reduceMotion ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
+        style={enable3D ? { rotateX, rotateY, transformStyle: "preserve-3d" } : undefined}
         whileHover={
           !reduceMotion && hoverElevation
             ? { y: -3, transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] } }

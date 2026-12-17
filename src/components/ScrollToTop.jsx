@@ -1,26 +1,31 @@
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import { ArrowUp } from "lucide-react";
 
 export default function ScrollToTop() {
   const reduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(false);
-  const [progress, setProgress] = useState(0);
 
-  useEffect(() => {
-    const onScroll = () => {
-      const scrollTop = window.scrollY;
-      const height =
-        document.documentElement.scrollHeight - window.innerHeight;
+  const { scrollY, scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    mass: 0.3,
+  });
 
-      setVisible(scrollTop > 380);
-      setProgress(height > 0 ? Math.min(scrollTop / height, 1) : 0);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const next = latest > 380;
+    if (next !== visible) {
+      setVisible(next);
+    }
+  });
 
   const scrollToTop = () =>
     window.scrollTo({
@@ -29,8 +34,6 @@ export default function ScrollToTop() {
     });
 
   const radius = 17;
-  const circumference = 2 * Math.PI * radius;
-  const dashOffset = circumference * (1 - progress);
 
   return (
     <AnimatePresence>
@@ -44,9 +47,9 @@ export default function ScrollToTop() {
           transition={{ duration: 0.2 }}
           whileHover={!reduceMotion ? { scale: 1.08 } : {}}
           whileTap={{ scale: 0.94 }}
-          className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50 w-10 h-10 sm:w-11 sm:h-11 rounded-full glass-panel border border-brand-border flex items-center justify-center text-brand-text shadow-xl hover:text-brand-primary transition-colors focus:outline-none"
+          className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50 w-10 h-10 sm:w-11 sm:h-11 rounded-full glass-panel border border-brand-border flex items-center justify-center text-brand-text shadow-xl hover:text-brand-primary transition-colors focus:outline-none cursor-pointer"
         >
-          {/* Progress Ring */}
+          {/* Progress Ring Driven Directly on Compositor */}
           <svg
             className="absolute inset-0 -rotate-90 pointer-events-none"
             width="44"
@@ -69,9 +72,7 @@ export default function ScrollToTop() {
               stroke="var(--brand-primary)"
               strokeWidth="2.5"
               strokeLinecap="round"
-              strokeDasharray={circumference}
-              animate={{ strokeDashoffset: dashOffset }}
-              transition={{ duration: 0.15, ease: "linear" }}
+              style={{ pathLength: smoothProgress }}
             />
           </svg>
 

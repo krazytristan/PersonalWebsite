@@ -189,17 +189,23 @@ export default function Navbar({ onResume, onOpenPalette, entranceReady = true }
           }`}
         >
           {/* LEFT: Monogram & Editorial Brand Identity */}
-          <a
+          <motion.a
             href="/#home"
             onClick={(e) => {
               e.preventDefault();
               go("home");
             }}
+            whileHover={reduceMotion ? undefined : { x: 1.5 }}
             className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-xl pr-1.5 shrink-0"
           >
-            <span className="w-8 h-8 rounded-lg bg-brand-primary text-brand-onPrimary font-mono font-black text-xs tracking-tighter flex items-center justify-center group-hover:scale-105 transition-transform duration-200 shadow-sm">
+            <motion.span
+              whileHover={reduceMotion ? undefined : { scale: 1.08, rotate: -4 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.94 }}
+              transition={{ type: "spring", stiffness: 420, damping: 22 }}
+              className="w-8 h-8 rounded-lg bg-brand-primary text-brand-onPrimary font-mono font-black text-xs tracking-tighter flex items-center justify-center shadow-sm"
+            >
               TC
-            </span>
+            </motion.span>
             <span className="flex flex-col leading-none">
               <span className="text-[11px] font-mono font-bold tracking-[0.16em] uppercase text-brand-text group-hover:text-brand-secondaryText transition-colors">
                 Tristan Cuartero
@@ -208,7 +214,7 @@ export default function Navbar({ onResume, onOpenPalette, entranceReady = true }
                 Portfolio 2026
               </span>
             </span>
-          </a>
+          </motion.a>
 
           {/* CENTER: Refined Editorial Navigation Links */}
           <nav
@@ -269,47 +275,56 @@ export default function Navbar({ onResume, onOpenPalette, entranceReady = true }
           {/* RIGHT: Compact Utilities & CTA */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Command Palette Shortcut */}
-            <button
+            <motion.button
               type="button"
               onClick={handleOpenPalette}
               aria-label="Open Command Palette"
               title="Command Palette (Ctrl+K)"
+              whileHover={reduceMotion ? undefined : { y: -1.5, scale: 1.03 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 380, damping: 24 }}
               className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg glass-subtle hover:border-brand-primary/50 text-[11px] font-mono text-brand-secondaryText hover:text-brand-text transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               <Command className="w-3.5 h-3.5 text-brand-primary" />
               <span className="hidden xl:inline">Ctrl+K</span>
-            </button>
+            </motion.button>
 
             {/* Resume Modal Trigger */}
-            <button
+            <motion.button
               type="button"
               onClick={handleResume}
               aria-label="Open Resume"
               title="View Resume"
+              whileHover={reduceMotion ? undefined : { y: -1.5, scale: 1.04 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 380, damping: 24 }}
               className="hidden sm:flex w-8 h-8 rounded-lg glass-subtle hover:border-brand-primary/50 items-center justify-center text-brand-secondaryText hover:text-brand-text transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               <FileText className="w-3.5 h-3.5" />
-            </button>
+            </motion.button>
 
             {/* Admin Console Link */}
             <Link
               to="/admin"
               aria-label="Admin Console"
               title="Admin Console"
-              className="hidden md:flex w-8 h-8 rounded-lg glass-subtle hover:border-brand-primary/50 items-center justify-center text-brand-secondaryText hover:text-brand-text transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              className="hidden md:flex w-8 h-8 rounded-lg glass-subtle hover:border-brand-primary/50 items-center justify-center text-brand-secondaryText hover:text-brand-text hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               <Lock className="w-3.5 h-3.5" />
             </Link>
 
             {/* Primary CTA: Let's Talk */}
-            <button
+            <motion.button
               type="button"
               onClick={() => go("contact")}
+              whileHover={reduceMotion ? undefined : { y: -1.5, scale: 1.03 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 380, damping: 24 }}
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full btn-mono-primary font-mono font-bold text-[10px] xl:text-[11px] uppercase tracking-[0.12em] group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </button>
+            </motion.button>
 
             {/* Mobile Menu Trigger (< lg) */}
             <button
